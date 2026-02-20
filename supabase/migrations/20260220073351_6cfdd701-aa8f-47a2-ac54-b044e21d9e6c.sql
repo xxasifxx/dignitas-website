@@ -1,0 +1,1 @@
+ALTER TABLE product_templates ADD COLUMN shopify_product_id text DEFAULT NULL;
