@@ -1,0 +1,510 @@
+import { useState, useEffect, useMemo } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Lock,
+  Users,
+  BarChart3,
+  Eye,
+  MousePointerClick,
+  ArrowDown,
+  TrendingUp,
+  RefreshCw,
+  Mail,
+  Phone,
+  Building,
+  Calendar,
+} from "lucide-react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  LineChart,
+  Line,
+  Legend,
+} from "recharts";
+import dignitasLogo from "@/assets/dignitas-logo.png";
+
+interface Lead {
+  id: string;
+  name: string;
+  company: string;
+  email: string;
+  category: string | null;
+  phone: string | null;
+  message: string | null;
+  created_at: string;
+}
+
+interface PageEvent {
+  id: string;
+  event_type: string;
+  page: string;
+  metadata: Record<string, unknown> | null;
+  session_id: string;
+  created_at: string;
+}
+
+const CHART_COLORS = [
+  "hsl(43, 54%, 51%)",
+  "hsl(43, 60%, 65%)",
+  "hsl(43, 50%, 38%)",
+  "hsl(0, 0%, 45%)",
+  "hsl(0, 0%, 60%)",
+  "hsl(0, 0%, 30%)",
+];
+
+const AdminDashboard = () => {
+  const [password, setPassword] = useState("");
+  const [authenticated, setAuthenticated] = useState(false);
+  const [authError, setAuthError] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [events, setEvents] = useState<PageEvent[]>([]);
+
+  const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+
+  const fetchData = async (pwd: string) => {
+    setLoading(true);
+    try {
+      const url = `https://${projectId}.supabase.co/functions/v1/admin-data?table=stats`;
+      const res = await fetch(url, {
+        headers: { "x-admin-password": pwd },
+      });
+      if (!res.ok) throw new Error("Unauthorized");
+      const data = await res.json();
+      setLeads(data.leads || []);
+      setEvents(data.events || []);
+      setAuthenticated(true);
+      setAuthError(false);
+    } catch {
+      setAuthError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    fetchData(password);
+  };
+
+  const refresh = () => fetchData(password);
+
+  // Computed analytics
+  const stats = useMemo(() => {
+    const uniqueSessions = new Set(events.map((e) => e.session_id)).size;
+    const pageViews = events.filter((e) => e.event_type === "page_view").length;
+    const formSubmits = events.filter((e) => e.event_type === "form_submit").length;
+    const scrollEvents = events.filter((e) => e.event_type === "scroll_depth");
+
+    const maxScrollBySession: Record<string, number> = {};
+    scrollEvents.forEach((e) => {
+      const depth = (e.metadata as { depth?: number })?.depth || 0;
+      if (!maxScrollBySession[e.session_id] || depth > maxScrollBySession[e.session_id]) {
+        maxScrollBySession[e.session_id] = depth;
+      }
+    });
+    const scrollValues = Object.values(maxScrollBySession);
+    const avgScroll =
+      scrollValues.length > 0
+        ? Math.round(scrollValues.reduce((a, b) => a + b, 0) / scrollValues.length)
+        : 0;
+
+    const conversionRate =
+      uniqueSessions > 0 ? ((formSubmits / uniqueSessions) * 100).toFixed(1) : "0";
+
+    return { uniqueSessions, pageViews, formSubmits, avgScroll, conversionRate };
+  }, [events]);
+
+  // Chart data: events by day
+  const eventsByDay = useMemo(() => {
+    const dayMap: Record<string, { views: number; submits: number; sessions: Set<string> }> = {};
+    events.forEach((e) => {
+      const day = e.created_at.slice(0, 10);
+      if (!dayMap[day]) dayMap[day] = { views: 0, submits: 0, sessions: new Set() };
+      dayMap[day].sessions.add(e.session_id);
+      if (e.event_type === "page_view") dayMap[day].views++;
+      if (e.event_type === "form_submit") dayMap[day].submits++;
+    });
+    return Object.entries(dayMap)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-30)
+      .map(([date, d]) => ({
+        date: date.slice(5),
+        "Page Views": d.views,
+        Submissions: d.submits,
+        Sessions: d.sessions.size,
+      }));
+  }, [events]);
+
+  // Scroll depth distribution
+  const scrollDistribution = useMemo(() => {
+    const buckets = { "25%": 0, "50%": 0, "75%": 0, "100%": 0 };
+    events
+      .filter((e) => e.event_type === "scroll_depth")
+      .forEach((e) => {
+        const depth = (e.metadata as { depth?: number })?.depth;
+        if (depth === 25) buckets["25%"]++;
+        else if (depth === 50) buckets["50%"]++;
+        else if (depth === 75) buckets["75%"]++;
+        else if (depth === 100) buckets["100%"]++;
+      });
+    return Object.entries(buckets).map(([name, value]) => ({ name, value }));
+  }, [events]);
+
+  // Section views
+  const sectionViews = useMemo(() => {
+    const sections: Record<string, number> = {};
+    events
+      .filter((e) => e.event_type === "section_view")
+      .forEach((e) => {
+        const section = (e.metadata as { section?: string })?.section || "Unknown";
+        sections[section] = (sections[section] || 0) + 1;
+      });
+    return Object.entries(sections)
+      .map(([name, views]) => ({ name, views }))
+      .sort((a, b) => b.views - a.views);
+  }, [events]);
+
+  // Category breakdown for leads
+  const categoryBreakdown = useMemo(() => {
+    const cats: Record<string, number> = {};
+    leads.forEach((l) => {
+      const cat = l.category || "Uncategorized";
+      cats[cat] = (cats[cat] || 0) + 1;
+    });
+    return Object.entries(cats).map(([name, value]) => ({ name, value }));
+  }, [leads]);
+
+  if (!authenticated) {
+    return (
+      <div className="dark flex min-h-screen items-center justify-center bg-background text-foreground">
+        <motion.div
+          className="w-full max-w-sm px-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="mb-8 text-center">
+            <img src={dignitasLogo} alt="Dignitas" className="mx-auto mb-6 h-12" />
+            <h1 className="mb-2 font-serif text-2xl font-bold">Admin Dashboard</h1>
+            <p className="text-sm text-muted-foreground">Enter password to continue</p>
+          </div>
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div className="relative">
+              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                type="password"
+                placeholder="Admin password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="pl-10"
+                autoFocus
+              />
+            </div>
+            {authError && (
+              <p className="text-sm text-destructive">Invalid password. Try again.</p>
+            )}
+            <Button type="submit" className="w-full bg-gold-gradient" disabled={loading}>
+              {loading ? "Verifying…" : "Access Dashboard"}
+            </Button>
+          </form>
+        </motion.div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="dark min-h-screen bg-background text-foreground">
+      {/* Header */}
+      <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+          <div className="flex items-center gap-3">
+            <img src={dignitasLogo} alt="Dignitas" className="h-8" />
+            <span className="text-sm font-medium text-muted-foreground">Admin</span>
+          </div>
+          <Button variant="ghost" size="sm" onClick={refresh} disabled={loading}>
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+            Refresh
+          </Button>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-6 py-8">
+        {/* Summary Cards */}
+        <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            { label: "Total Leads", value: leads.length, icon: Users },
+            { label: "Unique Sessions", value: stats.uniqueSessions, icon: Eye },
+            { label: "Page Views", value: stats.pageViews, icon: MousePointerClick },
+            { label: "Avg Scroll Depth", value: `${stats.avgScroll}%`, icon: ArrowDown },
+            { label: "Conversion Rate", value: `${stats.conversionRate}%`, icon: TrendingUp },
+          ].map((s) => (
+            <Card key={s.label} className="border-border/50">
+              <CardContent className="flex items-center gap-4 p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <s.icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">{s.label}</p>
+                  <p className="text-xl font-bold">{s.value}</p>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <Tabs defaultValue="analytics" className="space-y-6">
+          <TabsList>
+            <TabsTrigger value="analytics">
+              <BarChart3 className="mr-2 h-4 w-4" />
+              Analytics
+            </TabsTrigger>
+            <TabsTrigger value="leads">
+              <Users className="mr-2 h-4 w-4" />
+              Leads ({leads.length})
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Analytics Tab */}
+          <TabsContent value="analytics" className="space-y-6">
+            {/* Traffic Over Time */}
+            <Card className="border-border/50">
+              <CardHeader>
+                <CardTitle className="font-serif text-lg">Traffic Over Time</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {eventsByDay.length > 0 ? (
+                  <ResponsiveContainer width="100%" height={300}>
+                    <LineChart data={eventsByDay}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(0,0%,18%)" />
+                      <XAxis dataKey="date" stroke="hsl(0,0%,45%)" fontSize={12} />
+                      <YAxis stroke="hsl(0,0%,45%)" fontSize={12} />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "hsl(0,0%,8%)",
+                          border: "1px solid hsl(0,0%,18%)",
+                          borderRadius: 8,
+                          color: "hsl(40,20%,92%)",
+                        }}
+                      />
+                      <Legend />
+                      <Line type="monotone" dataKey="Sessions" stroke={CHART_COLORS[0]} strokeWidth={2} dot={false} />
+                      <Line type="monotone" dataKey="Page Views" stroke={CHART_COLORS[1]} strokeWidth={2} dot={false} />
+                      <Line type="monotone" dataKey="Submissions" stroke={CHART_COLORS[2]} strokeWidth={2} dot={false} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <p className="py-12 text-center text-sm text-muted-foreground">No analytics data yet</p>
+                )}
+              </CardContent>
+            </Card>
+
+            <div className="grid gap-6 lg:grid-cols-2">
+              {/* Scroll Depth */}
+              <Card className="border-border/50">
+                <CardHeader>
+                  <CardTitle className="font-serif text-lg">Scroll Depth Distribution</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {scrollDistribution.some((d) => d.value > 0) ? (
+                    <ResponsiveContainer width="100%" height={250}>
+                      <BarChart data={scrollDistribution}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(0,0%,18%)" />
+                        <XAxis dataKey="name" stroke="hsl(0,0%,45%)" fontSize={12} />
+                        <YAxis stroke="hsl(0,0%,45%)" fontSize={12} />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: "hsl(0,0%,8%)",
+                            border: "1px solid hsl(0,0%,18%)",
+                            borderRadius: 8,
+                            color: "hsl(40,20%,92%)",
+                          }}
+                        />
+                        <Bar dataKey="value" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <p className="py-12 text-center text-sm text-muted-foreground">No scroll data yet</p>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Section Views */}
+              <Card className="border-border/50">
+                <CardHeader>
+                  <CardTitle className="font-serif text-lg">Section Engagement</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {sectionViews.length > 0 ? (
+                    <ResponsiveContainer width="100%" height={250}>
+                      <BarChart data={sectionViews} layout="vertical">
+                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(0,0%,18%)" />
+                        <XAxis type="number" stroke="hsl(0,0%,45%)" fontSize={12} />
+                        <YAxis dataKey="name" type="category" stroke="hsl(0,0%,45%)" fontSize={12} width={80} />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: "hsl(0,0%,8%)",
+                            border: "1px solid hsl(0,0%,18%)",
+                            borderRadius: 8,
+                            color: "hsl(40,20%,92%)",
+                          }}
+                        />
+                        <Bar dataKey="views" fill={CHART_COLORS[1]} radius={[0, 4, 4, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <p className="py-12 text-center text-sm text-muted-foreground">No section data yet</p>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Lead Categories */}
+              <Card className="border-border/50">
+                <CardHeader>
+                  <CardTitle className="font-serif text-lg">Leads by Category</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {categoryBreakdown.length > 0 ? (
+                    <ResponsiveContainer width="100%" height={250}>
+                      <PieChart>
+                        <Pie
+                          data={categoryBreakdown}
+                          cx="50%"
+                          cy="50%"
+                          outerRadius={90}
+                          dataKey="value"
+                          label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                          labelLine={false}
+                          fontSize={11}
+                        >
+                          {categoryBreakdown.map((_, i) => (
+                            <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
+                          ))}
+                        </Pie>
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: "hsl(0,0%,8%)",
+                            border: "1px solid hsl(0,0%,18%)",
+                            borderRadius: 8,
+                            color: "hsl(40,20%,92%)",
+                          }}
+                        />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <p className="py-12 text-center text-sm text-muted-foreground">No leads yet</p>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          {/* Leads Tab */}
+          <TabsContent value="leads">
+            <Card className="border-border/50">
+              <CardHeader>
+                <CardTitle className="font-serif text-lg">Manufacturer Leads</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {leads.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Name</TableHead>
+                          <TableHead>Company</TableHead>
+                          <TableHead>Email</TableHead>
+                          <TableHead>Phone</TableHead>
+                          <TableHead>Category</TableHead>
+                          <TableHead>Message</TableHead>
+                          <TableHead>Date</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {leads.map((lead) => (
+                          <TableRow key={lead.id}>
+                            <TableCell className="font-medium">{lead.name}</TableCell>
+                            <TableCell>
+                              <div className="flex items-center gap-1">
+                                <Building className="h-3 w-3 text-muted-foreground" />
+                                {lead.company}
+                              </div>
+                            </TableCell>
+                            <TableCell>
+                              <div className="flex items-center gap-1">
+                                <Mail className="h-3 w-3 text-muted-foreground" />
+                                {lead.email}
+                              </div>
+                            </TableCell>
+                            <TableCell>
+                              {lead.phone ? (
+                                <div className="flex items-center gap-1">
+                                  <Phone className="h-3 w-3 text-muted-foreground" />
+                                  {lead.phone}
+                                </div>
+                              ) : (
+                                <span className="text-muted-foreground">—</span>
+                              )}
+                            </TableCell>
+                            <TableCell>
+                              {lead.category ? (
+                                <Badge variant="outline" className="border-primary/30 text-primary text-xs">
+                                  {lead.category}
+                                </Badge>
+                              ) : (
+                                <span className="text-muted-foreground">—</span>
+                              )}
+                            </TableCell>
+                            <TableCell className="max-w-[200px] truncate text-xs text-muted-foreground">
+                              {lead.message || "—"}
+                            </TableCell>
+                            <TableCell>
+                              <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                                <Calendar className="h-3 w-3" />
+                                {new Date(lead.created_at).toLocaleDateString("en-GB", {
+                                  day: "2-digit",
+                                  month: "short",
+                                  year: "numeric",
+                                })}
+                              </div>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                ) : (
+                  <p className="py-12 text-center text-sm text-muted-foreground">No leads yet</p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </main>
+    </div>
+  );
+};
+
+export default AdminDashboard;
