@@ -1,65 +1,62 @@
 
 
-# Make It Real: Create Shopify Products from Existing Templates + Shopify-Driven Template Wizard
+# Fix the Product Page: Sell the Product, Not the Idea
 
-## What's Happening
+## The Problems
 
-Your two existing product templates ("Heritage Leather Weekender" and "Meridian Ceramic Timepiece") are currently fake — they exist only in your database with stock photos. Your Shopify store has zero products. This plan fixes both problems at once.
+1. **"View Digital Product Passport" links to a real unit's passport before the customer has bought anything.** This is nonsensical -- the passport is tied to a physical NFC-tagged unit. A shopper browsing online hasn't received a product yet.
 
-## Step 1: Create Real Shopify Products
+2. **The passport button sits ABOVE the Add to Cart button**, pushing the actual purchase action down the page. The visual hierarchy says "look at this demo feature" instead of "buy this product."
 
-Using the Shopify product creation tools, we'll create both products on your actual Shopify store right now:
+3. **The homepage still redirects to /manufacturers** instead of /store.
 
-**Product 1: Heritage Leather Weekender**
-- Title: Heritage Leather Weekender
-- Vendor: Artisan & Co.
-- Type: Fashion & Accessories
-- Price: TBD (you'll set this)
-- Description: From the existing brand story
-- Tags: Handcrafted, Sustainable Leather, Fair Wages, Zero Waste
+## The Fix
 
-**Product 2: Meridian Ceramic Timepiece**
-- Title: Meridian Ceramic Timepiece
-- Vendor: Kairos Watches
-- Type: Accessories & Jewelry
-- Description: From the existing brand story
-- Tags: Conflict-Free, Solar Movement, Lifetime Warranty, Carbon Neutral
+### 1. Remove the passport unit lookup and button from ShopProduct.tsx
 
-After creation, we'll update both `product_templates` records in the database with their real `shopify_product_id` values, linking the passports to the live store.
+Delete the entire `passportUnitId` state, the Supabase lookup in `useEffect`, and the "View Digital Product Passport" button. Replace it with a small, non-interactive trust badge below the price that says something like:
 
-## Step 2: Rework the Template Creation Form
+> "Includes Digital Product Passport -- your purchase will be NFC-authenticated with a unique passport you can access by tapping the tag on your product."
 
-Replace the current manual-entry form with a Shopify-first wizard:
+This communicates the value proposition without linking to someone else's passport.
 
-1. **Fetch live Shopify products** using the existing `storefrontApiRequest` from `src/lib/shopify.ts`
-2. **Show a dropdown** of Shopify products that don't already have templates
-3. **Auto-fill** name, brand (vendor), category (product type), hero image (first image URL), description (into brand story), SKU (first variant), and `shopify_product_id` when a product is selected
-4. **Admin only fills in** ESPR scores, origin, brand values, and detail texts (compliance data that Shopify doesn't know about)
-5. **Keep a "Manual Entry" toggle** as a fallback for edge cases
+### 2. Reorder the product detail section
 
-## Step 3: Update Hero Images
+The page layout becomes:
+- Product title
+- Price
+- Trust badge (passport included, non-clickable)
+- Variant selector (if applicable)
+- **Add to Cart button** (the primary CTA, prominent)
+- Separator
+- Product description
 
-Once the Shopify products have real images (uploaded through Shopify admin or provided at creation), the templates' `hero_image` URLs will point to actual Shopify CDN URLs instead of Unsplash stock photos.
+### 3. Make the store the homepage
+
+Change `src/pages/Index.tsx` to redirect to `/store` instead of `/manufacturers`.
+
+### 4. Add "Shop" link to Manufacturers page nav
+
+Add a link back to `/store` in the Manufacturers page nav bar so visitors who land on the B2B page can easily find the actual store.
+
+### 5. Add "Visit Store" link to ProductPassport footer
+
+The passport page footer currently links to "/manufacturers". Add a "Shop" or "Visit Store" link to `/store` as well.
 
 ## Technical Details
 
-### Shopify Product Creation
-- Use the `create_shopify_product` tool to create both products
-- Capture the returned Shopify product IDs
-- Update `product_templates` via the `admin-data` edge function POST (upsert) with the real `shopify_product_id`
+### ShopProduct.tsx
+- Remove: `passportUnitId` state, the Supabase import/query for `product_templates` and `product_units`, and the `Fingerprint` icon import
+- Remove: The entire `{passportUnitId && (...)}` block (lines 143-149)
+- Replace: The Shield trust badge (lines 138-141) stays but gets slightly updated copy to be a selling point rather than a feature label
+- The Add to Cart button (lines 180-196) stays exactly where it is -- it's already below the variant selector which is correct
 
-### AdminDashboard.tsx Changes
-- Import `storefrontApiRequest` and `PRODUCTS_QUERY` from `@/lib/shopify`
-- Add state: `shopifyProducts`, `selectedShopifyProduct`, `loadingShopify`
-- On template tab open, fetch all Shopify products via Storefront API
-- Filter out products whose GIDs already exist in `templates[].shopify_product_id`
-- Replace the top half of the form (ID, Name, Brand, Category, SKU, Hero Image, Shopify ID) with a single product selector
-- When selected, auto-populate `newTmpl` state from the Shopify product data
-- Keep ESPR scores, origin, brand values, and detail text fields as manual inputs
-- Add a small "Enter manually instead" link that reveals the old fields
+### Index.tsx
+- Change `Navigate to="/manufacturers"` to `Navigate to="/store"`
 
-### No Backend or Database Changes Needed
-- The edge function already handles upsert for `product_templates`
-- The `shopify_product_id` column already exists
-- The Storefront API is already configured in `src/lib/shopify.ts`
+### Manufacturers.tsx
+- Add a `<Link to="/store">` "Shop" nav link next to the existing "For Manufacturers" WhatsApp link in the nav bar
+
+### ProductPassport.tsx
+- In the footer section (line 396), add a "Visit Store" link to `/store` alongside the existing "Become a Dignitas Partner" link
 
