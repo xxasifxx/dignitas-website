@@ -74,6 +74,87 @@ export type Database = {
         }
         Relationships: []
       }
+      products: {
+        Row: {
+          brand: string
+          brand_story: string
+          brand_values: string[]
+          category: string
+          created_at: string
+          espr_durability: number
+          espr_durability_detail: string
+          espr_energy_efficiency: number
+          espr_energy_efficiency_detail: string
+          espr_overall_score: number
+          espr_recyclability: number
+          espr_recyclability_detail: string
+          espr_repairability: number
+          espr_repairability_detail: string
+          hero_image: string
+          id: string
+          manufactured_date: string
+          materials: Json
+          name: string
+          origin: string
+          sku: string
+          tag_id: string
+          updated_at: string
+          verified: boolean
+        }
+        Insert: {
+          brand: string
+          brand_story: string
+          brand_values?: string[]
+          category: string
+          created_at?: string
+          espr_durability?: number
+          espr_durability_detail?: string
+          espr_energy_efficiency?: number
+          espr_energy_efficiency_detail?: string
+          espr_overall_score?: number
+          espr_recyclability?: number
+          espr_recyclability_detail?: string
+          espr_repairability?: number
+          espr_repairability_detail?: string
+          hero_image: string
+          id: string
+          manufactured_date: string
+          materials?: Json
+          name: string
+          origin: string
+          sku: string
+          tag_id: string
+          updated_at?: string
+          verified?: boolean
+        }
+        Update: {
+          brand?: string
+          brand_story?: string
+          brand_values?: string[]
+          category?: string
+          created_at?: string
+          espr_durability?: number
+          espr_durability_detail?: string
+          espr_energy_efficiency?: number
+          espr_energy_efficiency_detail?: string
+          espr_overall_score?: number
+          espr_recyclability?: number
+          espr_recyclability_detail?: string
+          espr_repairability?: number
+          espr_repairability_detail?: string
+          hero_image?: string
+          id?: string
+          manufactured_date?: string
+          materials?: Json
+          name?: string
+          origin?: string
+          sku?: string
+          tag_id?: string
+          updated_at?: string
+          verified?: boolean
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
