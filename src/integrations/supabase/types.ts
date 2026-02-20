@@ -74,7 +74,7 @@ export type Database = {
         }
         Relationships: []
       }
-      products: {
+      product_templates: {
         Row: {
           brand: string
           brand_story: string
@@ -92,14 +92,10 @@ export type Database = {
           espr_repairability_detail: string
           hero_image: string
           id: string
-          manufactured_date: string
           materials: Json
           name: string
           origin: string
           sku: string
-          tag_id: string
-          updated_at: string
-          verified: boolean
         }
         Insert: {
           brand: string
@@ -118,14 +114,10 @@ export type Database = {
           espr_repairability_detail?: string
           hero_image: string
           id: string
-          manufactured_date: string
           materials?: Json
           name: string
           origin: string
           sku: string
-          tag_id: string
-          updated_at?: string
-          verified?: boolean
         }
         Update: {
           brand?: string
@@ -144,16 +136,56 @@ export type Database = {
           espr_repairability_detail?: string
           hero_image?: string
           id?: string
-          manufactured_date?: string
           materials?: Json
           name?: string
           origin?: string
           sku?: string
-          tag_id?: string
-          updated_at?: string
-          verified?: boolean
         }
         Relationships: []
+      }
+      product_units: {
+        Row: {
+          created_at: string
+          id: string
+          manufactured_date: string
+          notes: string | null
+          origin: string | null
+          serial_number: string
+          tag_id: string
+          template_id: string
+          verified: boolean
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          manufactured_date?: string
+          notes?: string | null
+          origin?: string | null
+          serial_number: string
+          tag_id: string
+          template_id: string
+          verified?: boolean
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          manufactured_date?: string
+          notes?: string | null
+          origin?: string | null
+          serial_number?: string
+          tag_id?: string
+          template_id?: string
+          verified?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_units_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "product_templates"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

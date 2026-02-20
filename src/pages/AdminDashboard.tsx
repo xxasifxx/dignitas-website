@@ -30,6 +30,10 @@ import {
   Package,
   ExternalLink,
   Trash2,
+  Layers,
+  Tag,
+  Plus,
+  Copy,
 } from "lucide-react";
 import {
   BarChart,
@@ -68,16 +72,27 @@ interface PageEvent {
   created_at: string;
 }
 
-interface AdminProduct {
+interface AdminTemplate {
   id: string;
   name: string;
   brand: string;
   category: string;
   sku: string;
-  tag_id: string;
   espr_overall_score: number;
-  verified: boolean;
   created_at: string;
+}
+
+interface AdminUnit {
+  id: string;
+  template_id: string;
+  tag_id: string;
+  serial_number: string;
+  manufactured_date: string;
+  origin: string | null;
+  verified: boolean;
+  notes: string | null;
+  created_at: string;
+  product_templates?: { name: string; brand: string } | null;
 }
 
 const CHART_COLORS = [
@@ -96,7 +111,15 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(false);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [events, setEvents] = useState<PageEvent[]>([]);
-  const [products, setProducts] = useState<AdminProduct[]>([]);
+  const [templates, setTemplates] = useState<AdminTemplate[]>([]);
+  const [units, setUnits] = useState<AdminUnit[]>([]);
+  const [productsTab, setProductsTab] = useState<"templates" | "units">("units");
+
+  // New unit form
+  const [newUnitTemplateId, setNewUnitTemplateId] = useState("");
+  const [newUnitTagId, setNewUnitTagId] = useState("");
+  const [newUnitSerial, setNewUnitSerial] = useState("");
+  const [creatingUnit, setCreatingUnit] = useState(false);
 
   const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
 
@@ -111,7 +134,8 @@ const AdminDashboard = () => {
       const data = await res.json();
       setLeads(data.leads || []);
       setEvents(data.events || []);
-      setProducts(data.products || []);
+      setTemplates(data.templates || []);
+      setUnits(data.units || []);
       setAuthenticated(true);
       setAuthError(false);
     } catch {
@@ -128,19 +152,75 @@ const AdminDashboard = () => {
 
   const refresh = () => fetchData(password);
 
-  const deleteProduct = async (productId: string) => {
-    if (!confirm("Delete this product passport?")) return;
+  const deleteTemplate = async (templateId: string) => {
+    if (!confirm("Delete this template and ALL its units?")) return;
     try {
-      const url = `https://${projectId}.supabase.co/functions/v1/admin-data?table=products&id=${productId}`;
+      const url = `https://${projectId}.supabase.co/functions/v1/admin-data?table=product_templates&id=${templateId}`;
       const res = await fetch(url, {
         method: "DELETE",
         headers: { "x-admin-password": password },
       });
       if (!res.ok) throw new Error("Failed");
-      setProducts((prev) => prev.filter((p) => p.id !== productId));
+      setTemplates((prev) => prev.filter((t) => t.id !== templateId));
+      setUnits((prev) => prev.filter((u) => u.template_id !== templateId));
     } catch (err) {
       console.error("Delete failed:", err);
     }
+  };
+
+  const deleteUnit = async (unitId: string) => {
+    if (!confirm("Delete this product unit?")) return;
+    try {
+      const url = `https://${projectId}.supabase.co/functions/v1/admin-data?table=product_units&id=${unitId}`;
+      const res = await fetch(url, {
+        method: "DELETE",
+        headers: { "x-admin-password": password },
+      });
+      if (!res.ok) throw new Error("Failed");
+      setUnits((prev) => prev.filter((u) => u.id !== unitId));
+    } catch (err) {
+      console.error("Delete failed:", err);
+    }
+  };
+
+  const createUnit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newUnitTemplateId || !newUnitTagId || !newUnitSerial) return;
+    setCreatingUnit(true);
+    try {
+      const url = `https://${projectId}.supabase.co/functions/v1/admin-data?table=product_units`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "x-admin-password": password,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          template_id: newUnitTemplateId,
+          tag_id: newUnitTagId,
+          serial_number: newUnitSerial,
+        }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      const data = await res.json();
+      if (data.data?.[0]) {
+        const newUnit = data.data[0];
+        const tmpl = templates.find((t) => t.id === newUnit.template_id);
+        newUnit.product_templates = tmpl ? { name: tmpl.name, brand: tmpl.brand } : null;
+        setUnits((prev) => [newUnit, ...prev]);
+      }
+      setNewUnitTagId("");
+      setNewUnitSerial("");
+    } catch (err) {
+      console.error("Create failed:", err);
+    } finally {
+      setCreatingUnit(false);
+    }
+  };
+
+  const copyUnitUrl = (unitId: string) => {
+    const url = `${window.location.origin}/product/${unitId}`;
+    navigator.clipboard.writeText(url);
   };
 
   // Computed analytics
@@ -169,7 +249,7 @@ const AdminDashboard = () => {
     return { uniqueSessions, pageViews, formSubmits, avgScroll, conversionRate };
   }, [events]);
 
-  // Chart data: events by day
+  // Chart data
   const eventsByDay = useMemo(() => {
     const dayMap: Record<string, { views: number; submits: number; sessions: Set<string> }> = {};
     events.forEach((e) => {
@@ -190,7 +270,6 @@ const AdminDashboard = () => {
       }));
   }, [events]);
 
-  // Scroll depth distribution
   const scrollDistribution = useMemo(() => {
     const buckets = { "25%": 0, "50%": 0, "75%": 0, "100%": 0 };
     events
@@ -205,7 +284,6 @@ const AdminDashboard = () => {
     return Object.entries(buckets).map(([name, value]) => ({ name, value }));
   }, [events]);
 
-  // Section views
   const sectionViews = useMemo(() => {
     const sections: Record<string, number> = {};
     events
@@ -219,7 +297,6 @@ const AdminDashboard = () => {
       .sort((a, b) => b.views - a.views);
   }, [events]);
 
-  // Category breakdown for leads
   const categoryBreakdown = useMemo(() => {
     const cats: Record<string, number> = {};
     leads.forEach((l) => {
@@ -290,7 +367,7 @@ const AdminDashboard = () => {
             { label: "Total Leads", value: leads.length, icon: Users },
             { label: "Unique Sessions", value: stats.uniqueSessions, icon: Eye },
             { label: "Page Views", value: stats.pageViews, icon: MousePointerClick },
-            { label: "Avg Scroll Depth", value: `${stats.avgScroll}%`, icon: ArrowDown },
+            { label: "Product Units", value: units.length, icon: Tag },
             { label: "Conversion Rate", value: `${stats.conversionRate}%`, icon: TrendingUp },
           ].map((s) => (
             <Card key={s.label} className="border-border/50">
@@ -319,13 +396,12 @@ const AdminDashboard = () => {
             </TabsTrigger>
             <TabsTrigger value="products">
               <Package className="mr-2 h-4 w-4" />
-              Products ({products.length})
+              Products
             </TabsTrigger>
           </TabsList>
 
           {/* Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
-            {/* Traffic Over Time */}
             <Card className="border-border/50">
               <CardHeader>
                 <CardTitle className="font-serif text-lg">Traffic Over Time</CardTitle>
@@ -337,14 +413,7 @@ const AdminDashboard = () => {
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(0,0%,18%)" />
                       <XAxis dataKey="date" stroke="hsl(0,0%,45%)" fontSize={12} />
                       <YAxis stroke="hsl(0,0%,45%)" fontSize={12} />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "hsl(0,0%,8%)",
-                          border: "1px solid hsl(0,0%,18%)",
-                          borderRadius: 8,
-                          color: "hsl(40,20%,92%)",
-                        }}
-                      />
+                      <Tooltip contentStyle={{ backgroundColor: "hsl(0,0%,8%)", border: "1px solid hsl(0,0%,18%)", borderRadius: 8, color: "hsl(40,20%,92%)" }} />
                       <Legend />
                       <Line type="monotone" dataKey="Sessions" stroke={CHART_COLORS[0]} strokeWidth={2} dot={false} />
                       <Line type="monotone" dataKey="Page Views" stroke={CHART_COLORS[1]} strokeWidth={2} dot={false} />
@@ -358,11 +427,8 @@ const AdminDashboard = () => {
             </Card>
 
             <div className="grid gap-6 lg:grid-cols-2">
-              {/* Scroll Depth */}
               <Card className="border-border/50">
-                <CardHeader>
-                  <CardTitle className="font-serif text-lg">Scroll Depth Distribution</CardTitle>
-                </CardHeader>
+                <CardHeader><CardTitle className="font-serif text-lg">Scroll Depth Distribution</CardTitle></CardHeader>
                 <CardContent>
                   {scrollDistribution.some((d) => d.value > 0) ? (
                     <ResponsiveContainer width="100%" height={250}>
@@ -370,14 +436,7 @@ const AdminDashboard = () => {
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(0,0%,18%)" />
                         <XAxis dataKey="name" stroke="hsl(0,0%,45%)" fontSize={12} />
                         <YAxis stroke="hsl(0,0%,45%)" fontSize={12} />
-                        <Tooltip
-                          contentStyle={{
-                            backgroundColor: "hsl(0,0%,8%)",
-                            border: "1px solid hsl(0,0%,18%)",
-                            borderRadius: 8,
-                            color: "hsl(40,20%,92%)",
-                          }}
-                        />
+                        <Tooltip contentStyle={{ backgroundColor: "hsl(0,0%,8%)", border: "1px solid hsl(0,0%,18%)", borderRadius: 8, color: "hsl(40,20%,92%)" }} />
                         <Bar dataKey="value" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
@@ -387,11 +446,8 @@ const AdminDashboard = () => {
                 </CardContent>
               </Card>
 
-              {/* Section Views */}
               <Card className="border-border/50">
-                <CardHeader>
-                  <CardTitle className="font-serif text-lg">Section Engagement</CardTitle>
-                </CardHeader>
+                <CardHeader><CardTitle className="font-serif text-lg">Section Engagement</CardTitle></CardHeader>
                 <CardContent>
                   {sectionViews.length > 0 ? (
                     <ResponsiveContainer width="100%" height={250}>
@@ -399,14 +455,7 @@ const AdminDashboard = () => {
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(0,0%,18%)" />
                         <XAxis type="number" stroke="hsl(0,0%,45%)" fontSize={12} />
                         <YAxis dataKey="name" type="category" stroke="hsl(0,0%,45%)" fontSize={12} width={80} />
-                        <Tooltip
-                          contentStyle={{
-                            backgroundColor: "hsl(0,0%,8%)",
-                            border: "1px solid hsl(0,0%,18%)",
-                            borderRadius: 8,
-                            color: "hsl(40,20%,92%)",
-                          }}
-                        />
+                        <Tooltip contentStyle={{ backgroundColor: "hsl(0,0%,8%)", border: "1px solid hsl(0,0%,18%)", borderRadius: 8, color: "hsl(40,20%,92%)" }} />
                         <Bar dataKey="views" fill={CHART_COLORS[1]} radius={[0, 4, 4, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
@@ -416,37 +465,18 @@ const AdminDashboard = () => {
                 </CardContent>
               </Card>
 
-              {/* Lead Categories */}
               <Card className="border-border/50">
-                <CardHeader>
-                  <CardTitle className="font-serif text-lg">Leads by Category</CardTitle>
-                </CardHeader>
+                <CardHeader><CardTitle className="font-serif text-lg">Leads by Category</CardTitle></CardHeader>
                 <CardContent>
                   {categoryBreakdown.length > 0 ? (
                     <ResponsiveContainer width="100%" height={250}>
                       <PieChart>
-                        <Pie
-                          data={categoryBreakdown}
-                          cx="50%"
-                          cy="50%"
-                          outerRadius={90}
-                          dataKey="value"
-                          label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                          labelLine={false}
-                          fontSize={11}
-                        >
+                        <Pie data={categoryBreakdown} cx="50%" cy="50%" outerRadius={90} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`} labelLine={false} fontSize={11}>
                           {categoryBreakdown.map((_, i) => (
                             <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                           ))}
                         </Pie>
-                        <Tooltip
-                          contentStyle={{
-                            backgroundColor: "hsl(0,0%,8%)",
-                            border: "1px solid hsl(0,0%,18%)",
-                            borderRadius: 8,
-                            color: "hsl(40,20%,92%)",
-                          }}
-                        />
+                        <Tooltip contentStyle={{ backgroundColor: "hsl(0,0%,8%)", border: "1px solid hsl(0,0%,18%)", borderRadius: 8, color: "hsl(40,20%,92%)" }} />
                       </PieChart>
                     </ResponsiveContainer>
                   ) : (
@@ -519,11 +549,7 @@ const AdminDashboard = () => {
                             <TableCell>
                               <div className="flex items-center gap-1 text-xs text-muted-foreground">
                                 <Calendar className="h-3 w-3" />
-                                {new Date(lead.created_at).toLocaleDateString("en-GB", {
-                                  day: "2-digit",
-                                  month: "short",
-                                  year: "numeric",
-                                })}
+                                {new Date(lead.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
                               </div>
                             </TableCell>
                           </TableRow>
@@ -538,72 +564,186 @@ const AdminDashboard = () => {
             </Card>
           </TabsContent>
 
-          {/* Products Tab */}
-          <TabsContent value="products">
-            <Card className="border-border/50">
-              <CardHeader>
-                <CardTitle className="font-serif text-lg">Product Passports</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {products.length > 0 ? (
-                  <div className="overflow-x-auto">
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>ID</TableHead>
-                          <TableHead>Product</TableHead>
-                          <TableHead>Brand</TableHead>
-                          <TableHead>Category</TableHead>
-                          <TableHead>Tag</TableHead>
-                          <TableHead>ESPR Score</TableHead>
-                          <TableHead>View</TableHead>
-                          <TableHead></TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {products.map((p) => (
-                          <TableRow key={p.id}>
-                            <TableCell className="font-mono text-xs">{p.id}</TableCell>
-                            <TableCell className="font-medium">{p.name}</TableCell>
-                            <TableCell>{p.brand}</TableCell>
-                            <TableCell>
-                              <Badge variant="outline" className="border-primary/30 text-primary text-xs">
-                                {p.category}
-                              </Badge>
-                            </TableCell>
-                            <TableCell className="font-mono text-xs">{p.tag_id}</TableCell>
-                            <TableCell>
-                              <span className="font-semibold text-primary">{p.espr_overall_score}</span>
-                              <span className="text-muted-foreground">/100</span>
-                            </TableCell>
-                            <TableCell>
-                              <a
-                                href={`/product/${p.id}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
-                              >
-                                Open <ExternalLink className="h-3 w-3" />
-                              </a>
-                            </TableCell>
-                            <TableCell>
-                              <button
-                                onClick={() => deleteProduct(p.id)}
-                                className="text-muted-foreground hover:text-destructive transition-colors"
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </button>
-                            </TableCell>
+          {/* Products Tab — Templates + Units */}
+          <TabsContent value="products" className="space-y-6">
+            <div className="flex gap-2">
+              <Button
+                variant={productsTab === "units" ? "default" : "outline"}
+                size="sm"
+                onClick={() => setProductsTab("units")}
+              >
+                <Tag className="mr-2 h-4 w-4" />
+                Product Units ({units.length})
+              </Button>
+              <Button
+                variant={productsTab === "templates" ? "default" : "outline"}
+                size="sm"
+                onClick={() => setProductsTab("templates")}
+              >
+                <Layers className="mr-2 h-4 w-4" />
+                Templates ({templates.length})
+              </Button>
+            </div>
+
+            {productsTab === "units" && (
+              <>
+                {/* Register new unit form */}
+                <Card className="border-border/50">
+                  <CardHeader>
+                    <CardTitle className="font-serif text-lg flex items-center gap-2">
+                      <Plus className="h-5 w-5" /> Register New Unit
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <form onSubmit={createUnit} className="flex flex-wrap gap-3 items-end">
+                      <div className="flex-1 min-w-[180px]">
+                        <label className="mb-1 block text-xs text-muted-foreground">Template</label>
+                        <select
+                          value={newUnitTemplateId}
+                          onChange={(e) => setNewUnitTemplateId(e.target.value)}
+                          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                          required
+                        >
+                          <option value="">Select template…</option>
+                          {templates.map((t) => (
+                            <option key={t.id} value={t.id}>{t.name} ({t.brand})</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="min-w-[150px]">
+                        <label className="mb-1 block text-xs text-muted-foreground">NFC Tag ID</label>
+                        <Input value={newUnitTagId} onChange={(e) => setNewUnitTagId(e.target.value)} placeholder="NFC-XXXX-XXXX" required />
+                      </div>
+                      <div className="min-w-[150px]">
+                        <label className="mb-1 block text-xs text-muted-foreground">Serial Number</label>
+                        <Input value={newUnitSerial} onChange={(e) => setNewUnitSerial(e.target.value)} placeholder="SN-001" required />
+                      </div>
+                      <Button type="submit" disabled={creatingUnit} className="bg-gold-gradient">
+                        {creatingUnit ? "Creating…" : "Register Unit"}
+                      </Button>
+                    </form>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-border/50">
+                  <CardHeader>
+                    <CardTitle className="font-serif text-lg">Product Units</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {units.length > 0 ? (
+                      <div className="overflow-x-auto">
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead>Product</TableHead>
+                              <TableHead>Tag ID</TableHead>
+                              <TableHead>Serial</TableHead>
+                              <TableHead>Date</TableHead>
+                              <TableHead>Verified</TableHead>
+                              <TableHead>Passport</TableHead>
+                              <TableHead></TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {units.map((u) => (
+                              <TableRow key={u.id}>
+                                <TableCell className="font-medium">
+                                  {u.product_templates?.name || u.template_id}
+                                  <span className="block text-xs text-muted-foreground">{u.product_templates?.brand}</span>
+                                </TableCell>
+                                <TableCell className="font-mono text-xs">{u.tag_id}</TableCell>
+                                <TableCell className="font-mono text-xs">{u.serial_number}</TableCell>
+                                <TableCell className="text-xs text-muted-foreground">
+                                  {new Date(u.manufactured_date).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
+                                </TableCell>
+                                <TableCell>
+                                  <Badge variant={u.verified ? "default" : "outline"} className={u.verified ? "bg-emerald-900/50 text-emerald-300 border-emerald-700/50" : ""}>
+                                    {u.verified ? "Yes" : "No"}
+                                  </Badge>
+                                </TableCell>
+                                <TableCell>
+                                  <div className="flex items-center gap-2">
+                                    <a href={`/product/${u.id}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
+                                      Open <ExternalLink className="h-3 w-3" />
+                                    </a>
+                                    <button onClick={() => copyUnitUrl(u.id)} className="text-muted-foreground hover:text-primary transition-colors" title="Copy passport URL">
+                                      <Copy className="h-3 w-3" />
+                                    </button>
+                                  </div>
+                                </TableCell>
+                                <TableCell>
+                                  <button onClick={() => deleteUnit(u.id)} className="text-muted-foreground hover:text-destructive transition-colors">
+                                    <Trash2 className="h-4 w-4" />
+                                  </button>
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </div>
+                    ) : (
+                      <p className="py-12 text-center text-sm text-muted-foreground">No units registered yet</p>
+                    )}
+                  </CardContent>
+                </Card>
+              </>
+            )}
+
+            {productsTab === "templates" && (
+              <Card className="border-border/50">
+                <CardHeader>
+                  <CardTitle className="font-serif text-lg">Product Templates (Lines)</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {templates.length > 0 ? (
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>ID</TableHead>
+                            <TableHead>Product</TableHead>
+                            <TableHead>Brand</TableHead>
+                            <TableHead>Category</TableHead>
+                            <TableHead>ESPR Score</TableHead>
+                            <TableHead>Units</TableHead>
+                            <TableHead></TableHead>
                           </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                  </div>
-                ) : (
-                  <p className="py-12 text-center text-sm text-muted-foreground">No products yet</p>
-                )}
-              </CardContent>
-            </Card>
+                        </TableHeader>
+                        <TableBody>
+                          {templates.map((t) => {
+                            const unitCount = units.filter((u) => u.template_id === t.id).length;
+                            return (
+                              <TableRow key={t.id}>
+                                <TableCell className="font-mono text-xs">{t.id}</TableCell>
+                                <TableCell className="font-medium">{t.name}</TableCell>
+                                <TableCell>{t.brand}</TableCell>
+                                <TableCell>
+                                  <Badge variant="outline" className="border-primary/30 text-primary text-xs">{t.category}</Badge>
+                                </TableCell>
+                                <TableCell>
+                                  <span className="font-semibold text-primary">{t.espr_overall_score}</span>
+                                  <span className="text-muted-foreground">/100</span>
+                                </TableCell>
+                                <TableCell>
+                                  <Badge variant="outline">{unitCount} units</Badge>
+                                </TableCell>
+                                <TableCell>
+                                  <button onClick={() => deleteTemplate(t.id)} className="text-muted-foreground hover:text-destructive transition-colors">
+                                    <Trash2 className="h-4 w-4" />
+                                  </button>
+                                </TableCell>
+                              </TableRow>
+                            );
+                          })}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  ) : (
+                    <p className="py-12 text-center text-sm text-muted-foreground">No templates yet</p>
+                  )}
+                </CardContent>
+              </Card>
+            )}
           </TabsContent>
         </Tabs>
       </main>
