@@ -14,6 +14,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import {
   Lock,
   Users,
@@ -34,6 +40,7 @@ import {
   Tag,
   Plus,
   Copy,
+  ChevronDown,
 } from "lucide-react";
 import {
   BarChart,
@@ -121,6 +128,19 @@ const AdminDashboard = () => {
   const [newUnitTagId, setNewUnitTagId] = useState("");
   const [newUnitSerial, setNewUnitSerial] = useState("");
   const [creatingUnit, setCreatingUnit] = useState(false);
+
+  // New template form
+  const [templateFormOpen, setTemplateFormOpen] = useState(false);
+  const [creatingTemplate, setCreatingTemplate] = useState(false);
+  const [newTmpl, setNewTmpl] = useState({
+    id: "", name: "", brand: "", category: "", sku: "", origin: "",
+    hero_image: "", brand_story: "", shopify_product_id: "",
+    brand_values: "", // comma-separated
+    espr_overall_score: 0, espr_durability: 0, espr_repairability: 0,
+    espr_energy_efficiency: 0, espr_recyclability: 0,
+    espr_durability_detail: "", espr_repairability_detail: "",
+    espr_energy_efficiency_detail: "", espr_recyclability_detail: "",
+  });
 
   const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
 
@@ -222,6 +242,60 @@ const AdminDashboard = () => {
   const copyUnitUrl = (unitId: string) => {
     const url = `${window.location.origin}/product/${unitId}`;
     navigator.clipboard.writeText(url);
+  };
+
+  const createTemplate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCreatingTemplate(true);
+    try {
+      const body = {
+        id: newTmpl.id,
+        name: newTmpl.name,
+        brand: newTmpl.brand,
+        category: newTmpl.category,
+        sku: newTmpl.sku,
+        origin: newTmpl.origin,
+        hero_image: newTmpl.hero_image,
+        brand_story: newTmpl.brand_story,
+        shopify_product_id: newTmpl.shopify_product_id || null,
+        brand_values: newTmpl.brand_values ? newTmpl.brand_values.split(",").map((v) => v.trim()).filter(Boolean) : [],
+        materials: [],
+        espr_overall_score: newTmpl.espr_overall_score,
+        espr_durability: newTmpl.espr_durability,
+        espr_repairability: newTmpl.espr_repairability,
+        espr_energy_efficiency: newTmpl.espr_energy_efficiency,
+        espr_recyclability: newTmpl.espr_recyclability,
+        espr_durability_detail: newTmpl.espr_durability_detail,
+        espr_repairability_detail: newTmpl.espr_repairability_detail,
+        espr_energy_efficiency_detail: newTmpl.espr_energy_efficiency_detail,
+        espr_recyclability_detail: newTmpl.espr_recyclability_detail,
+      };
+      const url = `https://${projectId}.supabase.co/functions/v1/admin-data?table=product_templates`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "x-admin-password": password, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error("Failed");
+      const data = await res.json();
+      if (data.data?.[0]) {
+        setTemplates((prev) => [data.data[0], ...prev]);
+      }
+      setNewTmpl({
+        id: "", name: "", brand: "", category: "", sku: "", origin: "",
+        hero_image: "", brand_story: "", shopify_product_id: "",
+        brand_values: "",
+        espr_overall_score: 0, espr_durability: 0, espr_repairability: 0,
+        espr_energy_efficiency: 0, espr_recyclability: 0,
+        espr_durability_detail: "", espr_repairability_detail: "",
+        espr_energy_efficiency_detail: "", espr_recyclability_detail: "",
+      });
+      setTemplateFormOpen(false);
+    } catch (err) {
+      console.error("Create template failed:", err);
+    } finally {
+      setCreatingTemplate(false);
+    }
   };
 
   // Computed analytics
@@ -691,6 +765,111 @@ const AdminDashboard = () => {
             )}
 
             {productsTab === "templates" && (
+              <>
+              <Collapsible open={templateFormOpen} onOpenChange={setTemplateFormOpen}>
+                <Card className="border-border/50">
+                  <CardHeader>
+                    <CollapsibleTrigger asChild>
+                      <button className="flex w-full items-center justify-between">
+                        <CardTitle className="font-serif text-lg flex items-center gap-2">
+                          <Plus className="h-5 w-5" /> Create New Template
+                        </CardTitle>
+                        <ChevronDown className={`h-4 w-4 transition-transform ${templateFormOpen ? "rotate-180" : ""}`} />
+                      </button>
+                    </CollapsibleTrigger>
+                  </CardHeader>
+                  <CollapsibleContent>
+                    <CardContent>
+                      <form onSubmit={createTemplate} className="space-y-6">
+                        {/* Required fields */}
+                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                          {[
+                            { label: "ID (slug)", key: "id" as const, placeholder: "dignitas-003" },
+                            { label: "Name", key: "name" as const, placeholder: "Signature Tote" },
+                            { label: "Brand", key: "brand" as const, placeholder: "Dignitas" },
+                            { label: "Category", key: "category" as const, placeholder: "Bags" },
+                            { label: "SKU", key: "sku" as const, placeholder: "DIG-TOTE-001" },
+                            { label: "Origin", key: "origin" as const, placeholder: "Italy" },
+                            { label: "Hero Image URL", key: "hero_image" as const, placeholder: "https://…" },
+                            { label: "Shopify Product ID", key: "shopify_product_id" as const, placeholder: "gid://shopify/Product/…" },
+                            { label: "Brand Values (comma-sep)", key: "brand_values" as const, placeholder: "sustainability, craftsmanship" },
+                          ].map((f) => (
+                            <div key={f.key}>
+                              <label className="mb-1 block text-xs text-muted-foreground">{f.label}</label>
+                              <Input
+                                value={newTmpl[f.key]}
+                                onChange={(e) => setNewTmpl((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                                placeholder={f.placeholder}
+                                required={!["shopify_product_id", "brand_values"].includes(f.key)}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-xs text-muted-foreground">Brand Story</label>
+                          <Textarea
+                            value={newTmpl.brand_story}
+                            onChange={(e) => setNewTmpl((prev) => ({ ...prev, brand_story: e.target.value }))}
+                            placeholder="Tell the story behind this product line…"
+                            rows={3}
+                            required
+                          />
+                        </div>
+
+                        {/* ESPR Scores */}
+                        <div>
+                          <p className="mb-2 text-sm font-medium">ESPR Scores (0–100)</p>
+                          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                            {([
+                              ["Overall", "espr_overall_score"],
+                              ["Durability", "espr_durability"],
+                              ["Repairability", "espr_repairability"],
+                              ["Energy Eff.", "espr_energy_efficiency"],
+                              ["Recyclability", "espr_recyclability"],
+                            ] as const).map(([label, key]) => (
+                              <div key={key}>
+                                <label className="mb-1 block text-xs text-muted-foreground">{label}</label>
+                                <Input
+                                  type="number" min={0} max={100}
+                                  value={newTmpl[key]}
+                                  onChange={(e) => setNewTmpl((prev) => ({ ...prev, [key]: Number(e.target.value) }))}
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* ESPR Detail texts */}
+                        <div>
+                          <p className="mb-2 text-sm font-medium">ESPR Detail Texts (optional)</p>
+                          <div className="grid gap-4 sm:grid-cols-2">
+                            {([
+                              ["Durability Detail", "espr_durability_detail"],
+                              ["Repairability Detail", "espr_repairability_detail"],
+                              ["Energy Efficiency Detail", "espr_energy_efficiency_detail"],
+                              ["Recyclability Detail", "espr_recyclability_detail"],
+                            ] as const).map(([label, key]) => (
+                              <div key={key}>
+                                <label className="mb-1 block text-xs text-muted-foreground">{label}</label>
+                                <Input
+                                  value={newTmpl[key]}
+                                  onChange={(e) => setNewTmpl((prev) => ({ ...prev, [key]: e.target.value }))}
+                                  placeholder={`Details about ${label.toLowerCase()}…`}
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <Button type="submit" disabled={creatingTemplate} className="bg-gold-gradient">
+                          {creatingTemplate ? "Creating…" : "Create Template"}
+                        </Button>
+                      </form>
+                    </CardContent>
+                  </CollapsibleContent>
+                </Card>
+              </Collapsible>
+
               <Card className="border-border/50">
                 <CardHeader>
                   <CardTitle className="font-serif text-lg">Product Templates (Lines)</CardTitle>
@@ -748,6 +927,7 @@ const AdminDashboard = () => {
                   )}
                 </CardContent>
               </Card>
+              </>
             )}
           </TabsContent>
         </Tabs>
