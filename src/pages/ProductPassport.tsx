@@ -393,9 +393,15 @@ const ProductPassport = () => {
           <img src={dignitasLogo} alt="Dignitas" className="mx-auto mb-4 h-10" />
           <p className="mb-1 text-xs text-muted-foreground">Made with Dignitas — Verified by NFC Authentication</p>
           <p className="mb-4 text-xs text-muted-foreground">This Digital Product Passport complies with the EU Ecodesign for Sustainable Products Regulation (ESPR).</p>
-          <a href="/manufacturers" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
-            Become a Dignitas Partner<ExternalLink className="h-3 w-3" />
-          </a>
+          <div className="flex items-center justify-center gap-4">
+            <a href="/store" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
+              Visit Store<ExternalLink className="h-3 w-3" />
+            </a>
+            <span className="text-xs text-muted-foreground">·</span>
+            <a href="/manufacturers" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
+              Become a Dignitas Partner<ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
         </div>
       </footer>
     </div>

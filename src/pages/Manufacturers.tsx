@@ -175,16 +175,23 @@ const Manufacturers = () => {
       {/* Navigation */}
       <nav className="fixed top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          <img src={dignitasLogo} alt="Dignitas" className="h-12" />
-          <a
-            href={WHATSAPP_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-primary hover:text-gold-light transition-colors"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span className="hidden sm:inline">WhatsApp Us</span>
+          <a href="/store">
+            <img src={dignitasLogo} alt="Dignitas" className="h-12" />
           </a>
+          <div className="flex items-center gap-4">
+            <a href="/store" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+              Shop
+            </a>
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-sm text-primary hover:text-gold-light transition-colors"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span className="hidden sm:inline">WhatsApp Us</span>
+            </a>
+          </div>
         </div>
       </nav>
 
