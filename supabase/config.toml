@@ -1,1 +1,4 @@
 project_id = "rrxrcyrvoktbtnvyqtmo"
+
+[functions.admin-data]
+verify_jwt = false
