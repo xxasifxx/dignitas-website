@@ -1,76 +1,81 @@
 
 
-# Dignitas — "Made with Dignitas" Platform
+# Enable Lovable Cloud + Analytics Tracking
 
-## Brand Identity & Design System
-- **Dark & gold luxury theme** throughout — deep black/charcoal backgrounds with gold (#C5A140 range) accents, elegant serif typography for headings
-- Dignitas logo (uploaded) used across all pages
-- Subtle gold gradient effects, clean whitespace, premium feel inspired by luxury fashion houses
+## What We're Building
 
----
-
-## Phase 1: Manufacturer Portal (Priority)
-
-### Landing Page for Manufacturers (`/manufacturers`)
-- Hero section with bold headline: *"Partner with Dignitas"* or *"Made with Dignitas"*
-- Clear value proposition explaining the partnership model:
-  1. **Supply Samples** — Manufacturer provides products to Dignitas's in-person store
-  2. **NFC Authentication** — Dignitas applies NFC tags linking to a Digital Product Passport landing page
-  3. **ESPR Compliance** — Dignitas validates the manufacturer's process and creates marketing material covering durability, repairability, energy efficiency, recyclability (per EU Ecodesign for Sustainable Products Regulation, effective July 2024)
-  4. **Sell & Observe** — Products sold in-store and online; manufacturer monitors price uplift from NFC authentication
-- Section explaining how NFC authentication works for end consumers (hover iPhone near tag → notification → product passport page)
-- Benefits section: trust, compliance, price uplift, premium positioning
-
-### Manufacturer Intake Form
-- Simple form: Name, Company Name, Product Category, Email, Phone/WhatsApp
-- Optional message field
-- On submission: confirmation message + direct WhatsApp link to +92 309 161 7191
-- WhatsApp contact prominently displayed throughout the page
-
-### About / Trust Section
-- What "Made with Dignitas" means — high social standing, dignity and grace in production
-- EU ESPR compliance explanation — Digital Product Passport requirements
-- Dignitas's validation process overview
+Two things: (1) a Supabase backend to store manufacturer intake form submissions, and (2) analytics tracking to monitor how visitors engage with the manufacturer portal.
 
 ---
 
-## Phase 2: Main Storefront (Shopify-Powered)
+## Part 1: Lovable Cloud Database
 
-### Homepage
-- Cinematic hero with brand story — *"Products Made with Dignitas"*
-- Featured/curated product showcase
-- "What is Dignitas?" explainer section
-- How authentication works (NFC tap demo visual)
-- Trust badges and ESPR compliance messaging
+### Database Table: `manufacturer_leads`
 
-### Product Catalog & Shopping
-- Shopify-powered product listings with mixed categories
-- Product cards with "Authenticated" badge
-- Shopping cart and Shopify checkout integration
-- Category filtering
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid (PK) | Auto-generated |
+| name | text | Required |
+| company | text | Required |
+| email | text | Required |
+| category | text | Optional |
+| phone | text | Optional |
+| message | text | Optional |
+| created_at | timestamptz | Auto-set |
 
-### About Page
-- Brand story, mission, and the meaning of "Dignitas"
-- ESPR compliance deep-dive
-- The authentication process explained
+- Public insert access (no auth required -- these are anonymous visitors submitting a form)
+- No read/update/delete access from the client (admin-only via Supabase dashboard)
 
----
-
-## Phase 3: NFC Product Passport Pages
-
-### Dynamic Product Landing Pages (`/product/:id`)
-- Each page is a unique Digital Product Passport for a specific product
-- **Authentication verification** — confirms the product is genuine and authenticated by Dignitas
-- **ESPR compliance data** — durability, repairability, energy efficiency, recyclability scores/info
-- **Brand story** — manufacturer origin, production process, brand narrative
-- **Materials & sustainability info**
-- Clean, mobile-first design (since users will open these on their phones via NFC tap)
+### Code Changes
+- Update `handleSubmit` in `Manufacturers.tsx` to insert into `manufacturer_leads` via Supabase client
+- Show loading state during submission
+- Keep the existing success UI and WhatsApp redirect
 
 ---
 
-## Technical Approach
-- **Supabase backend** (Lovable Cloud) for manufacturer intake forms and NFC product passport data storage
-- **Shopify integration** for the e-commerce storefront and product catalog
-- Custom domains/subdomains can be connected later for separating the manufacturer portal and NFC pages
-- All pages responsive and mobile-optimized, especially the NFC product pages
+## Part 2: Analytics Tracking
+
+### Database Table: `page_events`
+
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid (PK) | Auto-generated |
+| event_type | text | e.g. "page_view", "scroll_depth", "form_submit" |
+| page | text | e.g. "/manufacturers" |
+| metadata | jsonb | Flexible data (scroll %, section reached, referrer, etc.) |
+| session_id | text | Random ID per browser session |
+| created_at | timestamptz | Auto-set |
+
+- Public insert-only access (anonymous visitors)
+
+### What Gets Tracked
+- **Page view** -- logged on page load with referrer info
+- **Scroll depth** -- fires at 25%, 50%, 75%, and 100% thresholds as the user scrolls
+- **Section visibility** -- records when key sections come into view (Hero, Process, NFC, Benefits, Trust, Form)
+- **Form submission** -- logged alongside the lead insert, with category and whether a message was included
+
+### Implementation
+- Create a `useAnalytics` hook that handles session ID generation (stored in sessionStorage), page view logging, and a `trackEvent` helper function
+- Add an Intersection Observer in `Manufacturers.tsx` to detect scroll depth and section visibility
+- Fire a "form_submit" event inside `handleSubmit`
+
+---
+
+## Technical Details
+
+### Files Created
+- `src/integrations/supabase/client.ts` -- Supabase client (auto-generated by Lovable Cloud)
+- `src/hooks/useAnalytics.ts` -- Analytics hook with scroll tracking and event logging
+
+### Files Modified
+- `src/pages/Manufacturers.tsx` -- Wire up Supabase insert for form + analytics hooks
+
+### Database Migrations
+1. Create `manufacturer_leads` table with insert-only RLS policy
+2. Create `page_events` table with insert-only RLS policy
+
+### Security
+- Both tables use RLS with **insert-only** policies for anonymous users
+- No select/update/delete from the client side
+- You view the data through the Lovable Cloud dashboard
 
