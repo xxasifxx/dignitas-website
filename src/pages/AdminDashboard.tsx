@@ -1,5 +1,6 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
+import { storefrontApiRequest } from "@/lib/shopify";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -103,6 +104,36 @@ interface AdminUnit {
   product_templates?: { name: string; brand: string } | null;
 }
 
+interface ShopifyProductNode {
+  id: string;
+  title: string;
+  description: string;
+  handle: string;
+  vendor: string;
+  productType: string;
+  images: { edges: Array<{ node: { url: string } }> };
+  variants: { edges: Array<{ node: { id: string; title: string; sku?: string } }> };
+}
+
+const SHOPIFY_PRODUCTS_WITH_VENDOR_QUERY = `
+  query GetProducts($first: Int!) {
+    products(first: $first) {
+      edges {
+        node {
+          id
+          title
+          description
+          handle
+          vendor
+          productType
+          images(first: 1) { edges { node { url } } }
+          variants(first: 1) { edges { node { id title sku } } }
+        }
+      }
+    }
+  }
+`;
+
 const CHART_COLORS = [
   "hsl(43, 54%, 51%)",
   "hsl(43, 60%, 65%)",
@@ -132,17 +163,61 @@ const AdminDashboard = () => {
   // New template form
   const [templateFormOpen, setTemplateFormOpen] = useState(false);
   const [creatingTemplate, setCreatingTemplate] = useState(false);
+  const [manualEntry, setManualEntry] = useState(false);
+  const [shopifyProducts, setShopifyProducts] = useState<ShopifyProductNode[]>([]);
+  const [loadingShopify, setLoadingShopify] = useState(false);
+  const [selectedShopifyGid, setSelectedShopifyGid] = useState("");
   const [newTmpl, setNewTmpl] = useState({
     id: "", name: "", brand: "", category: "", sku: "", origin: "",
     hero_image: "", brand_story: "", shopify_product_id: "",
-    brand_values: "", // comma-separated
+    brand_values: "",
     espr_overall_score: 0, espr_durability: 0, espr_repairability: 0,
     espr_energy_efficiency: 0, espr_recyclability: 0,
     espr_durability_detail: "", espr_repairability_detail: "",
     espr_energy_efficiency_detail: "", espr_recyclability_detail: "",
   });
-
   const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+
+  // Fetch Shopify products when authenticated
+  const fetchShopifyProducts = useCallback(async () => {
+    setLoadingShopify(true);
+    try {
+      const data = await storefrontApiRequest(SHOPIFY_PRODUCTS_WITH_VENDOR_QUERY, { first: 50 });
+      if (data?.data?.products?.edges) {
+        setShopifyProducts(data.data.products.edges.map((e: { node: ShopifyProductNode }) => e.node));
+      }
+    } catch (err) {
+      console.error("Failed to fetch Shopify products:", err);
+    } finally {
+      setLoadingShopify(false);
+    }
+  }, []);
+
+  // Available = Shopify products not already linked to a template
+  const availableShopifyProducts = useMemo(() => {
+    const linkedGids = new Set(templates.map((t) => t.shopify_product_id).filter(Boolean));
+    return shopifyProducts.filter((p) => !linkedGids.has(p.id));
+  }, [shopifyProducts, templates]);
+
+  // When a Shopify product is selected, auto-fill the form
+  const handleShopifySelect = (gid: string) => {
+    setSelectedShopifyGid(gid);
+    const product = shopifyProducts.find((p) => p.id === gid);
+    if (!product) return;
+    const firstImage = product.images.edges[0]?.node?.url || "";
+    const firstVariant = product.variants.edges[0]?.node;
+    setNewTmpl((prev) => ({
+      ...prev,
+      id: product.handle,
+      name: product.title,
+      brand: product.vendor || "",
+      category: product.productType || "",
+      sku: firstVariant?.sku || firstVariant?.title || "DEFAULT",
+      hero_image: firstImage,
+      brand_story: product.description || "",
+      shopify_product_id: product.id,
+    }));
+  };
 
   const fetchData = async (pwd: string) => {
     setLoading(true);
@@ -159,6 +234,7 @@ const AdminDashboard = () => {
       setUnits(data.units || []);
       setAuthenticated(true);
       setAuthError(false);
+      fetchShopifyProducts();
     } catch {
       setAuthError(true);
     } finally {
@@ -171,7 +247,7 @@ const AdminDashboard = () => {
     fetchData(password);
   };
 
-  const refresh = () => fetchData(password);
+  const refresh = () => { fetchData(password); fetchShopifyProducts(); };
 
   const deleteTemplate = async (templateId: string) => {
     if (!confirm("Delete this template and ALL its units?")) return;
@@ -291,6 +367,8 @@ const AdminDashboard = () => {
         espr_energy_efficiency_detail: "", espr_recyclability_detail: "",
       });
       setTemplateFormOpen(false);
+      setSelectedShopifyGid("");
+      setManualEntry(false);
     } catch (err) {
       console.error("Create template failed:", err);
     } finally {
@@ -781,30 +859,95 @@ const AdminDashboard = () => {
                   <CollapsibleContent>
                     <CardContent>
                       <form onSubmit={createTemplate} className="space-y-6">
-                        {/* Required fields */}
-                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                          {[
-                            { label: "ID (slug)", key: "id" as const, placeholder: "dignitas-003" },
-                            { label: "Name", key: "name" as const, placeholder: "Signature Tote" },
-                            { label: "Brand", key: "brand" as const, placeholder: "Dignitas" },
-                            { label: "Category", key: "category" as const, placeholder: "Bags" },
-                            { label: "SKU", key: "sku" as const, placeholder: "DIG-TOTE-001" },
-                            { label: "Origin", key: "origin" as const, placeholder: "Italy" },
-                            { label: "Hero Image URL", key: "hero_image" as const, placeholder: "https://…" },
-                            { label: "Shopify Product ID", key: "shopify_product_id" as const, placeholder: "gid://shopify/Product/…" },
-                            { label: "Brand Values (comma-sep)", key: "brand_values" as const, placeholder: "sustainability, craftsmanship" },
-                          ].map((f) => (
-                            <div key={f.key}>
-                              <label className="mb-1 block text-xs text-muted-foreground">{f.label}</label>
-                              <Input
-                                value={newTmpl[f.key]}
-                                onChange={(e) => setNewTmpl((prev) => ({ ...prev, [f.key]: e.target.value }))}
-                                placeholder={f.placeholder}
-                                required={!["shopify_product_id", "brand_values"].includes(f.key)}
-                              />
+                        {/* Shopify Product Selector */}
+                        {!manualEntry ? (
+                          <div className="space-y-4">
+                            <div>
+                              <label className="mb-1 block text-xs text-muted-foreground">Select Shopify Product</label>
+                              {loadingShopify ? (
+                                <p className="text-sm text-muted-foreground py-2">Loading Shopify products…</p>
+                              ) : availableShopifyProducts.length > 0 ? (
+                                <select
+                                  value={selectedShopifyGid}
+                                  onChange={(e) => handleShopifySelect(e.target.value)}
+                                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                                  required
+                                >
+                                  <option value="">Choose a product…</option>
+                                  {availableShopifyProducts.map((p) => (
+                                    <option key={p.id} value={p.id}>{p.title} — {p.vendor}</option>
+                                  ))}
+                                </select>
+                              ) : (
+                                <p className="text-sm text-muted-foreground py-2">
+                                  {shopifyProducts.length === 0
+                                    ? "No Shopify products found. Create products in your Shopify store first."
+                                    : "All Shopify products already have templates."}
+                                </p>
+                              )}
                             </div>
-                          ))}
+                            {selectedShopifyGid && (
+                              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs">
+                                <div><span className="text-muted-foreground">ID:</span> <span className="font-mono">{newTmpl.id}</span></div>
+                                <div><span className="text-muted-foreground">Name:</span> {newTmpl.name}</div>
+                                <div><span className="text-muted-foreground">Brand:</span> {newTmpl.brand}</div>
+                                <div><span className="text-muted-foreground">Category:</span> {newTmpl.category || "—"}</div>
+                                <div><span className="text-muted-foreground">SKU:</span> {newTmpl.sku}</div>
+                                {newTmpl.hero_image && (
+                                  <div className="sm:col-span-2 lg:col-span-3">
+                                    <img src={newTmpl.hero_image} alt="Product" className="h-20 rounded-md object-cover" />
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                            <button type="button" onClick={() => setManualEntry(true)} className="text-xs text-muted-foreground hover:text-primary underline">
+                              Enter manually instead
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="space-y-4">
+                            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                              {[
+                                { label: "ID (slug)", key: "id" as const, placeholder: "dignitas-003" },
+                                { label: "Name", key: "name" as const, placeholder: "Signature Tote" },
+                                { label: "Brand", key: "brand" as const, placeholder: "Dignitas" },
+                                { label: "Category", key: "category" as const, placeholder: "Bags" },
+                                { label: "SKU", key: "sku" as const, placeholder: "DIG-TOTE-001" },
+                                { label: "Hero Image URL", key: "hero_image" as const, placeholder: "https://…" },
+                                { label: "Shopify Product ID", key: "shopify_product_id" as const, placeholder: "gid://shopify/Product/…" },
+                              ].map((f) => (
+                                <div key={f.key}>
+                                  <label className="mb-1 block text-xs text-muted-foreground">{f.label}</label>
+                                  <Input
+                                    value={newTmpl[f.key]}
+                                    onChange={(e) => setNewTmpl((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                                    placeholder={f.placeholder}
+                                    required={!["shopify_product_id"].includes(f.key)}
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                            <button type="button" onClick={() => setManualEntry(false)} className="text-xs text-muted-foreground hover:text-primary underline">
+                              ← Back to Shopify selector
+                            </button>
+                          </div>
+                        )}
+
+                        {/* Compliance-only fields (always shown) */}
+                        <Separator />
+                        <p className="text-sm font-medium text-muted-foreground">Compliance & ESPR Data</p>
+
+                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                          <div>
+                            <label className="mb-1 block text-xs text-muted-foreground">Origin</label>
+                            <Input value={newTmpl.origin} onChange={(e) => setNewTmpl((prev) => ({ ...prev, origin: e.target.value }))} placeholder="Italy" required />
+                          </div>
+                          <div>
+                            <label className="mb-1 block text-xs text-muted-foreground">Brand Values (comma-sep)</label>
+                            <Input value={newTmpl.brand_values} onChange={(e) => setNewTmpl((prev) => ({ ...prev, brand_values: e.target.value }))} placeholder="sustainability, craftsmanship" />
+                          </div>
                         </div>
+
                         <div>
                           <label className="mb-1 block text-xs text-muted-foreground">Brand Story</label>
                           <Textarea
@@ -861,7 +1004,7 @@ const AdminDashboard = () => {
                           </div>
                         </div>
 
-                        <Button type="submit" disabled={creatingTemplate} className="bg-gold-gradient">
+                        <Button type="submit" disabled={creatingTemplate || (!manualEntry && !selectedShopifyGid)} className="bg-gold-gradient">
                           {creatingTemplate ? "Creating…" : "Create Template"}
                         </Button>
                       </form>
