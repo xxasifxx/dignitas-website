@@ -1,78 +1,46 @@
 
 
-# Restructuring Product Passports: From Product Lines to Individual Units
+# Link Shopify Products to Product Templates + Polish Admin Unit Registration
 
-## The Problem
+## What's Changing
 
-The current `products` table treats each entry as a **product type** (e.g., "Heritage Leather Weekender"). But in reality, Dignitas sells physical products where **each individual unit** has its own NFC tag and its own unique Digital Product Passport. If you sell 50 weekender bags, there should be 50 separate passport records — each with a unique NFC tag ID, serial number, and manufacture date.
+### 1. Add `shopify_product_id` column to `product_templates`
+A new nullable text column will be added to `product_templates` so each template can reference its Shopify listing. This enables the Shopify product detail page to show a "View Product Passport" link for any unit of that product line.
 
-## The New Data Model
+### 2. Show Shopify Product ID in Admin Templates table
+The admin dashboard's Templates sub-tab will display the linked Shopify product ID (if set) and allow future editing.
 
-We will split the current single `products` table into two tables:
+### 3. Link Shopify store pages to passports
+On the Shopify product detail page (`ShopProduct.tsx`), look up if a `product_template` has a matching `shopify_product_id`. If found, show a "View Product Passport" badge/link that takes the user to a random unit's passport page for that template (demonstrating the connection).
 
-- **`product_templates`** — The product *line* definition (brand info, ESPR scores, materials, brand story). These are shared across all units of the same product.
-- **`product_units`** — Individual physical items, each with a unique NFC tag ID, serial number, and a reference back to its template.
-
-```text
-+---------------------+          +---------------------+
-| product_templates   |          | product_units       |
-|---------------------|          |---------------------|
-| id (text, PK)       |<----+   | id (uuid, PK)       |
-| name                |     |   | template_id (FK)     |
-| brand               |     +---| tag_id (unique)      |
-| category            |         | serial_number        |
-| sku                  |         | manufactured_date    |
-| origin              |         | origin               |
-| hero_image           |         | verified (bool)      |
-| brand_story          |         | notes (text)         |
-| brand_values         |         | created_at           |
-| espr_* scores        |         +---------------------+
-| materials (jsonb)    |
-| created_at           |
-+---------------------+
-```
-
-The NFC tag on each physical product links to `/product/:unit_id`, which loads the unit's data plus its template's ESPR scores, materials, and brand info.
-
-## Implementation Steps
-
-### 1. Database Migration
-- Rename `products` to `product_templates` (or create new + migrate data)
-- Create `product_units` table with columns: `id` (uuid), `template_id` (FK to product_templates), `tag_id` (unique text), `serial_number` (text), `manufactured_date` (date), `origin` (text, optional override), `verified` (bool), `notes` (text), `created_at`
-- Public read-only RLS on both tables (consumers scan NFC tags and need to read)
-- Migrate the two existing records into `product_templates`, then create corresponding sample units
-
-### 2. Update ProductPassport.tsx
-- The `:id` param now refers to a `product_units.id` (or `tag_id` for NFC lookups)
-- Query `product_units` joined with `product_templates` to get both the unit-specific data (tag ID, serial, date) and the template data (ESPR, materials, brand)
-- Display the unit's unique serial number and tag ID alongside the template's shared ESPR/materials info
-
-### 3. Update Admin Dashboard
-- Replace the current "Products" tab with two sub-sections:
-  - **Product Templates**: manage product lines (ESPR scores, materials, brand story)
-  - **Product Units**: list all individual physical units, their tag IDs, serial numbers, and which template they belong to. This is where admins register new NFC tags to specific product lines.
-- Add ability to create new units (assign a tag ID + serial to a template)
-- Delete individual units
-
-### 4. Update Edge Function (admin-data)
-- Add `product_templates` and `product_units` table support for CRUD
-- Update the `stats` endpoint to return both tables
-- Support creating/deleting units
-
-### 5. Shopify Integration Point
-- The Shopify store sells product *lines* (templates). Each Shopify product corresponds to a `product_template`.
-- Optionally add a `shopify_product_id` column to `product_templates` so the admin can link a template to its Shopify listing. This is a future enhancement but the schema will be ready for it.
-
-## What the Storefront Experience Becomes
-
-- **Store page** (`/store`): Shows Shopify products (product lines) as before
-- **NFC scan** (`/product/:unitId`): Shows a passport for that *specific physical item*, including its unique serial number, tag ID, manufacture date, plus the shared ESPR data and materials from its template
-- **Admin** (`/admin`): Manage templates (product lines with ESPR data) and register individual units (assign NFC tags)
+### 4. Unit creation form already exists
+The admin dashboard already has a working "Register New Unit" form with template selector, NFC Tag ID, and Serial Number fields. No additional work needed here -- it was implemented in the previous step.
 
 ## Technical Details
 
-- The `product_units` table uses UUID primary keys (auto-generated) so each unit has a globally unique ID suitable for NFC encoding
-- `tag_id` on `product_units` has a unique constraint — no two physical items can share an NFC tag
-- The passport page will attempt lookup by `id` first, then fall back to `tag_id` — supporting both UUID-based URLs and human-readable NFC tag codes
-- Existing sample data (`dignitas-001`, `dignitas-002`) will become templates, with one sample unit created for each
+### Database Migration
+```sql
+ALTER TABLE product_templates
+  ADD COLUMN shopify_product_id text DEFAULT NULL;
+```
+No RLS changes needed -- the column inherits the existing public SELECT policy.
+
+### Edge Function Update (`admin-data/index.ts`)
+- Include `shopify_product_id` in template CRUD operations (already handled by `select("*")` and `upsert`)
+- No changes needed -- the existing upsert and select calls will automatically pick up the new column
+
+### Frontend Changes
+
+**`AdminDashboard.tsx`**:
+- Add `shopify_product_id` to the `AdminTemplate` interface
+- Show a "Shopify ID" column in the Templates table
+- The existing unit creation form is already complete
+
+**`ShopProduct.tsx`**:
+- After loading the Shopify product, query `product_templates` where `shopify_product_id` matches the Shopify product's global ID
+- If a template is found, query `product_units` for that template to get a unit ID
+- Show a "View Digital Product Passport" button linking to `/product/:unitId`
+
+**`src/integrations/supabase/types.ts`**:
+- Will be auto-updated after migration -- no manual edits
 
