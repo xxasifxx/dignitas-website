@@ -1,62 +1,58 @@
 
 
-# Fix the Product Page: Sell the Product, Not the Idea
+# Hero Background Carousel + Mobile Polish
 
-## The Problems
+## What Changes
 
-1. **"View Digital Product Passport" links to a real unit's passport before the customer has bought anything.** This is nonsensical -- the passport is tied to a physical NFC-tagged unit. A shopper browsing online hasn't received a product yet.
+### 1. Hero Background Image Carousel (Store.tsx)
 
-2. **The passport button sits ABOVE the Add to Cart button**, pushing the actual purchase action down the page. The visual hierarchy says "look at this demo feature" instead of "buy this product."
+Replace the plain radial gradient hero with a full-bleed background image carousel that auto-advances. The text overlay stays on top.
 
-3. **The homepage still redirects to /manufacturers** instead of /store.
+**Implementation:**
+- Use Embla Carousel (already installed via `embla-carousel-react`) to create an auto-playing background slideshow
+- Use 4-5 high-quality lifestyle/fashion images from Unsplash (stylish people, luxury lifestyle -- NOT product shots)
+- Images will be absolute-positioned behind the hero text with a dark overlay for readability
+- Auto-advances every 4-5 seconds with a smooth crossfade/slide transition
+- Small dot indicators at the bottom of the hero to show current slide
+- On mobile, the hero height adjusts to `min-h-[70vh]` to make the imagery more impactful above the fold
 
-## The Fix
+**Image examples (Unsplash, royalty-free):**
+- Stylish person in luxury setting
+- Close-up of someone wearing a watch/accessory
+- Fashion-forward street style
+- Elegant lifestyle moment
 
-### 1. Remove the passport unit lookup and button from ShopProduct.tsx
+### 2. Mobile Navigation Tweaks (Store.tsx)
 
-Delete the entire `passportUnitId` state, the Supabase lookup in `useEffect`, and the "View Digital Product Passport" button. Replace it with a small, non-interactive trust badge below the price that says something like:
+- Reduce nav height on mobile from `h-20` to `h-16` to save screen real estate
+- Make the logo smaller on mobile (`h-10` instead of `h-12`)
+- Reduce "For Manufacturers" text size on small screens or hide it behind a menu icon on very small screens
 
-> "Includes Digital Product Passport -- your purchase will be NFC-authenticated with a unique passport you can access by tapping the tag on your product."
+### 3. Mobile Product Card Tweaks (Store.tsx)
 
-This communicates the value proposition without linking to someone else's passport.
+- The product grid already collapses to single-column on mobile, which is good
+- Reduce padding on mobile cards from `p-6` to `p-4` for tighter layout
 
-### 2. Reorder the product detail section
+### 4. Mobile Product Detail Page (ShopProduct.tsx)
 
-The page layout becomes:
-- Product title
-- Price
-- Trust badge (passport included, non-clickable)
-- Variant selector (if applicable)
-- **Add to Cart button** (the primary CTA, prominent)
-- Separator
-- Product description
-
-### 3. Make the store the homepage
-
-Change `src/pages/Index.tsx` to redirect to `/store` instead of `/manufacturers`.
-
-### 4. Add "Shop" link to Manufacturers page nav
-
-Add a link back to `/store` in the Manufacturers page nav bar so visitors who land on the B2B page can easily find the actual store.
-
-### 5. Add "Visit Store" link to ProductPassport footer
-
-The passport page footer currently links to "/manufacturers". Add a "Shop" or "Visit Store" link to `/store` as well.
+- The layout already stacks vertically on mobile (image on top, details below), which works well
+- Reduce top padding slightly so the product image appears sooner after the nav
+- Make "Back to store" link more tappable on mobile
 
 ## Technical Details
 
-### ShopProduct.tsx
-- Remove: `passportUnitId` state, the Supabase import/query for `product_templates` and `product_units`, and the `Fingerprint` icon import
-- Remove: The entire `{passportUnitId && (...)}` block (lines 143-149)
-- Replace: The Shield trust badge (lines 138-141) stays but gets slightly updated copy to be a selling point rather than a feature label
-- The Add to Cart button (lines 180-196) stays exactly where it is -- it's already below the variant selector which is correct
+### Store.tsx Changes
+- Import `useCallback`, `useRef` from React and Embla autoplay plugin concepts (manual `setInterval`)
+- Add a `HERO_IMAGES` array with 4-5 Unsplash URLs (landscape, high-res lifestyle photos)
+- Replace the hero `section` background: add an Embla carousel container behind the text, absolutely positioned
+- Add a dark overlay (`bg-black/50`) between images and text for contrast
+- Add dot indicators below the hero text
+- Use `useEffect` with `setInterval` for auto-advance every 5 seconds
+- Mobile-responsive: `min-h-[60vh] md:min-h-[70vh]`
 
-### Index.tsx
-- Change `Navigate to="/manufacturers"` to `Navigate to="/store"`
+### ShopProduct.tsx Changes
+- Minor padding/spacing adjustments for mobile using responsive Tailwind classes
+- `pt-24` instead of `pt-28` on mobile for the main content
 
-### Manufacturers.tsx
-- Add a `<Link to="/store">` "Shop" nav link next to the existing "For Manufacturers" WhatsApp link in the nav bar
-
-### ProductPassport.tsx
-- In the footer section (line 396), add a "Visit Store" link to `/store` alongside the existing "Become a Dignitas Partner" link
-
+### No new dependencies needed
+Embla Carousel is already installed. Framer Motion is already available for any transition effects.
