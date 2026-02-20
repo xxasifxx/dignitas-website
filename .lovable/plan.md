@@ -1,45 +1,65 @@
 
 
-# Add Product Template Creation Form to Admin Dashboard
+# Make It Real: Create Shopify Products from Existing Templates + Shopify-Driven Template Wizard
 
-## Problem
-The admin dashboard has no way to create new product templates. You can only view and delete existing ones. The backend (edge function) already supports creating templates via POST, so we just need a UI form.
+## What's Happening
 
-## Solution
-Add a "Create New Template" form above the templates table, similar to the existing "Register New Unit" form. It will collect all required fields and POST them to the edge function.
+Your two existing product templates ("Heritage Leather Weekender" and "Meridian Ceramic Timepiece") are currently fake — they exist only in your database with stock photos. Your Shopify store has zero products. This plan fixes both problems at once.
 
-## Form Fields
+## Step 1: Create Real Shopify Products
 
-**Required fields:**
-- ID (text slug, e.g. "dignitas-003")
-- Name (e.g. "Signature Tote")
-- Brand (e.g. "Dignitas")
-- Category (e.g. "Bags")
-- SKU (e.g. "DIG-TOTE-001")
-- Origin (e.g. "Italy")
-- Hero Image URL
-- Brand Story (textarea)
+Using the Shopify product creation tools, we'll create both products on your actual Shopify store right now:
 
-**ESPR Scores (0-100, default 0):**
-- Overall, Durability, Repairability, Energy Efficiency, Recyclability
+**Product 1: Heritage Leather Weekender**
+- Title: Heritage Leather Weekender
+- Vendor: Artisan & Co.
+- Type: Fashion & Accessories
+- Price: TBD (you'll set this)
+- Description: From the existing brand story
+- Tags: Handcrafted, Sustainable Leather, Fair Wages, Zero Waste
 
-**Optional:**
-- Shopify Product ID
-- Brand Values (comma-separated)
-- Materials (JSON, can default to empty array)
-- Detail text for each ESPR dimension
+**Product 2: Meridian Ceramic Timepiece**
+- Title: Meridian Ceramic Timepiece
+- Vendor: Kairos Watches
+- Type: Accessories & Jewelry
+- Description: From the existing brand story
+- Tags: Conflict-Free, Solar Movement, Lifetime Warranty, Carbon Neutral
+
+After creation, we'll update both `product_templates` records in the database with their real `shopify_product_id` values, linking the passports to the live store.
+
+## Step 2: Rework the Template Creation Form
+
+Replace the current manual-entry form with a Shopify-first wizard:
+
+1. **Fetch live Shopify products** using the existing `storefrontApiRequest` from `src/lib/shopify.ts`
+2. **Show a dropdown** of Shopify products that don't already have templates
+3. **Auto-fill** name, brand (vendor), category (product type), hero image (first image URL), description (into brand story), SKU (first variant), and `shopify_product_id` when a product is selected
+4. **Admin only fills in** ESPR scores, origin, brand values, and detail texts (compliance data that Shopify doesn't know about)
+5. **Keep a "Manual Entry" toggle** as a fallback for edge cases
+
+## Step 3: Update Hero Images
+
+Once the Shopify products have real images (uploaded through Shopify admin or provided at creation), the templates' `hero_image` URLs will point to actual Shopify CDN URLs instead of Unsplash stock photos.
 
 ## Technical Details
 
-### AdminDashboard.tsx changes:
-1. Add state variables for all new template form fields
-2. Add a `createTemplate` function that POSTs to the existing `admin-data?table=product_templates` endpoint
-3. Add a collapsible "Create New Template" card in the Templates sub-tab with the form
-4. On success, prepend the new template to the local state
+### Shopify Product Creation
+- Use the `create_shopify_product` tool to create both products
+- Capture the returned Shopify product IDs
+- Update `product_templates` via the `admin-data` edge function POST (upsert) with the real `shopify_product_id`
 
-### No backend changes needed
-The edge function already handles `POST` to `product_templates` using `upsert`, so it will accept a full template object.
+### AdminDashboard.tsx Changes
+- Import `storefrontApiRequest` and `PRODUCTS_QUERY` from `@/lib/shopify`
+- Add state: `shopifyProducts`, `selectedShopifyProduct`, `loadingShopify`
+- On template tab open, fetch all Shopify products via Storefront API
+- Filter out products whose GIDs already exist in `templates[].shopify_product_id`
+- Replace the top half of the form (ID, Name, Brand, Category, SKU, Hero Image, Shopify ID) with a single product selector
+- When selected, auto-populate `newTmpl` state from the Shopify product data
+- Keep ESPR scores, origin, brand values, and detail text fields as manual inputs
+- Add a small "Enter manually instead" link that reveals the old fields
 
-### No database changes needed
-The `product_templates` table schema already has all the columns we need.
+### No Backend or Database Changes Needed
+- The edge function already handles upsert for `product_templates`
+- The `shopify_product_id` column already exists
+- The Storefront API is already configured in `src/lib/shopify.ts`
 
