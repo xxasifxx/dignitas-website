@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+import { useAnalytics } from "@/hooks/useAnalytics";
 import {
   Shield,
   Smartphone,
@@ -96,6 +98,7 @@ const productCategories = [
 
 const Manufacturers = () => {
   const { toast } = useToast();
+  const { trackEvent, observeSection } = useAnalytics("/manufacturers");
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -105,8 +108,26 @@ const Manufacturers = () => {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Section refs for analytics
+  const heroRef = useRef<HTMLElement>(null);
+  const processRef = useRef<HTMLElement>(null);
+  const nfcRef = useRef<HTMLElement>(null);
+  const benefitsRef = useRef<HTMLElement>(null);
+  const trustRef = useRef<HTMLElement>(null);
+  const formRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    observeSection(heroRef.current, "Hero");
+    observeSection(processRef.current, "Process");
+    observeSection(nfcRef.current, "NFC");
+    observeSection(benefitsRef.current, "Benefits");
+    observeSection(trustRef.current, "Trust");
+    observeSection(formRef.current, "Form");
+  }, [observeSection]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.company || !formData.email) {
       toast({
@@ -116,8 +137,37 @@ const Manufacturers = () => {
       });
       return;
     }
-    setSubmitted(true);
-    toast({ title: "Application received", description: "We'll be in touch shortly." });
+
+    setIsSubmitting(true);
+    try {
+      const { error } = await supabase.from("manufacturer_leads").insert({
+        name: formData.name,
+        company: formData.company,
+        email: formData.email,
+        category: formData.category || null,
+        phone: formData.phone || null,
+        message: formData.message || null,
+      });
+
+      if (error) throw error;
+
+      await trackEvent("form_submit", {
+        category: formData.category || null,
+        has_message: !!formData.message,
+      });
+
+      setSubmitted(true);
+      toast({ title: "Application received", description: "We'll be in touch shortly." });
+    } catch (err) {
+      console.error("Submission error:", err);
+      toast({
+        title: "Something went wrong",
+        description: "Please try again or contact us on WhatsApp.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -139,7 +189,7 @@ const Manufacturers = () => {
       </nav>
 
       {/* Hero */}
-      <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20">
+      <section ref={heroRef} className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsl(43_54%_51%_/_0.08)_0%,_transparent_70%)]" />
         <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
           <motion.div
@@ -207,7 +257,7 @@ const Manufacturers = () => {
       </section>
 
       {/* Process */}
-      <section className="relative py-32">
+      <section ref={processRef} className="relative py-32">
         <div className="mx-auto max-w-7xl px-6">
           <motion.div
             className="mb-20 text-center"
@@ -252,7 +302,7 @@ const Manufacturers = () => {
       </section>
 
       {/* NFC Explainer */}
-      <section className="relative border-y border-border/30 bg-card py-32">
+      <section ref={nfcRef} className="relative border-y border-border/30 bg-card py-32">
         <div className="mx-auto max-w-5xl px-6">
           <motion.div
             className="text-center"
@@ -314,7 +364,7 @@ const Manufacturers = () => {
       </section>
 
       {/* Benefits */}
-      <section className="py-32">
+      <section ref={benefitsRef} className="py-32">
         <div className="mx-auto max-w-7xl px-6">
           <motion.div
             className="mb-20 text-center"
@@ -354,7 +404,7 @@ const Manufacturers = () => {
       </section>
 
       {/* ESPR / Trust Section */}
-      <section className="border-y border-border/30 bg-card py-32">
+      <section ref={trustRef} className="border-y border-border/30 bg-card py-32">
         <div className="mx-auto max-w-4xl px-6">
           <motion.div
             className="text-center"
@@ -409,7 +459,7 @@ const Manufacturers = () => {
       </section>
 
       {/* Intake Form */}
-      <section id="intake-form" className="py-32">
+      <section ref={formRef} id="intake-form" className="py-32">
         <div className="mx-auto max-w-2xl px-6">
           <motion.div
             className="mb-12 text-center"
@@ -550,10 +600,11 @@ const Manufacturers = () => {
               </div>
               <Button
                 type="submit"
-                className="w-full bg-gold-gradient text-primary-foreground py-6 text-base font-semibold hover:opacity-90 transition-opacity"
+                disabled={isSubmitting}
+                className="w-full bg-gold-gradient text-primary-foreground py-6 text-base font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
               >
-                Submit Application
-                <ArrowRight className="ml-2 h-5 w-5" />
+                {isSubmitting ? "Submitting…" : "Submit Application"}
+                {!isSubmitting && <ArrowRight className="ml-2 h-5 w-5" />}
               </Button>
               <p className="text-center text-sm text-muted-foreground">
                 Prefer to chat?{" "}
