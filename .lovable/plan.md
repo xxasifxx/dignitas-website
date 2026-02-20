@@ -1,46 +1,45 @@
 
 
-# Link Shopify Products to Product Templates + Polish Admin Unit Registration
+# Add Product Template Creation Form to Admin Dashboard
 
-## What's Changing
+## Problem
+The admin dashboard has no way to create new product templates. You can only view and delete existing ones. The backend (edge function) already supports creating templates via POST, so we just need a UI form.
 
-### 1. Add `shopify_product_id` column to `product_templates`
-A new nullable text column will be added to `product_templates` so each template can reference its Shopify listing. This enables the Shopify product detail page to show a "View Product Passport" link for any unit of that product line.
+## Solution
+Add a "Create New Template" form above the templates table, similar to the existing "Register New Unit" form. It will collect all required fields and POST them to the edge function.
 
-### 2. Show Shopify Product ID in Admin Templates table
-The admin dashboard's Templates sub-tab will display the linked Shopify product ID (if set) and allow future editing.
+## Form Fields
 
-### 3. Link Shopify store pages to passports
-On the Shopify product detail page (`ShopProduct.tsx`), look up if a `product_template` has a matching `shopify_product_id`. If found, show a "View Product Passport" badge/link that takes the user to a random unit's passport page for that template (demonstrating the connection).
+**Required fields:**
+- ID (text slug, e.g. "dignitas-003")
+- Name (e.g. "Signature Tote")
+- Brand (e.g. "Dignitas")
+- Category (e.g. "Bags")
+- SKU (e.g. "DIG-TOTE-001")
+- Origin (e.g. "Italy")
+- Hero Image URL
+- Brand Story (textarea)
 
-### 4. Unit creation form already exists
-The admin dashboard already has a working "Register New Unit" form with template selector, NFC Tag ID, and Serial Number fields. No additional work needed here -- it was implemented in the previous step.
+**ESPR Scores (0-100, default 0):**
+- Overall, Durability, Repairability, Energy Efficiency, Recyclability
+
+**Optional:**
+- Shopify Product ID
+- Brand Values (comma-separated)
+- Materials (JSON, can default to empty array)
+- Detail text for each ESPR dimension
 
 ## Technical Details
 
-### Database Migration
-```sql
-ALTER TABLE product_templates
-  ADD COLUMN shopify_product_id text DEFAULT NULL;
-```
-No RLS changes needed -- the column inherits the existing public SELECT policy.
+### AdminDashboard.tsx changes:
+1. Add state variables for all new template form fields
+2. Add a `createTemplate` function that POSTs to the existing `admin-data?table=product_templates` endpoint
+3. Add a collapsible "Create New Template" card in the Templates sub-tab with the form
+4. On success, prepend the new template to the local state
 
-### Edge Function Update (`admin-data/index.ts`)
-- Include `shopify_product_id` in template CRUD operations (already handled by `select("*")` and `upsert`)
-- No changes needed -- the existing upsert and select calls will automatically pick up the new column
+### No backend changes needed
+The edge function already handles `POST` to `product_templates` using `upsert`, so it will accept a full template object.
 
-### Frontend Changes
-
-**`AdminDashboard.tsx`**:
-- Add `shopify_product_id` to the `AdminTemplate` interface
-- Show a "Shopify ID" column in the Templates table
-- The existing unit creation form is already complete
-
-**`ShopProduct.tsx`**:
-- After loading the Shopify product, query `product_templates` where `shopify_product_id` matches the Shopify product's global ID
-- If a template is found, query `product_units` for that template to get a unit ID
-- Show a "View Digital Product Passport" button linking to `/product/:unitId`
-
-**`src/integrations/supabase/types.ts`**:
-- Will be auto-updated after migration -- no manual edits
+### No database changes needed
+The `product_templates` table schema already has all the columns we need.
 
