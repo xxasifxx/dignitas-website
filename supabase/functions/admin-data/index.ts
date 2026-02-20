@@ -55,16 +55,48 @@ Deno.serve(async (req) => {
     }
 
     if (table === "stats") {
-      const [leadsRes, eventsRes] = await Promise.all([
+      const [leadsRes, eventsRes, productsRes] = await Promise.all([
         supabase.from("manufacturer_leads").select("*").order("created_at", { ascending: false }).limit(500),
         supabase.from("page_events").select("*").order("created_at", { ascending: false }).limit(2000),
+        supabase.from("products").select("*").order("created_at", { ascending: false }),
       ]);
       if (leadsRes.error) throw leadsRes.error;
       if (eventsRes.error) throw eventsRes.error;
+      if (productsRes.error) throw productsRes.error;
       return new Response(
-        JSON.stringify({ leads: leadsRes.data, events: eventsRes.data }),
+        JSON.stringify({ leads: leadsRes.data, events: eventsRes.data, products: productsRes.data }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
+    }
+
+    // Product CRUD
+    if (table === "products") {
+      if (req.method === "GET") {
+        const { data, error } = await supabase.from("products").select("*").order("created_at", { ascending: false });
+        if (error) throw error;
+        return new Response(JSON.stringify({ data }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      if (req.method === "POST") {
+        const body = await req.json();
+        const { data, error } = await supabase.from("products").upsert(body).select();
+        if (error) throw error;
+        return new Response(JSON.stringify({ data }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      if (req.method === "DELETE") {
+        const productId = url.searchParams.get("id");
+        if (!productId) throw new Error("Missing product id");
+        const { error } = await supabase.from("products").delete().eq("id", productId);
+        if (error) throw error;
+        return new Response(JSON.stringify({ success: true }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
     }
 
     return new Response(JSON.stringify({ error: "Invalid table parameter" }), {

@@ -27,6 +27,9 @@ import {
   Phone,
   Building,
   Calendar,
+  Package,
+  ExternalLink,
+  Trash2,
 } from "lucide-react";
 import {
   BarChart,
@@ -65,6 +68,18 @@ interface PageEvent {
   created_at: string;
 }
 
+interface AdminProduct {
+  id: string;
+  name: string;
+  brand: string;
+  category: string;
+  sku: string;
+  tag_id: string;
+  espr_overall_score: number;
+  verified: boolean;
+  created_at: string;
+}
+
 const CHART_COLORS = [
   "hsl(43, 54%, 51%)",
   "hsl(43, 60%, 65%)",
@@ -81,6 +96,7 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(false);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [events, setEvents] = useState<PageEvent[]>([]);
+  const [products, setProducts] = useState<AdminProduct[]>([]);
 
   const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
 
@@ -95,6 +111,7 @@ const AdminDashboard = () => {
       const data = await res.json();
       setLeads(data.leads || []);
       setEvents(data.events || []);
+      setProducts(data.products || []);
       setAuthenticated(true);
       setAuthError(false);
     } catch {
@@ -110,6 +127,21 @@ const AdminDashboard = () => {
   };
 
   const refresh = () => fetchData(password);
+
+  const deleteProduct = async (productId: string) => {
+    if (!confirm("Delete this product passport?")) return;
+    try {
+      const url = `https://${projectId}.supabase.co/functions/v1/admin-data?table=products&id=${productId}`;
+      const res = await fetch(url, {
+        method: "DELETE",
+        headers: { "x-admin-password": password },
+      });
+      if (!res.ok) throw new Error("Failed");
+      setProducts((prev) => prev.filter((p) => p.id !== productId));
+    } catch (err) {
+      console.error("Delete failed:", err);
+    }
+  };
 
   // Computed analytics
   const stats = useMemo(() => {
@@ -284,6 +316,10 @@ const AdminDashboard = () => {
             <TabsTrigger value="leads">
               <Users className="mr-2 h-4 w-4" />
               Leads ({leads.length})
+            </TabsTrigger>
+            <TabsTrigger value="products">
+              <Package className="mr-2 h-4 w-4" />
+              Products ({products.length})
             </TabsTrigger>
           </TabsList>
 
@@ -497,6 +533,74 @@ const AdminDashboard = () => {
                   </div>
                 ) : (
                   <p className="py-12 text-center text-sm text-muted-foreground">No leads yet</p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Products Tab */}
+          <TabsContent value="products">
+            <Card className="border-border/50">
+              <CardHeader>
+                <CardTitle className="font-serif text-lg">Product Passports</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {products.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>ID</TableHead>
+                          <TableHead>Product</TableHead>
+                          <TableHead>Brand</TableHead>
+                          <TableHead>Category</TableHead>
+                          <TableHead>Tag</TableHead>
+                          <TableHead>ESPR Score</TableHead>
+                          <TableHead>View</TableHead>
+                          <TableHead></TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {products.map((p) => (
+                          <TableRow key={p.id}>
+                            <TableCell className="font-mono text-xs">{p.id}</TableCell>
+                            <TableCell className="font-medium">{p.name}</TableCell>
+                            <TableCell>{p.brand}</TableCell>
+                            <TableCell>
+                              <Badge variant="outline" className="border-primary/30 text-primary text-xs">
+                                {p.category}
+                              </Badge>
+                            </TableCell>
+                            <TableCell className="font-mono text-xs">{p.tag_id}</TableCell>
+                            <TableCell>
+                              <span className="font-semibold text-primary">{p.espr_overall_score}</span>
+                              <span className="text-muted-foreground">/100</span>
+                            </TableCell>
+                            <TableCell>
+                              <a
+                                href={`/product/${p.id}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                              >
+                                Open <ExternalLink className="h-3 w-3" />
+                              </a>
+                            </TableCell>
+                            <TableCell>
+                              <button
+                                onClick={() => deleteProduct(p.id)}
+                                className="text-muted-foreground hover:text-destructive transition-colors"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                ) : (
+                  <p className="py-12 text-center text-sm text-muted-foreground">No products yet</p>
                 )}
               </CardContent>
             </Card>
