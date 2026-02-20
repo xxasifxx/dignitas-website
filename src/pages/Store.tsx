@@ -10,10 +10,10 @@ import { useAnalytics } from "@/hooks/useAnalytics";
 import dignitasLogo from "@/assets/dignitas-logo.png";
 
 const HERO_IMAGES = [
-  "/images/hero-1.jpg",
-  "/images/hero-2.jpg",
-  "/images/hero-3.jpg",
-  "/images/hero-4.jpg",
+  "/images/hero-1.jpg?v=3",
+  "/images/hero-2.jpg?v=3",
+  "/images/hero-3.jpg?v=3",
+  "/images/hero-4.jpg?v=3",
 ];
 
 const fadeUp = {
