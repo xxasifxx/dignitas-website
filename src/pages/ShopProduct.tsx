@@ -69,16 +69,16 @@ const ShopProduct = () => {
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <nav className="fixed top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+        <div className="mx-auto flex h-16 md:h-20 max-w-7xl items-center justify-between px-4 md:px-6">
           <Link to="/store">
-            <img src={dignitasLogo} alt="Dignitas" className="h-12" />
+            <img src={dignitasLogo} alt="Dignitas" className="h-10 md:h-12" />
           </Link>
           <CartDrawer />
         </div>
       </nav>
 
-      <main className="mx-auto max-w-6xl px-6 pt-28 pb-20">
-        <Link to="/store" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+      <main className="mx-auto max-w-6xl px-4 md:px-6 pt-24 md:pt-28 pb-20">
+        <Link to="/store" className="mb-6 md:mb-8 inline-flex items-center gap-2 py-2 text-sm text-muted-foreground hover:text-primary transition-colors">
           <ArrowLeft className="h-4 w-4" /> Back to store
         </Link>
 
