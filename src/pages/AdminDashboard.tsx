@@ -79,6 +79,7 @@ interface AdminTemplate {
   category: string;
   sku: string;
   espr_overall_score: number;
+  shopify_product_id: string | null;
   created_at: string;
 }
 
@@ -705,6 +706,7 @@ const AdminDashboard = () => {
                             <TableHead>Brand</TableHead>
                             <TableHead>Category</TableHead>
                             <TableHead>ESPR Score</TableHead>
+                            <TableHead>Shopify ID</TableHead>
                             <TableHead>Units</TableHead>
                             <TableHead></TableHead>
                           </TableRow>
@@ -723,6 +725,9 @@ const AdminDashboard = () => {
                                 <TableCell>
                                   <span className="font-semibold text-primary">{t.espr_overall_score}</span>
                                   <span className="text-muted-foreground">/100</span>
+                                </TableCell>
+                                <TableCell className="font-mono text-xs text-muted-foreground">
+                                  {t.shopify_product_id ? t.shopify_product_id.replace("gid://shopify/Product/", "") : "—"}
                                 </TableCell>
                                 <TableCell>
                                   <Badge variant="outline">{unitCount} units</Badge>

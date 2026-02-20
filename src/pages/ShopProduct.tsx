@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ShoppingCart, Loader2, Shield } from "lucide-react";
+import { ArrowLeft, ShoppingCart, Loader2, Shield, Fingerprint } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { CartDrawer } from "@/components/CartDrawer";
 import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY, type ShopifyProduct } from "@/lib/shopify";
+import { supabase } from "@/integrations/supabase/client";
 import dignitasLogo from "@/assets/dignitas-logo.png";
 
 const ShopProduct = () => {
@@ -15,21 +16,43 @@ const ShopProduct = () => {
   const [product, setProduct] = useState<ShopifyProduct["node"] | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
+  const [passportUnitId, setPassportUnitId] = useState<string | null>(null);
   const addItem = useCartStore((s) => s.addItem);
   const isCartLoading = useCartStore((s) => s.isLoading);
 
   useEffect(() => {
-    const fetch = async () => {
+    const fetchProduct = async () => {
       try {
         const data = await storefrontApiRequest(PRODUCT_BY_HANDLE_QUERY, { handle });
-        setProduct(data?.data?.product || null);
+        const p = data?.data?.product || null;
+        setProduct(p);
+
+        // Look up linked passport
+        if (p?.id) {
+          const { data: tmpl } = await supabase
+            .from("product_templates")
+            .select("id")
+            .eq("shopify_product_id", p.id)
+            .maybeSingle();
+
+          if (tmpl) {
+            const { data: unit } = await supabase
+              .from("product_units")
+              .select("id")
+              .eq("template_id", tmpl.id)
+              .limit(1)
+              .maybeSingle();
+
+            if (unit) setPassportUnitId(unit.id);
+          }
+        }
       } catch (err) {
         console.error(err);
       } finally {
         setLoading(false);
       }
     };
-    if (handle) fetch();
+    if (handle) fetchProduct();
   }, [handle]);
 
   if (loading) {
@@ -116,6 +139,15 @@ const ShopProduct = () => {
               <Shield className="h-4 w-4 text-primary" />
               <span className="text-sm text-muted-foreground">NFC-Authenticated · Digital Product Passport Included</span>
             </div>
+
+            {passportUnitId && (
+              <Link to={`/product/${passportUnitId}`}>
+                <Button variant="outline" className="mb-6 w-full border-primary/30 text-primary hover:bg-primary/10">
+                  <Fingerprint className="mr-2 h-4 w-4" />
+                  View Digital Product Passport
+                </Button>
+              </Link>
+            )}
 
             <Separator className="mb-6 bg-border/30" />
 

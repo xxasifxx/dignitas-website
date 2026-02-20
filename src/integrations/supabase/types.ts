@@ -95,6 +95,7 @@ export type Database = {
           materials: Json
           name: string
           origin: string
+          shopify_product_id: string | null
           sku: string
         }
         Insert: {
@@ -117,6 +118,7 @@ export type Database = {
           materials?: Json
           name: string
           origin: string
+          shopify_product_id?: string | null
           sku: string
         }
         Update: {
@@ -139,6 +141,7 @@ export type Database = {
           materials?: Json
           name?: string
           origin?: string
+          shopify_product_id?: string | null
           sku?: string
         }
         Relationships: []
