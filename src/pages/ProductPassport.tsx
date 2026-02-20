@@ -14,25 +14,33 @@ import {
   ShieldCheck,
   Fingerprint,
   Loader2,
+  Hash,
 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Skeleton } from "@/components/ui/skeleton";
 import dignitasLogo from "@/assets/dignitas-logo.png";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { supabase } from "@/integrations/supabase/client";
 
-interface ProductData {
+interface UnitData {
+  id: string;
+  template_id: string;
+  tag_id: string;
+  serial_number: string;
+  manufactured_date: string;
+  origin: string | null;
+  verified: boolean;
+  notes: string | null;
+}
+
+interface TemplateData {
   id: string;
   name: string;
   brand: string;
   category: string;
   sku: string;
-  manufactured_date: string;
   origin: string;
-  tag_id: string;
-  verified: boolean;
   hero_image: string;
   brand_story: string;
   brand_values: string[];
@@ -93,40 +101,78 @@ const ProductPassport = () => {
   const { trackEvent } = useAnalytics(`/product/${id}`);
   const [verificationAnimDone, setVerificationAnimDone] = useState(false);
   const [expandedMetric, setExpandedMetric] = useState<string | null>(null);
-  const [product, setProduct] = useState<ProductData | null>(null);
+  const [unit, setUnit] = useState<UnitData | null>(null);
+  const [template, setTemplate] = useState<TemplateData | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
-    const fetchProduct = async () => {
+    const fetchPassport = async () => {
       if (!id) { setNotFound(true); setLoading(false); return; }
-      const { data, error } = await supabase
-        .from("products")
-        .select("*")
-        .eq("id", id)
-        .maybeSingle();
-      if (error || !data) {
-        setNotFound(true);
-      } else {
-        setProduct(data as unknown as ProductData);
+
+      // Try lookup by unit ID first, then by tag_id
+      let unitData: UnitData | null = null;
+
+      // Check if it looks like a UUID
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+
+      if (isUuid) {
+        const { data } = await supabase
+          .from("product_units")
+          .select("*")
+          .eq("id", id)
+          .maybeSingle();
+        unitData = data as unknown as UnitData | null;
       }
+
+      if (!unitData) {
+        // Fallback: lookup by tag_id
+        const { data } = await supabase
+          .from("product_units")
+          .select("*")
+          .eq("tag_id", id)
+          .maybeSingle();
+        unitData = data as unknown as UnitData | null;
+      }
+
+      if (!unitData) {
+        setNotFound(true);
+        setLoading(false);
+        return;
+      }
+
+      // Fetch the template
+      const { data: tmpl } = await supabase
+        .from("product_templates")
+        .select("*")
+        .eq("id", unitData.template_id)
+        .single();
+
+      if (!tmpl) {
+        setNotFound(true);
+        setLoading(false);
+        return;
+      }
+
+      setUnit(unitData);
+      setTemplate(tmpl as unknown as TemplateData);
       setLoading(false);
     };
-    fetchProduct();
+    fetchPassport();
   }, [id]);
 
   useEffect(() => {
-    if (product?.verified) {
+    if (unit?.verified) {
       const timer = setTimeout(() => setVerificationAnimDone(true), 2000);
       return () => clearTimeout(timer);
     }
-  }, [product]);
+  }, [unit]);
 
   useEffect(() => {
-    if (product) {
-      trackEvent("passport_view", { product_id: id, brand: product.brand });
+    if (unit && template) {
+      trackEvent("passport_view", { unit_id: unit.id, template_id: template.id, brand: template.brand });
     }
-  }, [product, id, trackEvent]);
+  }, [unit, template, trackEvent]);
 
   if (loading) {
     return (
@@ -136,7 +182,7 @@ const ProductPassport = () => {
     );
   }
 
-  if (notFound || !product) {
+  if (notFound || !unit || !template) {
     return (
       <div className="dark flex min-h-screen items-center justify-center bg-background text-foreground">
         <div className="text-center px-6">
@@ -149,6 +195,8 @@ const ProductPassport = () => {
       </div>
     );
   }
+
+  const displayOrigin = unit.origin || template.origin;
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
@@ -183,29 +231,29 @@ const ProductPassport = () => {
       {/* Hero Image */}
       <section className="relative pt-12">
         <div className="aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9] sm:max-h-[500px]">
-          <img src={product.hero_image} alt={product.name} className="h-full w-full object-cover" />
+          <img src={template.hero_image} alt={template.name} className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         </div>
         <div className="absolute bottom-0 left-0 right-0 px-6 pb-8">
           <div className="mx-auto max-w-lg">
             <Badge className="mb-3 bg-primary/20 text-primary border-primary/30 hover:bg-primary/20">
-              {product.category}
+              {template.category}
             </Badge>
-            <h1 className="mb-2 font-serif text-3xl font-bold leading-tight sm:text-4xl">{product.name}</h1>
-            <p className="text-lg text-muted-foreground">by {product.brand}</p>
+            <h1 className="mb-2 font-serif text-3xl font-bold leading-tight sm:text-4xl">{template.name}</h1>
+            <p className="text-lg text-muted-foreground">by {template.brand}</p>
           </div>
         </div>
       </section>
 
-      {/* Product Details */}
+      {/* Product Details — unit-specific */}
       <section className="px-6 py-8">
         <div className="mx-auto max-w-lg space-y-4">
           <div className="grid grid-cols-2 gap-4">
             {[
-              { icon: Fingerprint, label: "Tag ID", value: product.tag_id },
-              { icon: Calendar, label: "Manufactured", value: new Date(product.manufactured_date).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) },
-              { icon: MapPin, label: "Origin", value: product.origin },
-              { icon: Award, label: "SKU", value: product.sku },
+              { icon: Fingerprint, label: "Tag ID", value: unit.tag_id },
+              { icon: Hash, label: "Serial Number", value: unit.serial_number },
+              { icon: Calendar, label: "Manufactured", value: new Date(unit.manufactured_date).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) },
+              { icon: MapPin, label: "Origin", value: displayOrigin },
             ].map((item) => (
               <div key={item.label} className="rounded-lg border border-border/50 bg-card p-4">
                 <div className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
@@ -233,11 +281,11 @@ const ProductPassport = () => {
             className="mb-8 flex items-center gap-6 rounded-lg border border-primary/20 bg-card p-6"
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
           >
-            <ScoreRing score={product.espr_overall_score} />
+            <ScoreRing score={template.espr_overall_score} />
             <div>
               <p className="text-sm text-muted-foreground">Overall ESPR Score</p>
               <p className="font-serif text-lg font-semibold">
-                {product.espr_overall_score >= 80 ? "Excellent" : product.espr_overall_score >= 60 ? "Good" : "Fair"}
+                {template.espr_overall_score >= 80 ? "Excellent" : template.espr_overall_score >= 60 ? "Good" : "Fair"}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">Based on EU Ecodesign for Sustainable Products Regulation criteria</p>
             </div>
@@ -245,8 +293,8 @@ const ProductPassport = () => {
 
           <div className="space-y-3">
             {esprMetrics.map((metric, i) => {
-              const score = product[`espr_${metric.key}`] as number;
-              const detail = product[`espr_${metric.key}_detail`] as string;
+              const score = template[`espr_${metric.key}`] as number;
+              const detail = template[`espr_${metric.key}_detail`] as string;
               const isExpanded = expandedMetric === metric.key;
               return (
                 <motion.button
@@ -294,7 +342,7 @@ const ProductPassport = () => {
             <h2 className="mb-6 font-serif text-2xl font-bold">Materials</h2>
           </motion.div>
           <div className="space-y-3">
-            {(product.materials as { name: string; percentage: number; origin: string }[]).map((mat, i) => (
+            {(template.materials as { name: string; percentage: number; origin: string }[]).map((mat, i) => (
               <motion.div
                 key={mat.name}
                 className="flex items-center justify-between rounded-lg border border-border/50 bg-card px-4 py-3"
@@ -318,19 +366,19 @@ const ProductPassport = () => {
         <div className="mx-auto max-w-lg">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
             <p className="mb-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">The Maker</p>
-            <h2 className="mb-6 font-serif text-2xl font-bold">{product.brand}</h2>
+            <h2 className="mb-6 font-serif text-2xl font-bold">{template.brand}</h2>
           </motion.div>
           <motion.p
             className="mb-6 text-sm leading-relaxed text-muted-foreground"
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
           >
-            {product.brand_story}
+            {template.brand_story}
           </motion.p>
           <motion.div
             className="flex flex-wrap gap-2"
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}
           >
-            {product.brand_values.map((v) => (
+            {template.brand_values.map((v) => (
               <Badge key={v} variant="outline" className="border-primary/30 text-primary">
                 <Leaf className="mr-1 h-3 w-3" />{v}
               </Badge>
