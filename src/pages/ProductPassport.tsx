@@ -97,8 +97,10 @@ function ScoreRing({ score, size = 100 }: { score: number; size?: number }) {
 }
 
 const ProductPassport = () => {
-  const { id } = useParams<{ id: string }>();
-  const { trackEvent } = useAnalytics(`/product/${id}`);
+  const { id, templateId } = useParams<{ id: string; templateId: string }>();
+  const routeId = id || templateId;
+  const isTemplateOnly = !!templateId;
+  const { trackEvent } = useAnalytics(isTemplateOnly ? `/template/${templateId}` : `/product/${id}`);
   const [verificationAnimDone, setVerificationAnimDone] = useState(false);
   const [expandedMetric, setExpandedMetric] = useState<string | null>(null);
   const [unit, setUnit] = useState<UnitData | null>(null);
@@ -108,58 +110,60 @@ const ProductPassport = () => {
 
   useEffect(() => {
     const fetchPassport = async () => {
-      if (!id) { setNotFound(true); setLoading(false); return; }
+      if (!routeId) { setNotFound(true); setLoading(false); return; }
 
-      // Try lookup by unit ID first, then by tag_id
+      if (isTemplateOnly) {
+        // Template-only view: fetch template directly by ID
+        const { data: tmpl } = await supabase
+          .from("product_templates")
+          .select("*")
+          .eq("id", routeId)
+          .maybeSingle();
+
+        if (!tmpl) { setNotFound(true); setLoading(false); return; }
+        setTemplate(tmpl as unknown as TemplateData);
+        setLoading(false);
+        return;
+      }
+
+      // Unit-based view: lookup by UUID or tag_id
       let unitData: UnitData | null = null;
-
-      // Check if it looks like a UUID
-      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(routeId);
 
       if (isUuid) {
         const { data } = await supabase
           .from("product_units")
           .select("*")
-          .eq("id", id)
+          .eq("id", routeId)
           .maybeSingle();
         unitData = data as unknown as UnitData | null;
       }
 
       if (!unitData) {
-        // Fallback: lookup by tag_id
         const { data } = await supabase
           .from("product_units")
           .select("*")
-          .eq("tag_id", id)
+          .eq("tag_id", routeId)
           .maybeSingle();
         unitData = data as unknown as UnitData | null;
       }
 
-      if (!unitData) {
-        setNotFound(true);
-        setLoading(false);
-        return;
-      }
+      if (!unitData) { setNotFound(true); setLoading(false); return; }
 
-      // Fetch the template
       const { data: tmpl } = await supabase
         .from("product_templates")
         .select("*")
         .eq("id", unitData.template_id)
         .single();
 
-      if (!tmpl) {
-        setNotFound(true);
-        setLoading(false);
-        return;
-      }
+      if (!tmpl) { setNotFound(true); setLoading(false); return; }
 
       setUnit(unitData);
       setTemplate(tmpl as unknown as TemplateData);
       setLoading(false);
     };
     fetchPassport();
-  }, [id]);
+  }, [routeId, isTemplateOnly]);
 
   useEffect(() => {
     if (unit?.verified) {
@@ -182,7 +186,7 @@ const ProductPassport = () => {
     );
   }
 
-  if (notFound || !unit || !template) {
+  if (notFound || !template) {
     return (
       <div className="dark flex min-h-screen items-center justify-center bg-background text-foreground">
         <div className="text-center px-6">
@@ -196,11 +200,12 @@ const ProductPassport = () => {
     );
   }
 
-  const displayOrigin = unit.origin || template.origin;
+  const displayOrigin = unit?.origin || template.origin;
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
-      {/* Verification Banner */}
+      {/* Verification Banner — only for unit views */}
+      {unit && (
       <motion.div
         className="fixed top-0 z-50 w-full"
         initial={{ y: -60 }}
@@ -227,9 +232,10 @@ const ProductPassport = () => {
           )}
         </div>
       </motion.div>
+      )}
 
       {/* Hero Image */}
-      <section className="relative pt-12">
+      <section className={`relative ${unit ? 'pt-12' : 'pt-0'}`}>
         <div className="aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9] sm:max-h-[500px]">
           <img src={template.hero_image} alt={template.name} className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
@@ -246,6 +252,7 @@ const ProductPassport = () => {
       </section>
 
       {/* Product Details — unit-specific */}
+      {unit && (
       <section className="px-6 py-8">
         <div className="mx-auto max-w-lg space-y-4">
           <div className="grid grid-cols-2 gap-4">
@@ -266,8 +273,7 @@ const ProductPassport = () => {
           </div>
         </div>
       </section>
-
-      <div className="mx-auto max-w-lg px-6"><Separator className="bg-border/30" /></div>
+      )}
 
       {/* ESPR Compliance */}
       <section className="px-6 py-10">
