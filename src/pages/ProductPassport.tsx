@@ -283,58 +283,85 @@ const ProductPassport = () => {
             <h2 className="mb-8 font-serif text-2xl font-bold">Digital Product Passport</h2>
           </motion.div>
 
-          <motion.div
-            className="mb-8 flex items-center gap-6 rounded-lg border border-primary/20 bg-card p-6"
-            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
-          >
-            <ScoreRing score={template.espr_overall_score} />
-            <div>
-              <p className="text-sm text-muted-foreground">Overall ESPR Score</p>
-              <p className="font-serif text-lg font-semibold">
-                {template.espr_overall_score >= 80 ? "Excellent" : template.espr_overall_score >= 60 ? "Good" : "Fair"}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">Based on EU Ecodesign for Sustainable Products Regulation criteria</p>
-            </div>
-          </motion.div>
-
-          <div className="space-y-3">
-            {esprMetrics.map((metric, i) => {
+          {(() => {
+            const bottleneckScore = Math.min(
+              template.espr_durability,
+              template.espr_repairability,
+              template.espr_energy_efficiency,
+              template.espr_recyclability
+            );
+            const tierLabel = bottleneckScore >= 80 ? "Prime" : bottleneckScore >= 60 ? "Good" : bottleneckScore >= 40 ? "Fair" : "Start";
+            const bottleneckKey = esprMetrics.reduce((lowest, metric) => {
               const score = template[`espr_${metric.key}`] as number;
-              const detail = template[`espr_${metric.key}_detail`] as string;
-              const isExpanded = expandedMetric === metric.key;
-              return (
-                <motion.button
-                  key={metric.key}
-                  className="w-full rounded-lg border border-border/50 bg-card p-4 text-left transition-colors hover:border-primary/30"
-                  onClick={() => setExpandedMetric(isExpanded ? null : metric.key)}
-                  initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i + 2}
+              const lowestScore = template[`espr_${lowest}`] as number;
+              return score < lowestScore ? metric.key : lowest;
+            }, esprMetrics[0].key);
+
+            return (
+              <>
+                <motion.div
+                  className="mb-8 flex items-center gap-6 rounded-lg border border-primary/20 bg-card p-6"
+                  initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        <metric.icon className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium">{metric.label}</p>
-                        <p className="text-xs text-muted-foreground">{score}/100</p>
-                      </div>
-                    </div>
-                    <div className="w-24"><Progress value={score} className="h-2" /></div>
+                  <ScoreRing score={bottleneckScore} />
+                  <div>
+                    <p className="text-sm text-muted-foreground">ESPR Compliance Tier</p>
+                    <p className="font-serif text-lg font-semibold">{tierLabel}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Tier is set by the lowest-scoring category, per EU ESPR non-compensatory rules
+                    </p>
                   </div>
-                  {isExpanded && (
-                    <motion.p
-                      className="mt-3 text-xs leading-relaxed text-muted-foreground"
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      {detail}
-                    </motion.p>
-                  )}
-                </motion.button>
-              );
-            })}
-          </div>
+                </motion.div>
+
+                <div className="space-y-3">
+                  {esprMetrics.map((metric, i) => {
+                    const score = template[`espr_${metric.key}`] as number;
+                    const detail = template[`espr_${metric.key}_detail`] as string;
+                    const isExpanded = expandedMetric === metric.key;
+                    const isBottleneck = metric.key === bottleneckKey;
+                    return (
+                      <motion.button
+                        key={metric.key}
+                        className={`w-full rounded-lg border bg-card p-4 text-left transition-colors hover:border-primary/30 ${
+                          isBottleneck ? "border-amber-500/50 ring-1 ring-amber-500/20" : "border-border/50"
+                        }`}
+                        onClick={() => setExpandedMetric(isExpanded ? null : metric.key)}
+                        initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i + 2}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className={`flex h-9 w-9 items-center justify-center rounded-full ${
+                              isBottleneck ? "bg-amber-500/10 text-amber-500" : "bg-primary/10 text-primary"
+                            }`}>
+                              <metric.icon className="h-4 w-4" />
+                            </div>
+                            <div>
+                              <p className="text-sm font-medium">
+                                {metric.label}
+                                {isBottleneck && <span className="ml-2 text-xs text-amber-500">Bottleneck</span>}
+                              </p>
+                              <p className="text-xs text-muted-foreground">{score}/100</p>
+                            </div>
+                          </div>
+                          <div className="w-24"><Progress value={score} className="h-2" /></div>
+                        </div>
+                        {isExpanded && (
+                          <motion.p
+                            className="mt-3 text-xs leading-relaxed text-muted-foreground"
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            {detail}
+                          </motion.p>
+                        )}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </>
+            );
+          })()}
         </div>
       </section>
 

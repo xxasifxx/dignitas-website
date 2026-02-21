@@ -466,6 +466,137 @@ const Manufacturers = () => {
         </div>
       </section>
 
+      {/* ESPR Regulatory Explainer */}
+      <section className="py-32">
+        <div className="mx-auto max-w-4xl px-6">
+          <motion.div
+            className="mb-16 text-center"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeUp}
+            custom={0}
+          >
+            <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-primary">
+              Regulatory Intelligence
+            </p>
+            <h2 className="font-serif text-4xl font-bold md:text-5xl">
+              Understanding the ESPR
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">The Future of Compliance and The Digital Product Passport</p>
+          </motion.div>
+
+          {/* The Regulatory Shift */}
+          <motion.div
+            className="mb-12 space-y-6 text-muted-foreground"
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
+          >
+            <h3 className="font-serif text-2xl font-bold text-foreground">The Regulatory Shift</h3>
+            <p className="text-lg leading-relaxed">
+              The European Union has fundamentally changed the rules of global commerce. The{" "}
+              <strong className="text-foreground">Ecodesign for Sustainable Products Regulation (ESPR)</strong>{" "}
+              is a comprehensive legislative framework designed to ensure that environmentally sustainable products become the absolute standard within the EU. Replacing the older Ecodesign Directive, the ESPR now covers virtually all physical goods placed on the market, dictating strict new baselines for how products are manufactured, tracked, and eventually recycled.
+            </p>
+            <p className="text-lg leading-relaxed">Under the ESPR, manufacturers must comply with two main types of mandates:</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-lg border border-border/50 bg-card p-6">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <Shield className="h-5 w-5" />
+                </div>
+                <h4 className="mb-2 font-serif text-lg font-semibold text-foreground">Performance Requirements</h4>
+                <p className="text-sm leading-relaxed">Strict physical standards regarding a product's durability, reliability, reusability, repairability, recycled content, and carbon footprint.</p>
+              </div>
+              <div className="rounded-lg border border-border/50 bg-card p-6">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <FileCheck className="h-5 w-5" />
+                </div>
+                <h4 className="mb-2 font-serif text-lg font-semibold text-foreground">Information Requirements</h4>
+                <p className="text-sm leading-relaxed">Unprecedented supply chain transparency, mandated primarily through the deployment of a Digital Product Passport (DPP).</p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* The Digital Product Passport */}
+          <motion.div
+            className="mb-12 space-y-6 text-muted-foreground"
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}
+          >
+            <h3 className="font-serif text-2xl font-bold text-foreground">The Digital Product Passport (DPP)</h3>
+            <p className="text-lg leading-relaxed">
+              The DPP is a mandatory, structured digital record that provides comprehensive lifecycle data for every single product. Accessible via a machine-readable data carrier permanently affixed to the item (such as an NFC tag or QR code), the DPP acts as a digital twin. It guarantees that buyers, regulators, and recyclers have instant access to verified data regarding material composition, the presence of hazardous substances, supply chain traceability, and end-of-life handling instructions.
+            </p>
+            <p className="text-lg leading-relaxed font-medium text-foreground">
+              If your product does not possess a compliant DPP, it will eventually lose access to the European market.
+            </p>
+          </motion.div>
+
+          {/* Implementation Timeline */}
+          <motion.div
+            className="mb-12"
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={3}
+          >
+            <h3 className="mb-8 font-serif text-2xl font-bold text-foreground">Implementation Timeline</h3>
+            <p className="mb-8 text-lg text-muted-foreground">When do you need to be ready? The European Commission is rolling out requirements in a phased approach:</p>
+            <div className="relative space-y-6 border-l-2 border-primary/30 pl-8">
+              {[
+                {
+                  year: "2026",
+                  title: "Destruction Ban & First Delegated Acts",
+                  desc: "A strict ban on the destruction of unsold consumer products — specifically targeting textiles, apparel, and footwear — takes effect for large enterprises. Large companies must publish their first disclosure reports detailing discarded inventory. The first delegated acts for intermediate products like iron and steel will also be adopted.",
+                },
+                {
+                  year: "2027",
+                  title: "Apparel & Luxury Regulatory Cliff",
+                  desc: "Delegated acts detailing specific ecodesign and DPP requirements for textiles, garments, and tyres will be implemented. A \"minimal and simplified\" DPP for textiles will begin deployment, mandating disclosure of product composition, recyclability, and supply chain traceability.",
+                },
+                {
+                  year: "2028",
+                  title: "Furniture & Aluminum",
+                  desc: "Regulatory requirements expand to cover furniture and aluminum products.",
+                },
+                {
+                  year: "2029",
+                  title: "Mattresses & Electronics",
+                  desc: "Products such as mattresses and electronics will face specific rules targeting durability, recyclability, and mandatory recycled content thresholds.",
+                },
+                {
+                  year: "2030",
+                  title: "Full DPP Rollout",
+                  desc: "The prohibition on destroying unsold goods extends to medium-sized enterprises. The full rollout of the DPP system is expected to be complete across nearly all prioritized product categories.",
+                },
+              ].map((milestone, i) => (
+                <motion.div
+                  key={milestone.year}
+                  className="relative"
+                  initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}
+                >
+                  <div className="absolute -left-[2.55rem] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                    {i + 1}
+                  </div>
+                  <div className="rounded-lg border border-border/50 bg-card p-6">
+                    <span className="mb-2 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                      {milestone.year}
+                    </span>
+                    <h4 className="mb-2 font-serif text-lg font-semibold text-foreground">{milestone.title}</h4>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{milestone.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Closing CTA */}
+          <motion.div
+            className="rounded-lg border border-primary/30 bg-primary/5 p-8 text-center"
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4}
+          >
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              <strong className="text-foreground">Partnering with Dignitas</strong> ensures that your brand is ahead of this regulatory curve, transforming complex legal liabilities into a verified, premium asset for your customers.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Example Product Template */}
       <section className="py-12">
         <div className="mx-auto max-w-4xl px-6 text-center">
