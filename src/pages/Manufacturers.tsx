@@ -470,13 +470,13 @@ const Manufacturers = () => {
       <section className="py-12">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <p className="mb-4 text-sm text-muted-foreground">See what a Digital Product Passport looks like</p>
+            <p className="mb-4 text-sm text-muted-foreground">See how easy it is to tell your brand story and generate an ESPR scorecard</p>
             <Link
-              to="/product/NFC-7A3F-B2C1"
+              to="/template/dignitas-001"
               className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
             >
               <Smartphone className="h-4 w-4" />
-              View Example Product Passport
+              View Example Product Template
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </motion.div>
