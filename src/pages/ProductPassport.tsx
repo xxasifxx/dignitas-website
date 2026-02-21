@@ -234,16 +234,6 @@ const ProductPassport = () => {
       </motion.div>
       )}
 
-      {/* Template Preview Banner */}
-      {isTemplateOnly && (
-        <div className="bg-primary/10 border-b border-primary/20 px-6 py-3 text-center">
-          <p className="text-xs font-medium text-primary">
-            <Award className="mr-1.5 inline h-3.5 w-3.5" />
-            Template Preview — This is what your product's Digital Product Passport will look like. Scores are automatically inferred from your product descriptions.
-          </p>
-        </div>
-      )}
-
       {/* Hero Image */}
       <section className={`relative ${unit ? 'pt-12' : 'pt-0'}`}>
         <div className="aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9] sm:max-h-[500px]">
@@ -303,7 +293,7 @@ const ProductPassport = () => {
               <p className="font-serif text-lg font-semibold">
                 {template.espr_overall_score >= 80 ? "Excellent" : template.espr_overall_score >= 60 ? "Good" : "Fair"}
               </p>
-              <p className="mt-1 text-xs text-muted-foreground">Scores automatically inferred from your product descriptions using EU ESPR criteria</p>
+              <p className="mt-1 text-xs text-muted-foreground">Based on EU Ecodesign for Sustainable Products Regulation criteria</p>
             </div>
           </motion.div>
 

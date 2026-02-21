@@ -470,7 +470,7 @@ const Manufacturers = () => {
       <section className="py-12">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <p className="mb-4 text-sm text-muted-foreground">Just tell your brand story — we automatically infer your ESPR scorecard from your product descriptions</p>
+            <p className="mb-4 text-sm text-muted-foreground">See how easy it is to tell your brand story and generate an ESPR scorecard</p>
             <Link
               to="/template/dignitas-001"
               className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
