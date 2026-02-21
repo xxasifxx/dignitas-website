@@ -1,58 +1,84 @@
 
 
-# Hero Background Carousel + Mobile Polish
+# Replace Shop with Pre-Launch Waitlist
 
-## What Changes
+## What's Changing
 
-### 1. Hero Background Image Carousel (Store.tsx)
+The entire product grid section gets replaced with a "Coming Soon" waitlist signup. No more Shopify product fetching, cart buttons, or product cards. The page becomes a pure awareness/lead-capture landing page.
 
-Replace the plain radial gradient hero with a full-bleed background image carousel that auto-advances. The text overlay stays on top.
+## Page Structure (top to bottom)
 
-**Implementation:**
-- Use Embla Carousel (already installed via `embla-carousel-react`) to create an auto-playing background slideshow
-- Use 4-5 high-quality lifestyle/fashion images from Unsplash (stylish people, luxury lifestyle -- NOT product shots)
-- Images will be absolute-positioned behind the hero text with a dark overlay for readability
-- Auto-advances every 4-5 seconds with a smooth crossfade/slide transition
-- Small dot indicators at the bottom of the hero to show current slide
-- On mobile, the hero height adjusts to `min-h-[70vh]` to make the imagery more impactful above the fold
+1. **Nav** -- stays the same but remove the CartDrawer (nothing to buy yet). Keep the "For Manufacturers" link.
+2. **Hero carousel** -- stays exactly as-is. Lifestyle images, auto-advance, overlay text.
+3. **Waitlist section** (replaces products) -- centered card with:
+   - Headline: "Be the First to Know"
+   - Subtext explaining Dignitas is launching soon, NFC-authenticated products, etc.
+   - Simple form: phone OR email (one field with a toggle/tab to switch between "Email" and "Phone")
+   - Submit button styled with the gold gradient
+   - Success state: "You're on the list!" confirmation message
+4. **Footer** -- stays as-is
 
-**Image examples (Unsplash, royalty-free):**
-- Stylish person in luxury setting
-- Close-up of someone wearing a watch/accessory
-- Fashion-forward street style
-- Elegant lifestyle moment
+## Database
 
-### 2. Mobile Navigation Tweaks (Store.tsx)
+Create a new `waitlist_signups` table to store leads:
+- `id` (uuid, primary key)
+- `created_at` (timestamptz, default now())
+- `contact_type` (text -- "email" or "phone")
+- `contact_value` (text -- the actual email or phone number)
+- `source` (text, default "store" -- for tracking where signups came from)
 
-- Reduce nav height on mobile from `h-20` to `h-16` to save screen real estate
-- Make the logo smaller on mobile (`h-10` instead of `h-12`)
-- Reduce "For Manufacturers" text size on small screens or hide it behind a menu icon on very small screens
+RLS: allow anonymous inserts only (same pattern as `manufacturer_leads`). No select/update/delete for anonymous users.
 
-### 3. Mobile Product Card Tweaks (Store.tsx)
+## Code Changes
 
-- The product grid already collapses to single-column on mobile, which is good
-- Reduce padding on mobile cards from `p-6` to `p-4` for tighter layout
+### Store.tsx
+- Remove all Shopify imports (`storefrontApiRequest`, `PRODUCTS_QUERY`, `ShopifyProduct`)
+- Remove cart store imports and `CartDrawer`
+- Remove product fetching `useEffect`, `handleAddToCart`, product state, loading state
+- Keep: hero carousel, nav (minus cart), footer, analytics
+- Replace the products section with the waitlist signup form
+- Form uses `react-hook-form` + `zod` for validation (email format or phone format depending on selected tab)
+- On submit, insert into `waitlist_signups` via the database client
+- Show success toast + inline confirmation
 
-### 4. Mobile Product Detail Page (ShopProduct.tsx)
+### ShopProduct.tsx
+- Not removed, but becomes inaccessible since no product cards link to it. Could add a redirect to /store if someone hits it directly.
 
-- The layout already stacks vertically on mobile (image on top, details below), which works well
-- Reduce top padding slightly so the product image appears sooner after the nav
-- Make "Back to store" link more tappable on mobile
+## Auction Question
+
+Shopify does not support auctions natively. It's a fixed-price platform. Auctions would require either a third-party Shopify app or a fully custom auction system built with your database and backend functions. This is feasible but a separate project -- the waitlist will help validate demand first.
 
 ## Technical Details
 
-### Store.tsx Changes
-- Import `useCallback`, `useRef` from React and Embla autoplay plugin concepts (manual `setInterval`)
-- Add a `HERO_IMAGES` array with 4-5 Unsplash URLs (landscape, high-res lifestyle photos)
-- Replace the hero `section` background: add an Embla carousel container behind the text, absolutely positioned
-- Add a dark overlay (`bg-black/50`) between images and text for contrast
-- Add dot indicators below the hero text
-- Use `useEffect` with `setInterval` for auto-advance every 5 seconds
-- Mobile-responsive: `min-h-[60vh] md:min-h-[70vh]`
+### New table migration SQL
+```sql
+CREATE TABLE public.waitlist_signups (
+  id uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  contact_type text NOT NULL,
+  contact_value text NOT NULL,
+  source text NOT NULL DEFAULT 'store'
+);
 
-### ShopProduct.tsx Changes
-- Minor padding/spacing adjustments for mobile using responsive Tailwind classes
-- `pt-24` instead of `pt-28` on mobile for the main content
+ALTER TABLE public.waitlist_signups ENABLE ROW LEVEL SECURITY;
 
-### No new dependencies needed
-Embla Carousel is already installed. Framer Motion is already available for any transition effects.
+CREATE POLICY "Allow anonymous inserts"
+  ON public.waitlist_signups
+  FOR INSERT
+  TO anon
+  WITH CHECK (true);
+```
+
+### Store.tsx waitlist form
+- Two tabs: "Email" / "Phone" using simple button toggles (not full Radix tabs)
+- Zod schema switches validation based on selected tab:
+  - Email: `z.string().email()`
+  - Phone: `z.string().min(7).max(20).regex(/^[+\d\s()-]+$/)`
+- Submit inserts into `waitlist_signups` with `contact_type` and `contact_value`
+- Success state replaces the form with a checkmark + "You're on the list" message
+- Analytics event tracked: `waitlist_signup` with `contact_type`
+
+### Files modified
+- `src/pages/Store.tsx` -- major rewrite (waitlist replaces products)
+- New database migration for `waitlist_signups` table
+
