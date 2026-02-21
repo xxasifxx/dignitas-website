@@ -1,12 +1,12 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ShoppingCart, Loader2 } from "lucide-react";
+import { CheckCircle2, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CartDrawer } from "@/components/CartDrawer";
-import { useCartStore } from "@/stores/cartStore";
-import { storefrontApiRequest, PRODUCTS_QUERY, type ShopifyProduct } from "@/lib/shopify";
+import { Input } from "@/components/ui/input";
 import { useAnalytics } from "@/hooks/useAnalytics";
+import { supabase } from "@/integrations/supabase/client";
+import { z } from "zod";
 import dignitasLogo from "@/assets/dignitas-logo.png";
 
 const HERO_IMAGES = [
@@ -25,12 +25,21 @@ const fadeUp = {
   }),
 };
 
+const emailSchema = z.string().trim().email("Please enter a valid email");
+const phoneSchema = z
+  .string()
+  .trim()
+  .min(7, "Phone number is too short")
+  .max(20, "Phone number is too long")
+  .regex(/^[+\d\s()-]+$/, "Please enter a valid phone number");
+
 const Store = () => {
-  const [products, setProducts] = useState<ShopifyProduct[]>([]);
-  const [loading, setLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const addItem = useCartStore((s) => s.addItem);
-  const isCartLoading = useCartStore((s) => s.isLoading);
+  const [contactType, setContactType] = useState<"email" | "phone">("email");
+  const [contactValue, setContactValue] = useState("");
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
   const { trackEvent } = useAnalytics("/store");
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -44,32 +53,31 @@ const Store = () => {
     };
   }, []);
 
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 50 });
-        setProducts(data?.data?.products?.edges || []);
-      } catch (err) {
-        console.error("Failed to fetch products:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchProducts();
-  }, []);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
 
-  const handleAddToCart = async (product: ShopifyProduct) => {
-    const variant = product.node.variants.edges[0]?.node;
-    if (!variant) return;
-    await addItem({
-      product,
-      variantId: variant.id,
-      variantTitle: variant.title,
-      price: variant.price,
-      quantity: 1,
-      selectedOptions: variant.selectedOptions || [],
-    });
-    trackEvent("add_to_cart", { product_id: product.node.id, title: product.node.title });
+    const schema = contactType === "email" ? emailSchema : phoneSchema;
+    const result = schema.safeParse(contactValue);
+    if (!result.success) {
+      setError(result.error.errors[0].message);
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const { error: dbError } = await supabase
+        .from("waitlist_signups" as any)
+        .insert({ contact_type: contactType, contact_value: result.data } as any);
+      if (dbError) throw dbError;
+      setSuccess(true);
+      trackEvent("waitlist_signup", { contact_type: contactType });
+    } catch (err) {
+      console.error("Waitlist signup failed:", err);
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -80,18 +88,14 @@ const Store = () => {
           <Link to="/store">
             <img src={dignitasLogo} alt="Dignitas" className="h-10 md:h-12" />
           </Link>
-          <div className="flex items-center gap-3 md:gap-4">
-            <Link to="/manufacturers" className="hidden sm:inline text-sm text-muted-foreground hover:text-primary transition-colors">
-              For Manufacturers
-            </Link>
-            <CartDrawer />
-          </div>
+          <Link to="/manufacturers" className="hidden sm:inline text-sm text-muted-foreground hover:text-primary transition-colors">
+            For Manufacturers
+          </Link>
         </div>
       </nav>
 
       {/* Hero with background carousel */}
       <section className="relative flex min-h-[70vh] md:min-h-[70vh] items-center justify-center pt-16 md:pt-20 overflow-hidden">
-        {/* Background images */}
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide}
@@ -108,41 +112,29 @@ const Store = () => {
             />
           </motion.div>
         </AnimatePresence>
-        {/* Dark overlay */}
         <div className="absolute inset-0 bg-black/55 z-[1]" />
 
-        {/* Hero text */}
         <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
           <motion.p
             className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-primary"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={0}
+            initial="hidden" animate="visible" variants={fadeUp} custom={0}
           >
             Authenticated Products
           </motion.p>
           <motion.h1
             className="mb-6 font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={1}
+            initial="hidden" animate="visible" variants={fadeUp} custom={1}
           >
             Shop with <span className="text-gold-gradient">Dignity</span>
           </motion.h1>
           <motion.p
             className="mx-auto max-w-xl text-base md:text-lg text-white/80"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={2}
+            initial="hidden" animate="visible" variants={fadeUp} custom={2}
           >
             Every product is NFC-authenticated with a Digital Product Passport.
             Tap to verify. Trust what you buy.
           </motion.p>
 
-          {/* Dot indicators */}
           <div className="mt-8 flex justify-center gap-2">
             {HERO_IMAGES.map((_, idx) => (
               <button
@@ -159,82 +151,88 @@ const Store = () => {
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gold-gradient opacity-30 z-10" />
       </section>
 
-      {/* Products */}
-      <section className="py-16 md:py-20">
-        <div className="mx-auto max-w-7xl px-4 md:px-6">
+      {/* Waitlist */}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-lg px-4 md:px-6">
           <motion.div
-            className="mb-12 text-center"
+            className="rounded-xl border border-border/50 bg-card p-8 md:p-10 text-center"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
             custom={0}
           >
-            <p className="mb-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">Our Collection</p>
-            <h2 className="font-serif text-3xl font-bold md:text-4xl">Featured Products</h2>
-          </motion.div>
+            {success ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="flex flex-col items-center gap-4 py-6"
+              >
+                <CheckCircle2 className="h-14 w-14 text-primary" />
+                <h2 className="font-serif text-2xl font-bold">You're on the list!</h2>
+                <p className="text-muted-foreground">
+                  We'll notify you as soon as the Dignitas shop opens.
+                </p>
+              </motion.div>
+            ) : (
+              <>
+                <p className="mb-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
+                  Coming Soon
+                </p>
+                <h2 className="mb-3 font-serif text-2xl md:text-3xl font-bold">
+                  Be the First to Know
+                </h2>
+                <p className="mb-8 text-sm text-muted-foreground">
+                  Dignitas is launching a curated collection of NFC-authenticated products.
+                  Sign up to get notified when we go live.
+                </p>
 
-          {loading ? (
-            <div className="flex justify-center py-20">
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            </div>
-          ) : products.length === 0 ? (
-            <div className="py-20 text-center">
-              <ShoppingCart className="mx-auto mb-4 h-12 w-12 text-muted-foreground/40" />
-              <p className="text-lg text-muted-foreground">No products found</p>
-              <p className="mt-2 text-sm text-muted-foreground">Products will appear here once added to the store.</p>
-            </div>
-          ) : (
-            <div className="grid gap-6 md:gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product, i) => {
-                const image = product.node.images.edges[0]?.node;
-                const price = product.node.priceRange.minVariantPrice;
-                return (
-                  <motion.div
-                    key={product.node.id}
-                    className="group rounded-lg border border-border/50 bg-card overflow-hidden transition-all hover:border-primary/30 hover:shadow-[0_0_40px_-10px_hsl(43_54%_51%_/_0.15)]"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeUp}
-                    custom={i}
+                {/* Toggle */}
+                <div className="mx-auto mb-6 flex w-fit rounded-lg border border-border/50 bg-secondary/20 p-1">
+                  <button
+                    type="button"
+                    onClick={() => { setContactType("email"); setError(""); }}
+                    className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-medium transition-all ${
+                      contactType === "email"
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
                   >
-                    <Link to={`/shop/${product.node.handle}`}>
-                      <div className="aspect-square overflow-hidden bg-secondary/10">
-                        {image ? (
-                          <img src={image.url} alt={image.altText || product.node.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                        ) : (
-                          <div className="flex h-full items-center justify-center text-muted-foreground">No image</div>
-                        )}
-                      </div>
-                    </Link>
-                    <div className="p-4 md:p-6">
-                      <Link to={`/shop/${product.node.handle}`}>
-                        <h3 className="mb-1 font-serif text-lg font-semibold hover:text-primary transition-colors">{product.node.title}</h3>
-                      </Link>
-                      <p className="mb-3 text-sm text-muted-foreground line-clamp-2">{product.node.description}</p>
-                      <div className="flex items-center justify-between">
-                        <p className="text-lg font-bold text-primary">
-                          {price.currencyCode} {parseFloat(price.amount).toFixed(2)}
-                        </p>
-                        <Button
-                          size="sm"
-                          className="bg-gold-gradient text-primary-foreground hover:opacity-90"
-                          onClick={() => handleAddToCart(product)}
-                          disabled={isCartLoading}
-                        >
-                          {isCartLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <>
-                            <ShoppingCart className="mr-1 h-4 w-4" />
-                            Add
-                          </>}
-                        </Button>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          )}
+                    <Mail className="h-4 w-4" /> Email
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setContactType("phone"); setError(""); }}
+                    className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-medium transition-all ${
+                      contactType === "phone"
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <Phone className="h-4 w-4" /> Phone
+                  </button>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <Input
+                    type={contactType === "email" ? "email" : "tel"}
+                    placeholder={contactType === "email" ? "you@example.com" : "+1 (555) 123-4567"}
+                    value={contactValue}
+                    onChange={(e) => { setContactValue(e.target.value); setError(""); }}
+                    className="h-12 text-center text-base"
+                  />
+                  {error && <p className="text-sm text-destructive">{error}</p>}
+                  <Button
+                    type="submit"
+                    className="w-full h-12 bg-gold-gradient text-primary-foreground hover:opacity-90 text-base font-semibold"
+                    disabled={submitting}
+                  >
+                    {submitting ? "Signing up…" : "Notify Me"}
+                  </Button>
+                </form>
+              </>
+            )}
+          </motion.div>
         </div>
       </section>
 
