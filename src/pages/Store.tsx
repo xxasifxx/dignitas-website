@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Mail, Phone } from "lucide-react";
+import { CheckCircle2, Mail, Phone, Smartphone, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAnalytics } from "@/hooks/useAnalytics";
@@ -151,8 +151,24 @@ const Store = () => {
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gold-gradient opacity-30 z-10" />
       </section>
 
+      {/* Example Product */}
+      <section className="pb-4 pt-10 md:pt-16">
+        <div className="mx-auto max-w-lg px-4 md:px-6 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+            <Link
+              to="/product/NFC-7A3F-B2C1"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
+            >
+              <Smartphone className="h-4 w-4" />
+              See an example Digital Product Passport
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Waitlist */}
-      <section className="py-16 md:py-24">
+      <section className="py-10 md:py-24">
         <div className="mx-auto max-w-lg px-4 md:px-6">
           <motion.div
             className="rounded-xl border border-border/50 bg-card p-8 md:p-10 text-center"

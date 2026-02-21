@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -465,7 +466,23 @@ const Manufacturers = () => {
         </div>
       </section>
 
-      {/* Intake Form */}
+      {/* Example Product Template */}
+      <section className="py-12">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+            <p className="mb-4 text-sm text-muted-foreground">See what a Digital Product Passport looks like</p>
+            <Link
+              to="/product/NFC-7A3F-B2C1"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
+            >
+              <Smartphone className="h-4 w-4" />
+              View Example Product Passport
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
       <section ref={formRef} id="intake-form" className="py-32">
         <div className="mx-auto max-w-2xl px-6">
           <motion.div
