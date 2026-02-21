@@ -10,6 +10,7 @@ import ProductPassport from "./pages/ProductPassport";
 import AdminDashboard from "./pages/AdminDashboard";
 import Store from "./pages/Store";
 import ShopProduct from "./pages/ShopProduct";
+import Pakistan from "./pages/Pakistan";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -33,6 +34,7 @@ const App = () => (
             <Route path="/template/:templateId" element={<ProductPassport />} />
             <Route path="/store" element={<Store />} />
             <Route path="/shop/:handle" element={<ShopProduct />} />
+            <Route path="/pakistan" element={<Pakistan />} />
             <Route path="/admin" element={<AdminDashboard />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
