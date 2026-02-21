@@ -190,6 +190,30 @@ export type Database = {
           },
         ]
       }
+      waitlist_signups: {
+        Row: {
+          contact_type: string
+          contact_value: string
+          created_at: string
+          id: string
+          source: string
+        }
+        Insert: {
+          contact_type: string
+          contact_value: string
+          created_at?: string
+          id?: string
+          source?: string
+        }
+        Update: {
+          contact_type?: string
+          contact_value?: string
+          created_at?: string
+          id?: string
+          source?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
