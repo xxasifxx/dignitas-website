@@ -184,14 +184,14 @@ const CustomOrder = () => {
       {/* Video Hero */}
       <section
         ref={heroRef}
-        className="relative flex min-h-[70vh] md:min-h-screen items-center justify-center overflow-hidden pt-16 md:pt-20"
+        className="relative flex min-h-screen items-center justify-center overflow-hidden pt-16 md:pt-20"
       >
         <video
           autoPlay
           muted
           loop
           playsInline
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-contain bg-black"
           src="/videos/custom-hero.mp4"
         />
         <div className="absolute inset-0 bg-black/60 z-[1]" />
