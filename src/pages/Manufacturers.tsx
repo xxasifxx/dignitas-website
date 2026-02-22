@@ -39,25 +39,25 @@ const processSteps = [
     icon: Package,
     title: "Supply Samples at Your Price",
     description:
-      "Provide samples at the price you want to validate. We invest that cost into ESPR compliance — not into buying inventory.",
+      "Give us samples at the price you'd sell them for. We don't buy inventory — we spend that money getting your products EU-compliant instead.",
   },
   {
     icon: FileCheck,
     title: "ESPR Validation",
     description:
-      "We work with your production, quality, and sustainability teams to document durability, repairability, energy efficiency, and recyclability. We absorb this cost.",
+      "We sit down with your production, quality, and sustainability people to document what the EU now requires — durability, repairability, energy use, recyclability. We cover the cost.",
   },
   {
     icon: Nfc,
     title: "NFC + Digital Product Passport",
     description:
-      "Each sample gets an NFC tag linked to a Digital Product Passport — your brand story, compliance data, and marketing in one scannable page.",
+      "We attach an NFC chip to each sample. When a buyer taps it with their phone, they see a page with your brand story, compliance proof, and product details.",
   },
   {
     icon: Store,
     title: "Dual-Channel Sales",
     description:
-      "Samples sell internationally online and locally at our Sialkot store — a premium destination for authentic Pakistani goods. You set the price; we prove the uplift.",
+      "We sell your samples two ways: online to international buyers, and in our premium Sialkot store for local customers. You pick the price — we show you what people will pay.",
   },
 ];
 
@@ -66,25 +66,25 @@ const benefits = [
     icon: Shield,
     title: "Zero Inventory Risk",
     description:
-      "You supply samples at your price. We spend the equivalent on ESPR validation — not on stock.",
+      "You give us samples, not stock. We spend that money making your products EU-compliant — you risk nothing.",
   },
   {
     icon: FileCheck,
     title: "EU-Ready Compliance",
     description:
-      "Verified ESPR data from your own departments. Market-ready before mandates hit.",
+      "The EU is making compliance mandatory. We get your data ready now, using your own teams — so you're not scrambling later.",
   },
   {
     icon: TrendingUp,
     title: "Two Sales Channels",
     description:
-      "International online sales plus a premium Sialkot storefront for authentic Pakistani products.",
+      "Your products sell online to global buyers and in-store at our premium Sialkot location — two markets, one partnership.",
   },
   {
     icon: CheckCircle,
     title: "Validated Price Point",
     description:
-      "Real sales data at the price you set. Measure the premium the Dignitas seal delivers.",
+      "You set the price. We sell at that price. You see exactly how much more people pay for a certified, NFC-verified product.",
   },
 ];
 
@@ -228,7 +228,7 @@ const Manufacturers = () => {
             variants={fadeUp}
             custom={2}
           >
-            NFC authentication. EU ESPR compliance. The Dignitas seal. One partnership covers all three.
+            We handle NFC authentication, EU compliance, and premium branding — so you don't have to. One partnership covers all three.
           </motion.p>
           <motion.div
             className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center"
@@ -326,7 +326,7 @@ const Manufacturers = () => {
               One Tap. Instant Trust.
             </h2>
             <p className="mx-auto mb-16 max-w-2xl text-lg text-muted-foreground">
-              Each product has an NFC tag. Hold your phone near it — a notification appears. One tap opens a Digital Product Passport: authenticity, brand story, and ESPR data.
+              Every product gets a small NFC chip. When a customer holds their phone near it, a page opens showing the product is genuine — plus your brand story and compliance data. No app needed.
             </p>
           </motion.div>
           <div className="grid gap-8 md:grid-cols-3">
@@ -434,10 +434,10 @@ const Manufacturers = () => {
             custom={1}
           >
             <p className="text-lg leading-relaxed">
-              <strong className="text-foreground">Dignitas</strong> — Latin for "dignity" and "high social standing." We invest in your compliance, not your inventory.
+              <strong className="text-foreground">Dignitas</strong> means "dignity" in Latin. We don't buy your inventory — we invest in making your products EU-compliant and internationally sellable.
             </p>
             <p className="text-lg leading-relaxed">
-              We work directly with your production, quality, and sustainability teams to produce verified ESPR data. Your samples sell internationally online and at a premium in our Sialkot store. You set the price; we prove the uplift.
+              We work with your production, quality, and sustainability teams to create verified compliance records. Then we sell your samples online to global buyers and at a premium in our Sialkot store. You choose the price — we prove what customers will pay.
             </p>
           </motion.div>
         </div>
@@ -472,7 +472,7 @@ const Manufacturers = () => {
             <p className="text-lg leading-relaxed">
               The European Union has fundamentally changed the rules of global commerce. The{" "}
               <strong className="text-foreground">Ecodesign for Sustainable Products Regulation (ESPR)</strong>{" "}
-              replaces the old Ecodesign Directive and now covers virtually all physical goods sold in the EU — with strict baselines for manufacturing, tracking, and recycling.
+              replaces the old EU product rules. It now applies to almost every physical product sold in Europe — setting strict standards for how things are made, tracked, and recycled.
             </p>
             <p className="text-lg leading-relaxed">Under the ESPR, manufacturers must comply with two main types of mandates:</p>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -481,14 +481,14 @@ const Manufacturers = () => {
                   <Shield className="h-5 w-5" />
                 </div>
                 <h4 className="mb-2 font-serif text-lg font-semibold text-foreground">Performance Requirements</h4>
-                <p className="text-sm leading-relaxed">Strict physical standards regarding a product's durability, reliability, reusability, repairability, recycled content, and carbon footprint.</p>
+                <p className="text-sm leading-relaxed">Your product must meet minimum standards for durability, repairability, recycled content, and carbon footprint.</p>
               </div>
               <div className="rounded-lg border border-border/50 bg-card p-6">
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <FileCheck className="h-5 w-5" />
                 </div>
                 <h4 className="mb-2 font-serif text-lg font-semibold text-foreground">Information Requirements</h4>
-                <p className="text-sm leading-relaxed">Unprecedented supply chain transparency, mandated primarily through the deployment of a Digital Product Passport (DPP).</p>
+                <p className="text-sm leading-relaxed">Every product needs a digital record — a "Product Passport" — showing where it came from, what it's made of, and how to recycle it.</p>
               </div>
             </div>
           </motion.div>
@@ -500,7 +500,7 @@ const Manufacturers = () => {
           >
             <h3 className="font-serif text-2xl font-bold text-foreground">The Digital Product Passport (DPP)</h3>
             <p className="text-lg leading-relaxed">
-              The DPP is a mandatory digital record for every product — accessible via an NFC tag or QR code. It provides verified data on materials, hazardous substances, supply chain, and end-of-life handling. No compliant DPP means no EU market access.
+              Think of it as a digital label that lives on a chip inside the product. A buyer taps it with their phone and sees everything: what it's made of, where it came from, whether it contains anything harmful, and how to recycle it. If your product doesn't have one, it can't be sold in the EU.
             </p>
           </motion.div>
 
@@ -565,7 +565,7 @@ const Manufacturers = () => {
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4}
           >
             <p className="text-lg leading-relaxed text-muted-foreground">
-              <strong className="text-foreground">Partnering with Dignitas</strong> ensures that your brand is ahead of this regulatory curve, transforming complex legal liabilities into a verified, premium asset for your customers.
+              <strong className="text-foreground">We handle all of this for you.</strong> Partner with Dignitas and your products are compliant before the deadlines — turning a regulatory headache into a selling point.
             </p>
           </motion.div>
         </div>
