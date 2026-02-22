@@ -34,9 +34,9 @@ const phoneSchema = z
   .regex(/^[+\d\s()-]+$/, "Please enter a valid phone number");
 
 const TIMELINE = [
-  { urdu: "ابتدائی رجسٹریشن", english: "Priority Registration Opens", detail: "Be among the first to register and secure your personalized product." },
-  { urdu: "افتتاحی تقریب", english: "Grand Opening at Brands Village", detail: "Visit us in person at Brands Village, Sialkot. Every product sold includes the first owner's name." },
-  { urdu: "محدود ایڈیشن", english: "Limited First-Owner Collection", detail: "A curated collection where each item carries your name — a mark of dignitas forever." },
+  { title: "Priority Registration", detail: "Be among the first to register and secure your personalized product." },
+  { title: "Grand Opening — Brands Village", detail: "Visit us in person at Brands Village, Sialkot. Every product sold carries the first owner's name." },
+  { title: "Limited First-Owner Collection", detail: "A curated collection where each item is permanently marked with your name — your dignitas." },
 ];
 
 const Pakistan = () => {
@@ -126,24 +126,18 @@ const Pakistan = () => {
             className="mb-3 text-sm font-medium uppercase tracking-[0.3em] text-primary"
             initial="hidden" animate="visible" variants={fadeUp} custom={0}
           >
-            سیالکوٹ سے دنیا تک
+            From Sialkot to the World
           </motion.p>
           <motion.h1
             className="mb-4 font-serif text-4xl md:text-5xl lg:text-7xl font-bold leading-tight text-white"
             initial="hidden" animate="visible" variants={fadeUp} custom={1}
           >
-            آپ کا نام، آپ کی{" "}
-            <span className="text-gold-gradient">عزت</span>
+            Your Name, Your{" "}
+            <span className="text-gold-gradient">Dignitas</span>
           </motion.h1>
           <motion.p
-            className="mx-auto mb-2 max-w-2xl text-lg md:text-xl text-white/85 font-light"
-            initial="hidden" animate="visible" variants={fadeUp} custom={2}
-          >
-            Your Name, Your Dignitas
-          </motion.p>
-          <motion.p
             className="mx-auto max-w-xl text-sm md:text-base text-white/70"
-            initial="hidden" animate="visible" variants={fadeUp} custom={3}
+            initial="hidden" animate="visible" variants={fadeUp} custom={2}
           >
             For a limited time, every product from our Brands Village Sialkot storefront
             will carry the first owner's name — a permanent mark of honor and authenticity.
@@ -177,13 +171,13 @@ const Pakistan = () => {
             variants={fadeUp} custom={0}
           >
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">
-              محدود پیشکش · Limited Offer
+              Limited Offer
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
-              پہلے مالک کا نام — <span className="text-gold-gradient">ہمیشہ کے لیے</span>
+              The First Owner's Name — <span className="text-gold-gradient">Forever</span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              The First Owner's Name — Forever
+              Every product carries a permanent record of who it was made for.
             </p>
           </motion.div>
 
@@ -191,19 +185,16 @@ const Pakistan = () => {
             {[
               {
                 icon: <Star className="h-6 w-6 text-primary" />,
-                urdu: "شخصی تصدیق",
                 title: "Personalized Authentication",
                 desc: "Your name is permanently inscribed on the NFC-authenticated Digital Product Passport. It travels with the product forever.",
               },
               {
                 icon: <Smartphone className="h-6 w-6 text-primary" />,
-                urdu: "ڈیجیٹل پاسپورٹ",
                 title: "Digital Product Passport",
                 desc: "Tap the NFC tag to instantly verify authenticity, see full supply chain data, and confirm the dignitas of the first owner.",
               },
               {
                 icon: <MapPin className="h-6 w-6 text-primary" />,
-                urdu: "سیالکوٹ سے",
                 title: "Made in Sialkot",
                 desc: "Products crafted with the world-renowned expertise of Sialkot's artisans — now with digital proof of origin and ownership.",
               },
@@ -220,8 +211,8 @@ const Pakistan = () => {
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                   {item.icon}
                 </div>
-                <p className="text-primary text-sm font-medium mb-1" dir="rtl">{item.urdu}</p>
                 <h3 className="font-serif text-lg font-bold mb-2">{item.title}</h3>
+                
                 <p className="text-sm text-muted-foreground">{item.desc}</p>
               </motion.div>
             ))}
@@ -241,13 +232,13 @@ const Pakistan = () => {
               <MapPin className="h-8 w-8 text-primary" />
             </div>
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">
-              جلد آ رہا ہے · Coming Soon
+              Coming Soon
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
               Brands Village, <span className="text-gold-gradient">Sialkot</span>
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-              ہماری پہلی فزیکل دکان سیالکوٹ کے مشہور برانڈز ولیج میں کھل رہی ہے۔
+              Our first physical storefront is opening at Brands Village, Sialkot.
             </p>
             <p className="text-sm text-muted-foreground max-w-lg mx-auto">
               Our first physical storefront is opening at Brands Village, Sialkot — the heartland
@@ -263,12 +254,12 @@ const Pakistan = () => {
               initial="hidden" whileInView="visible" viewport={{ once: true }}
               variants={fadeUp} custom={0}
             >
-              منصوبہ · Roadmap
+              Roadmap
             </motion.p>
             <div className="relative border-l-2 border-primary/20 ml-4 md:ml-0 md:mx-auto md:max-w-lg pl-8 space-y-10">
               {TIMELINE.map((step, i) => (
                 <motion.div
-                  key={step.english}
+                  key={step.title}
                   className="relative"
                   initial="hidden"
                   whileInView="visible"
@@ -277,8 +268,7 @@ const Pakistan = () => {
                   custom={i + 1}
                 >
                   <div className="absolute -left-[2.55rem] top-1 h-4 w-4 rounded-full border-2 border-primary bg-background" />
-                  <p className="text-primary text-sm font-semibold mb-0.5" dir="rtl">{step.urdu}</p>
-                  <h3 className="font-serif text-lg font-bold mb-1">{step.english}</h3>
+                  <h3 className="font-serif text-lg font-bold mb-1">{step.title}</h3>
                   <p className="text-sm text-muted-foreground">{step.detail}</p>
                 </motion.div>
               ))}
@@ -296,7 +286,7 @@ const Pakistan = () => {
               className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
             >
               <Smartphone className="h-4 w-4" />
-              ڈیجیٹل پروڈکٹ پاسپورٹ دیکھیں
+              View a Digital Product Passport
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </motion.div>
@@ -318,7 +308,7 @@ const Pakistan = () => {
                 className="flex flex-col items-center gap-4 py-6"
               >
                 <CheckCircle2 className="h-14 w-14 text-primary" />
-                <h2 className="font-serif text-2xl font-bold">!آپ کی رجسٹریشن ہو گئی</h2>
+                <h2 className="font-serif text-2xl font-bold">You're Registered!</h2>
                 <p className="text-muted-foreground">
                   You're on the list! We'll notify you when Brands Village opens.
                 </p>
@@ -326,12 +316,12 @@ const Pakistan = () => {
             ) : (
               <>
                 <p className="mb-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
-                  ابھی رجسٹر کریں · Register Now
+                  Register Now
                 </p>
                 <h2 className="mb-3 font-serif text-2xl md:text-3xl font-bold">
-                  سب سے پہلے جانیں
+                  Be the First to Know
                 </h2>
-                <p className="text-sm text-foreground/80 mb-1">Be the First to Know</p>
+                <p className="text-sm text-foreground/80 mb-1">Get priority access to our Sialkot launch.</p>
                 <p className="mb-8 text-sm text-muted-foreground">
                   Register to secure priority access when our Brands Village storefront opens.
                   Early registrants get exclusive first-owner personalization.
@@ -377,7 +367,7 @@ const Pakistan = () => {
                     className="w-full h-12 bg-gold-gradient text-primary-foreground hover:opacity-90 text-base font-semibold"
                     disabled={submitting}
                   >
-                    {submitting ? "...رجسٹر ہو رہا ہے" : "ابھی رجسٹر کریں — Register Now"}
+                    {submitting ? "Registering..." : "Register Now"}
                   </Button>
                 </form>
               </>
@@ -390,8 +380,8 @@ const Pakistan = () => {
       <footer className="border-t border-border/30 bg-card px-4 md:px-6 py-10">
         <div className="mx-auto max-w-7xl text-center">
           <img src={dignitasLogo} alt="Dignitas" className="mx-auto mb-4 h-10" />
-          <p className="text-sm text-muted-foreground mb-1">Brands Village, Sialkot — جلد آ رہا ہے</p>
-          <p className="text-xs text-muted-foreground">ہر پروڈکٹ NFC سے تصدیق شدہ · Every product NFC-verified with a Digital Product Passport.</p>
+          <p className="text-sm text-muted-foreground mb-1">Brands Village, Sialkot — Coming Soon</p>
+          <p className="text-xs text-muted-foreground">Every product NFC-verified with a Digital Product Passport.</p>
         </div>
       </footer>
     </div>
