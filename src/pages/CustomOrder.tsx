@@ -184,66 +184,72 @@ const CustomOrder = () => {
       {/* Video Hero */}
       <section
         ref={heroRef}
-        className="relative flex min-h-screen items-center justify-center overflow-hidden pt-16 md:pt-20"
+        className="relative min-h-screen pt-16 md:pt-20 overflow-hidden"
       >
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 h-full w-full object-contain bg-black"
-          src="/videos/custom-hero.mp4"
-        />
-        <div className="absolute inset-0 bg-black/60 z-[1]" />
-        <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-          <motion.p
-            className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-primary"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={0}
-          >
-            Made to Order
-          </motion.p>
-          <motion.h1
-            className="mb-6 font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-white"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={1}
-          >
-            Your Vision, <span className="text-gold-gradient">Our Craft</span>
-          </motion.h1>
-          <motion.p
-            className="mx-auto max-w-2xl text-base md:text-lg text-white/80"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={2}
-          >
-            Tell us what you want. We'll design it, you approve it, we produce it —
-            complete with its own NFC-authenticated Digital Product Passport.
-          </motion.p>
-          <motion.div
-            className="mt-10"
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={3}
-          >
-            <Button
-              size="lg"
-              className="bg-gold-gradient text-primary-foreground px-10 py-6 text-base font-semibold hover:opacity-90 transition-opacity"
-              onClick={() =>
-                document.getElementById("custom-form")?.scrollIntoView({ behavior: "smooth" })
-              }
+        <div className="mx-auto max-w-7xl flex flex-col md:flex-row items-center min-h-[calc(100vh-5rem)]">
+          {/* Video - left side */}
+          <div className="w-full md:w-1/2 relative flex items-center justify-center p-6 md:p-10">
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full max-h-[70vh] md:max-h-[80vh] rounded-lg object-contain"
+              src="/videos/custom-hero.mp4"
+            />
+          </div>
+
+          {/* Text - right side */}
+          <div className="w-full md:w-1/2 px-6 md:px-10 pb-12 md:pb-0 text-center md:text-left">
+            <motion.p
+              className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-primary"
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              custom={0}
             >
-              Start Your Order
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </motion.div>
+              Made to Order
+            </motion.p>
+            <motion.h1
+              className="mb-6 font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              custom={1}
+            >
+              Your Vision, <span className="text-gold-gradient">Our Craft</span>
+            </motion.h1>
+            <motion.p
+              className="max-w-lg text-base md:text-lg text-muted-foreground"
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              custom={2}
+            >
+              Tell us what you want. We'll design it, you approve it, we produce it —
+              complete with its own NFC-authenticated Digital Product Passport.
+            </motion.p>
+            <motion.div
+              className="mt-8"
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              custom={3}
+            >
+              <Button
+                size="lg"
+                className="bg-gold-gradient text-primary-foreground px-10 py-6 text-base font-semibold hover:opacity-90 transition-opacity"
+                onClick={() =>
+                  document.getElementById("custom-form")?.scrollIntoView({ behavior: "smooth" })
+                }
+              >
+                Start Your Order
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </motion.div>
+          </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gold-gradient opacity-30 z-10" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gold-gradient opacity-30" />
       </section>
 
       {/* How It Works */}
