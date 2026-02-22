@@ -64,26 +64,27 @@ const processSteps = [
 const benefits = [
   {
     icon: Shield,
-    title: "Consumer Trust",
-    description: "NFC-verified authenticity builds instant confidence at point of sale.",
+    title: "Zero Inventory Risk",
+    description:
+      "You supply samples at your price — we invest the equivalent cost into ESPR compliance work with your teams, not into purchasing stock.",
   },
   {
     icon: FileCheck,
-    title: "Regulatory Compliance",
+    title: "EU-Ready Compliance",
     description:
-      "Stay ahead of the EU ESPR mandate with ready-made Digital Product Passports.",
+      "We produce verified ESPR data by engaging directly with your production, quality, and sustainability departments — you're market-ready before mandates hit.",
   },
   {
     icon: TrendingUp,
-    title: "Price Uplift",
+    title: "Two Sales Channels",
     description:
-      "Authenticated products command premium pricing — our data proves it.",
+      "Your authenticated samples sell internationally online and at a premium in our Sialkot store — a destination for Pakistanis seeking genuine, made-in-Pakistan products.",
   },
   {
     icon: CheckCircle,
-    title: "Premium Positioning",
+    title: "Validated Price Point",
     description:
-      "The 'Made with Dignitas' seal signals quality, sustainability, and integrity.",
+      "See real sales data at the exact price you set. The 'Made with Dignitas' seal and NFC passport let you measure the true premium your products can command.",
   },
 ];
 
