@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      custom_order_requests: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          email: string
+          id: string
+          name: string
+          phone: string | null
+          quantity: number | null
+          reference_notes: string | null
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          description: string
+          email: string
+          id?: string
+          name: string
+          phone?: string | null
+          quantity?: number | null
+          reference_notes?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          email?: string
+          id?: string
+          name?: string
+          phone?: string | null
+          quantity?: number | null
+          reference_notes?: string | null
+        }
+        Relationships: []
+      }
       manufacturer_leads: {
         Row: {
           category: string | null

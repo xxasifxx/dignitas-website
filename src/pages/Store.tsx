@@ -88,9 +88,14 @@ const Store = () => {
           <Link to="/store">
             <img src={dignitasLogo} alt="Dignitas" className="h-10 md:h-12" />
           </Link>
-          <Link to="/manufacturers" className="hidden sm:inline text-sm text-muted-foreground hover:text-primary transition-colors">
-            For Manufacturers
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link to="/custom" className="hidden sm:inline text-sm text-muted-foreground hover:text-primary transition-colors">
+              Made to Order
+            </Link>
+            <Link to="/manufacturers" className="hidden sm:inline text-sm text-muted-foreground hover:text-primary transition-colors">
+              For Manufacturers
+            </Link>
+          </div>
         </div>
       </nav>
 
