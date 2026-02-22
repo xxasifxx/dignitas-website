@@ -118,7 +118,7 @@ const ShopProduct = () => {
               <div>
                 <p className="text-sm font-medium text-foreground">Includes Digital Product Passport</p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Your purchase is NFC-authenticated with a unique passport you can access by tapping the tag on your product.
+                  NFC-authenticated. Tap the tag on your product to view its Digital Product Passport.
                 </p>
               </div>
             </div>

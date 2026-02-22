@@ -186,17 +186,17 @@ const Pakistan = () => {
               {
                 icon: <Star className="h-6 w-6 text-primary" />,
                 title: "Personalized Authentication",
-                desc: "Your name is permanently inscribed on the NFC-authenticated Digital Product Passport. It travels with the product forever.",
+                desc: "Your name, permanently inscribed on the NFC-authenticated Digital Product Passport. It stays with the product forever.",
               },
               {
                 icon: <Smartphone className="h-6 w-6 text-primary" />,
                 title: "Digital Product Passport",
-                desc: "Tap the NFC tag to instantly verify authenticity, see full supply chain data, and confirm the dignitas of the first owner.",
+                desc: "Tap the NFC tag to verify authenticity, see supply chain data, and confirm the first owner.",
               },
               {
                 icon: <MapPin className="h-6 w-6 text-primary" />,
                 title: "Made in Sialkot",
-                desc: "Products crafted with the world-renowned expertise of Sialkot's artisans — now with digital proof of origin and ownership.",
+                desc: "World-class Sialkot craftsmanship — now with digital proof of origin and ownership.",
               },
             ].map((item, i) => (
               <motion.div
@@ -237,13 +237,8 @@ const Pakistan = () => {
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
               Brands Village, <span className="text-gold-gradient">Sialkot</span>
             </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-              Our first physical storefront is opening at Brands Village, Sialkot.
-            </p>
-            <p className="text-sm text-muted-foreground max-w-lg mx-auto">
-              Our first physical storefront is opening at Brands Village, Sialkot — the heartland
-              of Pakistan's manufacturing excellence. Visit us to experience authenticated products
-              crafted with dignitas, and be among the first to own a product with your name forever inscribed.
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Our first storefront opens at Brands Village, Sialkot — the heartland of Pakistan's manufacturing. Authenticated products, crafted with dignitas. Be among the first to own one with your name inscribed.
             </p>
           </motion.div>
 
@@ -321,10 +316,8 @@ const Pakistan = () => {
                 <h2 className="mb-3 font-serif text-2xl md:text-3xl font-bold">
                   Be the First to Know
                 </h2>
-                <p className="text-sm text-foreground/80 mb-1">Get priority access to our Sialkot launch.</p>
                 <p className="mb-8 text-sm text-muted-foreground">
-                  Register to secure priority access when our Brands Village storefront opens.
-                  Early registrants get exclusive first-owner personalization.
+                  Register for priority access when Brands Village opens. Early registrants get first-owner personalization.
                 </p>
 
                 {/* Toggle */}

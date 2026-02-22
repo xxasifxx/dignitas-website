@@ -39,25 +39,25 @@ const processSteps = [
     icon: Package,
     title: "Supply Samples at Your Price",
     description:
-      "Provide sample products at the retail price you want to validate. Instead of purchasing inventory, we invest that cost into ESPR compliance work — engaging with your production, quality, and sustainability departments to capture the data that matters.",
+      "Provide samples at the price you want to validate. We invest that cost into ESPR compliance — not into buying inventory.",
   },
   {
     icon: FileCheck,
     title: "ESPR Validation",
     description:
-      "We work directly with your teams to document durability, repairability, energy efficiency, and recyclability — producing verified compliance data aligned with the EU Ecodesign for Sustainable Products Regulation. This is the real cost, and we absorb it.",
+      "We work with your production, quality, and sustainability teams to document durability, repairability, energy efficiency, and recyclability. We absorb this cost.",
   },
   {
     icon: Nfc,
     title: "NFC + Digital Product Passport",
     description:
-      "Each sample receives an NFC tag linked to a unique Digital Product Passport — a dedicated landing page combining your brand story, ESPR compliance data, and marketing material crafted for maximum alignment with your brand identity.",
+      "Each sample gets an NFC tag linked to a Digital Product Passport — your brand story, compliance data, and marketing in one scannable page.",
   },
   {
     icon: Store,
     title: "Dual-Channel Sales",
     description:
-      "Your samples are sold internationally online and locally in our Sialkot store — a premium destination for authentic, made-in-Pakistan products for Pakistanis. Track the price uplift that NFC authentication and the 'Made with Dignitas' seal delivers across both channels.",
+      "Samples sell internationally online and locally at our Sialkot store — a premium destination for authentic Pakistani goods. You set the price; we prove the uplift.",
   },
 ];
 
@@ -66,25 +66,25 @@ const benefits = [
     icon: Shield,
     title: "Zero Inventory Risk",
     description:
-      "You supply samples at your price — we invest the equivalent cost into ESPR compliance work with your teams, not into purchasing stock.",
+      "You supply samples at your price. We spend the equivalent on ESPR validation — not on stock.",
   },
   {
     icon: FileCheck,
     title: "EU-Ready Compliance",
     description:
-      "We produce verified ESPR data by engaging directly with your production, quality, and sustainability departments — you're market-ready before mandates hit.",
+      "Verified ESPR data from your own departments. Market-ready before mandates hit.",
   },
   {
     icon: TrendingUp,
     title: "Two Sales Channels",
     description:
-      "Your authenticated samples sell internationally online and at a premium in our Sialkot store — a destination for Pakistanis seeking genuine, made-in-Pakistan products.",
+      "International online sales plus a premium Sialkot storefront for authentic Pakistani products.",
   },
   {
     icon: CheckCircle,
     title: "Validated Price Point",
     description:
-      "See real sales data at the exact price you set. The 'Made with Dignitas' seal and NFC passport let you measure the true premium your products can command.",
+      "Real sales data at the price you set. Measure the premium the Dignitas seal delivers.",
   },
 ];
 
@@ -228,9 +228,7 @@ const Manufacturers = () => {
             variants={fadeUp}
             custom={2}
           >
-            Elevate your products with NFC-powered authentication, EU ESPR compliance,
-            and the prestige of the Dignitas seal. We bring dignity to every product
-            we touch.
+            NFC authentication. EU ESPR compliance. The Dignitas seal. One partnership covers all three.
           </motion.p>
           <motion.div
             className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center"
@@ -328,10 +326,7 @@ const Manufacturers = () => {
               One Tap. Instant Trust.
             </h2>
             <p className="mx-auto mb-16 max-w-2xl text-lg text-muted-foreground">
-              Each product carries an NFC tag. When a customer holds their iPhone near
-              the tag, a notification appears. One tap opens a unique Digital Product
-              Passport — verifying authenticity, showcasing the brand story, and
-              displaying full ESPR compliance data.
+              Each product has an NFC tag. Hold your phone near it — a notification appears. One tap opens a Digital Product Passport: authenticity, brand story, and ESPR data.
             </p>
           </motion.div>
           <div className="grid gap-8 md:grid-cols-3">
@@ -439,29 +434,10 @@ const Manufacturers = () => {
             custom={1}
           >
             <p className="text-lg leading-relaxed">
-              <strong className="text-foreground">Dignitas</strong> — from the Latin for
-              "dignity" and "high social standing" — represents our commitment to
-              products created with integrity, grace, and respect for both people and
-              planet.
+              <strong className="text-foreground">Dignitas</strong> — Latin for "dignity" and "high social standing." We invest in your compliance, not your inventory.
             </p>
             <p className="text-lg leading-relaxed">
-              The{" "}
-              <strong className="text-foreground">
-                EU Ecodesign for Sustainable Products Regulation (ESPR)
-              </strong>
-              , which entered into force in July 2024, mandates Digital Product Passports
-              for goods sold in the EU. These passports must disclose key sustainability
-              metrics including{" "}
-              <span className="text-primary">
-                durability, repairability, energy efficiency, and recyclability
-              </span>
-              . Capturing this data requires real engagement with your production floor — it's not a checkbox exercise.
-            </p>
-            <p className="text-lg leading-relaxed">
-              That's why we invest directly: instead of buying your inventory, we spend the equivalent cost working with your production, quality, and sustainability teams to produce verified ESPR compliance data and marketing material aligned with your brand. Each item then receives an NFC-linked Digital Product Passport.
-            </p>
-            <p className="text-lg leading-relaxed">
-              Your authenticated samples are sold through two channels — internationally online to EU and global buyers, and at a premium in our Sialkot store for Pakistanis who want genuine, locally-made products. You set the price; we prove the uplift.
+              We work directly with your production, quality, and sustainability teams to produce verified ESPR data. Your samples sell internationally online and at a premium in our Sialkot store. You set the price; we prove the uplift.
             </p>
           </motion.div>
         </div>
@@ -496,7 +472,7 @@ const Manufacturers = () => {
             <p className="text-lg leading-relaxed">
               The European Union has fundamentally changed the rules of global commerce. The{" "}
               <strong className="text-foreground">Ecodesign for Sustainable Products Regulation (ESPR)</strong>{" "}
-              is a comprehensive legislative framework designed to ensure that environmentally sustainable products become the absolute standard within the EU. Replacing the older Ecodesign Directive, the ESPR now covers virtually all physical goods placed on the market, dictating strict new baselines for how products are manufactured, tracked, and eventually recycled.
+              replaces the old Ecodesign Directive and now covers virtually all physical goods sold in the EU — with strict baselines for manufacturing, tracking, and recycling.
             </p>
             <p className="text-lg leading-relaxed">Under the ESPR, manufacturers must comply with two main types of mandates:</p>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -524,10 +500,7 @@ const Manufacturers = () => {
           >
             <h3 className="font-serif text-2xl font-bold text-foreground">The Digital Product Passport (DPP)</h3>
             <p className="text-lg leading-relaxed">
-              The DPP is a mandatory, structured digital record that provides comprehensive lifecycle data for every single product. Accessible via a machine-readable data carrier permanently affixed to the item (such as an NFC tag or QR code), the DPP acts as a digital twin. It guarantees that buyers, regulators, and recyclers have instant access to verified data regarding material composition, the presence of hazardous substances, supply chain traceability, and end-of-life handling instructions.
-            </p>
-            <p className="text-lg leading-relaxed font-medium text-foreground">
-              If your product does not possess a compliant DPP, it will eventually lose access to the European market.
+              The DPP is a mandatory digital record for every product — accessible via an NFC tag or QR code. It provides verified data on materials, hazardous substances, supply chain, and end-of-life handling. No compliant DPP means no EU market access.
             </p>
           </motion.div>
 
@@ -543,27 +516,27 @@ const Manufacturers = () => {
                 {
                   year: "2026",
                   title: "Destruction Ban & First Delegated Acts",
-                  desc: "A strict ban on the destruction of unsold consumer products — specifically targeting textiles, apparel, and footwear — takes effect for large enterprises. Large companies must publish their first disclosure reports detailing discarded inventory. The first delegated acts for intermediate products like iron and steel will also be adopted.",
+                  desc: "Ban on destroying unsold textiles and footwear for large enterprises. First disclosure reports required.",
                 },
                 {
                   year: "2027",
                   title: "Apparel & Luxury Regulatory Cliff",
-                  desc: "Delegated acts detailing specific ecodesign and DPP requirements for textiles, garments, and tyres will be implemented. A \"minimal and simplified\" DPP for textiles will begin deployment, mandating disclosure of product composition, recyclability, and supply chain traceability.",
+                  desc: "DPP requirements hit textiles and garments. Mandatory disclosure of composition, recyclability, and supply chain.",
                 },
                 {
                   year: "2028",
                   title: "Furniture & Aluminum",
-                  desc: "Regulatory requirements expand to cover furniture and aluminum products.",
+                  desc: "Furniture and aluminum products added.",
                 },
                 {
                   year: "2029",
                   title: "Mattresses & Electronics",
-                  desc: "Products such as mattresses and electronics will face specific rules targeting durability, recyclability, and mandatory recycled content thresholds.",
+                  desc: "Mattresses and electronics face durability, recyclability, and recycled content rules.",
                 },
                 {
                   year: "2030",
                   title: "Full DPP Rollout",
-                  desc: "The prohibition on destroying unsold goods extends to medium-sized enterprises. The full rollout of the DPP system is expected to be complete across nearly all prioritized product categories.",
+                  desc: "Destruction ban extends to medium enterprises. Full DPP rollout across all product categories.",
                 },
               ].map((milestone, i) => (
                 <motion.div
