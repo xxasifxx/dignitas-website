@@ -1,72 +1,110 @@
 
 
-# ESPR Bottleneck Scoring + Regulatory Content for Manufacturers
+# Copy Audit: Concise, Scannable Rewrites
 
-## Overview
-
-Two changes: (1) update how the ESPR compliance tier is calculated and displayed on product passports to use the EU's non-compensatory "bottleneck" methodology, and (2) add a comprehensive ESPR regulatory explainer section to the Manufacturers page using the provided copy.
+Every change follows one rule: **if someone skims it in 3 seconds, do they get the point?**
 
 ---
 
-## 1. Bottleneck Scoring Logic
+## 1. Manufacturers Page (`src/pages/Manufacturers.tsx`)
 
-**Current behavior:** The `espr_overall_score` stored in the database is a pre-calculated value (appears to be a weighted average). For example, the Redken product has individual scores of 84/90/95/12 but shows an overall of 70.
+### Hero Subtitle (line 231-234)
+**Before:** "Elevate your products with NFC-powered authentication, EU ESPR compliance, and the prestige of the Dignitas seal. We bring dignity to every product we touch."
+**After:** "NFC authentication. EU ESPR compliance. The Dignitas seal. One partnership covers all three."
 
-**New behavior:** The overall compliance tier is determined by the **lowest** individual score across the four categories (Durability, Repairability, Energy Efficiency, Recyclability). A product cannot compensate for weakness in one area with strength in another.
+### Process Steps (lines 37-62) — all 4 descriptions are too long
 
-### Tier Labels (based on the minimum score)
+| Step | Before (word count) | After |
+|------|---------------------|-------|
+| Supply Samples | 43 words | "Provide samples at the price you want to validate. We invest that cost into ESPR compliance — not into buying inventory." |
+| ESPR Validation | 36 words | "We work with your production, quality, and sustainability teams to document durability, repairability, energy efficiency, and recyclability. We absorb this cost." |
+| NFC + DPP | 33 words | "Each sample gets an NFC tag linked to a Digital Product Passport — your brand story, compliance data, and marketing in one scannable page." |
+| Dual-Channel Sales | 40 words | "Samples sell internationally online and locally at our Sialkot store — a premium destination for authentic Pakistani goods. You set the price; we prove the uplift." |
 
-| Min Score | Tier    |
-|-----------|---------|
-| 80+       | Prime   |
-| 60-79     | Good    |
-| 40-59     | Fair    |
-| Below 40  | Start   |
+### Benefits (lines 64-89) — tighten each description
 
-### Changes in ProductPassport.tsx
+| Benefit | After |
+|---------|-------|
+| Zero Inventory Risk | "You supply samples at your price. We spend the equivalent on ESPR validation — not on stock." |
+| EU-Ready Compliance | "Verified ESPR data from your own departments. Market-ready before mandates hit." |
+| Two Sales Channels | "International online sales plus a premium Sialkot storefront for authentic Pakistani products." |
+| Validated Price Point | "Real sales data at the price you set. Measure the premium the Dignitas seal delivers." |
 
-- Compute `bottleneckScore = Math.min(durability, repairability, energy_efficiency, recyclability)` in the component instead of reading `espr_overall_score`
-- Update the ScoreRing to display the bottleneck score
-- Update the tier label to use the new tier names (Start/Fair/Good/Prime)
-- Add a small note explaining the bottleneck methodology: "Tier is set by the lowest-scoring category, per EU ESPR non-compensatory rules"
-- Visually highlight the lowest-scoring metric (e.g., a subtle amber border) so the user can see which category is the bottleneck
+### NFC Explainer paragraph (lines 330-335)
+**Before:** 62 words explaining the NFC tap flow.
+**After:** "Each product has an NFC tag. Hold your phone near it — a notification appears. One tap opens a Digital Product Passport: authenticity, brand story, and ESPR data."
 
-### Database Update
+### Trust Section (lines 441-465) — 3 dense paragraphs saying overlapping things
 
-- Update the three existing templates' `espr_overall_score` to match their minimum individual score, so the stored value stays consistent:
-  - `dignitas-001`: min(92, 88, 75, 81) = 75
-  - `dignitas-002`: min(96, 90, 88, 72) = 72
-  - `redken-scalp-healer`: min(84, 12, 90, 95) = 12
+Condense to 2 shorter paragraphs:
+- Para 1: "Dignitas — Latin for 'dignity' and 'high social standing.' We invest in your compliance, not your inventory."
+- Para 2: "We work directly with your production, quality, and sustainability teams to produce verified ESPR data. Your samples sell internationally online and at a premium in our Sialkot store. You set the price; we prove the uplift."
+
+### ESPR Regulatory Section (lines 495-531)
+
+**"The Regulatory Shift" paragraph** (line 499): Cut from 60 words to ~35:
+"The EU's Ecodesign for Sustainable Products Regulation (ESPR) replaces the old Ecodesign Directive and now covers virtually all physical goods sold in the EU — with strict baselines for manufacturing, tracking, and recycling."
+
+**DPP paragraph** (line 527): Cut from 65 words to ~35:
+"The DPP is a mandatory digital record for every product — accessible via an NFC tag or QR code. It provides verified data on materials, hazardous substances, supply chain, and end-of-life handling. No compliant DPP means no EU market access."
+
+### Timeline milestone descriptions (lines 542-567)
+Trim each to 1-2 sentences max. Examples:
+- **2026:** "Ban on destroying unsold textiles and footwear for large enterprises. First disclosure reports required."
+- **2027:** "DPP requirements hit textiles and garments. Mandatory disclosure of composition, recyclability, and supply chain."
+- **2028:** "Furniture and aluminum products added."
+- **2029:** "Mattresses and electronics face durability, recyclability, and recycled content rules."
+- **2030:** "Destruction ban extends to medium enterprises. Full DPP rollout across all product categories."
 
 ---
 
-## 2. ESPR Regulatory Explainer on Manufacturers Page
+## 2. Pakistan Page (`src/pages/Pakistan.tsx`)
 
-A new section will be added between the existing "Trust & Compliance" section and the "Example Product Template" link. It uses the provided copy almost verbatim.
+### Brands Village section — duplicate paragraph (lines 240-247)
+Lines 240 and 244 say the same thing. Remove the first short one (line 240) and keep only the detailed version, trimmed:
+"Our first storefront opens at Brands Village, Sialkot — the heartland of Pakistan's manufacturing. Authenticated products, crafted with dignitas. Be among the first to own one with your name inscribed."
 
-### Section structure
+### Feature card descriptions (lines 189-199)
+Tighten each:
+- **Personalized Authentication:** "Your name, permanently inscribed on the NFC-authenticated Digital Product Passport. It stays with the product forever."
+- **Digital Product Passport:** "Tap the NFC tag to verify authenticity, see supply chain data, and confirm the first owner."
+- **Made in Sialkot:** "World-class Sialkot craftsmanship — now with digital proof of origin and ownership."
 
-- **Header:** "Understanding the ESPR: The Future of Compliance"
-- **Subsections** presented as clean text blocks with section headers:
-  - The Regulatory Shift (what ESPR is, performance vs information requirements)
-  - The Digital Product Passport (what a DPP is and why it matters)
-  - Implementation Timeline (phased rollout from 2026 to 2030, presented as a vertical timeline with year markers)
-  - Closing CTA tying back to the Dignitas partnership
-
-### Timeline will use a vertical step layout
-
-Each milestone (2026, 2027, 2028, 2029, 2030) shown as a step with a date badge and description, using the same card/border styling as the rest of the page.
+### Waitlist redundancy (lines 324-327)
+Two lines saying similar things. Merge into one:
+"Register for priority access when Brands Village opens. Early registrants get first-owner personalization."
 
 ---
 
-## Technical Details
+## 3. Product Passport Page (`src/pages/ProductPassport.tsx`)
 
-### Files modified
+### Footer copy (line ~312-313)
+Already concise. No changes needed.
 
-- **`src/pages/ProductPassport.tsx`** -- replace `espr_overall_score` usage with `Math.min()` of the four scores; update tier labels; add bottleneck explainer text; highlight the limiting metric
-- **`src/pages/Manufacturers.tsx`** -- add new ESPR regulatory section with timeline between Trust section and Example Template link
-- **Database** -- update `espr_overall_score` for all 3 templates to match their min score
+---
 
-### No schema changes needed
+## 4. Store Page (`src/pages/Store.tsx`)
 
-The `espr_overall_score` column remains; we just update its values and compute the display score client-side from the individual metrics going forward. This ensures backward compatibility.
+### Already clean. No changes needed.
+
+---
+
+## 5. ShopProduct Page (`src/pages/ShopProduct.tsx`)
+
+### Trust badge (lines 119-123)
+**Before:** "Your purchase is NFC-authenticated with a unique passport you can access by tapping the tag on your product."
+**After:** "NFC-authenticated. Tap the tag on your product to view its Digital Product Passport."
+
+---
+
+## Summary
+
+| Page | Changes |
+|------|---------|
+| Manufacturers | 10 copy blocks trimmed (hero, process, benefits, NFC, trust, ESPR, timeline) |
+| Pakistan | 3 blocks (Brands Village duplicate, feature cards, waitlist redundancy) |
+| ShopProduct | 1 block (trust badge) |
+| Store | None |
+| ProductPassport | None |
+
+Total estimated word reduction: ~40% across affected sections. Every block becomes scannable in under 5 seconds.
