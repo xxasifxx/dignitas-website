@@ -32,6 +32,7 @@ interface UnitData {
   origin: string | null;
   verified: boolean;
   notes: string | null;
+  first_owner: string | null;
 }
 
 interface TemplateData {
@@ -255,6 +256,16 @@ const ProductPassport = () => {
       {unit && (
       <section className="px-6 py-8">
         <div className="mx-auto max-w-lg space-y-4">
+          {unit.first_owner && (
+            <motion.div
+              className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-center"
+              initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}
+            >
+              <p className="text-xs text-muted-foreground mb-1">First Owner</p>
+              <p className="font-serif text-lg font-bold text-primary">{unit.first_owner}</p>
+              <p className="text-xs text-muted-foreground mt-1">This product's dignitas belongs to its first owner — permanently.</p>
+            </motion.div>
+          )}
           <div className="grid grid-cols-2 gap-4">
             {[
               { icon: Fingerprint, label: "Tag ID", value: unit.tag_id },

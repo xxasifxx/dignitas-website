@@ -149,6 +149,7 @@ export type Database = {
       product_units: {
         Row: {
           created_at: string
+          first_owner: string | null
           id: string
           manufactured_date: string
           notes: string | null
@@ -160,6 +161,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          first_owner?: string | null
           id?: string
           manufactured_date?: string
           notes?: string | null
@@ -171,6 +173,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          first_owner?: string | null
           id?: string
           manufactured_date?: string
           notes?: string | null
