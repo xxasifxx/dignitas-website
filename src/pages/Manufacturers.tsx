@@ -455,13 +455,13 @@ const Manufacturers = () => {
               <span className="text-primary">
                 durability, repairability, energy efficiency, and recyclability
               </span>
-              .
+              . Capturing this data requires real engagement with your production floor — it's not a checkbox exercise.
             </p>
             <p className="text-lg leading-relaxed">
-              When you partner with Dignitas, we personally validate your manufacturing
-              process, produce ESPR-compliant marketing material, and attach
-              NFC-accessible Digital Product Passports to every item. This means your
-              products aren't just compliant — they're ahead of the curve.
+              That's why we invest directly: instead of buying your inventory, we spend the equivalent cost working with your production, quality, and sustainability teams to produce verified ESPR compliance data and marketing material aligned with your brand. Each item then receives an NFC-linked Digital Product Passport.
+            </p>
+            <p className="text-lg leading-relaxed">
+              Your authenticated samples are sold through two channels — internationally online to EU and global buyers, and at a premium in our Sialkot store for Pakistanis who want genuine, locally-made products. You set the price; we prove the uplift.
             </p>
           </motion.div>
         </div>
