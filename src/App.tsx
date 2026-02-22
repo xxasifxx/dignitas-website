@@ -11,6 +11,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import Store from "./pages/Store";
 import ShopProduct from "./pages/ShopProduct";
 import Pakistan from "./pages/Pakistan";
+import CustomOrder from "./pages/CustomOrder";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -35,6 +36,7 @@ const App = () => (
             <Route path="/store" element={<Store />} />
             <Route path="/shop/:handle" element={<ShopProduct />} />
             <Route path="/pakistan" element={<Pakistan />} />
+            <Route path="/custom" element={<CustomOrder />} />
             <Route path="/admin" element={<AdminDashboard />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
