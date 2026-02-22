@@ -37,27 +37,27 @@ const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`;
 const processSteps = [
   {
     icon: Package,
-    title: "Supply Samples",
+    title: "Supply Samples at Your Price",
     description:
-      "Provide your products to our in-person store. We curate only those that meet the Dignitas standard of excellence.",
-  },
-  {
-    icon: Nfc,
-    title: "NFC Authentication",
-    description:
-      "We apply NFC tags to each product, linking to a unique Digital Product Passport — a dedicated landing page for your brand.",
+      "Provide sample products at the retail price you want to validate. Instead of purchasing inventory, we invest that cost into ESPR compliance work — engaging with your production, quality, and sustainability departments to capture the data that matters.",
   },
   {
     icon: FileCheck,
-    title: "ESPR Compliance",
+    title: "ESPR Validation",
     description:
-      "We validate your manufacturing process and produce marketing material covering durability, repairability, energy efficiency, and recyclability — fully aligned with the EU Ecodesign for Sustainable Products Regulation.",
+      "We work directly with your teams to document durability, repairability, energy efficiency, and recyclability — producing verified compliance data aligned with the EU Ecodesign for Sustainable Products Regulation. This is the real cost, and we absorb it.",
+  },
+  {
+    icon: Nfc,
+    title: "NFC + Digital Product Passport",
+    description:
+      "Each sample receives an NFC tag linked to a unique Digital Product Passport — a dedicated landing page combining your brand story, ESPR compliance data, and marketing material crafted for maximum alignment with your brand identity.",
   },
   {
     icon: Store,
-    title: "Sell & Observe",
+    title: "Dual-Channel Sales",
     description:
-      "Your products are sold in-store and online. Monitor the price uplift that NFC authentication and the 'Made with Dignitas' seal delivers.",
+      "Your samples are sold internationally online and locally in our Sialkot store — a premium destination for authentic, made-in-Pakistan products for Pakistanis. Track the price uplift that NFC authentication and the 'Made with Dignitas' seal delivers across both channels.",
   },
 ];
 
