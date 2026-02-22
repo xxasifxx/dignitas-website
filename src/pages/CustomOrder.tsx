@@ -189,14 +189,16 @@ const CustomOrder = () => {
         <div className="mx-auto max-w-7xl flex flex-col md:flex-row items-center min-h-[calc(100vh-5rem)]">
           {/* Video - left side */}
           <div className="w-full md:w-1/2 relative flex items-center justify-center p-6 md:p-10">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full max-h-[70vh] md:max-h-[80vh] rounded-lg object-contain"
-              src="/videos/custom-hero.mp4"
-            />
+            <div className="rounded-lg border border-primary/20 shadow-[0_0_60px_-15px_hsl(var(--primary)/0.25)] p-1 bg-card/30">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full max-h-[70vh] md:max-h-[80vh] rounded-md object-contain"
+                src="/videos/custom-hero.mp4"
+              />
+            </div>
           </div>
 
           {/* Text - right side */}
