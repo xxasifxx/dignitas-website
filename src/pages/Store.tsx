@@ -124,20 +124,20 @@ const Store = () => {
             className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-primary"
             initial="hidden" animate="visible" variants={fadeUp} custom={0}
           >
-            Authenticated Products
+            Know What You're Buying
           </motion.p>
           <motion.h1
             className="mb-6 font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white"
             initial="hidden" animate="visible" variants={fadeUp} custom={1}
           >
-            Shop with <span className="text-gold-gradient">Dignity</span>
+            Real Products. <span className="text-gold-gradient">Proven.</span>
           </motion.h1>
           <motion.p
             className="mx-auto max-w-xl text-base md:text-lg text-white/80"
             initial="hidden" animate="visible" variants={fadeUp} custom={2}
           >
-            Every product is NFC-authenticated with a Digital Product Passport.
-            Tap to verify. Trust what you buy.
+            Tap your phone on any Dignitas product to see exactly where it came from,
+            what it's made of, and that it's the real thing.
           </motion.p>
 
           <div className="mt-8 flex justify-center gap-2">
