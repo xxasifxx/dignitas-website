@@ -1,11 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Mail, Phone, Smartphone, ArrowRight } from "lucide-react";
+import { CheckCircle2, Mail, Phone, Smartphone, ArrowRight, ShoppingCart, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { CartDrawer } from "@/components/CartDrawer";
+import { useCartStore } from "@/stores/cartStore";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { supabase } from "@/integrations/supabase/client";
+import { storefrontApiRequest, PRODUCTS_QUERY, type ShopifyProduct } from "@/lib/shopify";
 import { z } from "zod";
 import dignitasLogo from "@/assets/dignitas-logo.png";
 
@@ -40,8 +43,12 @@ const Store = () => {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [products, setProducts] = useState<ShopifyProduct[]>([]);
+  const [productsLoading, setProductsLoading] = useState(true);
   const { trackEvent } = useAnalytics("/store");
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const addItem = useCartStore((s) => s.addItem);
+  const isCartLoading = useCartStore((s) => s.isLoading);
 
   // Auto-advance carousel
   useEffect(() => {
@@ -51,6 +58,21 @@ const Store = () => {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
+  }, []);
+
+  // Fetch products
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 12 });
+        setProducts(data?.data?.products?.edges || []);
+      } catch (err) {
+        console.error("Failed to fetch products:", err);
+      } finally {
+        setProductsLoading(false);
+      }
+    };
+    fetchProducts();
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -80,6 +102,19 @@ const Store = () => {
     }
   };
 
+  const handleQuickAdd = async (product: ShopifyProduct) => {
+    const variant = product.node.variants.edges[0]?.node;
+    if (!variant) return;
+    await addItem({
+      product,
+      variantId: variant.id,
+      variantTitle: variant.title,
+      price: variant.price,
+      quantity: 1,
+      selectedOptions: variant.selectedOptions || [],
+    });
+  };
+
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       {/* Nav */}
@@ -95,6 +130,7 @@ const Store = () => {
             <Link to="/manufacturers" className="hidden sm:inline text-sm text-muted-foreground hover:text-primary transition-colors">
               For Manufacturers
             </Link>
+            <CartDrawer />
           </div>
         </div>
       </nav>
@@ -156,8 +192,99 @@ const Store = () => {
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gold-gradient opacity-30 z-10" />
       </section>
 
-      {/* Example Product */}
-      <section className="pb-4 pt-10 md:pt-16">
+      {/* Products */}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <motion.div
+            className="mb-12 text-center"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+          >
+            <p className="mb-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
+              Office Furniture
+            </p>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold">
+              Our Collection
+            </h2>
+          </motion.div>
+
+          {productsLoading ? (
+            <div className="flex justify-center py-20">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+          ) : products.length === 0 ? (
+            <p className="text-center text-muted-foreground py-20">No products found.</p>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product, i) => {
+                const p = product.node;
+                const image = p.images.edges[0]?.node;
+                const price = p.priceRange.minVariantPrice;
+                const variant = p.variants.edges[0]?.node;
+
+                return (
+                  <motion.div
+                    key={p.id}
+                    className="group rounded-xl border border-border/50 bg-card overflow-hidden transition-colors hover:border-primary/30"
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    variants={fadeUp}
+                    custom={i}
+                  >
+                    <Link to={`/shop/${p.handle}`} className="block">
+                      <div className="aspect-square bg-secondary/10 overflow-hidden">
+                        {image ? (
+                          <img
+                            src={image.url}
+                            alt={image.altText || p.title}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div className="flex h-full items-center justify-center text-muted-foreground">
+                            No image
+                          </div>
+                        )}
+                      </div>
+                    </Link>
+                    <div className="p-5">
+                      <Link to={`/shop/${p.handle}`}>
+                        <h3 className="mb-1 font-serif text-lg font-semibold group-hover:text-primary transition-colors">
+                          {p.title}
+                        </h3>
+                      </Link>
+                      <p className="mb-4 text-lg font-bold text-primary">
+                        {price.currencyCode} {parseFloat(price.amount).toLocaleString()}
+                      </p>
+                      <Button
+                        size="sm"
+                        className="w-full bg-gold-gradient text-primary-foreground hover:opacity-90"
+                        onClick={() => handleQuickAdd(product)}
+                        disabled={isCartLoading || !variant?.availableForSale}
+                      >
+                        {!variant?.availableForSale ? (
+                          "Sold Out"
+                        ) : (
+                          <>
+                            <ShoppingCart className="mr-2 h-4 w-4" />
+                            Add to Cart
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Example Product Passport */}
+      <section className="pb-4">
         <div className="mx-auto max-w-lg px-4 md:px-6 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
             <Link
