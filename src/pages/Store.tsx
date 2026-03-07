@@ -41,7 +41,6 @@ const CATEGORIES = [
   { label: "Office Furniture", value: "Office Furniture" },
   { label: "Hair Care", value: "Hair Care" },
   { label: "Skin Care", value: "Skin Care" },
-  { label: "Hair Tools", value: "Hair Tools" },
 ] as const;
 
 const Store = () => {
