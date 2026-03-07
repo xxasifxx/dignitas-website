@@ -127,25 +127,17 @@ const Store = () => {
   const filteredProducts = useMemo(() => {
     if (selectedCategory === "all") return products;
     return products.filter((p) => {
-      const title = p.node.title.toLowerCase();
       if (selectedCategory === "Office Furniture") {
-        const furnitureHandles = ["c133-1", "1925", "959-r", "802", "515-1", "1840"];
-        return furnitureHandles.some(h => p.node.handle.includes(h));
+        return p.node.productType === "Office Furniture";
       }
       if (selectedCategory === "Hair Care") {
-        return title.includes("shampoo") || title.includes("conditioner") || 
-               title.includes("leave-in") || title.includes("jelly") ||
-               title.includes("hairspray") || title.includes("hydramelt") ||
-               title.includes("anti-snap") || title.includes("blowout") ||
-               title.includes("brownlights");
+        return p.node.productType === "Hair Care";
       }
       if (selectedCategory === "Skin Care") {
-        return title.includes("scrub") || title.includes("cream") || 
-               title.includes("treatment") || title.includes("oil") ||
-               title.includes("lip") || title.includes("forehead");
+        return p.node.productType === "Skin Care";
       }
       if (selectedCategory === "Hair Tools") {
-        return title.includes("brush") || title.includes("scalpro");
+        return p.node.productType === "Hair Tools";
       }
       return true;
     });
