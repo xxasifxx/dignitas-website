@@ -51,6 +51,10 @@ const Store = () => {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [notifyEmail, setNotifyEmail] = useState("");
+  const [notifyError, setNotifyError] = useState("");
+  const [notifySubmitting, setNotifySubmitting] = useState(false);
+  const [notifySuccess, setNotifySuccess] = useState(false);
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const { trackEvent } = useAnalytics("/store");
@@ -107,6 +111,29 @@ const Store = () => {
       setError("Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleNotifySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setNotifyError("");
+    const result = emailSchema.safeParse(notifyEmail);
+    if (!result.success) {
+      setNotifyError(result.error.errors[0].message);
+      return;
+    }
+    setNotifySubmitting(true);
+    try {
+      const { error: dbError } = await supabase
+        .from("waitlist_signups" as any)
+        .insert({ contact_type: "email", contact_value: result.data, source: "new_products" } as any);
+      if (dbError) throw dbError;
+      setNotifySuccess(true);
+      trackEvent("notify_signup", { source: "new_products" });
+    } catch {
+      setNotifyError("Something went wrong. Please try again.");
+    } finally {
+      setNotifySubmitting(false);
     }
   };
 
@@ -324,8 +351,34 @@ const Store = () => {
           >
             <p className="font-serif text-2xl font-semibold text-foreground">More Products Coming Soon</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              We're expanding our catalog with new brands and categories. Stay tuned.
+              We're expanding our catalog with new brands and categories. Get notified when they drop.
             </p>
+
+            {notifySuccess ? (
+              <div className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary">
+                <CheckCircle2 className="h-4 w-4" />
+                You're on the list! We'll notify you.
+              </div>
+            ) : (
+              <form onSubmit={handleNotifySubmit} className="mx-auto mt-5 flex max-w-md gap-2">
+                <Input
+                  type="email"
+                  placeholder="Enter your email"
+                  value={notifyEmail}
+                  onChange={(e) => { setNotifyEmail(e.target.value); setNotifyError(""); }}
+                  className="flex-1 border-border/50 bg-background/50"
+                />
+                <Button
+                  type="submit"
+                  size="sm"
+                  className="bg-gold-gradient text-primary-foreground hover:opacity-90 whitespace-nowrap"
+                  disabled={notifySubmitting}
+                >
+                  {notifySubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Notify Me"}
+                </Button>
+              </form>
+            )}
+            {notifyError && <p className="mt-2 text-xs text-destructive">{notifyError}</p>}
           </motion.div>
         </div>
       </section>
