@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Mail, Phone, Smartphone, ArrowRight, ShoppingCart, Loader2 } from "lucide-react";
@@ -36,8 +36,17 @@ const phoneSchema = z
   .max(20, "Phone number is too long")
   .regex(/^[+\d\s()-]+$/, "Please enter a valid phone number");
 
+const CATEGORIES = [
+  { label: "All", value: "all" },
+  { label: "Office Furniture", value: "Office Furniture" },
+  { label: "Hair Care", value: "Hair Care" },
+  { label: "Skin Care", value: "Skin Care" },
+  { label: "Hair Tools", value: "Hair Tools" },
+] as const;
+
 const Store = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [contactType, setContactType] = useState<"email" | "phone">("email");
   const [contactValue, setContactValue] = useState("");
   const [error, setError] = useState("");
@@ -64,7 +73,7 @@ const Store = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 12 });
+        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 50 });
         setProducts(data?.data?.products?.edges || []);
       } catch (err) {
         console.error("Failed to fetch products:", err);
@@ -114,6 +123,33 @@ const Store = () => {
       selectedOptions: variant.selectedOptions || [],
     });
   };
+
+  const filteredProducts = useMemo(() => {
+    if (selectedCategory === "all") return products;
+    return products.filter((p) => {
+      const title = p.node.title.toLowerCase();
+      if (selectedCategory === "Office Furniture") {
+        const furnitureHandles = ["c133-1", "1925", "959-r", "802", "515-1", "1840"];
+        return furnitureHandles.some(h => p.node.handle.includes(h));
+      }
+      if (selectedCategory === "Hair Care") {
+        return title.includes("shampoo") || title.includes("conditioner") || 
+               title.includes("leave-in") || title.includes("jelly") ||
+               title.includes("hairspray") || title.includes("hydramelt") ||
+               title.includes("anti-snap") || title.includes("blowout") ||
+               title.includes("brownlights");
+      }
+      if (selectedCategory === "Skin Care") {
+        return title.includes("scrub") || title.includes("cream") || 
+               title.includes("treatment") || title.includes("oil") ||
+               title.includes("lip") || title.includes("forehead");
+      }
+      if (selectedCategory === "Hair Tools") {
+        return title.includes("brush") || title.includes("scalpro");
+      }
+      return true;
+    });
+  }, [products, selectedCategory]);
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
@@ -204,22 +240,42 @@ const Store = () => {
             custom={0}
           >
             <p className="mb-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
-              Office Furniture
+              Curated Collection
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-bold">
-              Our Collection
+              Our Products
             </h2>
           </motion.div>
+
+          {/* Category Tabs */}
+          <div className="mb-10 flex justify-center">
+            <div className="flex flex-wrap justify-center gap-2 rounded-lg border border-border/50 bg-secondary/20 p-1.5">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat.value}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.value)}
+                  className={`rounded-md px-4 py-2 text-sm font-medium transition-all ${
+                    selectedCategory === cat.value
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
           {productsLoading ? (
             <div className="flex justify-center py-20">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
-          ) : products.length === 0 ? (
-            <p className="text-center text-muted-foreground py-20">No products found.</p>
+          ) : filteredProducts.length === 0 ? (
+            <p className="text-center text-muted-foreground py-20">No products found in this category.</p>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product, i) => {
+              {filteredProducts.map((product, i) => {
                 const p = product.node;
                 const image = p.images.edges[0]?.node;
                 const price = p.priceRange.minVariantPrice;
