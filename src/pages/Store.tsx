@@ -114,6 +114,29 @@ const Store = () => {
     }
   };
 
+  const handleNotifySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setNotifyError("");
+    const result = emailSchema.safeParse(notifyEmail);
+    if (!result.success) {
+      setNotifyError(result.error.errors[0].message);
+      return;
+    }
+    setNotifySubmitting(true);
+    try {
+      const { error: dbError } = await supabase
+        .from("waitlist_signups" as any)
+        .insert({ contact_type: "email", contact_value: result.data, source: "new_products" } as any);
+      if (dbError) throw dbError;
+      setNotifySuccess(true);
+      trackEvent("notify_signup", { source: "new_products" });
+    } catch {
+      setNotifyError("Something went wrong. Please try again.");
+    } finally {
+      setNotifySubmitting(false);
+    }
+  };
+
   const handleQuickAdd = async (product: ShopifyProduct) => {
     const variant = product.node.variants.edges[0]?.node;
     if (!variant) return;
