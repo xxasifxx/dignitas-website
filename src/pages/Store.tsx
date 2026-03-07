@@ -313,6 +313,20 @@ const Store = () => {
               })}
             </div>
           )}
+
+          {/* Coming Soon banner */}
+          <motion.div
+            className="mt-12 rounded-xl border border-dashed border-primary/30 bg-primary/5 px-6 py-10 text-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <p className="font-serif text-2xl font-semibold text-foreground">More Products Coming Soon</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              We're expanding our catalog with new brands and categories. Stay tuned.
+            </p>
+          </motion.div>
         </div>
       </section>
 
