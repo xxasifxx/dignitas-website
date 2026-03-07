@@ -36,8 +36,17 @@ const phoneSchema = z
   .max(20, "Phone number is too long")
   .regex(/^[+\d\s()-]+$/, "Please enter a valid phone number");
 
+const CATEGORIES = [
+  { label: "All", value: "all" },
+  { label: "Office Furniture", value: "Office Furniture" },
+  { label: "Hair Care", value: "Hair Care" },
+  { label: "Skin Care", value: "Skin Care" },
+  { label: "Hair Tools", value: "Hair Tools" },
+] as const;
+
 const Store = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [contactType, setContactType] = useState<"email" | "phone">("email");
   const [contactValue, setContactValue] = useState("");
   const [error, setError] = useState("");
