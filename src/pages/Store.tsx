@@ -41,7 +41,6 @@ const CATEGORIES = [
   { label: "Office Furniture", value: "Office Furniture" },
   { label: "Hair Care", value: "Hair Care" },
   { label: "Skin Care", value: "Skin Care" },
-  { label: "Hair Tools", value: "Hair Tools" },
 ] as const;
 
 const Store = () => {
@@ -126,21 +125,7 @@ const Store = () => {
 
   const filteredProducts = useMemo(() => {
     if (selectedCategory === "all") return products;
-    return products.filter((p) => {
-      if (selectedCategory === "Office Furniture") {
-        return p.node.productType === "Office Furniture";
-      }
-      if (selectedCategory === "Hair Care") {
-        return p.node.productType === "Hair Care";
-      }
-      if (selectedCategory === "Skin Care") {
-        return p.node.productType === "Skin Care";
-      }
-      if (selectedCategory === "Hair Tools") {
-        return p.node.productType === "Hair Tools";
-      }
-      return true;
-    });
+    return products.filter((p) => p.node.productType === selectedCategory);
   }, [products, selectedCategory]);
 
   return (
