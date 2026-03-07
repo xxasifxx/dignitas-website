@@ -288,7 +288,7 @@ const Store = () => {
         <div className="mx-auto max-w-lg px-4 md:px-6 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
             <Link
-              to="/product/NFC-7A3F-B2C1"
+              to="/template/chair-959-r"
               className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
             >
               <Smartphone className="h-4 w-4" />
