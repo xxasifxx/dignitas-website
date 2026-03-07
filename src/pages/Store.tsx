@@ -240,22 +240,42 @@ const Store = () => {
             custom={0}
           >
             <p className="mb-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
-              Office Furniture
+              Curated Collection
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-bold">
-              Our Collection
+              Our Products
             </h2>
           </motion.div>
+
+          {/* Category Tabs */}
+          <div className="mb-10 flex justify-center">
+            <div className="flex flex-wrap justify-center gap-2 rounded-lg border border-border/50 bg-secondary/20 p-1.5">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat.value}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.value)}
+                  className={`rounded-md px-4 py-2 text-sm font-medium transition-all ${
+                    selectedCategory === cat.value
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
           {productsLoading ? (
             <div className="flex justify-center py-20">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
-          ) : products.length === 0 ? (
-            <p className="text-center text-muted-foreground py-20">No products found.</p>
+          ) : filteredProducts.length === 0 ? (
+            <p className="text-center text-muted-foreground py-20">No products found in this category.</p>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product, i) => {
+              {filteredProducts.map((product, i) => {
                 const p = product.node;
                 const image = p.images.edges[0]?.node;
                 const price = p.priceRange.minVariantPrice;
