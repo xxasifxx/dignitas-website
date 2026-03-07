@@ -51,6 +51,10 @@ const Store = () => {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [notifyEmail, setNotifyEmail] = useState("");
+  const [notifyError, setNotifyError] = useState("");
+  const [notifySubmitting, setNotifySubmitting] = useState(false);
+  const [notifySuccess, setNotifySuccess] = useState(false);
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const { trackEvent } = useAnalytics("/store");
