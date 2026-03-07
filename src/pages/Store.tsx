@@ -73,7 +73,7 @@ const Store = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 12 });
+        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 50 });
         setProducts(data?.data?.products?.edges || []);
       } catch (err) {
         console.error("Failed to fetch products:", err);
