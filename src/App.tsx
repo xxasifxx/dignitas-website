@@ -20,7 +20,7 @@ import BundleDetail from "./pages/BundleDetail";
 import Inquire from "./pages/Inquire";
 import Foundation from "./pages/pathways/Foundation";
 import Sovereign from "./pages/pathways/Sovereign";
-import Ahisas from "./pages/pathways/Ahisas";
+import Dignitas from "./pages/pathways/Dignitas";
 
 const queryClient = new QueryClient();
 
@@ -45,10 +45,10 @@ const App = () => (
             <Route path="/bundles/:slug" element={<BundleDetail />} />
             <Route path="/pathways/foundation" element={<Foundation />} />
             <Route path="/pathways/sovereign" element={<Sovereign />} />
-            <Route path="/pathways/ahisas" element={<Ahisas />} />
+            <Route path="/pathways/dignitas" element={<Dignitas />} />
             <Route path="/inquire" element={<Inquire />} />
             <Route path="/manufacturers" element={<Navigate to="/services" replace />} />
-            <Route path="/ahisas" element={<Navigate to="/pathways/ahisas" replace />} />
+            <Route path="/dignitas" element={<Navigate to="/pathways/dignitas" replace />} />
             <Route path="/product/:id" element={<ProductPassport />} />
             <Route path="/template/:templateId" element={<ProductPassport />} />
             <Route path="/store" element={<Store />} />

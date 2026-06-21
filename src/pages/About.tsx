@@ -30,7 +30,7 @@ const About = () => {
             <div className="rounded-xl border border-border/50 bg-card/50 p-6">
               <Globe2 className="h-6 w-6 text-primary mb-3" />
               <h2 className="font-serif text-xl font-semibold mb-2">Just In Time Trading Company</h2>
-              <p className="text-sm text-muted-foreground">USA. The trading and brand-banner arm. Operator of the AHISAS&trade; trademark and the entity behind US-side compliance and listings.</p>
+              <p className="text-sm text-muted-foreground">USA. The trading and brand-banner arm. Operator of the Dignitas&trade; trademark and the entity behind US-side compliance and listings.</p>
             </div>
           </motion.section>
 

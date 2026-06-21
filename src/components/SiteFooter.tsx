@@ -10,7 +10,7 @@ export function SiteFooter() {
             Infrastructure-as-a-Service for Sialkot's export manufacturers. 0% equity, flat fees, 100% brand sovereignty.
           </p>
           <p className="mt-4 text-xs text-muted-foreground">
-            Just In Time Tech Services (Pakistan) &middot; Just In Time Trading Company (USA) &middot; Operator of the AHISAS&trade; banner.
+            Just In Time Tech Services (Pakistan) &middot; Just In Time Trading Company (USA) &middot; Operator of the Dignitas&trade; banner.
           </p>
         </div>
         <div>
@@ -20,7 +20,7 @@ export function SiteFooter() {
             <li><Link to="/bundles" className="hover:text-primary">Bundles</Link></li>
             <li><Link to="/pathways/foundation" className="hover:text-primary">Foundation pathway</Link></li>
             <li><Link to="/pathways/sovereign" className="hover:text-primary">Sovereign pathway</Link></li>
-            <li><Link to="/pathways/ahisas" className="hover:text-primary">AHISAS pathway</Link></li>
+            <li><Link to="/pathways/dignitas" className="hover:text-primary">Dignitas pathway</Link></li>
           </ul>
         </div>
         <div>

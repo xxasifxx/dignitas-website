@@ -435,7 +435,7 @@ export const BUNDLES: Bundle[] = [
     investmentNote: "Includes up to 5 SKUs. A 1.5%\u20132.5% technical routing fee applies on sales.",
     headline: "Immediate US Walmart & Amazon volume with zero corporate overhead.",
     pitch: "Getting approved on Walmart Marketplace is notoriously difficult and a USPTO trademark takes 8+ months. If you just want to manufacture goods and capture US retail volume now, we provide the operational bypass.",
-    proofPoint: "Over 80% of international Walmart applicants are rejected. We list your goods under our pre-approved AHISAS™ trademark instead.",
+    proofPoint: "Over 80% of international Walmart applicants are rejected. We list your goods under our pre-approved Dignitas™ trademark instead.",
     ctaLabel: "Launch on Walmart US",
   },
   {

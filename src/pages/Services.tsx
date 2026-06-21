@@ -12,7 +12,7 @@ const PATHS: { value: "all" | Pathway; label: string }[] = [
   { value: "all", label: "All" },
   { value: "foundation", label: "Foundation" },
   { value: "sovereign", label: "Sovereign" },
-  { value: "ahisas", label: "AHISAS" },
+  { value: "dignitas", label: "Dignitas" },
 ];
 
 const PARTS_ORDER: Part[] = ["foundation", "compliance", "intelligence"];

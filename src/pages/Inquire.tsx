@@ -29,7 +29,7 @@ const Inquire = () => {
   const [params] = useSearchParams();
   const { trackEvent } = useAnalytics("/inquire");
 
-  const initialPathway = (params.get("pathway") || "") as "" | "foundation" | "sovereign" | "ahisas";
+  const initialPathway = (params.get("pathway") || "") as "" | "foundation" | "sovereign" | "dignitas";
   const initialBundle = params.get("bundle") || "";
   const initialServices = (params.get("services") || "").split(",").filter(Boolean);
 

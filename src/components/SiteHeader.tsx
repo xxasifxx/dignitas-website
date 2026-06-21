@@ -8,7 +8,7 @@ const NAV = [
   { to: "/bundles", label: "Bundles" },
   { to: "/pathways/foundation", label: "Foundation" },
   { to: "/pathways/sovereign", label: "Sovereign" },
-  { to: "/pathways/ahisas", label: "AHISAS" },
+  { to: "/pathways/dignitas", label: "Dignitas" },
   { to: "/store", label: "Dignitas" },
   { to: "/about", label: "About" },
 ];
