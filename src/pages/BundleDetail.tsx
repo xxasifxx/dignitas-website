@@ -28,7 +28,19 @@ const BundleDetail = () => {
 
           <p className="text-xs uppercase tracking-[0.18em] text-primary mb-2">Bundle {bundle.number} &middot; {bundle.tier}</p>
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3">{bundle.name}</h1>
-          <p className="text-lg text-muted-foreground mb-8">{bundle.tagline}</p>
+          {bundle.headline ? (
+            <p className="font-serif text-xl md:text-2xl text-foreground/90 mb-4 leading-snug">{bundle.headline}</p>
+          ) : (
+            <p className="text-lg text-muted-foreground mb-8">{bundle.tagline}</p>
+          )}
+          {bundle.pitch && (
+            <p className="text-base text-muted-foreground mb-6 leading-relaxed">{bundle.pitch}</p>
+          )}
+          {bundle.proofPoint && (
+            <div className="mb-8 rounded-lg border-l-2 border-primary bg-primary/5 px-4 py-3 text-sm text-foreground/85">
+              {bundle.proofPoint}
+            </div>
+          )}
 
           <div className="grid gap-4 sm:grid-cols-3 mb-10">
             <div className="rounded-lg border border-primary/30 bg-primary/5 p-4">
@@ -93,7 +105,7 @@ const BundleDetail = () => {
               to={`/inquire?bundle=${bundle.slug}`}
               className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Start with this bundle <ArrowRight className="h-4 w-4" />
+              {bundle.ctaLabel ?? "Start with this bundle"} <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href="https://wa.me/923091617191"

@@ -35,6 +35,10 @@ export type Bundle = {
   deliverables: string[];
   investment: number;
   investmentNote: string;
+  headline?: string;
+  pitch?: string;
+  proofPoint?: string;
+  ctaLabel?: string;
 };
 
 export type PathwayDef = {
@@ -409,6 +413,10 @@ export const BUNDLES: Bundle[] = [
     ],
     investment: 280,
     investmentNote: "Client pays domain and hosting fees directly to providers.",
+    headline: "Transform your legacy factory into a globally respected digital enterprise.",
+    pitch: "International buyers do not wire $50,000 to a Gmail address, and they do not trust a factory with a broken 2012 website. Before you can win US or EU exports, you need a flawless local digital identity.",
+    proofPoint: "Built for expos like ISPO and Medica — one NFC tap, your full profile lands on the buyer's phone.",
+    ctaLabel: "Start your digital rescue",
   },
   {
     slug: "ahisas-fast-track",
@@ -425,6 +433,10 @@ export const BUNDLES: Bundle[] = [
     ],
     investment: 550,
     investmentNote: "Includes up to 5 SKUs. A 1.5%\u20132.5% technical routing fee applies on sales.",
+    headline: "Immediate US Walmart & Amazon volume with zero corporate overhead.",
+    pitch: "Getting approved on Walmart Marketplace is notoriously difficult and a USPTO trademark takes 8+ months. If you just want to manufacture goods and capture US retail volume now, we provide the operational bypass.",
+    proofPoint: "Over 80% of international Walmart applicants are rejected. We list your goods under our pre-approved AHISAS™ trademark instead.",
+    ctaLabel: "Launch on Walmart US",
   },
   {
     slug: "lean-brand-tester",
@@ -442,6 +454,10 @@ export const BUNDLES: Bundle[] = [
     ],
     investment: 1090,
     investmentNote: "Client pays direct infrastructure fees. 0% Equity.",
+    headline: "Own your US brand. Minimize your capital risk.",
+    pitch: "Test your flagship products directly to the US consumer before committing tens of thousands of dollars to massive inventory runs. You own the LLC, the domain, and the brand equity — we provide the technical administration.",
+    proofPoint: "Sovereign Clean Hands model: every asset is yours, every infrastructure invoice is billed directly to you. JITTS takes 0% equity.",
+    ctaLabel: "Build your sovereign US brand",
   },
   {
     slug: "omnichannel-empire",
@@ -460,6 +476,10 @@ export const BUNDLES: Bundle[] = [
     ],
     investment: 2300,
     investmentNote: "Base setup. 0% Equity. Direct infrastructure fees billed to you.",
+    headline: "Dominate Shopify, Amazon, and Walmart simultaneously.",
+    pitch: "For established factories with proven catalogs ready to capture maximum US market share. Managing inventory across three massive platforms requires flawless technical integration and strict corporate compliance — we administer the whole stack.",
+    proofPoint: "Triple-platform approval, marketplace brand registry enrollment, and instant multi-channel inventory sync to prevent overselling.",
+    ctaLabel: "Scale your export empire",
   },
 ];
 
