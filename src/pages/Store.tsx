@@ -1,16 +1,15 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Mail, Phone, Smartphone, ArrowRight, ShoppingCart, Loader2 } from "lucide-react";
+import { CheckCircle2, Mail, Phone, Smartphone, ArrowRight, Loader2, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CartDrawer } from "@/components/CartDrawer";
-import { useCartStore } from "@/stores/cartStore";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { supabase } from "@/integrations/supabase/client";
 import { storefrontApiRequest, PRODUCTS_QUERY, type ShopifyProduct } from "@/lib/shopify";
 import { z } from "zod";
-import dignitasLogo from "@/assets/dignitas-logo.png";
 
 const HERO_IMAGES = [
   "/images/hero-1.jpg?v=3",
@@ -59,8 +58,6 @@ const Store = () => {
   const [productsLoading, setProductsLoading] = useState(true);
   const { trackEvent } = useAnalytics("/store");
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const addItem = useCartStore((s) => s.addItem);
-  const isCartLoading = useCartStore((s) => s.isLoading);
 
   // Auto-advance carousel
   useEffect(() => {
@@ -137,19 +134,6 @@ const Store = () => {
     }
   };
 
-  const handleQuickAdd = async (product: ShopifyProduct) => {
-    const variant = product.node.variants.edges[0]?.node;
-    if (!variant) return;
-    await addItem({
-      product,
-      variantId: variant.id,
-      variantTitle: variant.title,
-      price: variant.price,
-      quantity: 1,
-      selectedOptions: variant.selectedOptions || [],
-    });
-  };
-
   const filteredProducts = useMemo(() => {
     if (selectedCategory === "all") return products;
     return products.filter((p) => p.node.productType === selectedCategory);
@@ -157,23 +141,7 @@ const Store = () => {
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
-      {/* Nav */}
-      <nav className="fixed top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 md:h-20 max-w-7xl items-center justify-between px-4 md:px-6">
-          <Link to="/store">
-            <img src={dignitasLogo} alt="Dignitas" className="h-10 md:h-12" />
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link to="/custom" className="hidden sm:inline text-sm text-muted-foreground hover:text-primary transition-colors">
-              Made to Order
-            </Link>
-            <Link to="/manufacturers" className="hidden sm:inline text-sm text-muted-foreground hover:text-primary transition-colors">
-              For Manufacturers
-            </Link>
-            <CartDrawer />
-          </div>
-        </div>
-      </nav>
+      <SiteHeader />
 
       {/* Hero with background carousel */}
       <section className="relative flex min-h-[70vh] md:min-h-[70vh] items-center justify-center pt-16 md:pt-20 overflow-hidden">
@@ -200,7 +168,7 @@ const Store = () => {
             className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-primary"
             initial="hidden" animate="visible" variants={fadeUp} custom={0}
           >
-            Know What You're Buying
+            Dignitas &middot; Proof of Pipeline
           </motion.p>
           <motion.h1
             className="mb-6 font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white"
@@ -235,6 +203,17 @@ const Store = () => {
       {/* Products */}
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
+          {/* Display-only banner */}
+          <div className="mb-10 mx-auto max-w-3xl flex items-start gap-3 rounded-xl border border-primary/30 bg-primary/5 px-5 py-4">
+            <Info className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+            <div className="text-sm">
+              <p className="text-foreground">
+                <span className="font-medium">Online checkout is paused.</span> Dignitas is our showcase of what the Just In Time pipeline produces &mdash;{" "}
+                <Link to="/services" className="text-primary underline-offset-2 hover:underline">see how we build this for your factory</Link>.
+              </p>
+            </div>
+          </div>
+
           <motion.div
             className="mb-12 text-center"
             initial="hidden"
@@ -319,21 +298,12 @@ const Store = () => {
                       <p className="mb-4 text-lg font-bold text-primary">
                         {price.currencyCode} {parseFloat(price.amount).toLocaleString()}
                       </p>
-                      <Button
-                        size="sm"
-                        className="w-full bg-gold-gradient text-primary-foreground hover:opacity-90"
-                        onClick={() => handleQuickAdd(product)}
-                        disabled={isCartLoading || !variant?.availableForSale}
+                      <Link
+                        to={`/shop/${p.handle}`}
+                        className="inline-flex w-full items-center justify-center gap-1 rounded-md border border-border/50 px-3 py-2 text-sm font-medium hover:border-primary/40 hover:text-primary transition-colors"
                       >
-                        {!variant?.availableForSale ? (
-                          "Sold Out"
-                        ) : (
-                          <>
-                            <ShoppingCart className="mr-2 h-4 w-4" />
-                            Add to Cart
-                          </>
-                        )}
-                      </Button>
+                        View details <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
                     </div>
                   </motion.div>
                 );
@@ -484,13 +454,7 @@ const Store = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border/30 bg-card px-4 md:px-6 py-10">
-        <div className="mx-auto max-w-7xl text-center">
-          <img src={dignitasLogo} alt="Dignitas" className="mx-auto mb-4 h-10" />
-          <p className="text-xs text-muted-foreground">Every product is NFC-verified with a Digital Product Passport.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };
