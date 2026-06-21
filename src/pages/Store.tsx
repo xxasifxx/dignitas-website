@@ -262,7 +262,6 @@ const Store = () => {
                 const p = product.node;
                 const image = p.images.edges[0]?.node;
                 const price = p.priceRange.minVariantPrice;
-                const variant = p.variants.edges[0]?.node;
 
                 return (
                   <motion.div
