@@ -1,21 +1,27 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ShoppingCart, Loader2, Shield } from "lucide-react";
+import { ArrowLeft, Loader2, Shield, Bell, MessageCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { CartDrawer } from "@/components/CartDrawer";
-import { useCartStore } from "@/stores/cartStore";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { supabase } from "@/integrations/supabase/client";
 import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY, type ShopifyProduct } from "@/lib/shopify";
-import dignitasLogo from "@/assets/dignitas-logo.png";
+import { z } from "zod";
+
+const emailSchema = z.string().trim().email("Please enter a valid email");
 
 const ShopProduct = () => {
   const { handle } = useParams<{ handle: string }>();
   const [product, setProduct] = useState<ShopifyProduct["node"] | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
-  const addItem = useCartStore((s) => s.addItem);
-  const isCartLoading = useCartStore((s) => s.isLoading);
+  const [notifyEmail, setNotifyEmail] = useState("");
+  const [notifyError, setNotifyError] = useState("");
+  const [notifySubmitting, setNotifySubmitting] = useState(false);
+  const [notifySuccess, setNotifySuccess] = useState(false);
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -54,28 +60,28 @@ const ShopProduct = () => {
   const selectedVariant = product.variants.edges[selectedVariantIdx]?.node;
   const images = product.images.edges;
 
-  const handleAddToCart = async () => {
-    if (!selectedVariant) return;
-    await addItem({
-      product: { node: product },
-      variantId: selectedVariant.id,
-      variantTitle: selectedVariant.title,
-      price: selectedVariant.price,
-      quantity: 1,
-      selectedOptions: selectedVariant.selectedOptions || [],
-    });
+  const handleNotify = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setNotifyError("");
+    const parsed = emailSchema.safeParse(notifyEmail);
+    if (!parsed.success) { setNotifyError(parsed.error.errors[0].message); return; }
+    setNotifySubmitting(true);
+    try {
+      const { error } = await supabase
+        .from("waitlist_signups" as never)
+        .insert({ contact_type: "email", contact_value: parsed.data, source: `product_${handle}` } as never);
+      if (error) throw error;
+      setNotifySuccess(true);
+    } catch {
+      setNotifyError("Something went wrong. Please try again.");
+    } finally {
+      setNotifySubmitting(false);
+    }
   };
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
-      <nav className="fixed top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 md:h-20 max-w-7xl items-center justify-between px-4 md:px-6">
-          <Link to="/store">
-            <img src={dignitasLogo} alt="Dignitas" className="h-10 md:h-12" />
-          </Link>
-          <CartDrawer />
-        </div>
-      </nav>
+      <SiteHeader />
 
       <main className="mx-auto max-w-6xl px-4 md:px-6 pt-24 md:pt-28 pb-20">
         <Link to="/store" className="mb-6 md:mb-8 inline-flex items-center gap-2 py-2 text-sm text-muted-foreground hover:text-primary transition-colors">
@@ -152,20 +158,39 @@ const ShopProduct = () => {
             <Button
               size="lg"
               className="w-full bg-gold-gradient text-primary-foreground hover:opacity-90"
-              onClick={handleAddToCart}
-              disabled={isCartLoading || !selectedVariant?.availableForSale}
+              asChild
             >
-              {isCartLoading ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
-              ) : !selectedVariant?.availableForSale ? (
-                "Sold Out"
-              ) : (
-                <>
-                  <ShoppingCart className="mr-2 h-5 w-5" />
-                  Add to Cart
-                </>
-              )}
+              <a href="https://wa.me/923091617191" target="_blank" rel="noreferrer">
+                <MessageCircle className="mr-2 h-5 w-5" /> Inquire on WhatsApp
+              </a>
             </Button>
+
+            {/* Notify-me form */}
+            <div className="mt-4 rounded-lg border border-border/40 bg-card/40 p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <Bell className="h-4 w-4 text-primary" />
+                <p className="text-sm font-medium">Notify me when ordering reopens</p>
+              </div>
+              {notifySuccess ? (
+                <p className="text-sm text-primary inline-flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4" /> You're on the list.
+                </p>
+              ) : (
+                <form onSubmit={handleNotify} className="flex gap-2">
+                  <Input
+                    type="email"
+                    value={notifyEmail}
+                    onChange={(e) => { setNotifyEmail(e.target.value); setNotifyError(""); }}
+                    placeholder="you@example.com"
+                    className="bg-background/50 border-border/50"
+                  />
+                  <Button type="submit" disabled={notifySubmitting} size="sm" className="bg-gold-gradient text-primary-foreground whitespace-nowrap">
+                    {notifySubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Notify me"}
+                  </Button>
+                </form>
+              )}
+              {notifyError && <p className="mt-2 text-xs text-destructive">{notifyError}</p>}
+            </div>
 
             <Separator className="my-6 bg-border/30" />
 
@@ -173,6 +198,7 @@ const ShopProduct = () => {
           </motion.div>
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 };
