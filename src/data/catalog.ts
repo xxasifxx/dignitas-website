@@ -35,6 +35,10 @@ export type Bundle = {
   deliverables: string[];
   investment: number;
   investmentNote: string;
+  headline?: string;
+  pitch?: string;
+  proofPoint?: string;
+  ctaLabel?: string;
 };
 
 export type PathwayDef = {
