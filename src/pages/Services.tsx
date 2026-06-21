@@ -1,0 +1,125 @@
+import { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { PriceTag } from "@/components/PriceTag";
+import { SERVICES, PART_LABELS, type Part, type Pathway } from "@/data/catalog";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+
+const PATHS: { value: "all" | Pathway; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "foundation", label: "Foundation" },
+  { value: "sovereign", label: "Sovereign" },
+  { value: "ahisas", label: "AHISAS" },
+];
+
+const PARTS_ORDER: Part[] = ["foundation", "compliance", "intelligence"];
+
+const Services = () => {
+  useDocumentTitle("Services Catalog — Just In Time Tech Services");
+  const [filter, setFilter] = useState<"all" | Pathway>("all");
+
+  const filtered = useMemo(
+    () => (filter === "all" ? SERVICES : SERVICES.filter((s) => s.pathwayTags.includes(filter))),
+    [filter]
+  );
+
+  return (
+    <div className="dark min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <main className="pt-24 md:pt-28">
+        <section className="mx-auto max-w-5xl px-4 md:px-6 pb-10 text-center">
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-primary">Strategic Capability Catalog</p>
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Services</h1>
+          <p className="mx-auto max-w-2xl text-muted-foreground">
+            Pick line items, build a package, or jump straight to a bundle. Flat, transparent fees. 0% equity.
+          </p>
+
+          <div className="mt-8 inline-flex flex-wrap justify-center gap-2 rounded-lg border border-border/50 bg-secondary/20 p-1.5">
+            {PATHS.map((p) => (
+              <button
+                key={p.value}
+                onClick={() => setFilter(p.value)}
+                className={`rounded-md px-4 py-2 text-sm font-medium transition-all ${
+                  filter === p.value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl px-4 md:px-6 pb-24">
+          {PARTS_ORDER.map((part) => {
+            const items = filtered.filter((s) => s.part === part);
+            if (items.length === 0) return null;
+            const sections = Array.from(new Set(items.map((i) => i.section)));
+            return (
+              <div key={part} id={part} className="mt-12 first:mt-0">
+                <div className="mb-6 border-l-2 border-primary pl-4">
+                  <h2 className="font-serif text-2xl md:text-3xl font-bold">{PART_LABELS[part].title}</h2>
+                  <p className="text-sm text-muted-foreground mt-1">{PART_LABELS[part].subtitle}</p>
+                </div>
+
+                {sections.map((section) => (
+                  <div key={section} className="mb-8">
+                    <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary/80">{section}</h3>
+                    <div className="divide-y divide-border/30 rounded-xl border border-border/40 bg-card/40 overflow-hidden">
+                      {items.filter((s) => s.section === section).map((s, i) => (
+                        <motion.div
+                          key={s.slug}
+                          initial={{ opacity: 0, y: 10 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.3, delay: i * 0.03 }}
+                        >
+                          <Link
+                            to={`/services/${s.slug}`}
+                            className="grid md:grid-cols-[1fr_auto] gap-3 md:gap-6 px-5 py-4 hover:bg-secondary/30 transition-colors group"
+                          >
+                            <div>
+                              <div className="flex items-center gap-3 mb-1">
+                                <s.icon className="h-4 w-4 text-primary flex-shrink-0" />
+                                <p className="font-medium text-foreground group-hover:text-primary transition-colors">{s.title}</p>
+                              </div>
+                              <p className="text-sm text-muted-foreground md:ml-7">{s.summary}</p>
+                            </div>
+                            <div className="flex md:flex-col items-center md:items-end gap-2 md:gap-1 md:ml-7">
+                              <PriceTag price={s.price} />
+                              <span className="inline-flex items-center gap-1 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                                Details <ArrowRight className="h-3 w-3" />
+                              </span>
+                            </div>
+                          </Link>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+
+          <div className="mt-16 rounded-xl border border-primary/30 bg-primary/5 px-6 py-10 text-center">
+            <h2 className="font-serif text-2xl font-bold mb-2">Not sure what you need?</h2>
+            <p className="text-sm text-muted-foreground mb-5 max-w-md mx-auto">
+              Tell us about your factory and what you're trying to ship. We'll point you at the right pathway and bundle.
+            </p>
+            <Link
+              to="/inquire"
+              className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+            >
+              Start an inquiry <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+};
+
+export default Services;
