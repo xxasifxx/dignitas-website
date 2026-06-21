@@ -21,7 +21,7 @@ export function BundleCard({ bundle, featured = false }: { bundle: Bundle; featu
         </span>
       </div>
       <h3 className="font-serif text-xl font-semibold mb-1.5">{bundle.name}</h3>
-      <p className="text-sm text-muted-foreground mb-5 flex-1">{bundle.tagline}</p>
+      <p className="text-sm text-muted-foreground mb-5 flex-1">{bundle.headline ?? bundle.tagline}</p>
       <div className="flex items-baseline justify-between border-t border-border/30 pt-4">
         <div>
           <p className="text-2xl font-bold text-primary">${bundle.investment.toLocaleString()}</p>
