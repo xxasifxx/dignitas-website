@@ -2,10 +2,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useCartSync } from "@/hooks/useCartSync";
 import Index from "./pages/Index";
-import Manufacturers from "./pages/Manufacturers";
 import ProductPassport from "./pages/ProductPassport";
 import AdminDashboard from "./pages/AdminDashboard";
 import Store from "./pages/Store";
@@ -13,6 +12,15 @@ import ShopProduct from "./pages/ShopProduct";
 import Pakistan from "./pages/Pakistan";
 import CustomOrder from "./pages/CustomOrder";
 import NotFound from "./pages/NotFound";
+import About from "./pages/About";
+import Services from "./pages/Services";
+import ServiceDetail from "./pages/ServiceDetail";
+import Bundles from "./pages/Bundles";
+import BundleDetail from "./pages/BundleDetail";
+import Inquire from "./pages/Inquire";
+import Foundation from "./pages/pathways/Foundation";
+import Sovereign from "./pages/pathways/Sovereign";
+import Ahisas from "./pages/pathways/Ahisas";
 
 const queryClient = new QueryClient();
 
@@ -30,7 +38,17 @@ const App = () => (
         <CartSyncWrapper>
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/manufacturers" element={<Manufacturers />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} />
+            <Route path="/bundles" element={<Bundles />} />
+            <Route path="/bundles/:slug" element={<BundleDetail />} />
+            <Route path="/pathways/foundation" element={<Foundation />} />
+            <Route path="/pathways/sovereign" element={<Sovereign />} />
+            <Route path="/pathways/ahisas" element={<Ahisas />} />
+            <Route path="/inquire" element={<Inquire />} />
+            <Route path="/manufacturers" element={<Navigate to="/services" replace />} />
+            <Route path="/ahisas" element={<Navigate to="/pathways/ahisas" replace />} />
             <Route path="/product/:id" element={<ProductPassport />} />
             <Route path="/template/:templateId" element={<ProductPassport />} />
             <Route path="/store" element={<Store />} />

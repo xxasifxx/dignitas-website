@@ -1,110 +1,164 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ShoppingBag, Factory, Paintbrush, ArrowRight } from "lucide-react";
-import dignitasLogo from "@/assets/dignitas-logo.png";
+import { ArrowRight, ShieldCheck, Sparkles, Smartphone } from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { BundleCard } from "@/components/BundleCard";
+import { PATHWAYS, BUNDLES } from "@/data/catalog";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.12, duration: 0.5, ease: "easeOut" as const },
+    transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" as const },
   }),
 };
 
-const pathways = [
-  {
-    to: "/store",
-    icon: ShoppingBag,
-    title: "Shop",
-    description: "Browse products you can trust — each one verified and traceable.",
-  },
-  {
-    to: "/manufacturers",
-    icon: Factory,
-    title: "For Manufacturers",
-    description: "Add digital labels to your products. Stay ahead of EU compliance.",
-  },
-  {
-    to: "/custom",
-    icon: Paintbrush,
-    title: "Made to Order",
-    description: "Tell us what you need. We design, produce, and authenticate it.",
-  },
-];
-
 const Index = () => {
+  useDocumentTitle("Just In Time Tech Services — Sialkot to Global E-Commerce");
   return (
-    <div className="dark min-h-screen bg-background text-foreground flex flex-col">
-      {/* Full-screen hero */}
-      <div className="flex flex-1 flex-col items-center justify-center px-6 py-20 text-center">
-        <motion.img
-          src={dignitasLogo}
-          alt="Dignitas"
-          className="mb-10 h-14 md:h-16"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-        />
+    <div className="dark min-h-screen bg-background text-foreground">
+      <SiteHeader />
 
-        <motion.h1
-          className="mb-4 font-serif text-4xl font-bold leading-tight md:text-5xl lg:text-6xl"
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          custom={0}
-        >
-          Products made with <span className="text-gold-gradient">dignity</span>.
-          <br className="hidden sm:block" />
-          Proven with a tap.
-        </motion.h1>
-
-        <motion.p
-          className="mx-auto mb-14 max-w-lg text-base text-muted-foreground md:text-lg"
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          custom={1}
-        >
-          We only sell what we've personally verified — ethically made, sustainably
-          sourced, and each product carries a digital label you can check with your
-          phone.
-        </motion.p>
-
-        {/* Pathway cards */}
-        <div className="mx-auto grid w-full max-w-3xl gap-4 sm:grid-cols-3">
-          {pathways.map((p, i) => (
-            <motion.div
-              key={p.to}
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              custom={i + 2}
-            >
-              <Link
-                to={p.to}
-                className="group flex flex-col items-center rounded-xl border border-border/50 bg-card/60 p-6 text-center transition-all hover:border-primary/40 hover:bg-card hover:shadow-[0_0_40px_-12px_hsl(var(--primary)/0.2)]"
-              >
-                <p.icon className="mb-3 h-6 w-6 text-primary" />
-                <h2 className="mb-1.5 font-serif text-lg font-semibold">{p.title}</h2>
-                <p className="mb-4 text-sm text-muted-foreground leading-relaxed">
-                  {p.description}
-                </p>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-                  Explore <ArrowRight className="h-3 w-3" />
-                </span>
-              </Link>
-            </motion.div>
-          ))}
+      {/* Hero */}
+      <section className="relative pt-28 md:pt-36 pb-20 md:pb-28 px-4 md:px-6 text-center overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.12),transparent_60%)] pointer-events-none" />
+        <div className="relative mx-auto max-w-4xl">
+          <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={0} className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-primary">
+            Just In Time Tech Services &middot; Sialkot to Global
+          </motion.p>
+          <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={1} className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
+            We engineer the e-commerce pipeline for <span className="text-gold-gradient">Sialkot's manufacturers</span>.
+          </motion.h1>
+          <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="mx-auto max-w-2xl text-base md:text-lg text-muted-foreground mb-8">
+            Infrastructure-as-a-Service for export-oriented factories. <span className="text-foreground font-medium">0% equity. Flat fees. 100% brand sovereignty.</span>
+          </motion.p>
+          <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link to="/services" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
+              Browse the catalog <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/bundles" className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
+              See bundles
+            </Link>
+          </motion.div>
         </div>
-      </div>
+      </section>
 
-      {/* Minimal footer */}
-      <footer className="border-t border-border/20 py-6 text-center">
-        <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Dignitas — Every product verified.
-        </p>
-      </footer>
+      {/* Macro hook */}
+      <section className="border-y border-border/30 bg-card/40">
+        <div className="mx-auto max-w-5xl px-4 md:px-6 py-8 md:py-10 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8">
+          <ShieldCheck className="h-8 w-8 text-primary flex-shrink-0" />
+          <div className="flex-1">
+            <p className="text-sm md:text-base text-foreground/90">
+              <span className="font-semibold">The macroeconomic moment:</span> the State Bank of Pakistan has abolished mandatory E-Forms for B2C consignments under $5,000.
+              Registered couriers file your Goods Declaration directly via WeBOC. We build the rails so you can ship direct.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Pathways */}
+      <section className="py-20 md:py-28 px-4 md:px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-12">
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-2">Three pathways to market</p>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold">Pick how you want to enter the US.</h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {PATHWAYS.map((p, i) => (
+              <motion.div key={p.slug} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}>
+                <Link
+                  to={`/pathways/${p.slug}`}
+                  className="group flex flex-col h-full rounded-xl border border-border/50 bg-card/50 p-7 hover:border-primary/40 hover:bg-card transition-all hover:shadow-[0_0_40px_-12px_hsl(var(--primary)/0.25)]"
+                >
+                  <div className="flex items-center gap-2 mb-4">
+                    <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-medium text-primary">
+                      Pathway {p.number}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl font-semibold mb-2">{p.name.replace("The ", "")}</h3>
+                  <p className="text-sm text-muted-foreground mb-5 flex-1">{p.tagline}</p>
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
+                    Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bundles */}
+      <section className="py-20 md:py-24 px-4 md:px-6 border-t border-border/30 bg-card/20">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-12">
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-2">Core strategy bundles</p>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-3">Or start with a packaged route.</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">Four flat-investment routes from local credibility to a full omnichannel US launch.</p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {BUNDLES.map((b, i) => (
+              <motion.div key={b.slug} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}>
+                <BundleCard bundle={b} />
+              </motion.div>
+            ))}
+          </div>
+          <div className="text-center mt-10">
+            <Link to="/bundles" className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline">
+              Compare all bundles <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Proof: Dignitas + DPP */}
+      <section className="py-20 md:py-24 px-4 md:px-6">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-12">
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-2">Proof of pipeline</p>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-3">See what the rails actually produce.</h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            <Link to="/store" className="group rounded-xl border border-border/50 bg-card/50 p-6 hover:border-primary/40 transition-colors">
+              <Sparkles className="h-6 w-6 text-primary mb-3" />
+              <h3 className="font-serif text-lg font-semibold mb-1">Dignitas showcase</h3>
+              <p className="text-sm text-muted-foreground">Our curated catalog of NFC-authenticated, EU-DPP-ready products.</p>
+            </Link>
+            <Link to="/template/chair-959-r" className="group rounded-xl border border-border/50 bg-card/50 p-6 hover:border-primary/40 transition-colors">
+              <Smartphone className="h-6 w-6 text-primary mb-3" />
+              <h3 className="font-serif text-lg font-semibold mb-1">Example DPP</h3>
+              <p className="text-sm text-muted-foreground">A live Digital Product Passport &mdash; the page a buyer sees when they tap.</p>
+            </Link>
+            <Link to="/custom" className="group rounded-xl border border-border/50 bg-card/50 p-6 hover:border-primary/40 transition-colors">
+              <ShieldCheck className="h-6 w-6 text-primary mb-3" />
+              <h3 className="font-serif text-lg font-semibold mb-1">Made to Order</h3>
+              <p className="text-sm text-muted-foreground">Brief &rarr; design &rarr; produce. Custom textiles and sport goods with NFC + DPP.</p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 md:py-28 px-4 md:px-6 border-t border-border/30">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Ready to ship globally?</h2>
+          <p className="text-muted-foreground mb-8">
+            Tell us about your factory and what you want to export. We'll send a scope, a timeline, and a flat fee.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link to="/inquire" className="rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
+              Start an inquiry
+            </Link>
+            <a href="https://wa.me/923091617191" target="_blank" rel="noreferrer" className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
+              WhatsApp +92 309 161 7191
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
     </div>
   );
 };
