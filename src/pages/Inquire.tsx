@@ -33,7 +33,9 @@ const Inquire = () => {
   const initialBundle = params.get("bundle") || "";
   const initialServices = (params.get("services") || "").split(",").filter(Boolean);
 
-  const [pathway, setPathway] = useState<string>(initialPathway || "");
+  // If a bundle is preselected via URL, infer its pathway for context.
+  const inferredPathway = initialPathway || (initialBundle ? getBundle(initialBundle)?.pathway ?? "" : "");
+  const [pathway, setPathway] = useState<string>(inferredPathway);
   const [bundle, setBundle] = useState<string>(initialBundle);
   const [services, setServices] = useState<string[]>(initialServices);
   const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", notes: "" });

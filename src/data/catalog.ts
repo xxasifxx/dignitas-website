@@ -559,7 +559,7 @@ export function servicesByBundle(bundleSlug: string) {
 export const PART_LABELS: Record<Part, { title: string; subtitle: string }> = {
   foundation: { title: "Part 1 \u2014 Pre-Export Foundation", subtitle: "Local identity, upgrades, and expo readiness." },
   compliance: { title: "Part 2 \u2014 Global Supply Chain & Compliance", subtitle: "EU DPP, US Clean Hands, marketplace approval, storefronts." },
-  intelligence: { title: "Part 4 \u2014 Intelligence & Growth", subtitle: "Data and marketing infrastructure to scale operations." },
+  intelligence: { title: "Part 3 \u2014 Intelligence & Growth", subtitle: "Data and marketing infrastructure to scale operations." },
 };
 
 export function formatPrice(p: Service["price"]): string {
