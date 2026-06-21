@@ -7,7 +7,7 @@ import {
   Calculator, Search, Truck, Megaphone,
 } from "lucide-react";
 
-export type Pathway = "foundation" | "sovereign" | "ahisas";
+export type Pathway = "foundation" | "sovereign" | "dignitas";
 export type Part = "foundation" | "compliance" | "intelligence";
 
 export type Service = {
@@ -25,7 +25,7 @@ export type Service = {
 };
 
 export type Bundle = {
-  slug: "trust-foundation" | "ahisas-fast-track" | "lean-brand-tester" | "omnichannel-empire";
+  slug: "trust-foundation" | "dignitas-fast-track" | "lean-brand-tester" | "omnichannel-empire";
   tier: "essentials" | "beginner" | "enterprise";
   pathway: Pathway;
   number: 0 | 1 | 2 | 3;
@@ -183,7 +183,7 @@ export const SERVICES: Service[] = [
     summary: "Map raw material data, origins, and sustainability metrics into a compliant digital ledger.",
     description: "The EU's Ecodesign for Sustainable Products Regulation (ESPR) now mandates digital traceability. If your apparel, leather, or textile goods do not carry a digital passport, they will be blocked at EU customs. We take your raw material data, manufacturing origins, and sustainability metrics and map them into a compliant digital ledger.",
     price: { type: "base", amount: 150 },
-    pathwayTags: ["foundation", "sovereign", "ahisas"],
+    pathwayTags: ["foundation", "sovereign", "dignitas"],
     bundles: [],
     icon: ShieldCheck,
   },
@@ -195,7 +195,7 @@ export const SERVICES: Service[] = [
     summary: "Unique dynamic QR/NFC tags physically attached to your garments or packaging.",
     description: "We generate the unique, dynamic QR codes or NFC tag data required to be sewn into or attached to your garments and packaging, allowing EU customs and consumers to scan and verify compliance instantly.",
     price: { type: "perUnit", amount: 0.5, unit: "SKU tag generation" },
-    pathwayTags: ["foundation", "sovereign", "ahisas"],
+    pathwayTags: ["foundation", "sovereign", "dignitas"],
     bundles: [],
     icon: QrCode,
   },
@@ -353,7 +353,7 @@ export const SERVICES: Service[] = [
     summary: "Mathematical verification of margins (WFS / FBA fees vs. retail) before you manufacture.",
     description: "Mathematical verification of margins \u2014 Walmart WFS and Amazon FBA fee structures modeled against current retail prices \u2014 before you commit factory capacity to a product.",
     price: { type: "flat", amount: 120 },
-    pathwayTags: ["sovereign", "ahisas"],
+    pathwayTags: ["sovereign", "dignitas"],
     bundles: [],
     icon: Calculator,
   },
@@ -365,7 +365,7 @@ export const SERVICES: Service[] = [
     summary: "Scrape US search volumes to find high-margin Blue Ocean gaps that fit your factory.",
     description: "Scraping US search volumes to identify high-margin Blue Ocean product gaps that fit your existing manufacturing capabilities \u2014 so you expand into demand, not guesswork.",
     price: { type: "flat", amount: 150 },
-    pathwayTags: ["sovereign", "ahisas"],
+    pathwayTags: ["sovereign", "dignitas"],
     bundles: [],
     icon: Search,
   },
@@ -419,15 +419,15 @@ export const BUNDLES: Bundle[] = [
     ctaLabel: "Start your digital rescue",
   },
   {
-    slug: "ahisas-fast-track",
+    slug: "dignitas-fast-track",
     tier: "beginner",
-    pathway: "ahisas",
+    pathway: "dignitas",
     number: 1,
-    name: "The AHISAS Fast-Track",
+    name: "The Dignitas Fast-Track",
     tagline: "Immediate Walmart (WFS) retail volume \u2014 zero tech overhead.",
     profile: "Manufacturers seeking immediate Walmart (WFS) retail volume who want zero tech overhead \u2014 you make the product, we list it under our trademark.",
     deliverables: [
-      "AHISAS Brand Onboarding & Liability Firewall Agreement templating",
+      "Dignitas Brand Onboarding & Liability Firewall Agreement templating",
       "First 5 GS1 GTIN allocations included",
       "Cross-Border Payment & Routing integration (setup)",
     ],
@@ -518,13 +518,13 @@ export const PATHWAYS: PathwayDef[] = [
     bundleSlugs: ["lean-brand-tester", "omnichannel-empire"],
   },
   {
-    slug: "ahisas",
+    slug: "dignitas",
     number: 2,
-    name: "The AHISAS Banner Solution",
+    name: "The Dignitas Banner Solution",
     tagline: "Immediate US retail volume \u2014 we list under our trademark, you manufacture.",
-    whoItsFor: "Factories that want US retail revenue now without building a brand, registering a US entity, or learning marketplace operations. You ship the product; we handle the rest under the AHISAS\u2122 banner.",
+    whoItsFor: "Factories that want US retail revenue now without building a brand, registering a US entity, or learning marketplace operations. You ship the product; we handle the rest under the Dignitas\u2122 banner.",
     whatYouGet: [
-      "Onboarding under our pre-approved AHISAS\u2122 US trademark",
+      "Onboarding under our pre-approved Dignitas\u2122 US trademark",
       "A liability firewall agreement protecting both sides",
       "GS1 GTIN allocation and cross-border payment routing",
       "Listings on Walmart (WFS) and other US channels",
@@ -533,7 +533,7 @@ export const PATHWAYS: PathwayDef[] = [
       "A 1.5%\u20132.5% technical routing fee applies on sales.",
       "Best paired with our Dignitas-grade DPP compliance work for EU-bound SKUs.",
     ],
-    bundleSlug: "ahisas-fast-track",
+    bundleSlug: "dignitas-fast-track",
   },
 ];
 
