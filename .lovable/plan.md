@@ -20,7 +20,7 @@ For each of the 4 bundles, the catalog will carry:
 - **proofPoint** — a single highlighted stat/fact pulled from the copy, shown as a callout strip (e.g. "80%+ of international Walmart applicants are rejected", "USPTO trademark wait: 8+ months", "EU ESPR mandate now blocks non-compliant goods at customs")
 - **ctaLabel** — the agent's button text ("Start Your Digital Rescue Today", "Launch on Walmart US Today", "Build Your Sovereign US Brand", "Scale Your Export Empire") used in place of the generic "Start with this bundle"
 
-Deliverables lists stay as-is (they already match the agent's bullets). The AHISAS Fast-Track `investmentNote` will be tightened to mention the "1.5%–2.5% routing fee on cleared US volume" callout that was missing.
+Deliverables lists stay as-is (they already match the agent's bullets). The Dignitas Fast-Track `investmentNote` will be tightened to mention the "1.5%–2.5% routing fee on cleared US volume" callout that was missing.
 
 ## New BundleDetail.tsx layout
 
