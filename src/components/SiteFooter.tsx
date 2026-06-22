@@ -30,7 +30,8 @@ export function SiteFooter() {
             <li><Link to="/about" className="hover:text-primary">About</Link></li>
             <li><Link to="/store" className="hover:text-primary">Dignitas showcase</Link></li>
             <li><Link to="/custom" className="hover:text-primary">Made to Order</Link></li>
-            <li><Link to="/inquire" className="hover:text-primary">Start an inquiry</Link></li>
+            <li><Link to="/find-your-fit" className="hover:text-primary">Find your fit (wizard)</Link></li>
+            <li><Link to="/contact" className="hover:text-primary">Contact us</Link></li>
             <li><a href="https://wa.me/923091617191" className="hover:text-primary" target="_blank" rel="noreferrer">WhatsApp +92 309 161 7191</a></li>
           </ul>
         </div>

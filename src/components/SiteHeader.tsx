@@ -39,10 +39,10 @@ export function SiteHeader() {
             </NavLink>
           ))}
           <Link
-            to="/inquire"
+            to="/contact"
             className="ml-2 rounded-md bg-gold-gradient px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
           >
-            Inquire
+            Contact
           </Link>
         </div>
 
@@ -73,11 +73,11 @@ export function SiteHeader() {
               </NavLink>
             ))}
             <Link
-              to="/inquire"
+              to="/contact"
               onClick={() => setOpen(false)}
               className="mt-2 rounded-md bg-gold-gradient px-4 py-2.5 text-sm font-medium text-primary-foreground text-center"
             >
-              Inquire
+              Contact
             </Link>
           </div>
         </div>
