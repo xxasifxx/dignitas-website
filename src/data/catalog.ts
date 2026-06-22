@@ -10,6 +10,11 @@ import {
   Users, ShoppingBag, FileSearch, TrendingUp,
   Video, Sparkles, Star,
 } from "lucide-react";
+import expoBoothImg from "@/assets/expo-booth.jpg";
+import euCustomsImg from "@/assets/eu-customs.jpg";
+import usWarehouseImg from "@/assets/us-warehouse.jpg";
+import socialStudioImg from "@/assets/social-studio.jpg";
+import paidAdsImg from "@/assets/paid-ads-dashboard.jpg";
 
 export type Pathway = "foundation" | "sovereign" | "dignitas";
 export type Part = "foundation" | "compliance" | "intelligence";
@@ -44,6 +49,7 @@ export type Bundle = {
   proofPoint?: string;
   ctaLabel?: string;
   monthlyAfter?: number;
+  image?: string;
 };
 
 export type PathwayDef = {
@@ -715,6 +721,7 @@ export const BUNDLES: Bundle[] = [
     pitch: "Getting approved on Walmart Marketplace is notoriously difficult and a USPTO trademark takes 8+ months. We provide the operational bypass two ways: list your goods under our pre-approved Dignitas\u2122 trademark (logo permanently affixed to each unit), or list generic/commodity SKUs on Walmart under our seller account with no branding applied to your product.",
     proofPoint: "Over 80% of international Walmart applicants are rejected. We list under our pre-approved Dignitas\u2122 trademark \u2014 or, for generic goods, under our active Walmart seller account.",
     ctaLabel: "Launch on Walmart US",
+    image: usWarehouseImg,
   },
   {
     slug: "lean-brand-tester",
@@ -736,6 +743,7 @@ export const BUNDLES: Bundle[] = [
     pitch: "Test your flagship products directly to the US consumer before committing tens of thousands of dollars to massive inventory runs. You own the LLC, the domain, and the brand equity — we provide the technical administration.",
     proofPoint: "Sovereign Clean Hands model: every asset is yours, every infrastructure invoice is billed directly to you. JITTS takes 0% equity.",
     ctaLabel: "Build your sovereign US brand",
+    image: usWarehouseImg,
   },
   {
     slug: "omnichannel-empire",
@@ -758,6 +766,7 @@ export const BUNDLES: Bundle[] = [
     pitch: "For established factories with proven catalogs ready to capture maximum US market share. Managing inventory across three massive platforms requires flawless technical integration and strict corporate compliance — we administer the whole stack.",
     proofPoint: "Triple-platform approval, marketplace brand registry enrollment, and instant multi-channel inventory sync to prevent overselling.",
     ctaLabel: "Scale your export empire",
+    image: usWarehouseImg,
   },
   // ---------- New Foundation marketing bundles ----------
   {
@@ -783,6 +792,7 @@ export const BUNDLES: Bundle[] = [
     headline: "Show up to your expo with a complete digital booth in hand.",
     pitch: "Buyers decide in 90 seconds whether you look like a real exporter. This bundle packages everything that matters at the booth and in the follow-up email thread.",
     ctaLabel: "Get expo-ready",
+    image: expoBoothImg,
   },
   {
     slug: "eu-compliance-launchpad",
@@ -802,6 +812,7 @@ export const BUNDLES: Bundle[] = [
     headline: "Clear EU customs once, then keep shipping.",
     pitch: "ESPR enforcement is here. Without a Digital Product Passport on every SKU, your container gets held. This bundle gets the paperwork, the tags, and the liability cover in one pass.",
     ctaLabel: "Get EU-cleared",
+    image: euCustomsImg,
   },
   {
     slug: "always-on-social-studio",
@@ -824,6 +835,7 @@ export const BUNDLES: Bundle[] = [
     pitch: "Buyers vet you on Instagram before they reply to your email. This bundle stands up the brand, captures the imagery, and keeps the content calendar full \u2014 every month.",
     ctaLabel: "Turn on the content engine",
     monthlyAfter: 300,
+    image: socialStudioImg,
   },
   {
     slug: "paid-ads-ignition",
@@ -845,6 +857,7 @@ export const BUNDLES: Bundle[] = [
     pitch: "Most factories burn their first $2k in ads with no email capture, no retargeting, and no follow-up. This bundle wires the ignition stack so paid traffic compounds instead of evaporating.",
     ctaLabel: "Ignite paid traffic",
     monthlyAfter: 240,
+    image: paidAdsImg,
   },
   {
     slug: "amazon-growth-engine",
