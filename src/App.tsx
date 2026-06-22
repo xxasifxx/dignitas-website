@@ -16,7 +16,7 @@ import About from "./pages/About";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Bundles from "./pages/Bundles";
-import BundleDetail from "./pages/BundleDetail";
+import LegacyBundleRedirect from "./pages/LegacyBundleRedirect";
 import Inquire from "./pages/Inquire";
 import FindYourFit from "./pages/FindYourFit";
 
@@ -40,14 +40,14 @@ const App = () => (
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/bundles" element={<Bundles />} />
-            <Route path="/bundles/:slug" element={<BundleDetail />} />
+            <Route path="/bundles/:slug" element={<LegacyBundleRedirect />} />
             <Route path="/find-your-fit" element={<FindYourFit />} />
-            <Route path="/pathways/foundation" element={<Navigate to="/bundles/trust-foundation" replace />} />
-            <Route path="/pathways/sovereign" element={<Navigate to="/bundles/lean-brand-tester" replace />} />
-            <Route path="/pathways/dignitas" element={<Navigate to="/bundles/dignitas-fast-track" replace />} />
+            <Route path="/pathways/foundation" element={<Navigate to="/bundles/look-legitimate-online" replace />} />
+            <Route path="/pathways/sovereign" element={<Navigate to="/bundles/launch-your-own-brand" replace />} />
+            <Route path="/pathways/dignitas" element={<Navigate to="/bundles/sell-into-us-this-quarter" replace />} />
             <Route path="/inquire" element={<Inquire />} />
             <Route path="/manufacturers" element={<Navigate to="/services" replace />} />
-            <Route path="/dignitas" element={<Navigate to="/bundles/dignitas-fast-track" replace />} />
+            <Route path="/dignitas" element={<Navigate to="/bundles/sell-into-us-this-quarter" replace />} />
             <Route path="/product/:id" element={<ProductPassport />} />
             <Route path="/template/:templateId" element={<ProductPassport />} />
             <Route path="/store" element={<Store />} />
