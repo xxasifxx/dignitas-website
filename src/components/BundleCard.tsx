@@ -57,7 +57,7 @@ export function BundleCard({ bundle, featured = false }: { bundle: Bundle; featu
           )}
           {savings?.monthlyAfter && (
             <p className="text-[10px] uppercase tracking-wider text-amber-300/80 mt-0.5">
-              Then ${savings.monthlyAfter}/mo
+              Launch month included · then ${savings.monthlyAfter}/mo if you continue
             </p>
           )}
           {splitPlan && (
