@@ -1024,7 +1024,9 @@ export function bundleSavings(slug: string): BundleSavings | null {
     } else if (s.slug === "nfc-smart-cards") {
       listPrice += s.price.amount + 8 * (ex.qty ?? 0);
     } else if (s.slug === "product-photography-direction") {
-      listPrice += s.price.amount + 1.5 * (ex.extraImages ?? 0);
+      listPrice += s.price.amount + 0.75 * (ex.extraImages ?? 0);
+    } else if (s.slug === "product-photo-shoot") {
+      listPrice += s.price.amount + 2 * (ex.qty ?? 0);
     } else {
       listPrice += s.price.amount;
     }
@@ -1056,4 +1058,30 @@ export function formatPrice(p: Service["price"]): string {
     case "perUnit": return `${amt} per ${p.unit ?? "unit"}`;
     case "monthly": return `${amt} / month`;
   }
+}
+
+// ---------- Flexible payment plans ----------
+export type PaymentPlan = {
+  months: number;
+  perMonth: number;
+  feePercent: number;
+  total: number;
+  label: string;
+};
+
+export function paymentPlans(investment: number): PaymentPlan[] {
+  const plans: PaymentPlan[] = [
+    { months: 1, perMonth: investment, feePercent: 0, total: investment, label: "Pay in full" },
+  ];
+  if (investment >= 300) {
+    plans.push({ months: 3, perMonth: Math.ceil(investment / 3), feePercent: 0, total: investment, label: "3-month split" });
+  }
+  if (investment >= 800) {
+    plans.push({ months: 6, perMonth: Math.ceil(investment / 6), feePercent: 0, total: investment, label: "6-month split" });
+  }
+  if (investment >= 1500) {
+    const total = Math.round(investment * 1.05);
+    plans.push({ months: 12, perMonth: Math.ceil(total / 12), feePercent: 5, total, label: "12-month split" });
+  }
+  return plans;
 }
