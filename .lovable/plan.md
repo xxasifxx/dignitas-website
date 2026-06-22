@@ -1,89 +1,42 @@
-# Home page redo: 6-situation zig-zag SPA that proves range
+# Make the ladder rungs actually visual
 
-## The shift in framing
-Previous version put 3 situation cards as a "pick what fits you" menu — redundant with the wizard. New version uses **all 6 situations as a marketing zig-zag** down the page. They are not a chooser. They are a **scrolling argument** that says: *we do everything from the smallest setup to full end-to-end management of your global brand.*
+## What's wrong now
+Each of the 6 zig-zag rows currently shows a huge gold "01"–"06" inside an empty dark frame. That was the placeholder "option A" from the previous plan. On a real screen it reads as: half the page is empty boxes. The argument the page is trying to make — *look at all the different concrete things we do* — gets undercut by a column of identical voids.
 
-Order matters — it's a capability ladder, lightest to heaviest:
+## Fix: generate one real, situation-specific image per rung
 
-```
-1. credibility      (left)   — "look legitimate online"           [the smallest possible engagement]
-2. expo             (right)  — "win the next buyer meeting"
-3. eu-customs       (left)   — "clear EU customs"
-4. us-now           (right)  — "sell into the US this quarter"     [we become your seller-of-record]
-5. own-brand        (left)   — "launch your own brand abroad"      [we build the whole company]
-6. already-selling  (right)  — "grow what's already selling"       [we run it forever]
-```
+Each rung gets a purpose-built visual that shows the **outcome of that rung** in something physical the eye can latch onto. Photographic, cinematic, on-brand (dark backdrop, gold accents, premium product-shot lighting). No fake UI mocks of competitor platforms, no fabricated logos or screenshots — concrete physical objects and environments only.
 
-The story the page tells without saying it: *whichever rung of the ladder you're on, we step in there and we can carry you all the way up.*
+| # | Situation | Image direction |
+|---|---|---|
+| 01 | credibility — look legitimate online | An iPhone on a desk showing a clean Google business listing for a Sialkot factory; warm desk lamp, leather notebook, espresso cup. Tight, intimate. |
+| 02 | expo — win the next buyer meeting | A trade-show booth at night after closing: branded backdrop, NFC business cards fanned on the counter, a tablet showing a digital catalog cover. |
+| 03 | eu-customs — clear EU customs | A folded textile product on dark wood with an NFC hangtag visible, EU customs paperwork stack and a passport-style document beside it. |
+| 04 | us-now — sell into the US this quarter | A brown shipping carton with US warehouse aisle bokeh behind it, "Dignitas" wordmark stencil on the box (allowed — our own brand), forklift silhouette. |
+| 05 | own-brand — launch your own brand | A flat-lay brand kit: logo card, business card, leather product sample, brass keychain (representing "every login transferred"), all on dark slate. |
+| 06 | already-selling — grow what's already selling | A laptop on a worktable angled away from camera, screen glow only (no readable UI), notebook with handwritten growth metrics, coffee, morning light. |
 
-## Full section order
+All six rendered with the same lighting language so the page reads as one series, not six stock photos. `imagegen` with `model: "standard"`, `1280x1600` (4:5, matches the current aspect frame), `.jpg`, dark moody palette to sit in the page's existing charcoal/gold system.
 
-```
-1. Hero                                    → primary CTA: Find your fit (wizard)
-2. Macro moment strip                      (SBP / WeBOC — keep as-is)
-3. "From a Google listing to a global brand"  — section intro (1 line)
-4. Situation 1  — left image / right copy
-5. Situation 2  — right image / left copy
-6. Situation 3  — left image / right copy
-7. Situation 4  — right image / left copy
-8. Situation 5  — left image / right copy
-9. Situation 6  — right image / left copy
-10. Proof of pipeline                      (Dignitas · DPP · Made-to-order — keep)
-11. Final CTA                              (Inquire / WhatsApp — keep)
-```
+## Layout tweak per row
 
-Removed: standalone "Pick the page that matches what you're trying to do" grid, and the "Not sure which route fits?" quiz nudge. Both were redundant CTAs to the wizard.
-
-## How each zig-zag row looks
-
-Each row is a full-width band with a two-column grid on md+, stacked on mobile. Image always appears above copy on mobile (regardless of left/right desktop alignment).
-
-Per row:
-- **Eyebrow** — `s.eyebrow` (e.g. "For Sialkot factories with no foreign sales yet")
-- **Headline** — `s.h1` in `font-serif`, gold-gradient on a key phrase
-- **Sub** — `s.sub`
-- **3-bullet outcomes** — `s.outcomes` rendered as checkmark list (uses existing `ShieldCheck` / `Check` icon)
-- **Two links, no big CTA buttons**:
-  - "See the full breakdown →" → `/bundles/${s.slug}`
-  - "Or start here in the wizard →" → `/find-your-fit?situation=${s.id}`
-  
-  These read as quiet, in-flow links — not duplicate primary CTAs.
-- **Image** — see imagery section below
-- A faint numeric marker ("01" … "06") in a corner of each row to reinforce the ladder feeling.
-
-The first and last rows get a thin "rung" label above the eyebrow: row 1 reads *"Start here →"*, row 6 reads *"…all the way to here."* — making the ladder explicit without spelling out the whole metaphor.
-
-## Imagery
-
-Six situations, only two existing assets (`heroFactoryImg`, `craftsmanImg`). Two options:
-
-- **A (recommended for first pass):** Use a stylized abstract treatment per row — a large numeric "01"–"06" inside a gold-bordered frame, with the eyebrow rendered as a vertical caption. No new image generation in this pass. Looks intentional, ships fast, all-token styling.
-- **B:** Generate 4 new hero images (one per missing situation). Heavier; punt unless requested.
-
-Default to **A**. If user wants B, that's a follow-up turn.
+- Replace the giant-number frame with the new image, same `aspect-[4/5] md:aspect-square` slot, `object-cover`, `rounded-2xl border border-primary/30`.
+- Keep the small "Rung 01 / 06" pill in the top-left corner of the image, over a subtle gradient scrim so it stays readable.
+- Move the eyebrow chip *out* of the image overlay (currently bottom-right corner) — it's already shown in the copy column, so the image stays clean.
+- Subtle scroll-parallax on the image (translate-y on scroll, 8–12px range) using `framer-motion`'s `useScroll` + `useTransform` for the cinematic feel — no per-row complexity, one shared hook.
 
 ## Files
 
-- **Edit** `src/pages/Index.tsx` — replace the existing situation-grid section and quiz-nudge section with the 6-row zig-zag. Keep hero, macro strip, proof, final CTA.
-- **No edits** to `src/data/situations.ts` (data already has everything we need: `eyebrow`, `h1`, `sub`, `outcomes`, `slug`, `id`).
-- **No edits** to `BundleLanding`, `Bundles`, `FindYourFit`, header, footer, routes.
-
-## Design rules (carried from existing tokens)
-- Backgrounds alternate `bg-background` / `bg-card/40` between rows for visual rhythm.
-- Headlines `font-serif`, gold-gradient accents via existing `text-gold-gradient` class.
-- No new colors, no new fonts, no new image files (under option A).
-- Animate each row in on scroll with the existing `fadeUp` variant.
-
-## Verification
-- `/` renders hero → macro → 6 zig-zag rows alternating left/right on md+ → proof → CTA.
-- Row 1 image-left, row 2 image-right, … row 6 image-right.
-- On mobile (390px): all rows stack image-above-copy, single column, readable.
-- Each row's "See the full breakdown" link lands on the correct `/bundles/:slug`.
-- Each row's "Or start here in the wizard" link lands on `/find-your-fit?situation=<id>` and the wizard prefills correctly (already fixed in the prior turn).
-- No console errors; no broken imports after removing `FEATURED_SITUATIONS`.
+- **Create** `src/assets/rung-01-credibility.jpg` … `src/assets/rung-06-growth.jpg` via `imagegen--generate_image`.
+- **Edit** `src/pages/Index.tsx` — import the 6 assets, map them onto `LADDER`, swap the number-frame block for an `<img>` block, add parallax wrapper.
 
 ## Out of scope
-- New imagery generation (option B above)
-- Wizard internals
-- Bundle landing page copy
-- Header/footer
+- Hero image, proof tiles, macro strip, final CTA — unchanged.
+- Copy on each rung — unchanged.
+- Wizard, bundle pages, header/footer.
+
+## Verification
+- `/` shows 6 distinct, photo-real rungs alternating left/right on desktop, stacked image-above-copy on mobile.
+- Each image loads (`network 200`), no broken imports.
+- Mobile (390px) renders without horizontal scroll; images don't dominate the fold.
+- The "Rung 0X / 06" marker remains visible on each image.
