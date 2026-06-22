@@ -160,6 +160,19 @@ export type PathwayDef = {
   notes?: string[];
   bundleSlug: string;
   bundleSlugs?: string[];
+  // ---- New narrative model (atomic-deliverable era) ----
+  headline: string;            // 1-line punchline above the fold
+  narrative: string[];         // 1–2 short paragraphs, senior-operator voice
+  forYouIf: string[];          // when this pathway fits
+  notForYouIf: string[];       // when it doesn't — send them elsewhere
+  stages: {
+    phase: Phase;
+    label: string;             // pathway-specific phase title
+    beats: string[];           // 2–4 narrative beats describing what "good" looks like
+    anchorSlugs: string[];     // curated atomic services that anchor this phase
+  }[];
+  wizardSituation: SituationId; // prefill for /find-your-fit
+  engagementNote: string;       // closing line above the CTA
 };
 
 // ============================================================
