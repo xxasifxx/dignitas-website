@@ -160,6 +160,19 @@ export type PathwayDef = {
   notes?: string[];
   bundleSlug: string;
   bundleSlugs?: string[];
+  // ---- New narrative model (atomic-deliverable era) ----
+  headline: string;            // 1-line punchline above the fold
+  narrative: string[];         // 1–2 short paragraphs, senior-operator voice
+  forYouIf: string[];          // when this pathway fits
+  notForYouIf: string[];       // when it doesn't — send them elsewhere
+  stages: {
+    phase: Phase;
+    label: string;             // pathway-specific phase title
+    beats: string[];           // 2–4 narrative beats describing what "good" looks like
+    anchorSlugs: string[];     // curated atomic services that anchor this phase
+  }[];
+  wizardSituation: SituationId; // prefill for /find-your-fit
+  engagementNote: string;       // closing line above the CTA
 };
 
 // ============================================================
@@ -1417,7 +1430,22 @@ export const PATHWAYS: PathwayDef[] = [
     slug: "foundation",
     number: 0,
     name: "The Local Pre-Export Foundation",
-    tagline: "From WhatsApp and Gmail to a globally respected digital identity.",
+    tagline: "From WhatsApp and Gmail to a digital identity a German buyer will actually trust.",
+    headline: "Make the factory legible to an international buyer — before you ever bring up price.",
+    narrative: [
+      "Most Sialkot factories lose deals in the 90 seconds between business-card exchange and the buyer Googling your name. The phone number works, the Gmail address replies, but the search results say 'small workshop'. That's the gap this pathway closes.",
+      "We rebuild your discoverable surface — Google, WhatsApp, Alibaba, your inbox, your one-page site, your NFC card — so the buyer's quiet pre-meeting research returns the same answer: this is a real exporter we can write a PO to.",
+    ],
+    forYouIf: [
+      "You already export, but every new buyer starts from zero trust",
+      "An expo (ISPO, Medica, Outdoor, Heimtextil) is on the calendar",
+      "You're emailing buyers from Gmail or Hotmail and it hurts deliverability",
+      "Your factory has no Google listing or a wrong one you can't edit",
+    ],
+    notForYouIf: [
+      "You're ready to sell direct under your own US brand — see the Sovereign pathway",
+      "You want US retail revenue this quarter without building a brand — see Dignitas",
+    ],
     whoItsFor: "Factories upgrading their legacy online presence before targeting international buyers — and preparing for international expos like ISPO and Medica.",
     whatYouGet: [
       "Verified Google Business presence and recovered legacy assets",
@@ -1425,6 +1453,78 @@ export const PATHWAYS: PathwayDef[] = [
       "A mobile-first website that doesn't embarrass you at an expo",
       "NFC smart business cards so contacts actually get saved",
     ],
+    stages: [
+      {
+        phase: "foundation",
+        label: "Become findable and reachable",
+        beats: [
+          "Verified Google listing with photos, hours, and the right pin",
+          "Working WhatsApp Business catalog the sales team can actually share",
+          "Your .com domain, inboxes per role, SPF/DKIM/DMARC so you stop hitting spam",
+          "Recovered logins on the Alibaba / TradeKey / Facebook accounts a previous agency abandoned",
+        ],
+        anchorSlugs: [
+          "google-business-profile",
+          "whatsapp-business-catalog",
+          "corporate-domain-registration",
+          "workspace-mailbox-provisioning",
+          "email-deliverability-tuning",
+          "legacy-asset-audit-rescue",
+          "alibaba-gold-onboarding",
+        ],
+      },
+      {
+        phase: "storefront",
+        label: "Show the factory like a real company",
+        beats: [
+          "One-page mobile-first site a buyer can open from your NFC card mid-meeting",
+          "Or the full 5-page factory showcase if you're competing for OEM RFQs",
+          "Brand identity kit and packaging system so every surface reads the same",
+          "Studio shots of the top SKUs and a 60–90 second expo sizzle reel",
+        ],
+        anchorSlugs: [
+          "digital-business-card-site",
+          "factory-showcase-site",
+          "brand-identity-kit",
+          "brand-guidelines-doc",
+          "studio-shoot-day-rate",
+          "per-sku-shot",
+          "digital-catalog-pitch-deck",
+          "expo-promo-reel",
+        ],
+      },
+      {
+        phase: "market-access",
+        label: "Be ready when the buyer asks the compliance question",
+        beats: [
+          "EU EORI on file the day a German buyer asks for it",
+          "DPP data audit so you know which SKUs you can sell into the EU under ESPR",
+          "QR/NFC tags on the units that go into the buyer's hand at the expo",
+        ],
+        anchorSlugs: [
+          "eu-eori-registration",
+          "dpp-data-audit",
+          "qr-nfc-tag-integration",
+        ],
+      },
+      {
+        phase: "growth",
+        label: "Keep showing up between buying seasons",
+        beats: [
+          "A real social calendar on LinkedIn + Instagram so buyers see you between expos",
+          "Lite or Pro content cadence depending on how hard your sales team works the channels",
+        ],
+        anchorSlugs: [
+          "linkedin-company-page",
+          "instagram-business-setup",
+          "social-content-calendar-build",
+          "social-content-lite",
+          "social-content-pro",
+        ],
+      },
+    ],
+    wizardSituation: "credibility",
+    engagementNote: "Pick the atomic pieces you actually need and we'll send a flat-fee scope within one business day.",
     bundleSlug: "trust-foundation",
     bundleSlugs: ["trust-foundation", "expo-domination-kit", "eu-compliance-launchpad", "always-on-social-studio"],
   },
@@ -1432,7 +1532,22 @@ export const PATHWAYS: PathwayDef[] = [
     slug: "sovereign",
     number: 1,
     name: "The Sovereign \"Clean Hands\" Consultant Model",
-    tagline: "Your own US brand, your own assets — we administer the launch.",
+    tagline: "Your own US brand, your own LLC, your own Shopify and Amazon. We administer the launch.",
+    headline: "Build the US company the right way the first time — so the brand and its margin stay yours.",
+    narrative: [
+      "The cheapest version of going to the US is a friend's LLC, a shared Mercury account, and a Shopify store that gets shut down in 90 days when the IP, the bank, and the device all trace back to Pakistan. The expensive version is doing it again, properly, after that happens.",
+      "Sovereign is the proper version, done once. A clean LLC and EIN in your name, a digital silo so the device fingerprint matches the corporate address, banking and telecom that won't get frozen, marketplace approvals filed correctly, and the content and ads infrastructure to actually move units. 0% equity, flat administration fees, every login transferred to you.",
+    ],
+    forYouIf: [
+      "You want a US-registered brand you own outright",
+      "You're willing to invest in doing it right rather than cheaply",
+      "You have product the US market actually wants — or you want the research before committing",
+      "You'll commit to a launch quarter, not just exploring",
+    ],
+    notForYouIf: [
+      "You need revenue this quarter and can't wait on US incorporation — see Dignitas",
+      "You only want to sell wholesale to importers — start with Foundation",
+    ],
     whoItsFor: "Factories that want their own US brand. You own the assets; we administer the launch.",
     whatYouGet: [
       "A clean US corporate shell, EIN, banking, and telecom",
@@ -1444,6 +1559,89 @@ export const PATHWAYS: PathwayDef[] = [
       "0% equity — you keep 100% of your brand and enterprise value.",
       "Flat, transparent administration fees. Direct infrastructure fees billed to you.",
     ],
+    stages: [
+      {
+        phase: "foundation",
+        label: "Brand and inbox the US side will see",
+        beats: [
+          "Brand identity kit and packaging system designed for US shelf and Amazon thumbnails",
+          ".com domain and US-domiciled inboxes per role, deliverability-tuned",
+        ],
+        anchorSlugs: [
+          "brand-identity-kit",
+          "brand-guidelines-doc",
+          "packaging-label-system",
+          "corporate-domain-registration",
+          "workspace-mailbox-provisioning",
+          "email-deliverability-tuning",
+        ],
+      },
+      {
+        phase: "market-access",
+        label: "The US corporate stack, properly siloed",
+        beats: [
+          "LLC or C-Corp, EIN, registered agent, virtual mailing address — all in your name",
+          "Antidetect browser + US proxy so the device fingerprint matches the company address",
+          "Wise or Mercury banking and a US business phone line that doesn't tip off the platforms",
+          "Amazon, Walmart, TikTok Shop approval filed correctly — Brand Registry, GS1 GTINs, the lot",
+        ],
+        anchorSlugs: [
+          "us-llc-formation",
+          "us-ein-application",
+          "us-registered-agent",
+          "us-virtual-mailing-address",
+          "us-digital-silo",
+          "us-siloed-banking",
+          "us-trust-telecom",
+          "gs1-gtin-pack",
+          "amazon-walmart-approval",
+          "brand-registry-enrollment",
+          "tiktok-shop-seller-setup",
+        ],
+      },
+      {
+        phase: "storefront",
+        label: "Owned web and the assets that sell on it",
+        beats: [
+          "Shopify base build with the apps that actually matter, not 30 you'll never use",
+          "Studio shots, hero retouch, lifestyle composites, and short-form video — built to Amazon and TikTok specs, priced per SKU",
+          "B2B size-run portal if you also sell wholesale",
+        ],
+        anchorSlugs: [
+          "shopify-base-build",
+          "shopify-use-in-commerce-evidence",
+          "studio-shoot-day-rate",
+          "per-sku-shot",
+          "hero-retouch",
+          "lifestyle-composite",
+          "product-video-pack",
+        ],
+      },
+      {
+        phase: "growth",
+        label: "Demand engines after launch",
+        beats: [
+          "Paid ads launch build (Google + Meta) and Klaviyo retention flows so day-1 traffic doesn't leak",
+          "Amazon engine launch + A+ content per product",
+          "Monthly retainers on the channels that prove out — cancel anytime",
+          "Market intelligence first if you're still picking which SKUs to invest in",
+        ],
+        anchorSlugs: [
+          "us-competitor-margin-blueprint",
+          "product-expansion-matrix",
+          "paid-ads-launch-build",
+          "klaviyo-flows-build",
+          "amazon-engine-launch",
+          "amazon-aplus-content",
+          "google-ads-management",
+          "meta-ads-management",
+          "amazon-ppc-management",
+          "klaviyo-retainer",
+        ],
+      },
+    ],
+    wizardSituation: "own-brand",
+    engagementNote: "Use the wizard to assemble the exact LLC + storefront + growth stack for your launch quarter.",
     bundleSlug: "lean-brand-tester",
     bundleSlugs: ["lean-brand-tester", "omnichannel-empire", "paid-ads-ignition", "amazon-growth-engine", "us-market-intelligence"],
   },
@@ -1451,7 +1649,22 @@ export const PATHWAYS: PathwayDef[] = [
     slug: "dignitas",
     number: 2,
     name: "The Dignitas Fast-Track",
-    tagline: "Immediate US retail volume — list under our Dignitas™ trademark.",
+    tagline: "Immediate US retail volume — list under our Dignitas™ trademark while you decide whether to build your own.",
+    headline: "Sell into US retail this quarter, without incorporating, without building a brand, without learning marketplace ops.",
+    narrative: [
+      "Building your own US brand the right way takes a quarter. Some factories don't have a quarter — there's idle capacity right now, a buyer asking for FOB-US pricing, or a cashflow gap that won't wait.",
+      "Dignitas is the fast lane. You produce; we list under our pre-approved US trademark with logo permanent-affixed to each unit. A liability firewall protects both sides, GS1 GTINs are issued from our pool, cross-border payments route through our rails, and a 1.5–2.5% technical routing fee applies on sales. When you're ready to graduate to your own brand, the catalog and review history don't transfer — but the cashflow you generated does.",
+    ],
+    forYouIf: [
+      "You have ESPR-ready product and idle capacity now",
+      "You're fine listing under our trademark for the first 6–18 months",
+      "You can permanent-affix our logo to each unit",
+      "Speed-to-revenue matters more than brand equity at this stage",
+    ],
+    notForYouIf: [
+      "Brand equity is the whole point of going to the US — use Sovereign instead",
+      "You only sell B2B wholesale, not retail — start with Foundation",
+    ],
     whoItsFor: "Factories that want US retail revenue now without building a brand, registering a US entity, or learning marketplace operations.",
     whatYouGet: [
       "License + permanent logo affixation on our pre-approved Dignitas™ US trademark",
@@ -1463,6 +1676,66 @@ export const PATHWAYS: PathwayDef[] = [
       "1.5–2.5% technical routing fee applies on sales.",
       "Logo must be permanently affixed to each unit.",
     ],
+    stages: [
+      {
+        phase: "foundation",
+        label: "Just enough brand to look right on the listing",
+        beats: [
+          "Identity kit and packaging system aligned to the Dignitas™ co-mark",
+        ],
+        anchorSlugs: [
+          "brand-identity-kit",
+          "packaging-label-system",
+        ],
+      },
+      {
+        phase: "market-access",
+        label: "The Dignitas rails",
+        beats: [
+          "Brand licensing agreement and liability firewall",
+          "GS1 GTINs allocated from our pool",
+          "Cross-border payment routing set up end-to-end",
+          "Per-SKU listing creation under the Dignitas™ trademark",
+        ],
+        anchorSlugs: [
+          "dignitas-brand-licensing",
+          "gs1-gtin-pack",
+          "cross-border-payment-routing",
+          "dignitas-listing-creation",
+        ],
+      },
+      {
+        phase: "market-access",
+        label: "EU compliance if your SKUs ship there too",
+        beats: [
+          "DPP data audit, schema, NFC/QR tags and EORI — same stack as Sovereign, sized to your SKU count",
+          "Authorised rep and product-liability broker setup for ESPR enforcement",
+        ],
+        anchorSlugs: [
+          "dpp-data-audit",
+          "dpp-schema-build",
+          "qr-nfc-tag-integration",
+          "dpp-passport-hosting",
+          "eu-eori-registration",
+          "eu-authorised-representative",
+          "product-liability-insurance",
+        ],
+      },
+      {
+        phase: "growth",
+        label: "Optional intelligence before you scale capacity",
+        beats: [
+          "Margin blueprint on the US competitors at your price point",
+          "Expansion matrix so the next SKU decision isn't a guess",
+        ],
+        anchorSlugs: [
+          "us-competitor-margin-blueprint",
+          "product-expansion-matrix",
+        ],
+      },
+    ],
+    wizardSituation: "us-now",
+    engagementNote: "Open a Dignitas inquiry and we'll send the licensing terms, fee structure, and a unit-economics worksheet.",
     bundleSlug: "dignitas-fast-track",
   },
 ];
