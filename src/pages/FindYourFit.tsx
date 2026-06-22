@@ -134,6 +134,12 @@ const FindYourFit = () => {
     [coreSlugs, picks.excludedCoreSlugs]
   );
 
+  // Platforms suggested by the chosen situation (Step 2 visual hint only — NOT auto-checked)
+  const recommendedPlatformIds = useMemo(() => {
+    const s = SITUATIONS.find((x) => x.id === picks.situationId);
+    return s?.suggestedPlatforms ?? [];
+  }, [picks.situationId]);
+
   // Final service slug set = core ∪ user-picked, dedup, but ONLY from phases the user enabled
   // (core items always carry regardless of phase gate).
   const finalServiceSlugs = useMemo(() => {
