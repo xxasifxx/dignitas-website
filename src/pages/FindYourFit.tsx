@@ -90,24 +90,25 @@ const FindYourFit = () => {
       const svc = getService(slug);
       if (svc) phases.add(svc.phase);
     }
-    if (phases.size === 0) {
-      (["foundation", "storefront", "market-access", "growth"] as Phase[]).forEach((p) => phases.add(p));
-    }
 
     setPicks((prev) => ({
       ...prev,
       situationId: (situation ?? prev.situationId) as SituationId | undefined,
-      enabledPhases: Array.from(phases),
+      enabledPhases: Array.from(new Set([...prev.enabledPhases, ...phases])),
       pickedServiceSlugs: Array.from(new Set([...prev.pickedServiceSlugs, ...seededServices])),
       platformIds: Array.from(new Set([...prev.platformIds, ...seededPlatforms])),
     }));
-    setOpenPhases({
-      foundation: phases.has("foundation"),
-      storefront: phases.has("storefront"),
-      "market-access": phases.has("market-access"),
-      growth: phases.has("growth"),
-    });
-    setStep(TOTAL_STEPS); // jump to the assembled proposal
+    if (phases.size > 0) {
+      setOpenPhases((prev) => ({
+        ...prev,
+        foundation: prev.foundation || phases.has("foundation"),
+        storefront: prev.storefront || phases.has("storefront"),
+        "market-access": prev["market-access"] || phases.has("market-access"),
+        growth: prev.growth || phases.has("growth"),
+      }));
+    }
+    // Stay on step 0 so the user can review/edit each decision with their
+    // bundle prefilled — don't jump straight to the proposal.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

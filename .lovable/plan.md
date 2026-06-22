@@ -1,89 +1,28 @@
-# Wizard-first site, bundles as ad landing pages
+# Fix: wizard skips steps when launched from a bundle page
 
-## The mental model
+## The bug
 
-- **The wizard is the product.** Site-wide, accessible from the header on every page. Its output is an assembled, editable proposal built from atomic services in `catalog.ts`.
-- **Bundles are not a catalogue.** Each bundle page is a **prefilled, frozen wizard output** designed as a Google Ads landing page for one keyword cluster. Hitting "Customize this" drops the user into the wizard pre-seeded with that bundle's modules.
-- **No tiers, no rails, no pathways.** Those were a UI invention to organize a list that shouldn't have been a list. We organize by *search intent* instead.
+`src/pages/FindYourFit.tsx` has a URL-seeding `useEffect` (lines ~80–112). When a bundle landing page links to `/find-your-fit?situation=...&services=...&platforms=...`, the effect prefills picks and then calls `setStep(TOTAL_STEPS)` — dropping the user straight onto the assembled proposal. They never see steps 0–4, so it feels like the wizard is broken / skipping.
 
-## Where the 6 bundles come from
+The bundle landing CTA is labelled "Customize in wizard". The user expectation is: open the wizard with my situation's choices prefilled, and walk me through so I can adjust anything.
 
-You already paired the 12 visions down to 6 `SituationId`s in `src/data/catalog.ts`:
+## Fix
 
-| Situation | Ad-intent keyword cluster (what a buyer Googles) | Landing-page title |
-| --- | --- | --- |
-| `credibility` | "sialkot manufacturer website", "make my factory look legit online", "google my business pakistan exporter" | **Look like a real company online** |
-| `expo` | "expo kit manufacturer", "alibaba gold supplier setup", "buyer meeting collateral", "trade show pakistan" | **Win the next buyer meeting** |
-| `eu-customs` | "EU DPP compliance", "ESPR digital product passport", "EORI authorised representative pakistan", "EU import compliance for textile factory" | **Clear EU customs without surprises** |
-| `us-now` | "amazon seller of record pakistan", "sell on amazon without US LLC", "ship to US amazon FBA from pakistan" | **Sell into the US this quarter** |
-| `own-brand` | "launch own brand pakistan factory", "private label to DTC", "US LLC EIN bank for foreign founder" | **Launch your own brand abroad** |
-| `already-selling` | "amazon PPC management", "shopify growth retainer", "paid ads agency for DTC brand" | **Grow what's already selling** |
+In `src/pages/FindYourFit.tsx`:
 
-Six pages, one per intent. Each is one ad group. Done.
+1. **Remove the `setStep(TOTAL_STEPS)` jump** in the seeding effect. Leave `step` at `0` so the user starts at "What's blocking you right now?" with their situation already selected.
+2. Keep all existing prefill behavior (situation, services, platforms, phase gates, open accordions) — only the auto-jump goes away.
+3. Add a small `?step=proposal` escape hatch so a future link can still deep-link to the result if needed (optional, low-risk; can skip if user prefers).
+4. Also: the seeded `enabledPhases` currently falls back to *all four phases* when no seeded service maps to a phase (line ~93–95). That's wrong for a `situation`-only link — it forces every accordion open. Change the fallback to "leave phases as-is and let the existing core-services auto-enable effect handle it".
 
-## What each bundle page looks like (educate-first, wizard-led)
+## Out of scope
 
-Per your "Educate first, wizard-led" choice:
+- Wizard step contents, copy, ordering.
+- Bundle landing page CTAs / URLs.
+- Proposal rendering logic.
 
-1. **H1 + sub** keyed to the search intent (matches ad copy — quality score, conversion clarity).
-2. **3-paragraph educational read** — the problem, the gotchas, what "done right" looks like. This is SEO body copy; it's the reason the page ranks and the reason a cold visitor trusts you.
-3. **"What most people in your situation buy"** — the prefilled stack: list of selected `Service` rows from `catalog.ts` with prices, grouped by phase, subtotal, bundle discount, total. Each line links to the service detail.
-4. **Primary CTA: "Customize in the wizard"** (gold) — opens the wizard with this bundle's services pre-checked.
-5. **Secondary CTA: "Talk to us on WhatsApp"** — for buyers who don't want to self-serve.
-6. **FAQ block** — 4-6 questions targeting long-tail variants of the keyword cluster (more SEO surface).
-7. **Cross-links** to the other 5 bundles at the bottom as "Not quite you? See…"
+## Verification
 
-No tier chips, no rail colors, no comparison table. Each page stands alone as an ad destination.
-
-## The wizard (site-wide)
-
-Accessible from the header `Find your fit` link on every page. Five steps:
-
-1. **Situation** — picks one of the 6 above (also auto-set when entering from a bundle page).
-2. **Market** — US / EU / Alibaba-global / Expo-led / "recommend"
-3. **Marketing** — multi-select: brand identity, social, paid, Amazon, outreach, none
-4. **Legal** — multi-select: EU DPP, US seller-of-record, own US LLC, trademark, none
-5. **Technical** — multi-select: production, packaging, 3PL, photo, DPP/NFC, none
-
-After step 5: **live editable proposal** — every `Service` whose `appliesTo.situations` or selected axis matches gets added; user can toggle any line; price recalculates; bundle discount applied at 4+ modules.
-
-Output actions: **Send to WhatsApp** (URL-encoded summary), **Save as PDF** (stub for now), **Book a call**, **Copy share link** (proposal state lives in the URL so it's shareable and revisitable).
-
-## Files
-
-**New / rewritten**
-- `src/data/situations.ts` — 6 situation entries with `{ id, slug, h1, metaTitle, metaDesc, intro[], faq[], serviceSlugs[], discountPct }`. This is the single source of truth for the 6 bundle landing pages.
-- `src/pages/BundleLanding.tsx` — one component, renders any situation by slug. Replaces the old `BundleDetail`.
-- `src/pages/Bundles.tsx` — rewritten as an index of the 6 landing pages (cards = situation + 1-line + CTA), plus a prominent "Open the wizard" CTA at top.
-- `src/pages/FindYourFit.tsx` — rewritten as the 5-step wizard with the live proposal output, URL-encoded state, WhatsApp/PDF/share/book CTAs.
-
-**Deleted**
-- All 12 hand-written bundle entries in `src/data/catalog.ts` (the `BUNDLES` array, `Bundle` type, `BundleRail`, tier fields).
-- `BundleCard` variants (`featured`, `slim`) — page no longer uses them; replaced by a simple `SituationCard`.
-- Comparison-table sheet on `/bundles`.
-- Any rail/tier color logic, "Most popular" badges, etc.
-
-**Kept untouched**
-- `SERVICES` array, `PHASES`, `SituationId` — these are the atoms the wizard composes from. Solid.
-- `/services` and `/services/:slug` — already the right shape.
-
-**Routing**
-- `/bundles` → index of 6
-- `/bundles/:situationSlug` → `BundleLanding`
-- `/find-your-fit` → wizard
-- Old `/bundles/:oldSlug` URLs 301 to the closest matching situation (mapping table in the router).
-
-## SEO baked in
-
-Each `BundleLanding` sets `<title>`, `<meta description>`, canonical, OG, and emits JSON-LD `Service` schema. The educational intro is real H2/H3-structured prose, not card noise. This is the whole point of having bundle pages at all.
-
-## Out of scope this round
-
-- Actual ad copy / Google Ads campaign setup (just keyword *targets* per page).
-- PDF generation (stub button only).
-- Persisting proposals to backend (URL-encoded is enough for v1).
-- Pricing changes to individual `Service` entries.
-
-## Open question — one only
-
-The 6 situation slugs are already in code. I'll author all 6 landing pages' educational copy (intro + FAQ) myself in your existing plain-spoken, benefit-led tone — **unless you'd rather hand me the copy for one or more.** Default = I draft all 6, you edit. OK to proceed on that basis?
+- Click "Customize in wizard" from a situation landing page → wizard opens on Step 1 of 5 with that situation pre-selected, Next is enabled, progress dots show step 0 active.
+- Direct `/find-your-fit` (no params) → unchanged, starts at step 0 blank.
+- Walk through to the end → proposal still shows the seeded services + anything the user added.
