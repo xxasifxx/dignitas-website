@@ -971,4 +971,20 @@ const AdvancedEditor = () => {
   );
 };
 
+import Conversational from "@/components/Conversational";
+
+/**
+ * /find-your-fit
+ *  - default: one-screen conversational wizard (Conversational)
+ *  - ?advanced=1: full step-by-step editor (AdvancedEditor, the legacy wizard)
+ *
+ * Bundle landings pre-fill via `?situation=...&services=...&platforms=...`,
+ * which both modes honor.
+ */
+const FindYourFit = () => {
+  const [params] = useSearchParams();
+  if (params.get("advanced") === "1") return <AdvancedEditor />;
+  return <Conversational />;
+};
+
 export default FindYourFit;
