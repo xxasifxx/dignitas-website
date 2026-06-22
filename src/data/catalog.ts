@@ -926,17 +926,19 @@ export const PATHWAYS: PathwayDef[] = [
   {
     slug: "dignitas",
     number: 2,
-    name: "The Dignitas Banner Solution",
-    tagline: "Immediate US retail volume \u2014 we list under our trademark, you manufacture.",
-    whoItsFor: "Factories that want US retail revenue now without building a brand, registering a US entity, or learning marketplace operations. You ship the product; we handle the rest under the Dignitas\u2122 banner.",
+    name: "The Dignitas Fast-Track (Branded or Generic)",
+    tagline: "Immediate US retail volume \u2014 list under our Dignitas\u2122 trademark, or generic on Walmart.",
+    whoItsFor: "Factories that want US retail revenue now without building a brand, registering a US entity, or learning marketplace operations. Two routes: Dignitas\u2122-branded (we license you our trademark; you permanently affix the logo to each unit) or generic/unbranded (commodity SKUs listed on Walmart under our seller account with no branding applied).",
     whatYouGet: [
-      "Onboarding under our pre-approved Dignitas\u2122 US trademark",
+      "Branded route: license + permanent logo affixation on our pre-approved Dignitas\u2122 US trademark",
+      "Generic route: commodity listings on Walmart under our seller account \u2014 no branding required on your product",
       "A liability firewall agreement protecting both sides",
       "GS1 GTIN allocation and cross-border payment routing",
       "Listings on Walmart (WFS) and other US channels",
     ],
     notes: [
       "A 1.5%\u20132.5% technical routing fee applies on sales.",
+      "Branded route requires the Dignitas\u2122 logo to be permanently affixed to each unit (woven label, heat transfer, engraving, or molded mark).",
       "Best paired with our Dignitas-grade DPP compliance work for EU-bound SKUs.",
     ],
     bundleSlug: "dignitas-fast-track",
