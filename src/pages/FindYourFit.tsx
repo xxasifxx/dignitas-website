@@ -79,6 +79,8 @@ const FindYourFit = () => {
   // jump straight to the proposal step.
   useEffect(() => {
     const situation = searchParams.get("situation") as SituationId | null;
+    const source = searchParams.get("source");
+    trackEvent("wizard_entry", { situation: situation || null, source: source || "direct" });
     const servicesCsv = searchParams.get("services") || "";
     const platformsCsv = searchParams.get("platforms") || "";
     const seededServices = servicesCsv.split(",").filter(Boolean);
