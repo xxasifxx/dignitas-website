@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
-import { BUNDLES, SERVICES, getService, getBundle, getPlatform, paymentPlans } from "@/data/catalog";
+import { SERVICES, getService, getPlatform } from "@/data/catalog";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { z } from "zod";
@@ -28,23 +28,14 @@ const Inquire = () => {
   const [params] = useSearchParams();
   const { trackEvent } = useAnalytics("/inquire");
 
-  // ?bundles=a,b,c (CSV from Find Your Fit) takes precedence; ?bundle=slug kept for back-compat.
-  const initialBundlesCsv = params.get("bundles") || "";
-  const initialBundlesList = initialBundlesCsv.split(",").filter(Boolean);
-  const initialBundle = initialBundlesList[0] || params.get("bundle") || "";
-  const extraBundles = initialBundlesList.slice(1);
+  // Inquire is a simple submission form. It can be pre-filled by URL params
+  // produced by the wizard or by a bundle landing page.
   const initialServices = (params.get("services") || "").split(",").filter(Boolean);
-  const initialAddon = params.get("addon") || "";
   const initialPlatforms = (params.get("platforms") || "").split(",").filter(Boolean);
   const initialCustomPlatform = params.get("customPlatform") || "";
   const initialRecurring = (params.get("recurring") || "").split(",").filter(Boolean);
+  const initialSituation = params.get("situation") || "";
 
-  const addonBundle = initialAddon ? getBundle(initialAddon) : undefined;
-  const extraBundleNotes = extraBundles
-    .map((slug) => getBundle(slug))
-    .filter(Boolean)
-    .map((b) => `+ ${b!.name} ($${b!.investment.toLocaleString()})`)
-    .join("\n");
   const platformNotes = initialPlatforms
     .map((id) => getPlatform(id))
     .filter(Boolean)
@@ -61,52 +52,25 @@ const Inquire = () => {
     .map((s) => `- ${s!.title}: $${s!.price.amount}/mo (opt-in, starts month 2)`)
     .join("\n");
   const initialNotesParts = [
-    addonBundle
-      ? `Recommended add-on from your proposal: ${addonBundle.name} ($${addonBundle.investment.toLocaleString()}).`
-      : null,
-    extraBundleNotes
-      ? `Additional bundles in your proposal:\n${extraBundleNotes}`
-      : null,
+    initialSituation ? `Situation: ${initialSituation}` : null,
     platformNotes ? `Platforms selected:\n${platformNotes}` : null,
     initialCustomPlatform ? `Other platform requested (to be priced on the call): ${initialCustomPlatform}` : null,
     recurringNotes ? `Ongoing management you opted into (starts month 2):\n${recurringNotes}` : null,
   ].filter(Boolean);
   const initialNotes = initialNotesParts.join("\n\n");
 
-  // Bundle context drives the rail filter for the service picker.
-  const initialRail = initialBundle ? getBundle(initialBundle)?.rail ?? "" : "";
-  const [rail, setRail] = useState<string>(initialRail);
-  const [bundle, setBundle] = useState<string>(initialBundle);
   const [services, setServices] = useState<string[]>(initialServices);
-  const [planMonths, setPlanMonths] = useState<string>("1");
   const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", notes: initialNotes });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    trackEvent("view_inquire", { rail, bundle });
+    trackEvent("view_inquire", { situation: initialSituation });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const relevantBundles = useMemo(
-    () => (rail ? BUNDLES.filter((b) => b.rail === rail) : BUNDLES),
-    [rail]
-  );
-
   const relevantServices = useMemo(() => SERVICES, []);
-
-  const bundlePlans = useMemo(() => {
-    const b = bundle ? getBundle(bundle) : undefined;
-    return b ? paymentPlans(b.investment) : [];
-  }, [bundle]);
-
-  useEffect(() => {
-    // Reset plan when bundle changes and current plan isn't offered.
-    if (!bundlePlans.some((p) => String(p.months) === planMonths)) {
-      setPlanMonths("1");
-    }
-  }, [bundlePlans, planMonths]);
 
   const toggleService = (slug: string) => {
     setServices((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]));
@@ -124,17 +88,9 @@ const Inquire = () => {
     setErrors({});
     setSubmitting(true);
     try {
-      const bundleName = bundle ? getBundle(bundle as never)?.name : null;
       const serviceNames = services.map((s) => getService(s)?.title).filter(Boolean);
-      const chosenPlan = bundlePlans.find((p) => String(p.months) === planMonths);
-      const planLine = chosenPlan && chosenPlan.months > 1
-        ? `Payment plan: ${chosenPlan.months}× $${chosenPlan.perMonth}/mo${chosenPlan.feePercent ? ` (+${chosenPlan.feePercent}% admin)` : " (0% interest)"}`
-        : bundleName ? "Payment plan: Pay in full" : null;
-
       const messageLines = [
-        rail ? `Rail: ${rail}` : null,
-        bundleName ? `Bundle: ${bundleName}` : null,
-        planLine,
+        initialSituation ? `Situation: ${initialSituation}` : null,
         serviceNames.length ? `Services of interest:\n - ${serviceNames.join("\n - ")}` : null,
         form.notes ? `\nNotes:\n${form.notes}` : null,
       ].filter(Boolean).join("\n\n");
@@ -144,11 +100,11 @@ const Inquire = () => {
         company: form.company,
         email: form.email,
         phone: form.phone || null,
-        category: rail || null,
+        category: initialSituation || null,
         message: messageLines || form.notes || null,
       });
       if (error) throw error;
-      trackEvent("inquiry_submit", { rail, bundle, services_count: services.length });
+      trackEvent("inquiry_submit", { situation: initialSituation, services_count: services.length });
       setSuccess(true);
     } catch (err) {
       console.error(err);
@@ -195,49 +151,9 @@ const Inquire = () => {
 
           <form onSubmit={handleSubmit} className="space-y-8">
             <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm text-foreground/85">
-              Not sure what you need? <Link to="/find-your-fit" className="text-primary font-medium hover:underline">Take the 4-step wizard</Link> — it
+              Not sure what you need? <Link to="/find-your-fit" className="text-primary font-medium hover:underline">Take the wizard</Link> — it
               assembles the exact atomic services for your situation, then sends you back here pre-filled.
             </div>
-
-            {relevantBundles.length > 0 && (
-              <section>
-                <Label className="text-sm font-semibold mb-3 block">Bundle (optional)</Label>
-                <Select value={bundle || "none"} onValueChange={(v) => setBundle(v === "none" ? "" : v)}>
-                  <SelectTrigger className="bg-background/50 border-border/50">
-                    <SelectValue placeholder="No bundle selected" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="none">No bundle</SelectItem>
-                    {relevantBundles.map((b) => (
-                      <SelectItem key={b.slug} value={b.slug}>{b.name} — ${b.investment.toLocaleString()}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </section>
-            )}
-
-            {bundle && bundlePlans.length > 1 && (
-              <section>
-                <Label className="text-sm font-semibold mb-3 block">Preferred payment plan</Label>
-                <Select value={planMonths} onValueChange={setPlanMonths}>
-                  <SelectTrigger className="bg-background/50 border-border/50">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {bundlePlans.map((p) => (
-                      <SelectItem key={p.months} value={String(p.months)}>
-                        {p.months === 1
-                          ? `Pay in full — $${p.total.toLocaleString()}`
-                          : `${p.months}× $${p.perMonth.toLocaleString()}/mo${p.feePercent ? ` (+${p.feePercent}% admin)` : " · 0% interest"}`}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <p className="mt-1.5 text-xs text-muted-foreground">
-                  Recurring monthly services (when included) are billed month-by-month and aren't part of the split.
-                </p>
-              </section>
-            )}
 
             <section>
               <Label className="text-sm font-semibold mb-3 block">Services of interest (optional)</Label>
