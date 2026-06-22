@@ -65,7 +65,7 @@ const STEP_TITLES: { title: string; blurb: string }[] = [
   { title: "Ongoing management (optional)",            blurb: "Launch month is in your one-time. Toggle the ones you'd want to keep running after." },
 ];
 
-const FindYourFit = () => {
+const AdvancedEditor = () => {
   useDocumentTitle("Find Your Fit — JITTS");
   const { trackEvent } = useAnalytics("/find-your-fit");
   const [searchParams] = useSearchParams();
@@ -969,6 +969,22 @@ const FindYourFit = () => {
       <SiteFooter />
     </div>
   );
+};
+
+import Conversational from "@/components/Conversational";
+
+/**
+ * /find-your-fit
+ *  - default: one-screen conversational wizard (Conversational)
+ *  - ?advanced=1: full step-by-step editor (AdvancedEditor, the legacy wizard)
+ *
+ * Bundle landings pre-fill via `?situation=...&services=...&platforms=...`,
+ * which both modes honor.
+ */
+const FindYourFit = () => {
+  const [params] = useSearchParams();
+  if (params.get("advanced") === "1") return <AdvancedEditor />;
+  return <Conversational />;
 };
 
 export default FindYourFit;
