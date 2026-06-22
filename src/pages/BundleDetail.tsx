@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PriceTag } from "@/components/PriceTag";
-import { getBundle, servicesByBundle, getPathway } from "@/data/catalog";
+import { getBundle, servicesByBundle, getPathway, bundleSavings } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const BundleDetail = () => {
@@ -14,8 +14,7 @@ const BundleDetail = () => {
 
   const composed = servicesByBundle(bundle.slug);
   const pathway = getPathway(bundle.pathway);
-  const composedTotal = composed.reduce((sum, s) => sum + s.price.amount, 0);
-  const savings = composedTotal - bundle.investment;
+  const savings = bundleSavings(bundle.slug);
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
@@ -46,6 +45,16 @@ const BundleDetail = () => {
             <div className="rounded-lg border border-primary/30 bg-primary/5 p-4">
               <p className="text-xs uppercase tracking-wider text-muted-foreground">Flat investment</p>
               <p className="text-2xl font-bold text-primary mt-1">${bundle.investment.toLocaleString()}</p>
+              {savings && savings.savings > 0 && (
+                <p className="text-[11px] text-primary/80 mt-1">
+                  Save ${savings.savings.toLocaleString()} &middot; {savings.percent}% off à la carte
+                </p>
+              )}
+              {savings?.monthlyAfter && (
+                <p className="text-[11px] text-amber-300/90 mt-1">
+                  Then ${savings.monthlyAfter}/mo after month one
+                </p>
+              )}
             </div>
             <div className="rounded-lg border border-border/40 bg-card/50 p-4">
               <p className="text-xs uppercase tracking-wider text-muted-foreground">Equity taken</p>
@@ -91,10 +100,14 @@ const BundleDetail = () => {
                   </Link>
                 ))}
               </div>
-              {savings > 0 && (
+              {savings && savings.savings > 0 && (
                 <p className="mt-3 text-sm text-muted-foreground">
-                  Sum of line items: <span className="text-foreground">${composedTotal.toLocaleString()}</span>{" "}
-                  &middot; bundle saves <span className="text-primary font-medium">${savings.toLocaleString()}</span>.
+                  À la carte: <span className="text-foreground">${savings.listPrice.toLocaleString()}</span>{" "}
+                  &middot; bundle saves <span className="text-primary font-medium">${savings.savings.toLocaleString()}</span>{" "}
+                  ({savings.percent}% off).
+                  {savings.monthlyAfter && (
+                    <> Ongoing: <span className="text-foreground">${savings.monthlyAfter}/mo</span> after month one.</>
+                  )}
                 </p>
               )}
             </section>

@@ -5,6 +5,9 @@ import {
   Landmark, Hash, Globe2, CreditCard, Phone,
   Store as StoreIcon, Grid3x3, Network, RotateCcw,
   Calculator, Search, Truck, Megaphone,
+  Briefcase, Barcode, ArrowRightLeft, ListPlus, Mail, Palette,
+  Camera, Layout, MessageCircle, CalendarDays, Film, Target,
+  Users, ShoppingBag, FileSearch, TrendingUp,
 } from "lucide-react";
 
 export type Pathway = "foundation" | "sovereign" | "dignitas";
@@ -17,7 +20,7 @@ export type Service = {
   title: string;
   summary: string;
   description: string;
-  price: { type: "flat" | "admin" | "perUnit" | "base"; amount: number; unit?: string; note?: string };
+  price: { type: "flat" | "admin" | "perUnit" | "base" | "monthly"; amount: number; unit?: string; note?: string };
   pathwayTags: Pathway[];
   bundles: string[];
   icon: LucideIcon;
@@ -25,10 +28,10 @@ export type Service = {
 };
 
 export type Bundle = {
-  slug: "trust-foundation" | "dignitas-fast-track" | "lean-brand-tester" | "omnichannel-empire";
-  tier: "essentials" | "beginner" | "enterprise";
+  slug: string;
+  tier: "essentials" | "beginner" | "enterprise" | "growth";
   pathway: Pathway;
-  number: 0 | 1 | 2 | 3;
+  number: number;
   name: string;
   tagline: string;
   profile: string;
@@ -39,6 +42,7 @@ export type Bundle = {
   pitch?: string;
   proofPoint?: string;
   ctaLabel?: string;
+  monthlyAfter?: number;
 };
 
 export type PathwayDef = {
@@ -49,8 +53,8 @@ export type PathwayDef = {
   whoItsFor: string;
   whatYouGet: string[];
   notes?: string[];
-  bundleSlug: Bundle["slug"];
-  bundleSlugs?: Bundle["slug"][];
+  bundleSlug: string;
+  bundleSlugs?: string[];
 };
 
 export const SERVICES: Service[] = [
@@ -73,7 +77,7 @@ export const SERVICES: Service[] = [
     title: "Legacy Asset Audit & Rescue",
     summary: "Recover lost domains, hosting, and social media accounts and bring them under your control.",
     description: "For factories that have lost access to their old domains, hosting, or social media pages \u2014 often left behind by former employees or vendors. We track down registrars, recover passwords, migrate domains to secure local control, and consolidate your digital assets in one place.",
-    price: { type: "admin", amount: 50 },
+    price: { type: "admin", amount: 200 },
     pathwayTags: ["foundation"],
     bundles: [],
     icon: KeyRound,
@@ -85,7 +89,7 @@ export const SERVICES: Service[] = [
     title: "Corporate Domain & Workspace Administration",
     summary: "Professional .com email (sales@yourfactory.com) with strict deliverability configuration.",
     description: "We procure your .com domain and configure professional Google Workspace or Microsoft 365 email (e.g. sales@yourfactory.com). Includes strict DNS, SPF, DKIM, and DMARC configuration so your B2B emails actually land in inboxes instead of spam folders.",
-    price: { type: "admin", amount: 50 },
+    price: { type: "admin", amount: 150 },
     pathwayTags: ["foundation", "sovereign"],
     bundles: ["trust-foundation", "lean-brand-tester", "omnichannel-empire"],
     icon: AtSign,
@@ -98,9 +102,9 @@ export const SERVICES: Service[] = [
     title: "Social Media Foundation Setup",
     summary: "Professional creation, linking, and visual branding of Facebook, Instagram, and LinkedIn.",
     description: "Professional creation, linking, and visual branding of your corporate Facebook Page, Instagram, and LinkedIn Company Profile. Consistent imagery, About sections, and contact details across all three.",
-    price: { type: "flat", amount: 50 },
+    price: { type: "flat", amount: 175 },
     pathwayTags: ["foundation"],
-    bundles: ["trust-foundation"],
+    bundles: ["trust-foundation", "always-on-social-studio"],
     icon: Share2,
   },
   {
@@ -110,7 +114,7 @@ export const SERVICES: Service[] = [
     title: 'The "Digital Business Card" \u2014 1-Page Landing Site',
     summary: "Sleek mobile-first single-page site with logo, About, contact form, and WhatsApp.",
     description: "A sleek, mobile-optimized single-page site featuring your factory logo, a brief About Us, a contact form, and WhatsApp integration. Perfect for the absolute beginner who needs a credible link to share.",
-    price: { type: "base", amount: 100 },
+    price: { type: "base", amount: 200 },
     pathwayTags: ["foundation"],
     bundles: ["trust-foundation"],
     icon: FileText,
@@ -122,9 +126,9 @@ export const SERVICES: Service[] = [
     title: "Factory Showcase Website (5-Page Brochure)",
     summary: "Professional brochure site showcasing capabilities, certifications, and product categories.",
     description: "A highly professional, non-transactional digital footprint built to showcase your factory capabilities, ISO/CE certifications, machinery, and product categories to international buyers.",
-    price: { type: "base", amount: 250 },
+    price: { type: "base", amount: 600 },
     pathwayTags: ["foundation"],
-    bundles: [],
+    bundles: ["expo-domination-kit"],
     icon: Building2,
   },
   {
@@ -146,9 +150,9 @@ export const SERVICES: Service[] = [
     title: "NFC Smart Business Cards",
     summary: "Premium NFC-enabled cards \u2014 one tap loads your factory profile on the buyer's phone.",
     description: "Stop handing out paper cards that get thrown away. We design, program, and produce premium NFC-enabled smart cards. One tap on a buyer's smartphone instantly loads your digital factory profile, saves your contact info, and links directly to your catalog.",
-    price: { type: "flat", amount: 30, note: "Setup + $15 per physical card" },
+    price: { type: "flat", amount: 75, note: "Setup + $8 per physical card" },
     pathwayTags: ["foundation"],
-    bundles: ["trust-foundation"],
+    bundles: ["trust-foundation", "expo-domination-kit"],
     icon: Contact,
   },
   {
@@ -160,7 +164,7 @@ export const SERVICES: Service[] = [
     description: "We audit and optimize your sourcing profiles, ensuring company information, video tours, and product categories are structured for maximum trust with international buyers browsing Alibaba and TradeKey.",
     price: { type: "flat", amount: 150 },
     pathwayTags: ["foundation"],
-    bundles: [],
+    bundles: ["expo-domination-kit"],
     icon: BadgeCheck,
   },
   {
@@ -170,9 +174,9 @@ export const SERVICES: Service[] = [
     title: "Digital Catalog & Pitch Deck Formatting",
     summary: "Branded, low-file-size PDF catalog or interactive flipbook that won't crash a buyer's phone.",
     description: "We convert your raw photos into a sleek, branded, low-file-size PDF catalog or interactive flipbook \u2014 designed for fast loading on buyers' phones at expos and over email.",
-    price: { type: "flat", amount: 75 },
+    price: { type: "flat", amount: 175 },
     pathwayTags: ["foundation"],
-    bundles: [],
+    bundles: ["expo-domination-kit"],
     icon: BookOpen,
   },
   {
@@ -184,7 +188,7 @@ export const SERVICES: Service[] = [
     description: "The EU's Ecodesign for Sustainable Products Regulation (ESPR) now mandates digital traceability. If your apparel, leather, or textile goods do not carry a digital passport, they will be blocked at EU customs. We take your raw material data, manufacturing origins, and sustainability metrics and map them into a compliant digital ledger.",
     price: { type: "base", amount: 150 },
     pathwayTags: ["foundation", "sovereign", "dignitas"],
-    bundles: [],
+    bundles: ["eu-compliance-launchpad"],
     icon: ShieldCheck,
   },
   {
@@ -193,10 +197,10 @@ export const SERVICES: Service[] = [
     section: "EU Digital Product Passport (DPP) Compliance",
     title: "Product-Level QR/NFC Tag Integration",
     summary: "Unique dynamic QR/NFC tags physically attached to your garments or packaging.",
-    description: "We generate the unique, dynamic QR codes or NFC tag data required to be sewn into or attached to your garments and packaging, allowing EU customs and consumers to scan and verify compliance instantly.",
-    price: { type: "perUnit", amount: 0.5, unit: "SKU tag generation" },
+    description: "We supply the physical NFC patch or printed QR sticker, program the dynamic tag data, and attach it to your garments or packaging \u2014 so EU customs and consumers can scan and verify compliance instantly. Price includes hardware, programming, and labor.",
+    price: { type: "perUnit", amount: 1, unit: "tagged SKU", note: "Includes NFC/QR hardware + programming" },
     pathwayTags: ["foundation", "sovereign", "dignitas"],
-    bundles: [],
+    bundles: ["eu-compliance-launchpad"],
     icon: QrCode,
   },
   {
@@ -206,7 +210,7 @@ export const SERVICES: Service[] = [
     title: "Phase 1 \u2014 The Corporate Shell (LLC or C-Corp)",
     summary: "Clean virtual lease and US state filings for your corporate entity.",
     description: "Setup of a clean virtual lease and state filings for your US LLC or C-Corp. The corporate shell is the legal anchor for everything else in the Clean Hands stack.",
-    price: { type: "admin", amount: 75 },
+    price: { type: "admin", amount: 200 },
     pathwayTags: ["sovereign"],
     bundles: ["lean-brand-tester", "omnichannel-empire"],
     icon: Landmark,
@@ -219,7 +223,7 @@ export const SERVICES: Service[] = [
     title: "Phase 2 \u2014 The Tax Identity (EIN)",
     summary: "Filing and faxing IRS Form SS-4 to obtain your EIN.",
     description: "Filling and faxing IRS Form SS-4 on your behalf to obtain your Employer Identification Number \u2014 the US tax ID required to open banking and seller accounts.",
-    price: { type: "admin", amount: 75 },
+    price: { type: "admin", amount: 150 },
     pathwayTags: ["sovereign"],
     bundles: ["lean-brand-tester", "omnichannel-empire"],
     icon: Hash,
@@ -231,7 +235,7 @@ export const SERVICES: Service[] = [
     title: "Phase 3 \u2014 The Digital Silo",
     summary: "Antidetect browser + dedicated US proxy to isolate your digital footprint.",
     description: "Configuration of an antidetect browser with a dedicated US residential proxy to isolate your digital footprint. This is what keeps marketplace algorithms from cross-linking your account with other sellers.",
-    price: { type: "admin", amount: 50 },
+    price: { type: "admin", amount: 150 },
     pathwayTags: ["sovereign"],
     bundles: ["lean-brand-tester", "omnichannel-empire"],
     icon: Globe2,
@@ -244,7 +248,7 @@ export const SERVICES: Service[] = [
     title: "Phase 4 \u2014 Siloed Banking",
     summary: "Wise Business or Mercury account applications submitted on your behalf.",
     description: "Submitting applications for your Wise Business or Mercury account so payments from Shopify, Amazon, and Walmart land in a clean US-routed account separate from your Pakistani operations.",
-    price: { type: "admin", amount: 75 },
+    price: { type: "admin", amount: 175 },
     pathwayTags: ["sovereign"],
     bundles: ["lean-brand-tester", "omnichannel-empire"],
     icon: CreditCard,
@@ -256,7 +260,7 @@ export const SERVICES: Service[] = [
     title: "US Trust Telecom Setup",
     summary: "Dedicated US VoIP number with a professional IVR greeting.",
     description: "Dedicated US VoIP phone line with a professional IVR greeting \u2014 required for marketplace verification calls and for buyer trust signals on your storefront.",
-    price: { type: "admin", amount: 40 },
+    price: { type: "admin", amount: 90 },
     pathwayTags: ["sovereign"],
     bundles: ["lean-brand-tester", "omnichannel-empire"],
     icon: Phone,
@@ -292,9 +296,9 @@ export const SERVICES: Service[] = [
     title: "Product Liability Insurance Navigation",
     summary: "Guidance through digital broker applications (e.g. NEXT Insurance) and policy exclusions.",
     description: "Guiding you through digital broker applications (e.g. NEXT Insurance) to secure compliant coverage, specifically advising on policy exclusions that commonly trip up apparel and sport-goods exporters.",
-    price: { type: "admin", amount: 75 },
+    price: { type: "admin", amount: 175 },
     pathwayTags: ["sovereign"],
-    bundles: [],
+    bundles: ["eu-compliance-launchpad"],
     icon: ShieldCheck,
   },
   {
@@ -340,7 +344,7 @@ export const SERVICES: Service[] = [
     title: "Reverse Logistics & Returns Routing",
     summary: "US 3PL account to receive and liquidate domestic returns.",
     description: "Setup of a US 3PL account to receive and liquidate your domestic returns \u2014 so customer returns never have to ship back to Pakistan.",
-    price: { type: "admin", amount: 100, note: "Setup" },
+    price: { type: "admin", amount: 200, note: "Setup" },
     pathwayTags: ["sovereign"],
     bundles: ["omnichannel-empire"],
     icon: RotateCcw,
@@ -352,9 +356,9 @@ export const SERVICES: Service[] = [
     title: "The US Competitor & Margin Blueprint",
     summary: "Mathematical verification of margins (WFS / FBA fees vs. retail) before you manufacture.",
     description: "Mathematical verification of margins \u2014 Walmart WFS and Amazon FBA fee structures modeled against current retail prices \u2014 before you commit factory capacity to a product.",
-    price: { type: "flat", amount: 120 },
+    price: { type: "flat", amount: 300 },
     pathwayTags: ["sovereign", "dignitas"],
-    bundles: [],
+    bundles: ["us-market-intelligence"],
     icon: Calculator,
   },
   {
@@ -364,9 +368,9 @@ export const SERVICES: Service[] = [
     title: "The Product Expansion Matrix",
     summary: "Scrape US search volumes to find high-margin Blue Ocean gaps that fit your factory.",
     description: "Scraping US search volumes to identify high-margin Blue Ocean product gaps that fit your existing manufacturing capabilities \u2014 so you expand into demand, not guesswork.",
-    price: { type: "flat", amount: 150 },
+    price: { type: "flat", amount: 350 },
     pathwayTags: ["sovereign", "dignitas"],
-    bundles: [],
+    bundles: ["us-market-intelligence"],
     icon: Search,
   },
   {
@@ -376,7 +380,7 @@ export const SERVICES: Service[] = [
     title: "US Wholesale Network Syndication (Faire / Tundra)",
     summary: "API-integrate your catalog into US wholesale marketplaces.",
     description: "API integration of your catalog into US wholesale marketplaces like Faire and Tundra \u2014 capturing B2B buyers who are actively avoiding new US import duties by sourcing domestically.",
-    price: { type: "flat", amount: 150, note: "Setup" },
+    price: { type: "flat", amount: 300, note: "Setup" },
     pathwayTags: ["sovereign"],
     bundles: [],
     icon: Truck,
@@ -390,8 +394,207 @@ export const SERVICES: Service[] = [
     description: "Architecting campaigns structured to trigger Google's $500 New Advertiser Match \u2014 turning your first month of ad spend into a net-positive customer acquisition cost.",
     price: { type: "flat", amount: 200, note: "Setup" },
     pathwayTags: ["sovereign"],
-    bundles: [],
+    bundles: ["paid-ads-ignition"],
     icon: Megaphone,
+  },
+  // ---------- New atomic Dignitas services ----------
+  {
+    slug: "dignitas-brand-licensing",
+    part: "compliance",
+    section: "Dignitas Banner Operations",
+    title: "Dignitas\u2122 Brand Licensing & Liability Firewall",
+    summary: "Templated brand licensing + liability firewall agreement so we can list under our trademark.",
+    description: "Legal templating that lets your goods sell on US channels under our pre-approved Dignitas\u2122 trademark while keeping a clean liability split between your factory and the banner entity.",
+    price: { type: "admin", amount: 300 },
+    pathwayTags: ["dignitas"],
+    bundles: ["dignitas-fast-track"],
+    icon: Briefcase,
+  },
+  {
+    slug: "gs1-gtin-pack",
+    part: "compliance",
+    section: "Dignitas Banner Operations",
+    title: "GS1 GTIN Allocation Pack",
+    summary: "Light admin to register your first GS1 prefix and allocate GTINs for marketplace listings.",
+    description: "We handle the GS1 application, prefix setup, and initial GTIN allocations required by Walmart and Amazon. Includes 5 GTINs in the base setup; additional GTINs at GS1's published rates.",
+    price: { type: "admin", amount: 50, note: "Includes 5 GTINs" },
+    pathwayTags: ["dignitas", "sovereign"],
+    bundles: ["dignitas-fast-track"],
+    icon: Barcode,
+    clientPaysDirect: "GS1 membership and per-GTIN fees billed directly to you.",
+  },
+  {
+    slug: "cross-border-payment-routing",
+    part: "compliance",
+    section: "Dignitas Banner Operations",
+    title: "Cross-Border Payment & Routing Setup",
+    summary: "Configure the rails that route US marketplace payouts back to you, minus the technical fee.",
+    description: "Sets up the corridors and reconciliation flow so Walmart and Amazon payouts collected under the Dignitas\u2122 banner reach your account cleanly. A 1.5\u20132.5% technical routing fee applies on sales.",
+    price: { type: "admin", amount: 150 },
+    pathwayTags: ["dignitas"],
+    bundles: ["dignitas-fast-track"],
+    icon: ArrowRightLeft,
+  },
+  {
+    slug: "dignitas-listing-creation",
+    part: "compliance",
+    section: "Dignitas Banner Operations",
+    title: "Marketplace Listing Creation",
+    summary: "Per-SKU listing drafting and upload to Walmart / Amazon under the Dignitas banner.",
+    description: "Per-SKU listing creation: title, bullets, description, keyword research, category mapping, and upload through Seller Central. VA-led so per-SKU pricing stays competitive.",
+    price: { type: "perUnit", amount: 3, unit: "SKU listing" },
+    pathwayTags: ["dignitas", "sovereign"],
+    bundles: ["dignitas-fast-track", "amazon-growth-engine"],
+    icon: ListPlus,
+  },
+  // ---------- New one-time creative services ----------
+  {
+    slug: "brand-identity-kit",
+    part: "foundation",
+    section: "Brand & Creative",
+    title: "Brand Identity Kit",
+    summary: "Logo, color palette, typography pair, and basic usage guidelines.",
+    description: "A working brand kit: primary and secondary logo, color tokens, typography pair, and a one-page usage sheet \u2014 enough to keep your site, social, and packaging visually consistent.",
+    price: { type: "flat", amount: 120 },
+    pathwayTags: ["foundation", "sovereign", "dignitas"],
+    bundles: ["expo-domination-kit", "always-on-social-studio"],
+    icon: Palette,
+  },
+  {
+    slug: "product-photography-direction",
+    part: "foundation",
+    section: "Brand & Creative",
+    title: "Product Photography Direction & Editing",
+    summary: "Shot list, lighting setup brief, plus per-image cleanup and listing-ready exports.",
+    description: "We brief your in-house or local photographer with a shot list, lighting and background setup, then edit each image for marketplace and e-commerce specs.",
+    price: { type: "base", amount: 60, note: "Setup + $1.50 per edited image" },
+    pathwayTags: ["foundation", "sovereign"],
+    bundles: ["always-on-social-studio"],
+    icon: Camera,
+  },
+  {
+    slug: "amazon-aplus-content",
+    part: "compliance",
+    section: "US Marketplace Approval & Brand Protection",
+    title: "Amazon A+ Content Design",
+    summary: "Brand-registered A+ module design with comparison charts and feature callouts.",
+    description: "Designed A+ content modules for a single product: hero banner, feature callouts, comparison chart, and brand story \u2014 built around your registered brand to lift conversion and ranking.",
+    price: { type: "perUnit", amount: 60, unit: "product" },
+    pathwayTags: ["sovereign"],
+    bundles: ["amazon-growth-engine"],
+    icon: Layout,
+  },
+  {
+    slug: "whatsapp-business-catalog",
+    part: "foundation",
+    section: "Expo Readiness & Corporate Presentation",
+    title: "WhatsApp Business Catalog Setup",
+    summary: "WhatsApp Business profile + catalog so buyers can browse SKUs in-chat.",
+    description: "Verifies your WhatsApp Business profile, builds out a catalog of your top SKUs with images and prices, and wires up quick replies so expo and inbound leads convert in-chat.",
+    price: { type: "flat", amount: 40 },
+    pathwayTags: ["foundation"],
+    bundles: ["expo-domination-kit"],
+    icon: MessageCircle,
+  },
+  // ---------- Recurring marketing & content services ----------
+  {
+    slug: "social-content-lite",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "Social Content \u2014 Lite",
+    summary: "8 posts/month across 2 platforms with captions and basic graphics.",
+    description: "Monthly content engine: 8 posts across 2 platforms (typically Instagram + LinkedIn or Facebook), with captions, hashtags, and basic on-brand graphics. Includes a monthly content calendar.",
+    price: { type: "monthly", amount: 120 },
+    pathwayTags: ["foundation"],
+    bundles: [],
+    icon: CalendarDays,
+  },
+  {
+    slug: "social-content-pro",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "Social Content \u2014 Pro",
+    summary: "16 posts + 4 short-form video reels across 3 platforms.",
+    description: "Done-for-you content program: 16 static/carousel posts and 4 short-form video reels across 3 platforms, plus monthly performance review and content calendar.",
+    price: { type: "monthly", amount: 300 },
+    pathwayTags: ["foundation", "sovereign"],
+    bundles: ["always-on-social-studio"],
+    icon: Film,
+  },
+  {
+    slug: "google-ads-management",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "Google Ads Management",
+    summary: "Search, Shopping, and Performance Max campaigns managed to ROAS.",
+    description: "Ongoing Google Ads management: campaign build, keyword and negative-keyword grooming, bid management, conversion tracking, and a monthly performance report. Ad spend billed directly to you.",
+    price: { type: "monthly", amount: 120 },
+    pathwayTags: ["sovereign"],
+    bundles: ["paid-ads-ignition"],
+    icon: Target,
+    clientPaysDirect: "Ad spend paid directly to Google.",
+  },
+  {
+    slug: "meta-ads-management",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "Meta (Facebook + Instagram) Ads Management",
+    summary: "Prospecting and retargeting campaigns across Facebook and Instagram.",
+    description: "Meta Ads management: audience builds, creative briefing, prospecting and retargeting campaigns, pixel/CAPI setup, and monthly performance review. Ad spend billed directly to you.",
+    price: { type: "monthly", amount: 120 },
+    pathwayTags: ["sovereign"],
+    bundles: ["paid-ads-ignition"],
+    icon: Users,
+    clientPaysDirect: "Ad spend paid directly to Meta.",
+  },
+  {
+    slug: "amazon-ppc-management",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "Amazon PPC Management",
+    summary: "Sponsored Products, Brands, and Display managed against ACoS targets.",
+    description: "Ongoing Amazon PPC: Sponsored Products, Sponsored Brands, and Sponsored Display campaigns built and tuned to your ACoS target, with weekly bid/keyword grooming and a monthly report.",
+    price: { type: "monthly", amount: 150 },
+    pathwayTags: ["sovereign"],
+    bundles: ["amazon-growth-engine"],
+    icon: ShoppingBag,
+    clientPaysDirect: "Ad spend paid directly to Amazon.",
+  },
+  {
+    slug: "seo-content-engine",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "SEO Content Engine",
+    summary: "4 long-form articles/month plus on-page SEO and internal linking.",
+    description: "Monthly SEO program: keyword research, 4 long-form articles, on-page optimization, and internal linking across your site to compound organic traffic.",
+    price: { type: "monthly", amount: 180 },
+    pathwayTags: ["sovereign"],
+    bundles: [],
+    icon: FileSearch,
+  },
+  {
+    slug: "klaviyo-retention-flows",
+    part: "intelligence",
+    section: "Intelligence & Growth",
+    title: "Klaviyo Retention Flows Setup",
+    summary: "Welcome, abandoned cart, post-purchase, and winback flows wired into Shopify.",
+    description: "Klaviyo account setup plus 4 core lifecycle flows \u2014 welcome series, abandoned cart, post-purchase, and winback \u2014 wired into Shopify with branded templates and segmentation.",
+    price: { type: "flat", amount: 175, note: "Setup" },
+    pathwayTags: ["sovereign"],
+    bundles: ["paid-ads-ignition"],
+    icon: Mail,
+  },
+  {
+    slug: "marketplace-listing-optimization",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "Marketplace Listing Optimization",
+    summary: "Ongoing A/B tests on titles, images, and copy across your top SKUs.",
+    description: "Monthly listing optimization: A/B tests on titles, hero images, bullets, and A+ blocks for your top SKUs, plus review monitoring and response support.",
+    price: { type: "monthly", amount: 80 },
+    pathwayTags: ["sovereign"],
+    bundles: ["amazon-growth-engine"],
+    icon: TrendingUp,
   },
 ];
 
@@ -411,7 +614,7 @@ export const BUNDLES: Bundle[] = [
       "Social Media Foundation (Facebook, Instagram, LinkedIn)",
       "2\u00d7 Programmed NFC Smart Business Cards for the founders",
     ],
-    investment: 280,
+    investment: 349,
     investmentNote: "Client pays domain and hosting fees directly to providers.",
     headline: "Transform your legacy factory into a globally respected digital enterprise.",
     pitch: "International buyers do not wire $50,000 to a Gmail address, and they do not trust a factory with a broken 2012 website. Before you can win US or EU exports, you need a flawless local digital identity.",
@@ -430,8 +633,9 @@ export const BUNDLES: Bundle[] = [
       "Dignitas Brand Onboarding & Liability Firewall Agreement templating",
       "First 5 GS1 GTIN allocations included",
       "Cross-Border Payment & Routing integration (setup)",
+      "Marketplace listing creation for your first 5 SKUs",
     ],
-    investment: 550,
+    investment: 399,
     investmentNote: "Includes up to 5 SKUs. A 1.5%\u20132.5% technical routing fee applies on sales.",
     headline: "Immediate US Walmart & Amazon volume with zero corporate overhead.",
     pitch: "Getting approved on Walmart Marketplace is notoriously difficult and a USPTO trademark takes 8+ months. If you just want to manufacture goods and capture US retail volume now, we provide the operational bypass.",
@@ -452,7 +656,7 @@ export const BUNDLES: Bundle[] = [
       "USPTO Section 1(a) Trademark preparation",
       "GS1 setup and curated SKU upload (up to 10 SKUs)",
     ],
-    investment: 1090,
+    investment: 849,
     investmentNote: "Client pays direct infrastructure fees. 0% Equity.",
     headline: "Own your US brand. Minimize your capital risk.",
     pitch: "Test your flagship products directly to the US consumer before committing tens of thousands of dollars to massive inventory runs. You own the LLC, the domain, and the brand equity — we provide the technical administration.",
@@ -474,12 +678,135 @@ export const BUNDLES: Bundle[] = [
       "Bulk GS1 prefix setup + reverse-logistics 3PL setup",
       "Multi-channel software integration",
     ],
-    investment: 2300,
+    investment: 1299,
     investmentNote: "Base setup. 0% Equity. Direct infrastructure fees billed to you.",
     headline: "Dominate Shopify, Amazon, and Walmart simultaneously.",
     pitch: "For established factories with proven catalogs ready to capture maximum US market share. Managing inventory across three massive platforms requires flawless technical integration and strict corporate compliance — we administer the whole stack.",
     proofPoint: "Triple-platform approval, marketplace brand registry enrollment, and instant multi-channel inventory sync to prevent overselling.",
     ctaLabel: "Scale your export empire",
+  },
+  // ---------- New Foundation marketing bundles ----------
+  {
+    slug: "expo-domination-kit",
+    tier: "essentials",
+    pathway: "foundation",
+    number: 4,
+    name: "Expo Domination Kit",
+    tagline: "Walk into ISPO, Medica, or Canton with a complete buyer-facing kit.",
+    profile: "Factories about to attend a major international expo and needing a polished, end-to-end presentation \u2014 sourcing profile, catalog, showcase site, and tap-to-share cards.",
+    deliverables: [
+      "Alibaba / TradeKey profile optimization",
+      "Digital catalog and pitch deck",
+      "5-page Factory Showcase Website",
+      "NFC setup + 5 programmed NFC smart cards",
+      "Brand Identity Kit",
+      "WhatsApp Business catalog",
+    ],
+    investment: 649,
+    investmentNote: "Hardware (NFC cards) and 3rd-party fees included where listed.",
+    headline: "Show up to your expo with a complete digital booth in hand.",
+    pitch: "Buyers decide in 90 seconds whether you look like a real exporter. This bundle packages everything that matters at the booth and in the follow-up email thread.",
+    ctaLabel: "Get expo-ready",
+  },
+  {
+    slug: "eu-compliance-launchpad",
+    tier: "essentials",
+    pathway: "foundation",
+    number: 5,
+    name: "EU Compliance Launchpad",
+    tagline: "ESPR-ready DPP + tagged SKUs + product liability \u2014 cleared to ship to the EU.",
+    profile: "Factories preparing apparel, leather, or textile shipments for the EU and needing to clear the new ESPR/DPP requirements before customs starts blocking goods.",
+    deliverables: [
+      "DPP supply chain mapping and digital ledger",
+      "100 tagged SKUs with NFC/QR hardware and programming",
+      "Product liability insurance navigation",
+    ],
+    investment: 249,
+    investmentNote: "Includes hardware for 100 tagged SKUs. Insurance premium billed by carrier.",
+    headline: "Clear EU customs once, then keep shipping.",
+    pitch: "ESPR enforcement is here. Without a Digital Product Passport on every SKU, your container gets held. This bundle gets the paperwork, the tags, and the liability cover in one pass.",
+    ctaLabel: "Get EU-cleared",
+  },
+  {
+    slug: "always-on-social-studio",
+    tier: "growth",
+    pathway: "foundation",
+    number: 6,
+    name: "Always-On Social Studio",
+    tagline: "Brand identity + content engine running every month.",
+    profile: "Factories or brands that need consistent on-brand social presence without hiring an in-house creative team.",
+    deliverables: [
+      "Brand Identity Kit (logo, colors, type)",
+      "Social Media Foundation across FB, IG, LinkedIn",
+      "Product Photography direction + 15 edited images",
+      "Month-1 of Social Content Pro (16 posts + 4 reels, 3 platforms)",
+    ],
+    investment: 399,
+    investmentNote: "Then $300/mo to keep Social Content Pro running.",
+    headline: "Stop ghosting your followers between expos.",
+    pitch: "Buyers vet you on Instagram before they reply to your email. This bundle stands up the brand, captures the imagery, and keeps the content calendar full \u2014 every month.",
+    ctaLabel: "Turn on the content engine",
+    monthlyAfter: 300,
+  },
+  {
+    slug: "paid-ads-ignition",
+    tier: "growth",
+    pathway: "sovereign",
+    number: 7,
+    name: "Paid Ads Ignition",
+    tagline: "Google + Meta campaigns wired up with Klaviyo retention behind them.",
+    profile: "Sovereign US storefronts ready to spend on ads and capture the traffic into a retention flow instead of leaking it.",
+    deliverables: [
+      'Negative-CAC Google Ads infrastructure (the $500 New Advertiser Match play)',
+      "Klaviyo retention flows (welcome, cart, post-purchase, winback)",
+      "Month-1 of Google Ads management",
+      "Month-1 of Meta (Facebook + Instagram) Ads management",
+    ],
+    investment: 349,
+    investmentNote: "Then $240/mo for combined Google + Meta management. Ad spend billed directly to platforms.",
+    headline: "Spend your first ad dollar with a retention flow already waiting for it.",
+    pitch: "Most factories burn their first $2k in ads with no email capture, no retargeting, and no follow-up. This bundle wires the ignition stack so paid traffic compounds instead of evaporating.",
+    ctaLabel: "Ignite paid traffic",
+    monthlyAfter: 240,
+  },
+  {
+    slug: "amazon-growth-engine",
+    tier: "growth",
+    pathway: "sovereign",
+    number: 8,
+    name: "Amazon Growth Engine",
+    tagline: "A+ content + PPC + listing optimization on your top SKUs.",
+    profile: "Sovereign sellers already live on Amazon who need to move from \"listed\" to \"ranking\" without building an in-house ops team.",
+    deliverables: [
+      "Amazon A+ Content design for 3 products",
+      "Marketplace listing creation for 10 SKUs",
+      "Month-1 of Amazon PPC management",
+      "Month-1 of Marketplace Listing Optimization",
+    ],
+    investment: 249,
+    investmentNote: "Then $230/mo for combined PPC + listing optimization. Ad spend billed directly to Amazon.",
+    headline: "Turn listings into rankings.",
+    pitch: "Amazon rewards velocity, content, and conversion. This bundle builds the A+ pages, runs the PPC, and keeps optimizing the listings until your top SKUs climb the page.",
+    ctaLabel: "Grow on Amazon",
+    monthlyAfter: 230,
+  },
+  {
+    slug: "us-market-intelligence",
+    tier: "growth",
+    pathway: "sovereign",
+    number: 9,
+    name: "US Market Intelligence Pack",
+    tagline: "Know which products to build before you build them.",
+    profile: "Factories deciding what to manufacture next for the US market and needing real margin and demand data first.",
+    deliverables: [
+      "US Competitor & Margin Blueprint",
+      "Product Expansion Matrix",
+    ],
+    investment: 399,
+    investmentNote: "One-time research engagement.",
+    headline: "Stop guessing which SKUs to ship.",
+    pitch: "Modeled WFS and FBA margins, plus scraped US search demand, so your next production run goes into a real Blue Ocean instead of a price war.",
+    ctaLabel: "Run the numbers",
   },
 ];
 
@@ -497,6 +824,7 @@ export const PATHWAYS: PathwayDef[] = [
       "NFC smart business cards so contacts actually get saved",
     ],
     bundleSlug: "trust-foundation",
+    bundleSlugs: ["trust-foundation", "expo-domination-kit", "eu-compliance-launchpad", "always-on-social-studio"],
   },
   {
     slug: "sovereign",
@@ -515,7 +843,7 @@ export const PATHWAYS: PathwayDef[] = [
       "Flat, transparent administration fees. Direct infrastructure fees billed to you.",
     ],
     bundleSlug: "lean-brand-tester",
-    bundleSlugs: ["lean-brand-tester", "omnichannel-empire"],
+    bundleSlugs: ["lean-brand-tester", "omnichannel-empire", "paid-ads-ignition", "amazon-growth-engine", "us-market-intelligence"],
   },
   {
     slug: "dignitas",
@@ -556,6 +884,83 @@ export function servicesByBundle(bundleSlug: string) {
   return SERVICES.filter((s) => s.bundles.includes(bundleSlug));
 }
 
+// Per-bundle quantities for services priced perUnit / monthly / with extras.
+// Used by bundleSavings() to compute realistic à la carte sums.
+type BundleExtras = Record<string, { qty?: number; monthMonths?: number; extraImages?: number }>;
+
+const BUNDLE_EXTRAS: Record<string, BundleExtras> = {
+  "trust-foundation": {
+    "nfc-smart-cards": { qty: 2 }, // 2 cards * $8 = $16 added on top of $75 setup
+  },
+  "expo-domination-kit": {
+    "nfc-smart-cards": { qty: 5 }, // 5 cards * $8 = $40 on top of $75 setup
+  },
+  "eu-compliance-launchpad": {
+    "qr-nfc-tag-integration": { qty: 100 }, // 100 tagged SKUs at $1
+  },
+  "always-on-social-studio": {
+    "product-photography-direction": { extraImages: 15 }, // 15 * $1.50 = $22.50
+    "social-content-pro": { monthMonths: 1 },
+  },
+  "paid-ads-ignition": {
+    "google-ads-management": { monthMonths: 1 },
+    "meta-ads-management": { monthMonths: 1 },
+  },
+  "amazon-growth-engine": {
+    "amazon-aplus-content": { qty: 3 },
+    "dignitas-listing-creation": { qty: 10 },
+    "amazon-ppc-management": { monthMonths: 1 },
+    "marketplace-listing-optimization": { monthMonths: 1 },
+  },
+  "dignitas-fast-track": {
+    "dignitas-listing-creation": { qty: 5 },
+  },
+};
+
+export type BundleSavings = {
+  listPrice: number;
+  savings: number;
+  percent: number; // displayed percent, clamped to 50
+  monthlyAfter: number | null;
+};
+
+export function bundleSavings(slug: string): BundleSavings | null {
+  const bundle = getBundle(slug);
+  if (!bundle) return null;
+  const composed = servicesByBundle(slug);
+  if (composed.length === 0) return null;
+  const extras = BUNDLE_EXTRAS[slug] ?? {};
+  let listPrice = 0;
+  let monthlyAfter = 0;
+  for (const s of composed) {
+    const ex = extras[s.slug] ?? {};
+    if (s.price.type === "perUnit") {
+      const qty = ex.qty ?? 1;
+      listPrice += s.price.amount * qty;
+    } else if (s.price.type === "monthly") {
+      const months = ex.monthMonths ?? 1;
+      listPrice += s.price.amount * months;
+      monthlyAfter += s.price.amount;
+    } else if (s.slug === "nfc-smart-cards") {
+      listPrice += s.price.amount + 8 * (ex.qty ?? 0);
+    } else if (s.slug === "product-photography-direction") {
+      listPrice += s.price.amount + 1.5 * (ex.extraImages ?? 0);
+    } else {
+      listPrice += s.price.amount;
+    }
+  }
+  if (bundle.monthlyAfter != null) monthlyAfter = bundle.monthlyAfter;
+  const savings = Math.max(0, Math.round(listPrice - bundle.investment));
+  const rawPercent = listPrice > 0 ? (savings / listPrice) * 100 : 0;
+  const percent = Math.min(50, Math.round(rawPercent));
+  return {
+    listPrice: Math.round(listPrice),
+    savings,
+    percent,
+    monthlyAfter: monthlyAfter > 0 ? monthlyAfter : null,
+  };
+}
+
 export const PART_LABELS: Record<Part, { title: string; subtitle: string }> = {
   foundation: { title: "Part 1 \u2014 Pre-Export Foundation", subtitle: "Local identity, upgrades, and expo readiness." },
   compliance: { title: "Part 2 \u2014 Global Supply Chain & Compliance", subtitle: "EU DPP, US Clean Hands, marketplace approval, storefronts." },
@@ -569,5 +974,6 @@ export function formatPrice(p: Service["price"]): string {
     case "admin": return `${amt} Admin Fee`;
     case "base": return `${amt} Base Build`;
     case "perUnit": return `${amt} per ${p.unit ?? "unit"}`;
+    case "monthly": return `${amt} / month`;
   }
 }
