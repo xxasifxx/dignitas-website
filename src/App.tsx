@@ -19,9 +19,6 @@ import Bundles from "./pages/Bundles";
 import BundleDetail from "./pages/BundleDetail";
 import Inquire from "./pages/Inquire";
 import FindYourFit from "./pages/FindYourFit";
-import Foundation from "./pages/pathways/Foundation";
-import Sovereign from "./pages/pathways/Sovereign";
-import Dignitas from "./pages/pathways/Dignitas";
 
 const queryClient = new QueryClient();
 
@@ -45,12 +42,12 @@ const App = () => (
             <Route path="/bundles" element={<Bundles />} />
             <Route path="/bundles/:slug" element={<BundleDetail />} />
             <Route path="/find-your-fit" element={<FindYourFit />} />
-            <Route path="/pathways/foundation" element={<Foundation />} />
-            <Route path="/pathways/sovereign" element={<Sovereign />} />
-            <Route path="/pathways/dignitas" element={<Dignitas />} />
+            <Route path="/pathways/foundation" element={<Navigate to="/bundles/trust-foundation" replace />} />
+            <Route path="/pathways/sovereign" element={<Navigate to="/bundles/lean-brand-tester" replace />} />
+            <Route path="/pathways/dignitas" element={<Navigate to="/bundles/dignitas-fast-track" replace />} />
             <Route path="/inquire" element={<Inquire />} />
             <Route path="/manufacturers" element={<Navigate to="/services" replace />} />
-            <Route path="/dignitas" element={<Navigate to="/pathways/dignitas" replace />} />
+            <Route path="/dignitas" element={<Navigate to="/bundles/dignitas-fast-track" replace />} />
             <Route path="/product/:id" element={<ProductPassport />} />
             <Route path="/template/:templateId" element={<ProductPassport />} />
             <Route path="/store" element={<Store />} />

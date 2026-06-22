@@ -3,10 +3,31 @@ import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, Sparkles, Smartphone, Compass } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { PATHWAYS } from "@/data/catalog";
+import { BUNDLES, type BundleRail } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
 import craftsmanImg from "@/assets/craftsman-hands.jpg";
+
+const RAIL_CARDS: { id: BundleRail; label: string; leadSlug: string; blurb: string }[] = [
+  {
+    id: "foundation",
+    label: "Foundation",
+    leadSlug: "trust-foundation",
+    blurb: "Look legitimate to international buyers — Google, WhatsApp, .com inbox, factory site, NFC cards.",
+  },
+  {
+    id: "sovereign",
+    label: "Sovereign",
+    leadSlug: "lean-brand-tester",
+    blurb: "Own your US brand. Clean Hands LLC + Shopify + listings. 0% equity, every login transferred to you.",
+  },
+  {
+    id: "fast-track",
+    label: "Fast-Track & Growth",
+    leadSlug: "dignitas-fast-track",
+    blurb: "Ship now under Dignitas™, or turn on the ads, content, and Amazon engines that move you up the rankings.",
+  },
+];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -68,33 +89,44 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Pathways */}
+      {/* Rails */}
       <section className="py-20 md:py-28 px-4 md:px-6">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-2">Three pathways to market</p>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold">Pick how you want to enter the US.</h2>
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-2">Three flat-rate ways in</p>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold">Pick the rail that matches your situation.</h2>
+            <p className="mt-3 text-sm text-muted-foreground max-w-2xl mx-auto">
+              Each rail is a family of flat-priced bundles built from our atomic service catalog. Land here from an ad, or assemble a custom stack with the wizard.
+            </p>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {PATHWAYS.map((p, i) => (
-              <motion.div key={p.slug} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}>
-                <Link
-                  to={`/pathways/${p.slug}`}
-                  className="group flex flex-col h-full rounded-xl border border-border/50 bg-card/50 p-7 hover:border-primary/40 hover:bg-card transition-all hover:shadow-[0_0_40px_-12px_hsl(var(--primary)/0.25)]"
-                >
-                  <div className="flex items-center gap-2 mb-4">
-                    <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-medium text-primary">
-                      Pathway {p.number}
+            {RAIL_CARDS.map((rail, i) => {
+              const lead = BUNDLES.find((b) => b.slug === rail.leadSlug);
+              return (
+                <motion.div key={rail.id} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}>
+                  <Link
+                    to={`/bundles#${rail.id}`}
+                    className="group flex flex-col h-full rounded-xl border border-border/50 bg-card/50 p-7 hover:border-primary/40 hover:bg-card transition-all hover:shadow-[0_0_40px_-12px_hsl(var(--primary)/0.25)]"
+                  >
+                    <div className="flex items-center gap-2 mb-4">
+                      <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-medium text-primary">
+                        Rail {i + 1}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-2xl font-semibold mb-2">{rail.label}</h3>
+                    <p className="text-sm text-muted-foreground mb-5 flex-1">{rail.blurb}</p>
+                    {lead && (
+                      <p className="text-xs uppercase tracking-wider text-muted-foreground/70 mb-2">
+                        Lead bundle · <span className="text-foreground/85">{lead.name}</span> · ${lead.investment.toLocaleString()}
+                      </p>
+                    )}
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
+                      See the bundles <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
-                  </div>
-                  <h3 className="font-serif text-2xl font-semibold mb-2">{p.name.replace("The ", "")}</h3>
-                  <p className="text-sm text-muted-foreground mb-5 flex-1">{p.tagline}</p>
-                  <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
-                    Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>

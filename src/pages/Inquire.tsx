@@ -9,10 +9,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
-import { PATHWAYS, BUNDLES, SERVICES, getService, getBundle, getPathway, getPlatform, paymentPlans } from "@/data/catalog";
+import { BUNDLES, SERVICES, getService, getBundle, getPlatform, paymentPlans } from "@/data/catalog";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { z } from "zod";
@@ -29,7 +28,6 @@ const Inquire = () => {
   const [params] = useSearchParams();
   const { trackEvent } = useAnalytics("/inquire");
 
-  const initialPathway = (params.get("pathway") || "") as "" | "foundation" | "sovereign" | "dignitas";
   // ?bundles=a,b,c (CSV from Find Your Fit) takes precedence; ?bundle=slug kept for back-compat.
   const initialBundlesCsv = params.get("bundles") || "";
   const initialBundlesList = initialBundlesCsv.split(",").filter(Boolean);
@@ -75,9 +73,9 @@ const Inquire = () => {
   ].filter(Boolean);
   const initialNotes = initialNotesParts.join("\n\n");
 
-  // If a bundle is preselected via URL, infer its pathway for context.
-  const inferredPathway = initialPathway || (initialBundle ? getBundle(initialBundle)?.pathway ?? "" : "");
-  const [pathway, setPathway] = useState<string>(inferredPathway);
+  // Bundle context drives the rail filter for the service picker.
+  const initialRail = initialBundle ? getBundle(initialBundle)?.rail ?? "" : "";
+  const [rail, setRail] = useState<string>(initialRail);
   const [bundle, setBundle] = useState<string>(initialBundle);
   const [services, setServices] = useState<string[]>(initialServices);
   const [planMonths, setPlanMonths] = useState<string>("1");
@@ -87,19 +85,16 @@ const Inquire = () => {
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    trackEvent("view_inquire", { pathway, bundle });
+    trackEvent("view_inquire", { rail, bundle });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const relevantBundles = useMemo(
-    () => (pathway ? BUNDLES.filter((b) => b.pathway === pathway) : BUNDLES),
-    [pathway]
+    () => (rail ? BUNDLES.filter((b) => b.rail === rail) : BUNDLES),
+    [rail]
   );
 
-  const relevantServices = useMemo(
-    () => (pathway ? SERVICES.filter((s) => s.pathwayTags.includes(pathway as never)) : SERVICES),
-    [pathway]
-  );
+  const relevantServices = useMemo(() => SERVICES, []);
 
   const bundlePlans = useMemo(() => {
     const b = bundle ? getBundle(bundle) : undefined;
@@ -129,7 +124,6 @@ const Inquire = () => {
     setErrors({});
     setSubmitting(true);
     try {
-      const pathwayName = pathway ? getPathway(pathway as never)?.name : null;
       const bundleName = bundle ? getBundle(bundle as never)?.name : null;
       const serviceNames = services.map((s) => getService(s)?.title).filter(Boolean);
       const chosenPlan = bundlePlans.find((p) => String(p.months) === planMonths);
@@ -138,7 +132,7 @@ const Inquire = () => {
         : bundleName ? "Payment plan: Pay in full" : null;
 
       const messageLines = [
-        pathwayName ? `Pathway: ${pathwayName}` : null,
+        rail ? `Rail: ${rail}` : null,
         bundleName ? `Bundle: ${bundleName}` : null,
         planLine,
         serviceNames.length ? `Services of interest:\n - ${serviceNames.join("\n - ")}` : null,
@@ -150,11 +144,11 @@ const Inquire = () => {
         company: form.company,
         email: form.email,
         phone: form.phone || null,
-        category: pathway || null,
+        category: rail || null,
         message: messageLines || form.notes || null,
       });
       if (error) throw error;
-      trackEvent("inquiry_submit", { pathway, bundle, services_count: services.length });
+      trackEvent("inquiry_submit", { rail, bundle, services_count: services.length });
       setSuccess(true);
     } catch (err) {
       console.error(err);
@@ -200,24 +194,10 @@ const Inquire = () => {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-8">
-            <section>
-              <Label className="text-sm font-semibold mb-3 block">Pathway</Label>
-              <RadioGroup value={pathway} onValueChange={(v) => { setPathway(v); setBundle(""); }} className="grid sm:grid-cols-2 gap-2">
-                {PATHWAYS.map((p) => (
-                  <label key={p.slug} className={`flex items-start gap-3 rounded-lg border p-4 cursor-pointer transition-colors ${pathway === p.slug ? "border-primary bg-primary/5" : "border-border/50 hover:border-primary/30"}`}>
-                    <RadioGroupItem value={p.slug} className="mt-0.5" />
-                    <div>
-                      <p className="font-medium text-sm">{p.name.replace("The ", "")}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">{p.tagline}</p>
-                    </div>
-                  </label>
-                ))}
-                <label className={`flex items-center gap-3 rounded-lg border p-4 cursor-pointer transition-colors ${pathway === "" ? "border-primary bg-primary/5" : "border-border/50 hover:border-primary/30"}`}>
-                  <RadioGroupItem value="" className="mt-0.5" />
-                  <p className="text-sm">Not sure yet — help me decide.</p>
-                </label>
-              </RadioGroup>
-            </section>
+            <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm text-foreground/85">
+              Not sure what you need? <Link to="/find-your-fit" className="text-primary font-medium hover:underline">Take the 4-step wizard</Link> — it
+              assembles the exact atomic services for your situation, then sends you back here pre-filled.
+            </div>
 
             {relevantBundles.length > 0 && (
               <section>
