@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, Pencil, Info, ChevronDown, ChevronRight, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, Pencil, Info, ChevronDown, ChevronRight, Sparkle, Plus } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
@@ -31,6 +31,7 @@ type Picks = {
   platformIds: string[];
   customPlatform?: string;
   recurringOptIns: string[];          // additional recurring slugs beyond core/picked
+  excludedCoreSlugs: string[];        // core/recommended services the user has opted OUT of
 };
 
 const EMPTY_PICKS: Picks = {
@@ -41,6 +42,7 @@ const EMPTY_PICKS: Picks = {
   platformIds: [],
   customPlatform: "",
   recurringOptIns: [],
+  excludedCoreSlugs: [],
 };
 
 const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
