@@ -597,7 +597,6 @@ export const SERVICES: Service[] = [
     icon: TrendingUp,
   },
 ];
-];
 
 export const BUNDLES: Bundle[] = [
   {
