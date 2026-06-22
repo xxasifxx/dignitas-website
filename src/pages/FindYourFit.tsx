@@ -65,7 +65,7 @@ const STEP_TITLES: { title: string; blurb: string }[] = [
   { title: "Ongoing management (optional)",            blurb: "Launch month is in your one-time. Toggle the ones you'd want to keep running after." },
 ];
 
-const FindYourFit = () => {
+const AdvancedEditor = () => {
   useDocumentTitle("Find Your Fit — JITTS");
   const { trackEvent } = useAnalytics("/find-your-fit");
   const [searchParams] = useSearchParams();
