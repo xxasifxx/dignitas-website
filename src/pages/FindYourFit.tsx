@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, Pencil, Info, ChevronDown, ChevronRight, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, Pencil, Info, ChevronDown, ChevronRight, Sparkle, Plus } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
@@ -31,6 +31,7 @@ type Picks = {
   platformIds: string[];
   customPlatform?: string;
   recurringOptIns: string[];          // additional recurring slugs beyond core/picked
+  excludedCoreSlugs: string[];        // core/recommended services the user has opted OUT of
 };
 
 const EMPTY_PICKS: Picks = {
@@ -41,6 +42,7 @@ const EMPTY_PICKS: Picks = {
   platformIds: [],
   customPlatform: "",
   recurringOptIns: [],
+  excludedCoreSlugs: [],
 };
 
 const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
@@ -122,17 +124,27 @@ const FindYourFit = () => {
     [picks.situationId, picks.platformIds]
   );
 
+  // Cores the user has explicitly opted out of (still allowed; reduces scope/price)
+  const effectiveCoreSlugs = useMemo(
+    () => coreSlugs.filter((s) => !picks.excludedCoreSlugs.includes(s)),
+    [coreSlugs, picks.excludedCoreSlugs]
+  );
+  const excludedActiveCores = useMemo(
+    () => coreSlugs.filter((s) => picks.excludedCoreSlugs.includes(s)),
+    [coreSlugs, picks.excludedCoreSlugs]
+  );
+
   // Final service slug set = core ∪ user-picked, dedup, but ONLY from phases the user enabled
   // (core items always carry regardless of phase gate).
   const finalServiceSlugs = useMemo(() => {
-    const out = new Set<string>(coreSlugs);
+    const out = new Set<string>(effectiveCoreSlugs);
     for (const slug of picks.pickedServiceSlugs) {
       const svc = getService(slug);
       if (!svc) continue;
       if (picks.enabledPhases.includes(svc.phase)) out.add(slug);
     }
     return Array.from(out);
-  }, [coreSlugs, picks.pickedServiceSlugs, picks.enabledPhases]);
+  }, [effectiveCoreSlugs, picks.pickedServiceSlugs, picks.enabledPhases]);
 
   // Recurring slugs available to opt into = any recurring service in the final set
   // (we surface them as toggles on step 5 so the user can decide to continue past launch month)
@@ -211,11 +223,25 @@ const FindYourFit = () => {
         : [...p.recurringOptIns, slug],
     }));
 
+  // Opt a recommended/core service in or out of the proposal
+  const toggleCore = (slug: string) =>
+    setPicks((p) => ({
+      ...p,
+      excludedCoreSlugs: p.excludedCoreSlugs.includes(slug)
+        ? p.excludedCoreSlugs.filter((s) => s !== slug)
+        : [...p.excludedCoreSlugs, slug],
+    }));
+  const reAddCore = (slug: string) =>
+    setPicks((p) => ({
+      ...p,
+      excludedCoreSlugs: p.excludedCoreSlugs.filter((s) => s !== slug),
+    }));
+
   // Auto-enable phases that contain any core/included service
   useEffect(() => {
-    if (coreSlugs.length === 0) return;
+    if (effectiveCoreSlugs.length === 0) return;
     const phasesToEnable = new Set<Phase>(picks.enabledPhases);
-    for (const slug of coreSlugs) {
+    for (const slug of effectiveCoreSlugs) {
       const svc = getService(slug);
       if (svc) phasesToEnable.add(svc.phase);
     }
@@ -223,7 +249,7 @@ const FindYourFit = () => {
       setPicks((p) => ({ ...p, enabledPhases: Array.from(phasesToEnable) }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [coreSlugs]);
+  }, [effectiveCoreSlugs]);
 
   const advance = () => {
     if (step < TOTAL_STEPS) {
@@ -237,6 +263,7 @@ const FindYourFit = () => {
           platforms: picks.platformIds,
           services: finalServiceSlugs,
           recurring: picks.recurringOptIns,
+          excludedCore: picks.excludedCoreSlugs,
         });
       }
     }
@@ -442,13 +469,13 @@ const FindYourFit = () => {
                     {coreSlugs.length > 0 && (
                       <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
                         <div className="flex items-center gap-2 mb-3">
-                          <Lock className="h-3.5 w-3.5 text-amber-300/90" />
+                          <Sparkle className="h-3.5 w-3.5 text-amber-300/90" />
                           <p className="text-xs uppercase tracking-wider font-medium text-amber-300/90">
-                            Included for your situation
+                            Recommended for your situation
                           </p>
                         </div>
                         <div className="flex flex-wrap gap-1.5">
-                          {coreSlugs.map((slug) => {
+                          {effectiveCoreSlugs.map((slug) => {
                             const svc = getService(slug);
                             if (!svc) return null;
                             return (
@@ -457,9 +484,38 @@ const FindYourFit = () => {
                               </span>
                             );
                           })}
+                          {effectiveCoreSlugs.length === 0 && (
+                            <span className="text-[11px] text-muted-foreground italic">
+                              All recommended items opted out — you're handling the foundation yourself.
+                            </span>
+                          )}
                         </div>
+                        {excludedActiveCores.length > 0 && (
+                          <div className="mt-3 pt-3 border-t border-amber-500/15">
+                            <p className="text-[11px] uppercase tracking-wider font-medium text-muted-foreground mb-2">
+                              You're handling yourself
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {excludedActiveCores.map((slug) => {
+                                const svc = getService(slug);
+                                if (!svc) return null;
+                                return (
+                                  <button
+                                    key={slug}
+                                    type="button"
+                                    onClick={() => reAddCore(slug)}
+                                    className="inline-flex items-center gap-1 rounded-md border border-border/50 bg-background/40 px-2 py-1 text-[11px] text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                                  >
+                                    <Plus className="h-2.5 w-2.5" />
+                                    {svc.title}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                         <p className="mt-3 text-[11px] text-muted-foreground">
-                          These are non-optional given what you told me in steps 1–3. Everything below is yes/no on top.
+                          Pre-selected based on your situation. Uncheck anything you'll handle yourself — it drops out of the proposal and the price.
                         </p>
                       </div>
                     )}
@@ -534,20 +590,23 @@ const FindYourFit = () => {
                                             key={svc.slug}
                                             className={`flex items-start gap-3 rounded-md border p-2.5 cursor-pointer transition-colors ${
                                               isIn ? "border-primary/40 bg-primary/5" : "border-border/40 hover:border-primary/30"
-                                            } ${isCore ? "cursor-not-allowed opacity-90" : ""}`}
+                                            }`}
                                           >
                                             <input
                                               type="checkbox"
                                               checked={isIn}
-                                              disabled={isCore}
-                                              onChange={() => !isCore && toggleService(svc.slug)}
+                                              onChange={() => (isCore ? toggleCore(svc.slug) : toggleService(svc.slug))}
                                               className="mt-1 h-3.5 w-3.5 rounded border-border/70 accent-primary"
                                             />
                                             <div className="flex-1 min-w-0">
                                               <div className="flex items-baseline justify-between gap-2 flex-wrap">
                                                 <p className="text-sm font-medium leading-snug">
                                                   {svc.title}
-                                                  {isCore && <Lock className="inline-block h-2.5 w-2.5 ml-1.5 text-amber-300/80" />}
+                                                  {isCore && (
+                                                    <span className="inline-flex items-center gap-1 ml-1.5 rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-amber-300/90 align-middle">
+                                                      Recommended
+                                                    </span>
+                                                  )}
                                                 </p>
                                                 <p className="text-xs font-semibold text-primary whitespace-nowrap">{formatPrice(svc.price)}</p>
                                               </div>
