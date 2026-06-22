@@ -1087,3 +1087,177 @@ export function paymentPlans(investment: number): PaymentPlan[] {
   }
   return plans;
 }
+
+// ---------- Find Your Fit quiz flow ----------
+export type QuizStageId =
+  | "pre-export"
+  | "expo-bound"
+  | "exporting-b2b"
+  | "ready-us"
+  | "live-us";
+
+export type QuizGoal = {
+  id: string;
+  label: string;
+  description: string;
+  bundleSlug: string;
+};
+
+export type QuizStage = {
+  id: QuizStageId;
+  label: string;
+  description: string;
+  goals: QuizGoal[];
+};
+
+export const QUIZ_STAGES: QuizStage[] = [
+  {
+    id: "pre-export",
+    label: "Pre-export factory",
+    description: "Still on Gmail and WhatsApp. No real site. Not selling abroad yet.",
+    goals: [
+      {
+        id: "look-legit",
+        label: "Look legitimate to international buyers",
+        description: "Verified Google presence, .com inbox, mobile site, and tap-to-share NFC cards.",
+        bundleSlug: "trust-foundation",
+      },
+    ],
+  },
+  {
+    id: "expo-bound",
+    label: "Heading to an expo soon",
+    description: "ISPO, Medica, Canton, or similar — and need to walk in buyer-ready.",
+    goals: [
+      {
+        id: "expo-kit",
+        label: "Complete booth + follow-up kit",
+        description: "Alibaba profile, digital catalog, showcase site, NFC cards, walkthrough video, expo reel.",
+        bundleSlug: "expo-domination-kit",
+      },
+    ],
+  },
+  {
+    id: "exporting-b2b",
+    label: "Already exporting B2B",
+    description: "Taking wholesale orders. Shipping or about to ship to the EU.",
+    goals: [
+      {
+        id: "eu-clear",
+        label: "Clear EU customs (ESPR / DPP)",
+        description: "Digital Product Passport mapping, 100 tagged SKUs, product liability cover.",
+        bundleSlug: "eu-compliance-launchpad",
+      },
+    ],
+  },
+  {
+    id: "ready-us",
+    label: "Ready to sell direct in the US",
+    description: "You want to reach US consumers via Walmart, Amazon, or Shopify.",
+    goals: [
+      {
+        id: "fast-track",
+        label: "Fastest path — no LLC overhead (branded or generic)",
+        description: "List under our Dignitas™ trademark (logo affixed) or as generic SKUs on our Walmart seller account.",
+        bundleSlug: "dignitas-fast-track",
+      },
+      {
+        id: "own-brand",
+        label: "Own my US brand — test lean first",
+        description: "Your LLC, your domain, compliant Shopify storefront, USPTO trademark prep.",
+        bundleSlug: "lean-brand-tester",
+      },
+      {
+        id: "omnichannel",
+        label: "Launch Shopify + Amazon + Walmart together",
+        description: "Full Clean Hands stack, triple-platform approval, inventory sync, 3PL returns.",
+        bundleSlug: "omnichannel-empire",
+      },
+    ],
+  },
+  {
+    id: "live-us",
+    label: "Already live in the US",
+    description: "Accounts approved, listings up — now you need growth.",
+    goals: [
+      {
+        id: "amazon-grow",
+        label: "Grow on Amazon",
+        description: "A+ content, PPC, listing optimization, and SKU video on your top products.",
+        bundleSlug: "amazon-growth-engine",
+      },
+      {
+        id: "paid-ads",
+        label: "Spend on paid ads (Google + Meta)",
+        description: "Ad infrastructure wired to Klaviyo retention flows before the first dollar lands.",
+        bundleSlug: "paid-ads-ignition",
+      },
+      {
+        id: "intel",
+        label: "Decide what to manufacture next",
+        description: "Margin modeling and US demand research before you commit factory capacity.",
+        bundleSlug: "us-market-intelligence",
+      },
+    ],
+  },
+];
+
+export type QuizAddon = {
+  id: string;
+  label: string;
+  description: string;
+  bundleSlug: string | null; // null = "none"
+};
+
+export const QUIZ_ADDONS: QuizAddon[] = [
+  {
+    id: "social",
+    label: "Keep social presence alive every month",
+    description: "Brand kit + studio shoot + monthly content engine (16 posts + 4 reels across FB/IG/LinkedIn).",
+    bundleSlug: "always-on-social-studio",
+  },
+  {
+    id: "eu",
+    label: "Get EU-cleared on the side",
+    description: "DPP mapping + 100 tagged SKUs + product liability navigation.",
+    bundleSlug: "eu-compliance-launchpad",
+  },
+  {
+    id: "intel",
+    label: "Verify margins before producing",
+    description: "WFS/FBA margin blueprint + product expansion matrix.",
+    bundleSlug: "us-market-intelligence",
+  },
+  {
+    id: "none",
+    label: "None — just the primary bundle",
+    description: "Skip the add-on.",
+    bundleSlug: null,
+  },
+];
+
+export type QuizAnswers = {
+  stage?: QuizStageId;
+  goalId?: string;
+  addonId?: string;
+};
+
+export type QuizRecommendation = {
+  primary: Bundle;
+  addon: Bundle | null;
+};
+
+export function recommendFromQuiz(answers: QuizAnswers): QuizRecommendation | null {
+  const stage = QUIZ_STAGES.find((s) => s.id === answers.stage);
+  if (!stage) return null;
+  const goal = stage.goals.find((g) => g.id === answers.goalId);
+  if (!goal) return null;
+  const primary = getBundle(goal.bundleSlug);
+  if (!primary) return null;
+  const addon = QUIZ_ADDONS.find((a) => a.id === answers.addonId);
+  let addonBundle: Bundle | null = null;
+  if (addon?.bundleSlug && addon.bundleSlug !== primary.slug) {
+    addonBundle = getBundle(addon.bundleSlug) ?? null;
+  }
+  return { primary, addon: addonBundle };
+}
