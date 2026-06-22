@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Info } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PriceTag } from "@/components/PriceTag";
-import { getService, getBundle, getPhase, getSubgroup } from "@/data/catalog";
+import { getService, getPhase, getSubgroup } from "@/data/catalog";
+import { SITUATION_LANDINGS } from "@/data/situations";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const ServiceDetail = () => {
@@ -55,27 +56,29 @@ const ServiceDetail = () => {
             <p className="mt-3 text-sm text-muted-foreground italic">Pricing note: {service.price.note}.</p>
           )}
 
-          {service.bundles.length > 0 && (
-            <div className="mt-10">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-primary/80 mb-3">Included in bundles</h2>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {service.bundles.map((b) => {
-                  const bundle = getBundle(b);
-                  if (!bundle) return null;
-                  return (
+          {(() => {
+            const situations = (service.appliesTo?.situations ?? [])
+              .map((id) => SITUATION_LANDINGS.find((s) => s.id === id))
+              .filter(Boolean);
+            if (situations.length === 0) return null;
+            return (
+              <div className="mt-10">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-primary/80 mb-3">Appears in these prefilled offers</h2>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {situations.map((s) => (
                     <Link
-                      key={b}
-                      to={`/bundles/${b}`}
+                      key={s!.slug}
+                      to={`/bundles/${s!.slug}`}
                       className="rounded-lg border border-border/50 bg-card/50 p-4 hover:border-primary/40 transition-colors group"
                     >
-                      <p className="font-medium group-hover:text-primary transition-colors">{bundle.name}</p>
-                      <p className="text-xs text-muted-foreground mt-1">${bundle.investment.toLocaleString()} &middot; {bundle.tier}</p>
+                      <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">{s!.eyebrow}</p>
+                      <p className="font-medium text-sm group-hover:text-primary transition-colors leading-snug">{s!.h1}</p>
                     </Link>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           <div className="mt-12 flex flex-col sm:flex-row gap-3">
             <Link
