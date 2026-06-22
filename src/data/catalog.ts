@@ -645,6 +645,31 @@ export const SERVICES: Service[] = [
     bundles: ["amazon-growth-engine"],
     icon: TrendingUp,
   },
+  {
+    slug: "ugc-creator-sourcing",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "UGC Creator Sourcing (US)",
+    summary: "Source and brief 5 US-based creators for authentic product content.",
+    description: "We source 5 vetted US-based UGC creators in your niche, handle briefing and contracting, and deliver creator videos ready for ads and organic. Creator fees pass through to you at cost.",
+    price: { type: "admin", amount: 120 },
+    pathwayTags: ["sovereign"],
+    bundles: [],
+    icon: Users,
+    clientPaysDirect: "Creator fees billed directly to you at cost.",
+  },
+  {
+    slug: "review-management-consulting",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "Review Management & Consulting",
+    summary: "Compliant Request-a-Review automation, response drafting, and monthly sentiment reporting.",
+    description: "Pure white-hat review program: automated Amazon \"Request a Review\" sends on shipped orders, daily negative-review monitoring with drafted public responses, monthly sentiment reporting, and escalation on policy-violating reviews. No tester networks, no incentivized reviews, no terms-of-service grey areas.",
+    price: { type: "monthly", amount: 80 },
+    pathwayTags: ["sovereign"],
+    bundles: [],
+    icon: Star,
+  },
 ];
 
 export const BUNDLES: Bundle[] = [
