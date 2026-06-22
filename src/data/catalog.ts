@@ -1100,6 +1100,37 @@ export function getCoreServiceSlugs(input: {
   return Array.from(out);
 }
 
+/**
+ * Like getCoreServiceSlugs but also returns the human-readable reason(s)
+ * each core slug was pulled in — so the wizard can show "Because you picked …".
+ */
+export function getCoreReasons(input: {
+   situationId?: SituationId;
+   platformIds?: string[];
+}): { slug: string; reasons: string[] }[] {
+   const sit = SITUATIONS.find((x) => x.id === input.situationId);
+   const platformLabels: Record<string, string> = {};
+   for (const pid of input.platformIds ?? []) {
+     const p = PLATFORMS.find((x) => x.id === pid);
+     if (p) platformLabels[pid] = p.label;
+   }
+   const out: { slug: string; reasons: string[] }[] = [];
+   for (const s of SERVICES) {
+     if (!s.appliesTo) continue;
+     const reasons: string[] = [];
+     if (sit && (s.appliesTo.situations ?? []).includes(sit.id)) {
+       reasons.push(`Your situation: ${sit.label}`);
+     }
+     for (const pid of input.platformIds ?? []) {
+       if ((s.appliesTo.platforms ?? []).includes(pid)) {
+         reasons.push(`Platform you picked: ${platformLabels[pid] ?? pid}`);
+       }
+     }
+     if (reasons.length) out.push({ slug: s.slug, reasons });
+   }
+   return out;
+}
+
 // ============================================================
 // Pricing helpers
 // ============================================================
