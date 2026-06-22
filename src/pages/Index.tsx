@@ -1,15 +1,25 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck, Sparkles, Smartphone, Compass } from "lucide-react";
+import { ArrowRight, ShieldCheck, Sparkles, Smartphone, Check } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITUATION_LANDINGS } from "@/data/situations";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
-import craftsmanImg from "@/assets/craftsman-hands.jpg";
 
-// Show the first three situation landings as entry points on the home page.
-const FEATURED_SITUATIONS = SITUATION_LANDINGS.slice(0, 3);
+// Ladder order — lightest engagement to full end-to-end management.
+// Each row alternates left/right on md+ to create the zig-zag rhythm.
+const LADDER_ORDER: Array<{ id: typeof SITUATION_LANDINGS[number]["id"]; rung?: string }> = [
+  { id: "credibility", rung: "Start here →" },
+  { id: "expo" },
+  { id: "eu-customs" },
+  { id: "us-now" },
+  { id: "own-brand" },
+  { id: "already-selling", rung: "…all the way to here." },
+];
+const LADDER = LADDER_ORDER
+  .map((r) => ({ ...r, s: SITUATION_LANDINGS.find((x) => x.id === r.id)! }))
+  .filter((r) => r.s);
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -71,66 +81,88 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Rails */}
-      <section className="py-20 md:py-28 px-4 md:px-6">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-12">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-2">Prefilled offers by situation</p>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold">Pick the page that matches what you're trying to do.</h2>
-            <p className="mt-3 text-sm text-muted-foreground max-w-2xl mx-auto">
-              Each page is a real prefilled stack of atomic services. Open the closest one and customize it in the wizard.
-            </p>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {FEATURED_SITUATIONS.map((s, i) => (
-              <motion.div key={s.slug} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}>
-                <Link
-                  to={`/bundles/${s.slug}`}
-                  className="group flex flex-col h-full rounded-xl border border-border/50 bg-card/50 p-7 hover:border-primary/40 hover:bg-card transition-all hover:shadow-[0_0_40px_-12px_hsl(var(--primary)/0.25)]"
-                >
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-primary mb-3">{s.eyebrow}</p>
-                  <h3 className="font-serif text-xl font-semibold leading-snug mb-2">{s.h1}</h3>
-                  <p className="text-sm text-muted-foreground mb-5 flex-1">{s.sub}</p>
-                  <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
-                    See the prefilled stack <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Link to="/bundles" className="text-sm text-muted-foreground hover:text-primary underline-offset-4 hover:underline">
-              See all six situation pages →
-            </Link>
-          </div>
+      {/* Ladder intro */}
+      <section className="pt-20 md:pt-28 pb-6 md:pb-10 px-4 md:px-6">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary mb-3">What we actually do</p>
+          <h2 className="font-serif text-3xl md:text-5xl font-bold leading-tight">
+            From a <span className="text-gold-gradient">Google listing</span> to a <span className="text-gold-gradient">global brand</span> we run for you.
+          </h2>
+          <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
+            Six rungs of the same ladder. Step on at whichever one matches today — we can carry you all the way up.
+          </p>
         </div>
       </section>
 
-      {/* Quiz nudge */}
-      <section className="relative py-16 md:py-20 px-4 md:px-6 border-t border-border/30 overflow-hidden">
-        <img
-          src={craftsmanImg}
-          alt=""
-          loading="lazy"
-          width={1536}
-          height={1024}
-          className="absolute inset-0 h-full w-full object-cover opacity-15"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/85 to-background/90" />
-        <div className="relative mx-auto max-w-3xl text-center">
-          <Compass className="h-8 w-8 text-primary mx-auto mb-4" />
-          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-3">Not sure which route fits?</h2>
-          <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-            Four short steps — foundation, US go-to-market, add-ons, anything else. We assemble the right stack.
-          </p>
-          <Link to="/find-your-fit" className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
-            Find your fit <ArrowRight className="h-4 w-4" />
-          </Link>
-          <p className="mt-4 text-xs text-muted-foreground">
-            Or <Link to="/bundles" className="text-primary hover:underline">browse the six situation pages</Link>.
-          </p>
-        </div>
-      </section>
+      {/* Zig-zag ladder */}
+      {LADDER.map(({ s, rung }, i) => {
+        const imageLeft = i % 2 === 0; // row 1 image-left, row 2 image-right, ...
+        const altBg = i % 2 === 1;
+        const num = String(i + 1).padStart(2, "0");
+        return (
+          <section
+            key={s.slug}
+            className={`relative px-4 md:px-6 py-16 md:py-24 ${altBg ? "bg-card/40 border-y border-border/30" : ""}`}
+          >
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeUp}
+              custom={0}
+              className="mx-auto max-w-6xl grid md:grid-cols-2 gap-10 md:gap-14 items-center"
+            >
+              {/* Visual — order controls left/right on md+, but image always renders first on mobile */}
+              <div className={`order-1 ${imageLeft ? "md:order-1" : "md:order-2"}`}>
+                <div className="relative aspect-[4/5] md:aspect-square w-full rounded-2xl border border-primary/30 bg-gradient-to-br from-card/80 via-background to-card/40 overflow-hidden flex items-center justify-center">
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.12),transparent_70%)]" />
+                  <div className="absolute top-5 left-5 text-[10px] uppercase tracking-[0.3em] text-primary/70">Rung {num} / 06</div>
+                  <div className="absolute bottom-5 right-5 text-[10px] uppercase tracking-[0.25em] text-muted-foreground max-w-[60%] text-right leading-snug">
+                    {s.eyebrow}
+                  </div>
+                  <div className="relative font-serif text-[140px] md:text-[200px] leading-none font-bold text-gold-gradient select-none">
+                    {num}
+                  </div>
+                </div>
+              </div>
+
+              {/* Copy */}
+              <div className={`order-2 ${imageLeft ? "md:order-2" : "md:order-1"}`}>
+                {rung && (
+                  <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.3em] text-primary">{rung}</p>
+                )}
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground mb-3">{s.eyebrow}</p>
+                <h3 className="font-serif text-2xl md:text-4xl font-bold leading-tight mb-4">
+                  {s.h1}
+                </h3>
+                <p className="text-base text-muted-foreground mb-6">{s.sub}</p>
+                <ul className="space-y-2.5 mb-7">
+                  {s.outcomes.map((o) => (
+                    <li key={o} className="flex items-start gap-3 text-sm text-foreground/90">
+                      <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                      <span>{o}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                  <Link
+                    to={`/bundles/${s.slug}`}
+                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
+                  >
+                    See the full breakdown <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    to={`/find-your-fit?situation=${s.id}`}
+                    className="inline-flex items-center gap-1 text-muted-foreground hover:text-primary underline-offset-4 hover:underline"
+                  >
+                    Or start here in the wizard →
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </section>
+        );
+      })}
 
       {/* Proof: Dignitas + DPP */}
       <section className="py-20 md:py-24 px-4 md:px-6">
