@@ -1,59 +1,99 @@
 ## Goal
-Replace the long browse with a 3-question guided quiz: **Stage → Goal → Add-on**. Returns one primary bundle + up to one recommended add-on, mapped to the actual catalog (not invented categories).
+Rebuild `/find-your-fit` as a **needs checklist** that recommends real services, then surfaces the best-fitting bundle (if any) plus the leftover services as add-ons. No more forcing one bundle per stage.
 
-## The Three Questions
+## UX
 
-### Q1 — Stage (where you are today)
-- **Pre-export factory** — still on Gmail/WhatsApp, no real site, not selling abroad yet
-- **Expo-bound** — heading to ISPO / Medica / Canton soon and need a booth-ready kit
-- **Already exporting B2B** — taking wholesale orders, now shipping (or about to ship) to the EU
-- **Ready to sell direct in the US** — want to reach US consumers via Walmart / Amazon / Shopify
-- **Already live in the US** — accounts approved, listings up, need growth
+One screen. User checks any combination of ~14 plain-English needs (multi-select chips, grouped into 3 columns: *Get found / Sell abroad / Grow*). "Show my fit" button at the bottom.
 
-### Q2 — Goal (what success looks like next)
-Options shown depend on Q1. Each option maps 1-to-1 to a primary bundle:
+```text
+                  Needs Checklist (1 screen)
+                            │
+                            ▼
+              expand needs → set of services
+                            │
+                            ▼
+   score every bundle by coverage of selected services
+                            │
+                  ┌─────────┴──────────┐
+       coverage ≥ 50%               otherwise
+       AND ≥ 3 services
+              │                         │
+              ▼                         ▼
+   "Best-fit bundle" card +    Plain service list,
+   "Plus add these"            grouped by section,
+   leftover services           with running total
+```
 
-| Q1 Stage | Q2 Options → Primary Bundle |
-|---|---|
-| Pre-export factory | Look legitimate to buyers → `trust-foundation` |
-| Expo-bound | Complete booth + follow-up kit → `expo-domination-kit` |
-| Already exporting B2B | Clear EU customs (ESPR/DPP) → `eu-compliance-launchpad` |
-| Ready to sell direct in US | Fastest path, no LLC overhead (branded or generic) → `dignitas-fast-track` |
-| Ready to sell direct in US | Own my US brand, test lean → `lean-brand-tester` |
-| Ready to sell direct in US | Launch Shopify + Amazon + Walmart together → `omnichannel-empire` |
-| Already live in the US | Grow on Amazon → `amazon-growth-engine` |
-| Already live in the US | Spend on paid ads (Google + Meta) → `paid-ads-ignition` |
-| Already live in the US | Decide what to manufacture next → `us-market-intelligence` |
+## The 14 Needs → Service Map
 
-### Q3 — Add-on (one optional booster)
-Always offered, independent of Q1/Q2. Skippable.
-- Keep social presence alive every month → `always-on-social-studio`
-- Get EU-cleared on the side → `eu-compliance-launchpad` (suppressed if already primary)
-- Verify margins before producing → `us-market-intelligence` (suppressed if already primary)
-- None — just the primary bundle
+| # | Need (user-facing) | Services |
+|---|---|---|
+| 1 | Get a basic professional web presence | `google-maps-verification`, `corporate-domain-workspace`, `social-media-foundation`, `digital-business-card-site` |
+| 2 | Build a serious factory showcase site | `factory-showcase-site`, `brand-identity-kit` |
+| 3 | Recover lost domains, hosting, or social accounts | `legacy-asset-audit-rescue`, `legacy-website-modernization` |
+| 4 | Prep for an upcoming expo (ISPO / Medica / Canton) | `alibaba-tradekey-optimization`, `digital-catalog-pitch-deck`, `nfc-smart-cards`, `whatsapp-business-catalog`, `factory-walkthrough-video`, `expo-promo-reel` |
+| 5 | Get product photos and short-form videos | `product-photo-shoot`, `product-video-pack`, `product-photography-direction` |
+| 6 | Clear EU customs (ESPR / Digital Product Passport) | `dpp-supply-chain-mapping`, `qr-nfc-tag-integration`, `product-liability-insurance` |
+| 7 | Sell on US Walmart / Amazon **fast** without setting up a US LLC | `dignitas-brand-licensing`, `gs1-gtin-pack`, `cross-border-payment-routing`, `dignitas-listing-creation` |
+| 8 | Stand up my **own** US brand (LLC, EIN, banking, Shopify, trademark) | `us-corporate-shell`, `us-ein`, `us-digital-silo`, `us-siloed-banking`, `us-trust-telecom`, `shopify-use-in-commerce-build` |
+| 9 | Get approved on Amazon / Walmart under my own brand | `amazon-walmart-approval`, `brand-registry-enrollment` |
+| 10 | B2B wholesale tools + multichannel inventory sync | `b2b-size-run-matrix`, `multichannel-integration`, `reverse-logistics-3pl`, `wholesale-syndication-faire-tundra` |
+| 11 | Keep social content running every month | `social-content-pro`, `brand-identity-kit` |
+| 12 | Run paid ads (Google + Meta) with retention flows | `negative-cac-ads-setup`, `google-ads-management`, `meta-ads-management`, `klaviyo-retention-flows` |
+| 13 | Grow on Amazon (A+, PPC, listing optimization) | `amazon-aplus-content`, `amazon-ppc-management`, `marketplace-listing-optimization`, `product-video-pack` |
+| 14 | Research what to manufacture next (margins + demand) | `us-competitor-margin-blueprint`, `product-expansion-matrix` |
+| 15 | US UGC creators + review management | `ugc-creator-sourcing`, `review-management-consulting` |
+
+Groupings on the page:
+- **Get found & credible:** 1, 2, 3, 5, 11
+- **Ship & sell abroad:** 4, 6, 7, 8, 9, 10
+- **Grow & optimize:** 12, 13, 14, 15
+
+## Matching Algorithm (`src/data/catalog.ts`)
+
+```text
+selectedServices = union(needs[].services)
+
+for each bundle b in BUNDLES:
+  bundleServices = servicesByBundle(b.slug)
+  coverage = |bundleServices ∩ selectedServices| / |bundleServices|
+  hits     = |bundleServices ∩ selectedServices|
+  score    = coverage * 0.7 + (hits / |selectedServices|) * 0.3
+
+bestBundle = bundle with max score WHERE coverage ≥ 0.5 AND hits ≥ 3
+extras     = selectedServices − servicesByBundle(bestBundle.slug)
+```
+
+If no bundle qualifies, `bestBundle = null` and the full list is rendered à la carte.
 
 ## Result Screen
-- Headline: *"Your fit: {primary.name}"*
-- `BundleCard` for the primary bundle (full pricing, payment plans already wired).
-- If add-on chosen: smaller "Recommended add-on" `BundleCard` underneath.
-- Secondary link: *"Show me all 10 bundles instead"* → `/bundles`.
-- Tertiary: *"Talk to us"* → `/inquire?bundles=primary,addon` (prefilled).
+
+- **If bestBundle:**
+  - `BundleCard` (featured) for the recommended bundle.
+  - Mini "Why this fits" list: which of the user's checked needs the bundle already covers.
+  - Below: *"Add these to your scope"* — a checkbox list of `extras` services (pre-checked, user can uncheck). Running total updates live.
+  - CTA: "Start an inquiry" → `/inquire?bundle={slug}&services={extras csv}`.
+- **If no bestBundle:**
+  - Plain service list grouped by `Service.section`, with prices and running total.
+  - CTA: `/inquire?services={all csv}`.
+- Secondary: "Retake quiz" + "See all bundles".
 
 ## Files Touched
-- **New** `src/pages/FindYourFit.tsx` — 3-step state machine, single route `/find-your-fit`.
-- **New** `src/components/QuizStep.tsx` — chip-select step (reused for all 3).
-- **Edit** `src/data/catalog.ts` — append small `QUIZ_FLOW` constant (stages → goals → bundle slug map) and `recommendFromQuiz(answers)` helper. **No changes to bundle pricing, copy, or order.**
-- **Edit** `src/App.tsx` — register `/find-your-fit`.
-- **Edit** `src/components/SiteHeader.tsx` — add primary nav link "Find your fit"; keep "Bundles" as secondary.
-- **Edit** `src/pages/Index.tsx` — replace the long bundle dump with a single hero CTA "Find your fit in 3 questions" + a compact 3-tile pathway summary (Foundation / Sovereign / Dignitas Fast-Track). Trim duplicate sections.
-- **Edit** `src/pages/Bundles.tsx` — drop the long preamble; add a top banner "Not sure? Take the 3-question quiz."
-- **Edit** `src/pages/Inquire.tsx` — accept `?bundles=slug1,slug2` query param to prefill the inquiry.
+
+- **Edit** `src/data/catalog.ts`
+  - Replace `QUIZ_STAGES` / `QUIZ_ADDONS` / `recommendFromQuiz` with:
+    - `QUIZ_NEEDS: { id, label, group, serviceSlugs[] }[]` (15 entries).
+    - `recommendFromNeeds(needIds): { bundle: Bundle|null, hits: number, coverage: number, extras: Service[], allServices: Service[] }`.
+  - Confirm `paymentPlans`, `bundleSavings`, etc. untouched.
+- **Rewrite** `src/pages/FindYourFit.tsx` — single-screen checklist + result panel. Drop the 3-step state machine and `QuizStep` import.
+- **Delete** `src/components/QuizStep.tsx` (no longer used).
+- **Inquire** already handles `?bundle=` and `?services=` — no change needed. The `?addon=` notes prefill from the previous quiz becomes dead code; leave it (still works if someone bookmarks an old URL) **or** remove it. Default: leave it.
+- `SiteHeader`, `Bundles.tsx`, `Index.tsx` quiz CTAs already point to `/find-your-fit` — no change.
 
 ## Out of Scope
 - No pricing changes.
-- No bundle rewrites.
-- No backend/analytics changes beyond existing `useAnalytics`.
-- Pathway detail pages (`Sovereign.tsx`, `Dignitas.tsx`, `Foundation.tsx`) left intact for direct-link landings.
+- No service/bundle copy edits.
+- No backend changes.
 
 ## Open Question
-The quiz never asks budget on purpose — bundles already have payment plans wired. Confirm that's the right call, or say the word and I'll add a Q1.5 ("Budget comfort") that downgrades a too-expensive primary to the next-cheaper bundle on the same pathway.
+The matching threshold (`coverage ≥ 50% AND ≥ 3 hits`) is the dial. Default feels right for the 7-service bundles like Expo Domination Kit and Omnichannel Empire. If you'd rather **always** suggest a bundle (even on weak overlap), say so and I'll drop the threshold to "≥ 2 hits, no coverage minimum."
