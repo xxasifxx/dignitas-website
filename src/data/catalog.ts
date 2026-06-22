@@ -690,7 +690,7 @@ export const SERVICES: Service[] = [
     icon: Hash,
   },
   {
-    slug: "us-registered-agent",__MARK__
+    slug: "us-registered-agent",
     phase: "market-access", subgroup: "us-clean-hands",
     title: "US registered agent (recurring)",
     summary: "Service-of-process address in your state of formation.",
@@ -701,7 +701,7 @@ export const SERVICES: Service[] = [
     icon: Stamp,
   },
   {
-    slug: "us-virtual-mailing-address",__MARK__
+    slug: "us-virtual-mailing-address",
     phase: "market-access", subgroup: "us-clean-hands",
     title: "US virtual mailing address (recurring)",
     summary: "Premium US street address with mail scanning.",
