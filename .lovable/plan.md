@@ -1,58 +1,89 @@
-## What's broken on /bundles today
+# Wizard-first site, bundles as ad landing pages
 
-Looking at the page on mobile (390px) and desktop:
+## The mental model
 
-1. **Wall of 12 cards.** Three rails × four bundles, each card crammed with: tier chip, "Bundle N · Label" badge, savings chip, name, headline, price, à-la-carte strikethrough, "launch month included" line, "or 3× $X/mo 0% interest" line, hover arrow. Six pieces of metadata before the user has decided they care. On mobile they stack vertically into one endless column.
-2. **Redundant comparison table.** Right below the 12 cards we render a 12-row "What's included" table that repeats Bundle / Rail / Best for / Investment — the same info the cards already showed, with worse scannability on mobile (horizontal scroll).
-3. **No triage.** Every bundle has equal visual weight. Nothing tells a first-time visitor "start here" or which 2–3 are the most-requested. The wizard CTA is a thin outline button in the hero that's easy to skip.
-4. **Rail intros are long.** 2–3 sentences of dense prose before you reach the cards of that rail. Combined with 12 cards, the scroll-to-first-decision is enormous.
-5. **Tier color system fights the rail system.** Cards are grouped by rail but ringed/chipped by tier (essentials/beginner/enterprise/growth) — two overlapping taxonomies with no legend, so the colors read as noise.
+- **The wizard is the product.** Site-wide, accessible from the header on every page. Its output is an assembled, editable proposal built from atomic services in `catalog.ts`.
+- **Bundles are not a catalogue.** Each bundle page is a **prefilled, frozen wizard output** designed as a Google Ads landing page for one keyword cluster. Hitting "Customize this" drops the user into the wizard pre-seeded with that bundle's modules.
+- **No tiers, no rails, no pathways.** Those were a UI invention to organize a list that shouldn't have been a list. We organize by *search intent* instead.
 
-## Plan: rebuild /bundles as a decision page, not a catalog dump
+## Where the 6 bundles come from
 
-### A. Hero becomes a real decision prompt
-- Keep eyebrow + H1, tighten subhead to one line.
-- Promote the wizard from a thin outline link to a **primary gold CTA** ("Find my bundle in 4 questions") with a secondary ghost link ("Or browse all 12 below"). This is the actual right answer for most visitors and we should say so.
-- Add 3 small "rail jump" pills under the CTAs (`Foundation` · `Sovereign` · `Fast-Track & Growth`) anchoring to each rail section, so the page has a built-in TOC on mobile.
+You already paired the 12 visions down to 6 `SituationId`s in `src/data/catalog.ts`:
 
-### B. Rails get a featured + rest treatment
-For each rail:
-- Compact rail header: label + a single-sentence intro (current intros trimmed to ~20 words). Full intro moves to the rail's "featured" bundle card as a quote-style aside, or to a `<details>` "Why this rail" expander.
-- **One featured bundle per rail** rendered as a wider, taller card (spans 2 cols on desktop, full-width on mobile) — the one we'd recommend most often. Shows headline, 3 bullet outcomes, price, savings, single CTA.
-- **Remaining 3 bundles** in a slim card variant: name, one-line tagline, price, savings chip, arrow. No tier badge, no monthly split line, no "launch month included" line — those live on the detail page.
+| Situation | Ad-intent keyword cluster (what a buyer Googles) | Landing-page title |
+| --- | --- | --- |
+| `credibility` | "sialkot manufacturer website", "make my factory look legit online", "google my business pakistan exporter" | **Look like a real company online** |
+| `expo` | "expo kit manufacturer", "alibaba gold supplier setup", "buyer meeting collateral", "trade show pakistan" | **Win the next buyer meeting** |
+| `eu-customs` | "EU DPP compliance", "ESPR digital product passport", "EORI authorised representative pakistan", "EU import compliance for textile factory" | **Clear EU customs without surprises** |
+| `us-now` | "amazon seller of record pakistan", "sell on amazon without US LLC", "ship to US amazon FBA from pakistan" | **Sell into the US this quarter** |
+| `own-brand` | "launch own brand pakistan factory", "private label to DTC", "US LLC EIN bank for foreign founder" | **Launch your own brand abroad** |
+| `already-selling` | "amazon PPC management", "shopify growth retainer", "paid ads agency for DTC brand" | **Grow what's already selling** |
 
-This collapses ~6 metadata lines per card down to ~2 for the non-featured bundles and uses size/density to triage attention.
+Six pages, one per intent. Each is one ad group. Done.
 
-### C. Kill the comparison table, replace with a compact "compare all" drawer
-- Remove the always-rendered table.
-- Replace with a single button: "Compare all 12 side-by-side" that opens a Sheet/Drawer containing the table. Power-users get it; everyone else stops scrolling sooner.
+## What each bundle page looks like (educate-first, wizard-led)
 
-### D. Resolve the tier-vs-rail color clash
-- Cards on /bundles drop the tier chip and tier-colored ring. Rail grouping carries the taxonomy.
-- Tier label moves to the detail page where it can be explained.
-- A subtle accent (primary border on featured, muted border on slim) replaces the four-color tier ring.
+Per your "Educate first, wizard-led" choice:
 
-### E. Footer CTA simplification
-- Replace the standalone "Start an inquiry" gold button with a two-up: "Take the wizard" (primary) + "Talk to us on WhatsApp" (ghost). Inquiry form is still reachable from header; it's not the right next step from a browsing state.
+1. **H1 + sub** keyed to the search intent (matches ad copy — quality score, conversion clarity).
+2. **3-paragraph educational read** — the problem, the gotchas, what "done right" looks like. This is SEO body copy; it's the reason the page ranks and the reason a cold visitor trusts you.
+3. **"What most people in your situation buy"** — the prefilled stack: list of selected `Service` rows from `catalog.ts` with prices, grouped by phase, subtotal, bundle discount, total. Each line links to the service detail.
+4. **Primary CTA: "Customize in the wizard"** (gold) — opens the wizard with this bundle's services pre-checked.
+5. **Secondary CTA: "Talk to us on WhatsApp"** — for buyers who don't want to self-serve.
+6. **FAQ block** — 4-6 questions targeting long-tail variants of the keyword cluster (more SEO surface).
+7. **Cross-links** to the other 5 bundles at the bottom as "Not quite you? See…"
 
-## Files to touch
+No tier chips, no rail colors, no comparison table. Each page stands alone as an ad destination.
 
-- `src/pages/Bundles.tsx` — full layout rewrite per above
-- `src/components/BundleCard.tsx` — add a `variant: "featured" | "slim" | "default"` prop; slim drops tier chip, monthly/split lines, à-la-carte strikethrough; featured adds 3-bullet outcomes slot
-- `src/data/catalog.ts` — add an optional `featured?: boolean` flag on Bundle and mark one per rail; add optional `outcomes?: string[]` (3 short bullets) for featured cards. No pricing/lineup changes.
-- Use existing `Sheet` from `@/components/ui/sheet` for the compare drawer — no new deps.
+## The wizard (site-wide)
 
-## Out of scope
+Accessible from the header `Find your fit` link on every page. Five steps:
 
-- BundleDetail.tsx stays as-is (separate page, working well).
-- No changes to bundle lineup, pricing, narratives, or wizard logic.
-- No changes to /find-your-fit.
+1. **Situation** — picks one of the 6 above (also auto-set when entering from a bundle page).
+2. **Market** — US / EU / Alibaba-global / Expo-led / "recommend"
+3. **Marketing** — multi-select: brand identity, social, paid, Amazon, outreach, none
+4. **Legal** — multi-select: EU DPP, US seller-of-record, own US LLC, trademark, none
+5. **Technical** — multi-select: production, packaging, 3PL, photo, DPP/NFC, none
 
-## Open question for you
+After step 5: **live editable proposal** — every `Service` whose `appliesTo.situations` or selected axis matches gets added; user can toggle any line; price recalculates; bundle discount applied at 4+ modules.
 
-Which bundle should be **featured** in each rail? My default picks based on the catalog would be:
-- Foundation → `eu-dpp-launchpad` (broadest applicability)
-- Sovereign → `lean-brand-tester` (entry point of the rail)
-- Fast-Track & Growth → `dignitas-fast-track` (the namesake offer)
+Output actions: **Send to WhatsApp** (URL-encoded summary), **Save as PDF** (stub for now), **Book a call**, **Copy share link** (proposal state lives in the URL so it's shareable and revisitable).
 
-If you'd rather feature different ones, tell me and I'll swap before building.
+## Files
+
+**New / rewritten**
+- `src/data/situations.ts` — 6 situation entries with `{ id, slug, h1, metaTitle, metaDesc, intro[], faq[], serviceSlugs[], discountPct }`. This is the single source of truth for the 6 bundle landing pages.
+- `src/pages/BundleLanding.tsx` — one component, renders any situation by slug. Replaces the old `BundleDetail`.
+- `src/pages/Bundles.tsx` — rewritten as an index of the 6 landing pages (cards = situation + 1-line + CTA), plus a prominent "Open the wizard" CTA at top.
+- `src/pages/FindYourFit.tsx` — rewritten as the 5-step wizard with the live proposal output, URL-encoded state, WhatsApp/PDF/share/book CTAs.
+
+**Deleted**
+- All 12 hand-written bundle entries in `src/data/catalog.ts` (the `BUNDLES` array, `Bundle` type, `BundleRail`, tier fields).
+- `BundleCard` variants (`featured`, `slim`) — page no longer uses them; replaced by a simple `SituationCard`.
+- Comparison-table sheet on `/bundles`.
+- Any rail/tier color logic, "Most popular" badges, etc.
+
+**Kept untouched**
+- `SERVICES` array, `PHASES`, `SituationId` — these are the atoms the wizard composes from. Solid.
+- `/services` and `/services/:slug` — already the right shape.
+
+**Routing**
+- `/bundles` → index of 6
+- `/bundles/:situationSlug` → `BundleLanding`
+- `/find-your-fit` → wizard
+- Old `/bundles/:oldSlug` URLs 301 to the closest matching situation (mapping table in the router).
+
+## SEO baked in
+
+Each `BundleLanding` sets `<title>`, `<meta description>`, canonical, OG, and emits JSON-LD `Service` schema. The educational intro is real H2/H3-structured prose, not card noise. This is the whole point of having bundle pages at all.
+
+## Out of scope this round
+
+- Actual ad copy / Google Ads campaign setup (just keyword *targets* per page).
+- PDF generation (stub button only).
+- Persisting proposals to backend (URL-encoded is enough for v1).
+- Pricing changes to individual `Service` entries.
+
+## Open question — one only
+
+The 6 situation slugs are already in code. I'll author all 6 landing pages' educational copy (intro + FAQ) myself in your existing plain-spoken, benefit-led tone — **unless you'd rather hand me the copy for one or more.** Default = I draft all 6, you edit. OK to proceed on that basis?
