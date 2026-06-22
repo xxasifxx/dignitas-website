@@ -19,15 +19,11 @@ import socialStudioImg from "@/assets/social-studio.jpg";
 import paidAdsImg from "@/assets/paid-ads-dashboard.jpg";
 
 // ============================================================
-// Pathways (legacy taxonomy — kept for marketing pages)
-// ============================================================
-export type Pathway = "foundation" | "sovereign" | "dignitas";
-
-// ============================================================
 // New consultative taxonomy: 4 mega-phases × subgroups
 // ============================================================
 export type Phase = "foundation" | "storefront" | "market-access" | "growth";
 export type Delivery = "one-time" | "recurring" | "per-unit" | "pass-through";
+export type BundleRail = "foundation" | "sovereign" | "fast-track";
 export type SituationId =
   | "credibility"
   | "expo"
@@ -125,7 +121,6 @@ export type Service = {
   price: { type: "flat" | "admin" | "perUnit" | "base" | "monthly"; amount: number; unit?: string; note?: string };
   delivery: Delivery;
   appliesTo?: { situations?: SituationId[]; platforms?: string[] };
-  pathwayTags: Pathway[];
   bundles: string[];
   icon: LucideIcon;
   clientPaysDirect?: string;
@@ -134,7 +129,7 @@ export type Service = {
 export type Bundle = {
   slug: string;
   tier: "essentials" | "beginner" | "enterprise" | "growth";
-  pathway: Pathway;
+  rail: BundleRail;
   number: number;
   name: string;
   tagline: string;
@@ -142,37 +137,23 @@ export type Bundle = {
   deliverables: string[];
   investment: number;
   investmentNote: string;
-  headline?: string;
+  headline: string;
+  narrative: string[];
+  forYouIf: string[];
+  notForYouIf: string[];
+  stages: {
+    phase: Phase;
+    label: string;
+    beats: string[];
+    anchorSlugs: string[];
+  }[];
+  wizardSituation: SituationId;
+  engagementNote: string;
   pitch?: string;
   proofPoint?: string;
   ctaLabel?: string;
   monthlyAfter?: number;
   image?: string;
-};
-
-export type PathwayDef = {
-  slug: Pathway;
-  number: 0 | 1 | 2;
-  name: string;
-  tagline: string;
-  whoItsFor: string;
-  whatYouGet: string[];
-  notes?: string[];
-  bundleSlug: string;
-  bundleSlugs?: string[];
-  // ---- New narrative model (atomic-deliverable era) ----
-  headline: string;            // 1-line punchline above the fold
-  narrative: string[];         // 1–2 short paragraphs, senior-operator voice
-  forYouIf: string[];          // when this pathway fits
-  notForYouIf: string[];       // when it doesn't — send them elsewhere
-  stages: {
-    phase: Phase;
-    label: string;             // pathway-specific phase title
-    beats: string[];           // 2–4 narrative beats describing what "good" looks like
-    anchorSlugs: string[];     // curated atomic services that anchor this phase
-  }[];
-  wizardSituation: SituationId; // prefill for /find-your-fit
-  engagementNote: string;       // closing line above the CTA
 };
 
 // ============================================================
