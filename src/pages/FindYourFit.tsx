@@ -187,7 +187,6 @@ const FindYourFit = () => {
     setPicks((p) => ({
       ...p,
       situationId: id,
-      platformIds: p.platformIds.length ? p.platformIds : [...s.suggestedPlatforms],
     }));
   };
 
