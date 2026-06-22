@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { bundleSavings, type Bundle } from "@/data/catalog";
+import { bundleSavings, paymentPlans, type Bundle } from "@/data/catalog";
 
 const TIER_STYLES: Record<Bundle["tier"], { ring: string; chip: string; label: string }> = {
   essentials: { ring: "border-zinc-500/40", chip: "bg-zinc-500/15 text-zinc-300", label: "Essentials" },
@@ -12,6 +12,8 @@ const TIER_STYLES: Record<Bundle["tier"], { ring: string; chip: string; label: s
 export function BundleCard({ bundle, featured = false }: { bundle: Bundle; featured?: boolean }) {
   const t = TIER_STYLES[bundle.tier];
   const savings = bundleSavings(bundle.slug);
+  const plans = paymentPlans(bundle.investment);
+  const splitPlan = plans.find((p) => p.months > 1 && p.feePercent === 0);
   return (
     <Link
       to={`/bundles/${bundle.slug}`}
@@ -42,6 +44,11 @@ export function BundleCard({ bundle, featured = false }: { bundle: Bundle; featu
           {savings?.monthlyAfter && (
             <p className="text-[10px] uppercase tracking-wider text-amber-300/80 mt-0.5">
               Then ${savings.monthlyAfter}/mo
+            </p>
+          )}
+          {splitPlan && (
+            <p className="text-[10px] uppercase tracking-wider text-emerald-300/80 mt-0.5">
+              or {splitPlan.months}× ${splitPlan.perMonth}/mo · 0% interest
             </p>
           )}
         </div>

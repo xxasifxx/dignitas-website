@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PriceTag } from "@/components/PriceTag";
-import { getBundle, servicesByBundle, getPathway, bundleSavings } from "@/data/catalog";
+import { getBundle, servicesByBundle, getPathway, bundleSavings, paymentPlans } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const BundleDetail = () => {
@@ -15,6 +15,8 @@ const BundleDetail = () => {
   const composed = servicesByBundle(bundle.slug);
   const pathway = getPathway(bundle.pathway);
   const savings = bundleSavings(bundle.slug);
+  const plans = paymentPlans(bundle.investment);
+  const hasSplit = plans.some((p) => p.months > 1);
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
@@ -110,6 +112,32 @@ const BundleDetail = () => {
                   )}
                 </p>
               )}
+            </section>
+          )}
+
+          {hasSplit && (
+            <section className="mb-10">
+              <h2 className="font-serif text-2xl font-bold mb-4">Flexible payment plans</h2>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {plans.map((p) => (
+                  <div key={p.months} className="rounded-lg border border-border/40 bg-card/40 p-4">
+                    <p className="text-sm font-medium">{p.label}</p>
+                    <p className="text-xl font-bold text-primary mt-1">
+                      {p.months === 1 ? `$${p.perMonth.toLocaleString()}` : `${p.months}× $${p.perMonth.toLocaleString()}/mo`}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground mt-1">
+                      {p.feePercent > 0
+                        ? `Total $${p.total.toLocaleString()} · +${p.feePercent}% admin fee`
+                        : p.months === 1
+                          ? "Single payment"
+                          : `Total $${p.total.toLocaleString()} · 0% interest`}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Recurring monthly services (when included) are billed month-by-month and aren't part of the split.
+              </p>
             </section>
           )}
 

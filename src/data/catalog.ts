@@ -8,6 +8,7 @@ import {
   Briefcase, Barcode, ArrowRightLeft, ListPlus, Mail, Palette,
   Camera, Layout, MessageCircle, CalendarDays, Film, Target,
   Users, ShoppingBag, FileSearch, TrendingUp,
+  Video, Sparkles, Star,
 } from "lucide-react";
 
 export type Pathway = "foundation" | "sovereign" | "dignitas";
@@ -366,8 +367,8 @@ export const SERVICES: Service[] = [
     part: "intelligence",
     section: "Intelligence & Growth",
     title: "The Product Expansion Matrix",
-    summary: "Scrape US search volumes to find high-margin Blue Ocean gaps that fit your factory.",
-    description: "Scraping US search volumes to identify high-margin Blue Ocean product gaps that fit your existing manufacturing capabilities \u2014 so you expand into demand, not guesswork.",
+    summary: "Use licensed keyword tools to find high-margin Blue Ocean gaps that fit your factory.",
+    description: "We use licensed keyword and demand-research tools (Helium 10, Jungle Scout, Semrush) to identify high-margin Blue Ocean product gaps that fit your existing manufacturing capabilities \u2014 so you expand into proven demand, not guesswork. No scrapers, no terms-of-service grey areas.",
     price: { type: "flat", amount: 350 },
     pathwayTags: ["sovereign", "dignitas"],
     bundles: ["us-market-intelligence"],
@@ -467,10 +468,58 @@ export const SERVICES: Service[] = [
     title: "Product Photography Direction & Editing",
     summary: "Shot list, lighting setup brief, plus per-image cleanup and listing-ready exports.",
     description: "We brief your in-house or local photographer with a shot list, lighting and background setup, then edit each image for marketplace and e-commerce specs.",
-    price: { type: "base", amount: 60, note: "Setup + $1.50 per edited image" },
+    price: { type: "base", amount: 40, note: "Setup + $0.75 per edited image" },
+    pathwayTags: ["foundation", "sovereign"],
+    bundles: [],
+    icon: Camera,
+  },
+  {
+    slug: "product-photo-shoot",
+    part: "foundation",
+    section: "Brand & Creative",
+    title: "Studio Product Photo Shoot",
+    summary: "Full studio shoot \u2014 white-background plus one lifestyle frame per SKU.",
+    description: "Our PK studio team shoots your product: one clean white-background hero plus one lifestyle frame per SKU, lit and edited to marketplace specs. Priced for batches \u2014 the more SKUs you shoot in one day, the lower the per-SKU rate.",
+    price: { type: "base", amount: 80, note: "Setup + $2 per SKU" },
     pathwayTags: ["foundation", "sovereign"],
     bundles: ["always-on-social-studio"],
     icon: Camera,
+  },
+  {
+    slug: "product-video-pack",
+    part: "foundation",
+    section: "Brand & Creative",
+    title: "Short-Form Product Video Pack",
+    summary: "Three short-form vertical videos per SKU \u2014 hero, lifestyle, demo.",
+    description: "Three 9:16 short-form videos per SKU \u2014 a hero spotlight, a lifestyle cut, and a feature demo \u2014 ready to post on Reels, TikTok, Shorts, and marketplace video slots.",
+    price: { type: "perUnit", amount: 25, unit: "SKU (3 videos each)" },
+    pathwayTags: ["foundation", "sovereign"],
+    bundles: ["always-on-social-studio", "amazon-growth-engine"],
+    icon: Video,
+  },
+  {
+    slug: "factory-walkthrough-video",
+    part: "foundation",
+    section: "Brand & Creative",
+    title: "Factory Walkthrough Video",
+    summary: "3\u20135 minute branded film of your facility, machinery, and team.",
+    description: "A 3\u20135 minute branded walkthrough film of your facility \u2014 machinery, QC stations, team \u2014 designed to anchor your Alibaba profile, About page, and expo follow-ups.",
+    price: { type: "flat", amount: 200 },
+    pathwayTags: ["foundation"],
+    bundles: ["expo-domination-kit"],
+    icon: Film,
+  },
+  {
+    slug: "expo-promo-reel",
+    part: "foundation",
+    section: "Brand & Creative",
+    title: "Expo Promo Sizzle Reel",
+    summary: "60\u201390s cinematic sizzle reel for ISPO, Medica, Canton booth screens.",
+    description: "A 60\u201390 second cinematic sizzle reel built for booth screens and pre-expo outreach \u2014 product hero shots, factory b-roll, and a buyer-focused close.",
+    price: { type: "flat", amount: 120 },
+    pathwayTags: ["foundation"],
+    bundles: ["expo-domination-kit"],
+    icon: Sparkles,
   },
   {
     slug: "amazon-aplus-content",
@@ -596,6 +645,31 @@ export const SERVICES: Service[] = [
     bundles: ["amazon-growth-engine"],
     icon: TrendingUp,
   },
+  {
+    slug: "ugc-creator-sourcing",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "UGC Creator Sourcing (US)",
+    summary: "Source and brief 5 US-based creators for authentic product content.",
+    description: "We source 5 vetted US-based UGC creators in your niche, handle briefing and contracting, and deliver creator videos ready for ads and organic. Creator fees pass through to you at cost.",
+    price: { type: "admin", amount: 120 },
+    pathwayTags: ["sovereign"],
+    bundles: [],
+    icon: Users,
+    clientPaysDirect: "Creator fees billed directly to you at cost.",
+  },
+  {
+    slug: "review-management-consulting",
+    part: "intelligence",
+    section: "Recurring Marketing & Content",
+    title: "Review Management & Consulting",
+    summary: "Compliant Request-a-Review automation, response drafting, and monthly sentiment reporting.",
+    description: "Pure white-hat review program: automated Amazon \"Request a Review\" sends on shipped orders, daily negative-review monitoring with drafted public responses, monthly sentiment reporting, and escalation on policy-violating reviews. No tester networks, no incentivized reviews, no terms-of-service grey areas.",
+    price: { type: "monthly", amount: 80 },
+    pathwayTags: ["sovereign"],
+    bundles: [],
+    icon: Star,
+  },
 ];
 
 export const BUNDLES: Bundle[] = [
@@ -701,8 +775,10 @@ export const BUNDLES: Bundle[] = [
       "NFC setup + 5 programmed NFC smart cards",
       "Brand Identity Kit",
       "WhatsApp Business catalog",
+      "Factory walkthrough video (3\u20135 min)",
+      "60\u201390s expo promo sizzle reel",
     ],
-    investment: 649,
+    investment: 799,
     investmentNote: "Hardware (NFC cards) and 3rd-party fees included where listed.",
     headline: "Show up to your expo with a complete digital booth in hand.",
     pitch: "Buyers decide in 90 seconds whether you look like a real exporter. This bundle packages everything that matters at the booth and in the follow-up email thread.",
@@ -738,10 +814,11 @@ export const BUNDLES: Bundle[] = [
     deliverables: [
       "Brand Identity Kit (logo, colors, type)",
       "Social Media Foundation across FB, IG, LinkedIn",
-      "Product Photography direction + 15 edited images",
+      "Studio product photo shoot for 10 SKUs",
+      "Short-form video pack (3 vertical videos each) for 3 SKUs",
       "Month-1 of Social Content Pro (16 posts + 4 reels, 3 platforms)",
     ],
-    investment: 399,
+    investment: 449,
     investmentNote: "Then $300/mo to keep Social Content Pro running.",
     headline: "Stop ghosting your followers between expos.",
     pitch: "Buyers vet you on Instagram before they reply to your email. This bundle stands up the brand, captures the imagery, and keeps the content calendar full \u2014 every month.",
@@ -780,10 +857,11 @@ export const BUNDLES: Bundle[] = [
     deliverables: [
       "Amazon A+ Content design for 3 products",
       "Marketplace listing creation for 10 SKUs",
+      "Short-form video pack (3 vertical videos each) for 3 SKUs",
       "Month-1 of Amazon PPC management",
       "Month-1 of Marketplace Listing Optimization",
     ],
-    investment: 249,
+    investment: 299,
     investmentNote: "Then $230/mo for combined PPC + listing optimization. Ad spend billed directly to Amazon.",
     headline: "Turn listings into rankings.",
     pitch: "Amazon rewards velocity, content, and conversion. This bundle builds the A+ pages, runs the PPC, and keeps optimizing the listings until your top SKUs climb the page.",
@@ -899,7 +977,8 @@ const BUNDLE_EXTRAS: Record<string, BundleExtras> = {
     "qr-nfc-tag-integration": { qty: 100 }, // 100 tagged SKUs at $1
   },
   "always-on-social-studio": {
-    "product-photography-direction": { extraImages: 15 }, // 15 * $1.50 = $22.50
+    "product-photo-shoot": { qty: 10 }, // $80 setup + 10 * $2
+    "product-video-pack": { qty: 3 },  // 3 * $25
     "social-content-pro": { monthMonths: 1 },
   },
   "paid-ads-ignition": {
@@ -909,6 +988,7 @@ const BUNDLE_EXTRAS: Record<string, BundleExtras> = {
   "amazon-growth-engine": {
     "amazon-aplus-content": { qty: 3 },
     "dignitas-listing-creation": { qty: 10 },
+    "product-video-pack": { qty: 3 },
     "amazon-ppc-management": { monthMonths: 1 },
     "marketplace-listing-optimization": { monthMonths: 1 },
   },
@@ -944,7 +1024,9 @@ export function bundleSavings(slug: string): BundleSavings | null {
     } else if (s.slug === "nfc-smart-cards") {
       listPrice += s.price.amount + 8 * (ex.qty ?? 0);
     } else if (s.slug === "product-photography-direction") {
-      listPrice += s.price.amount + 1.5 * (ex.extraImages ?? 0);
+      listPrice += s.price.amount + 0.75 * (ex.extraImages ?? 0);
+    } else if (s.slug === "product-photo-shoot") {
+      listPrice += s.price.amount + 2 * (ex.qty ?? 0);
     } else {
       listPrice += s.price.amount;
     }
@@ -976,4 +1058,30 @@ export function formatPrice(p: Service["price"]): string {
     case "perUnit": return `${amt} per ${p.unit ?? "unit"}`;
     case "monthly": return `${amt} / month`;
   }
+}
+
+// ---------- Flexible payment plans ----------
+export type PaymentPlan = {
+  months: number;
+  perMonth: number;
+  feePercent: number;
+  total: number;
+  label: string;
+};
+
+export function paymentPlans(investment: number): PaymentPlan[] {
+  const plans: PaymentPlan[] = [
+    { months: 1, perMonth: investment, feePercent: 0, total: investment, label: "Pay in full" },
+  ];
+  if (investment >= 300) {
+    plans.push({ months: 3, perMonth: Math.ceil(investment / 3), feePercent: 0, total: investment, label: "3-month split" });
+  }
+  if (investment >= 800) {
+    plans.push({ months: 6, perMonth: Math.ceil(investment / 6), feePercent: 0, total: investment, label: "6-month split" });
+  }
+  if (investment >= 1500) {
+    const total = Math.round(investment * 1.05);
+    plans.push({ months: 12, perMonth: Math.ceil(total / 12), feePercent: 5, total, label: "12-month split" });
+  }
+  return plans;
 }

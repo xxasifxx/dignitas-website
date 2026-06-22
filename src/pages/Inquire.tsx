@@ -12,7 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
-import { PATHWAYS, BUNDLES, SERVICES, getService, getBundle, getPathway } from "@/data/catalog";
+import { PATHWAYS, BUNDLES, SERVICES, getService, getBundle, getPathway, paymentPlans } from "@/data/catalog";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { z } from "zod";
@@ -38,6 +38,7 @@ const Inquire = () => {
   const [pathway, setPathway] = useState<string>(inferredPathway);
   const [bundle, setBundle] = useState<string>(initialBundle);
   const [services, setServices] = useState<string[]>(initialServices);
+  const [planMonths, setPlanMonths] = useState<string>("1");
   const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", notes: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -58,6 +59,18 @@ const Inquire = () => {
     [pathway]
   );
 
+  const bundlePlans = useMemo(() => {
+    const b = bundle ? getBundle(bundle) : undefined;
+    return b ? paymentPlans(b.investment) : [];
+  }, [bundle]);
+
+  useEffect(() => {
+    // Reset plan when bundle changes and current plan isn't offered.
+    if (!bundlePlans.some((p) => String(p.months) === planMonths)) {
+      setPlanMonths("1");
+    }
+  }, [bundlePlans, planMonths]);
+
   const toggleService = (slug: string) => {
     setServices((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]));
   };
@@ -77,10 +90,15 @@ const Inquire = () => {
       const pathwayName = pathway ? getPathway(pathway as never)?.name : null;
       const bundleName = bundle ? getBundle(bundle as never)?.name : null;
       const serviceNames = services.map((s) => getService(s)?.title).filter(Boolean);
+      const chosenPlan = bundlePlans.find((p) => String(p.months) === planMonths);
+      const planLine = chosenPlan && chosenPlan.months > 1
+        ? `Payment plan: ${chosenPlan.months}× $${chosenPlan.perMonth}/mo${chosenPlan.feePercent ? ` (+${chosenPlan.feePercent}% admin)` : " (0% interest)"}`
+        : bundleName ? "Payment plan: Pay in full" : null;
 
       const messageLines = [
         pathwayName ? `Pathway: ${pathwayName}` : null,
         bundleName ? `Bundle: ${bundleName}` : null,
+        planLine,
         serviceNames.length ? `Services of interest:\n - ${serviceNames.join("\n - ")}` : null,
         form.notes ? `\nNotes:\n${form.notes}` : null,
       ].filter(Boolean).join("\n\n");
@@ -173,6 +191,29 @@ const Inquire = () => {
                     ))}
                   </SelectContent>
                 </Select>
+              </section>
+            )}
+
+            {bundle && bundlePlans.length > 1 && (
+              <section>
+                <Label className="text-sm font-semibold mb-3 block">Preferred payment plan</Label>
+                <Select value={planMonths} onValueChange={setPlanMonths}>
+                  <SelectTrigger className="bg-background/50 border-border/50">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {bundlePlans.map((p) => (
+                      <SelectItem key={p.months} value={String(p.months)}>
+                        {p.months === 1
+                          ? `Pay in full — $${p.total.toLocaleString()}`
+                          : `${p.months}× $${p.perMonth.toLocaleString()}/mo${p.feePercent ? ` (+${p.feePercent}% admin)` : " · 0% interest"}`}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  Recurring monthly services (when included) are billed month-by-month and aren't part of the split.
+                </p>
               </section>
             )}
 
