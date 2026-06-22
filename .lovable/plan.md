@@ -1,85 +1,74 @@
-## Pricing grounded in 2025 Pakistan / Fiverr market data
+## Cheaper photo/video, honest review services, payment plans
 
-### Real benchmarks gathered this round
+### A. PK 2025 benchmarks gathered this round
 
 | Item | Market reality | Source |
 |---|---|---|
-| Pakistani VA, listing/admin work | $3-5/hr starting; $1-5 per Amazon listing | evirtualassistants.com, Fiverr PK |
-| NTAG215 NFC sticker COGS | $0.10-$0.15 bulk; +printed patch + programming → ~$0.50 landed | Alibaba, made-in-china |
-| Fiverr Amazon listing creation | $10-$50/listing (PK sellers $10-25) | Fiverr |
-| Fiverr Amazon A+ content | $15-$60/product | Fiverr |
-| Google Ads management PK | PKR 8-20k/mo starter (~$30-$75); growth PKR 25-50k (~$90-$180) | marketist.pk, sweninstitute.com |
-| Social media management PK | PKR 30-40k basic (~$110-$150, 8 posts/2 platforms); PKR 120k elite (~$430) | seohub.pk, adigitz.pk |
-| Logo / brand identity Fiverr | $50-$300 typical | Fiverr Pro |
+| Product photo editing | PKR 50-200/image (~$0.20-0.75) | Pak Web Creator |
+| Product photo shoot | PKR 300-1,000/image (~$1-4) | HOOP, Delenzo (Lahore) |
+| Short-form reel editing | $5-15/reel (Fiverr PK) | Fiverr |
+| Factory / corporate video | PKR 50-300k (~$180-1,100) | Kenneyz, Hamza's Production |
+| Amazon review services (compliant) | $50-200/mo | SupplyKick, Fiverr PK |
 
-### Per-SKU / per-asset price drops (priced at ~2-3× VA cost)
+### B. Photo & video price drops (PK-grounded)
 
-| Service | Was | **New** | Why |
-|---|---|---|---|
-| `dignitas-listing-creation` | $15/SKU | **$3/SKU** | VA does it for $1 |
-| `qr-nfc-tag-integration` | $0.40/SKU | **$1.00/SKU** | $0.50 COGS + labor + margin |
-| `nfc-smart-cards` per card | $12 | **$8** | Fiverr custom cards $10-25 |
-| `gs1-gtin-pack` admin | $75 | **$50** (GS1 fees direct) | Light admin only |
-| `amazon-aplus-content` | $150/product | **$60/product** | Fiverr PK midpoint |
-| `brand-identity-kit` | $300 | **$120** | Fiverr Pro logo kit midpoint |
-| `product-photography-direction` | $150 + $4/image | **$60 setup + $1.50/image** | Matches VA editing rates |
-| `whatsapp-business-catalog` | $100 | **$40** | ~1 hr of VA work |
-
-### Recurring monthly services (match PK agency packages)
-
-| Service | **Price** | Comparable |
+| Service | Was | **New** |
 |---|---|---|
-| `social-content-lite` (8 posts, 2 platforms) | **$120/mo** | Adigitz Rs 30k, SEOHUB Rs 40k |
-| `social-content-pro` (16 posts + 4 reels, 3 platforms) | **$300/mo** | mid-tier PK package |
-| `google-ads-management` | **$120/mo** | SWEN Growth tier |
-| `meta-ads-management` | **$120/mo** | same band |
-| `amazon-ppc-management` | **$150/mo** | premium for US marketplace |
-| `seo-content-engine` (4 articles + on-page) | **$180/mo** | Lahore Digital Media basic Rs 20k |
-| `marketplace-listing-optimization` | **$80/mo** | A/B + review monitoring |
+| `product-photography-direction` (editing only) | $60 setup + $1.50/image | **$40 setup + $0.75/image** |
+| `product-photo-shoot` | $120 setup + $6/SKU | **$80 setup + $2/SKU** |
+| `product-video-pack` (3 vids/SKU) | $60/SKU | **$25/SKU** |
+| `factory-walkthrough-video` | $350 flat | **$200 flat** |
+| `expo-promo-reel` | $250 flat | **$120 flat** |
+| `ugc-creator-sourcing` | $200 admin | **$120 admin** (creator fees pass-through) |
 
-### What stays at admin/clearance pricing (not labor-bound)
+### C. Honest review service (no generation)
 
-US Corporate Shell, EIN, Dignitas Brand Licensing, Product Liability, Cross-Border Payment Routing, US Trust Telecom, Reverse Logistics 3PL, Competitor & Margin Blueprint, Product Expansion Matrix — these reflect liability + relationships, not VA hours.
+- Do NOT add any "review generation" / "tester network" service \u2014 account-ending under Amazon TOS.
+- Add `review-management-consulting`: **$80/mo** (sovereign, recurring). Scope: automated "Request a Review" sends on shipped orders, negative-review monitoring + drafted public responses, monthly sentiment report, escalation on policy-violating reviews. Pure white-hat.
 
-### Bundles recomputed (capped at 50% off)
+### D. Bundle recompute (capped at 50% off)
 
-| Bundle | Pathway | À la carte (month-1) | **Bundle** | Off | Then |
-|---|---|---|---|---|---|
-| Trust Foundation | foundation | $656 | $349 | 47% | — |
-| Expo Domination Kit | foundation | $1,200 | $649 | 46% | — |
-| EU Compliance Launchpad | foundation | $425 | $249 | 41% | — |
-| **Always-On Social Studio** (new) | foundation | $677 | $399 | 41% | $300/mo |
-| **Paid Ads Ignition** (new) | sovereign | $615 | $349 | 43% | $240/mo |
-| **Amazon Growth Engine** (new) | sovereign | $440 | $249 | 43% | $230/mo |
-| US Market Intelligence | sovereign | $650 | $399 | 39% | — |
-| Lean Brand Tester | sovereign | $1,365 | $849 | 38% | — |
-| Omnichannel Empire | sovereign | $2,240 | $1,299 | 42% | — |
-| Dignitas Fast-Track | dignitas | $515 | $399 | 23% | — |
+| Bundle | À la carte (month-1) | **Investment** | Off | Tail |
+|---|---|---|---|---|
+| Expo Domination Kit | $1,520 | **$799** | 47% | — |
+| Always-On Social Studio | $770 | **$449** | 42% | $300/mo |
+| Amazon Growth Engine | $515 | **$299** | 42% | $230/mo |
 
-Final catalog: **30 services, 9 bundles** (3 new marketing bundles), all discounts under the 50% cap.
+Others unchanged.
 
-### Gaps deferred (confirm next round if wanted)
+### E. Flexible payment plans (presentation only this round)
 
-Factory walkthrough video, EU multilingual translation per SKU, cold B2B / LinkedIn lead gen recurring, review generation, influencer/UGC sourcing.
+| Investment | Plans offered (interest-free unless noted) |
+|---|---|
+| $0-$299 | Single payment |
+| $300-$799 | 3\u00d7 monthly split |
+| $800-$1,499 | 3\u00d7 or 6\u00d7 monthly split |
+| $1,500+ | 3\u00d7, 6\u00d7, or 12\u00d7 (12\u00d7 adds +5% admin fee) |
 
-### Technical implementation
+Recurring monthly services keep month-by-month billing. No Stripe/Paddle wiring this round \u2014 plans are displayed and captured in inquiries; we wire real billing in a follow-up.
+
+### F. Technical changes
 
 1. **`src/data/catalog.ts`**
-   - Extend `Service["price"].type` union to add `"monthly"`.
-   - Add 11 new `Service` entries (4 one-time + 7 recurring).
-   - Add 3 new `Bundle` entries: `always-on-social-studio`, `paid-ads-ignition`, `amazon-growth-engine`.
-   - Apply all per-SKU/per-asset price drops above plus 17 previously-approved admin/strategic raises.
-   - Update bundle `investment` values per table.
-   - Extend `bundleSavings(slug)`: (a) read an `EXTRAS` per-bundle quantity map (cards, listings, tags, photos, A+ SKUs, GTINs); (b) for `monthly` services include only month-1 in à la carte sum and accumulate `monthlyAfter`; (c) return `{ listPrice, savings, percent, monthlyAfter | null }`, percent clamped to 50.
+   - Update 5 photo/video service prices.
+   - Lower `ugc-creator-sourcing` to $120 admin.
+   - Add `review-management-consulting` ($80 monthly, sovereign).
+   - Update `BUNDLE_EXTRAS` math: `product-photo-shoot` becomes ($80 + $2 \u00d7 qty); `product-video-pack` covered by existing perUnit branch ($25 \u00d7 qty); `product-photography-direction` extras lowered to $0.75/image.
+   - Update bundle `investment` and `investmentNote` for the 3 affected bundles.
+   - Add `paymentPlans(investment)` helper returning `Array<{ months, perMonth, feePercent }>` per tier above.
 
-2. **`src/components/PriceTag.tsx`** — render `$X/mo` for monthly type.
+2. **`src/components/BundleCard.tsx`** \u2014 under price line, compact "or 3\u00d7 $X/mo" when eligible.
 
-3. **`src/components/BundleCard.tsx`** — gold "Save $X — Y% off" badge + small "then $X/mo" line when recurring.
+3. **`src/pages/BundleDetail.tsx`** \u2014 dedicated "Payment plans" section listing all eligible splits with no-interest / +5% admin notes.
 
-4. **`src/pages/BundleDetail.tsx`** — same badge, "vs $X à la carte" subline, "Ongoing: $X/mo after month one" callout.
+4. **`src/pages/Inquire.tsx`** \u2014 "Preferred payment plan" select populated from the chosen bundle's eligibility.
 
-5. **`src/pages/Bundles.tsx`** — three rails: Foundation · Marketing & Growth · Sovereign & Banner.
+No backend, no payment provider wiring.
 
-6. **`src/pages/Services.tsx`** — add "Recurring Marketing & Content" subsection.
+### G. Still deferred
 
-No routing, backend, or `App.tsx` changes.
+EU multilingual translation per SKU, cold B2B / LinkedIn outreach recurring.
+
+### H. Open question
+
+Should `ugc-creator-sourcing` be surfaced for **Dignitas banner** clients too (we'd source US creators on their behalf to drive Walmart/Amazon traffic), or stay sovereign-only? Quick yes/no and I'll bake it into the same build.
