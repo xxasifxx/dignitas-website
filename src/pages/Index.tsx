@@ -6,6 +6,21 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SITUATION_LANDINGS } from "@/data/situations";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
+import rung01 from "@/assets/rung-01-credibility.jpg";
+import rung02 from "@/assets/rung-02-expo.jpg";
+import rung03 from "@/assets/rung-03-eu-customs.jpg";
+import rung04 from "@/assets/rung-04-us-now.jpg";
+import rung05 from "@/assets/rung-05-own-brand.jpg";
+import rung06 from "@/assets/rung-06-growth.jpg";
+
+const RUNG_IMAGES: Record<string, string> = {
+  credibility: rung01,
+  expo: rung02,
+  "eu-customs": rung03,
+  "us-now": rung04,
+  "own-brand": rung05,
+  "already-selling": rung06,
+};
 
 // Ladder order — lightest engagement to full end-to-end management.
 // Each row alternates left/right on md+ to create the zig-zag rhythm.
@@ -114,14 +129,19 @@ const Index = () => {
             >
               {/* Visual — order controls left/right on md+, but image always renders first on mobile */}
               <div className={`order-1 ${imageLeft ? "md:order-1" : "md:order-2"}`}>
-                <div className="relative aspect-[4/5] md:aspect-square w-full rounded-2xl border border-primary/30 bg-gradient-to-br from-card/80 via-background to-card/40 overflow-hidden flex items-center justify-center">
-                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.12),transparent_70%)]" />
-                  <div className="absolute top-5 left-5 text-[10px] uppercase tracking-[0.3em] text-primary/70">Rung {num} / 06</div>
-                  <div className="absolute bottom-5 right-5 text-[10px] uppercase tracking-[0.25em] text-muted-foreground max-w-[60%] text-right leading-snug">
-                    {s.eyebrow}
-                  </div>
-                  <div className="relative font-serif text-[140px] md:text-[200px] leading-none font-bold text-gold-gradient select-none">
-                    {num}
+                <div className="relative aspect-[4/5] md:aspect-square w-full rounded-2xl border border-primary/30 overflow-hidden bg-card/40">
+                  <img
+                    src={RUNG_IMAGES[s.id]}
+                    alt={s.h1}
+                    loading="lazy"
+                    width={1024}
+                    height={1536}
+                    className="h-full w-full object-cover"
+                  />
+                  {/* readability scrim for the rung pill */}
+                  <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background/70 to-transparent pointer-events-none" />
+                  <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/60 backdrop-blur px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-primary">
+                    Rung {num} / 06
                   </div>
                 </div>
               </div>
