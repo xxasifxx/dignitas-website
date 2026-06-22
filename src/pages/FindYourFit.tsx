@@ -412,15 +412,38 @@ const FindYourFit = () => {
                     <p className="text-xs text-muted-foreground text-center mb-2">
                       Most clients pick 1–3 to start. Skip if your situation doesn't involve selling on a platform.
                     </p>
-                    {PLATFORMS.map((p) => {
+                    {recommendedPlatformIds.length > 0 && (
+                      <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-[11px] text-amber-100/90 leading-snug">
+                        Based on Step 1, I'd suggest{" "}
+                        <span className="font-medium">
+                          {recommendedPlatformIds
+                            .map((id) => PLATFORMS.find((x) => x.id === id)?.label)
+                            .filter(Boolean)
+                            .join(", ")}
+                        </span>
+                        . Pick if it fits — nothing's auto-checked.
+                      </div>
+                    )}
+                    {[...PLATFORMS]
+                      .sort((a, b) => {
+                        const ar = recommendedPlatformIds.includes(a.id) ? 0 : 1;
+                        const br = recommendedPlatformIds.includes(b.id) ? 0 : 1;
+                        return ar - br;
+                      })
+                      .map((p) => {
                       const active = picks.platformIds.includes(p.id);
+                      const recommended = recommendedPlatformIds.includes(p.id);
                       return (
                         <button
                           key={p.id}
                           type="button"
                           onClick={() => togglePlatform(p.id)}
                           className={`w-full text-left rounded-xl border p-4 transition-all ${
-                            active ? "border-primary bg-primary/10" : "border-border/50 bg-card/40 hover:border-primary/40"
+                            active
+                              ? "border-primary bg-primary/10"
+                              : recommended
+                              ? "border-amber-500/40 bg-amber-500/[0.03] hover:border-primary/40"
+                              : "border-border/50 bg-card/40 hover:border-primary/40"
                           }`}
                         >
                           <div className="flex items-start gap-3">
@@ -429,7 +452,14 @@ const FindYourFit = () => {
                             </span>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-baseline justify-between gap-2 flex-wrap">
-                                <p className="text-sm font-medium leading-snug">{p.label}</p>
+                                <p className="text-sm font-medium leading-snug">
+                                  {p.label}
+                                  {recommended && !active && (
+                                    <span className="inline-flex items-center gap-1 ml-1.5 rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-amber-300/90 align-middle">
+                                      Recommended
+                                    </span>
+                                  )}
+                                </p>
                                 <p className="text-xs font-semibold text-primary whitespace-nowrap">
                                   {fmt(p.laborFee)} labor
                                   {p.passThroughFee > 0 && (
