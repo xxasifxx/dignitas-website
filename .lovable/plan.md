@@ -1,63 +1,70 @@
+## What changed from the prior plan
 
-## Part 1 — Smart slot-based quiz (final)
+Reframing only — no new mechanics. Everything the quiz produces is a **proposal/estimate** that kicks off a free consultation. Nothing is auto-charged. The "flag for human review" language is dropped because *every* line is human-reviewed before any invoice is issued.
 
-Replace the overlap-scoring quiz with a 4-step wizard that mirrors the real bundle architecture. Only one hard rule (the US-route trichotomy); everything else stacks freely with soft affinity hints.
+Everything else from the prior plan stands (platform-first quiz, multi-select platforms, labor + pass-through split, mirrored growth retainers, 5-tier volume discount on labor subtotal, situation-first flow, launch-month-included bundles).
 
-### Steps
-1. **Foundation** (checkbox group, 0–2 picks): Trust Foundation · Expo Domination Kit. Not mutually exclusive.
-2. **US route** (radio, the only hard mutex): Not selling US yet · Dignitas Fast-Track · Lean Brand Tester · Omnichannel Empire. Each card spells out the trade-off so picking is informed.
-3. **Add-ons** (checkboxes, all five always visible): EU Compliance Launchpad · Always-On Social Studio · US Market Intelligence · Paid Ads Ignition · Amazon Growth Engine. Paid Ads + Amazon Growth show a one-line "pairs well with…" affinity note when the Step-2 route doesn't naturally supply a destination — never disabled, never hidden.
-4. **Anything else?** (optional, skippable): orphan à-la-carte services with no bundle home (Legacy Asset Audit, Legacy Website Modernization, B2B Size Run Matrix).
+---
 
-### Result screen
-- Vertical stack of `BundleCard`s in dependency order + orphan service list + totals (one-time and monthly).
-- Per-bundle savings line where the bundled price beats the à-la-carte sum: `Bundle $849 · à la carte $1,420 · save ~$570`.
-- CTA: `/inquire?bundles=a,b,c&services=x,y`.
+## Language and UI changes
 
-### Files
-- `src/data/catalog.ts`: add `QUIZ_SLOTS` config + `buildStack()` helper; delete `QUIZ_NEEDS`, `QUIZ_NEED_GROUPS`, `recommendFromNeeds`, `NeedsRecommendation`.
-- `src/pages/FindYourFit.tsx`: rewrite as 4-step wizard with progress dots and back/next nav.
-- `src/pages/Inquire.tsx`: parse `?bundles=` (CSV) alongside `?bundle=` for back-compat.
+**Throughout `FindYourFit.tsx` and `Inquire.tsx`:**
 
-## Part 2 — Image pass to break up the text wall
+| Before | After |
+|---|---|
+| "Cart" / "Checkout" / "Buy" | "Your proposal" / "Request consultation" / "Send to JITTS" |
+| "One-time total" | "Estimated one-time investment" |
+| "Monthly recurring" | "Estimated monthly (post-launch, optional)" |
+| "12-month projection" | "Estimated year-one investment" |
+| "Add to cart" | "Add to proposal" |
+| Result-screen CTA "Checkout" | "Book free consultation" |
 
-Audit reveals the heaviest text-only surfaces are: home (`Index.tsx`), `Bundles`, `BundleDetail`, `Services`, `ServiceDetail`, `Manufacturers`, `Pakistan`, and the three pathway pages (`Foundation`, `Sovereign`, `Dignitas`). Most rely on icons + serif headlines on flat charcoal backgrounds — no imagery.
+**Result-screen header copy:**
 
-Per memory rules: luxury dark/gold aesthetic, never alter product colors, never hallucinate packaging text. So images will be **atmosphere / context shots**, not product photos: factory floors, leather goods in production, expo halls, US warehouses, EU customs, port logistics, hands-on craftsmanship. Stylized, moody, gold-rim lighting — not stock-photo bright.
+```text
+Your draft proposal
 
-### Image plan (8 generated assets, `src/assets/`)
+Nothing here is final. Send it over and we'll walk through every line
+on a free 30-min call — adjust platforms, swap services, change the
+launch timing. You only see an invoice after we both agree.
+```
 
-| Slot | Use | Prompt direction |
-|---|---|---|
-| `hero-factory-night.jpg` | Home hero background | Sialkot leather factory at dusk, warm interior light spilling out, moody, cinematic |
-| `expo-booth.jpg` | Bundles "Expo Domination Kit" + Foundation pathway | International trade expo hall, brand booth lit gold, blurred crowd, dusk lighting |
-| `eu-customs.jpg` | Bundles "EU Compliance" + Foundation pathway | EU customs checkpoint at port, container ship at golden hour, official feel |
-| `us-warehouse.jpg` | Bundles "Omnichannel/Lean/Dignitas" + Sovereign/Dignitas pathways | US fulfillment warehouse interior, rows of branded boxes, warm overhead light |
-| `craftsman-hands.jpg` | Manufacturers page hero + Services page header | Close-up of hands stitching premium leather, gold thread, shallow DOF |
-| `social-studio.jpg` | Always-On Social Studio bundle | Product on minimalist set, ring-light reflection, behind-camera frame |
-| `paid-ads-dashboard.jpg` | Paid Ads Ignition bundle | Moody dark dashboard screens with gold accent graphs, over-the-shoulder angle |
-| `sialkot-skyline.jpg` | Pakistan page hero | Sialkot rooftop golden hour, minarets and industrial chimneys, warm haze |
+**Each line item shows a small "Editable on the call" hint** rather than appearing locked.
 
-All generated at `model: standard`, JPG, 1536×1024 (≈3:2). Imported as ES6 image imports; no `lovable-assets` migration (keeps the migration commit reversible separately).
+**Pass-through line items** keep their "billed by Alibaba directly" / "billed by Shopify directly" sub-labels — that distinction is *more* important now because the user understands JITTS isn't collecting those.
 
-### Where they land
-- **Home (`Index.tsx`)**: hero gets `hero-factory-night.jpg` as a darkened backdrop with gradient overlay so existing serif headline + gold CTA stay legible.
-- **Bundles (`Bundles.tsx` + `BundleCard`)**: extend `BundleCard` to optionally render a top image strip (~h-32) when a bundle has an associated image. Add an `image` field on `Bundle` and wire the 5 mapped bundles above.
-- **Services (`Services.tsx`)**: thin banner image (`craftsman-hands.jpg`) at top of the page header.
-- **Manufacturers (`Manufacturers.tsx`)**: hero swap to `craftsman-hands.jpg` with overlay.
-- **Pakistan (`Pakistan.tsx`)**: hero swap to `sialkot-skyline.jpg`.
-- **Pathway pages**: each pathway's hero gets the matching image (`expo-booth` for Foundation, `us-warehouse` for Sovereign + Dignitas).
+**"Other platform" free-text** is no longer "Flagged for human review" — it's just "We'll price this on the call." Same treatment everywhere — no special flag, because the consultation handles all line items the same way.
 
-All overlays use existing gold-gradient + charcoal tokens — no new colors. Text stays the primary visual; images are atmosphere, not decoration competing with copy.
+---
 
-### What I'm not touching
-- Product passport, product detail, custom-order, admin, store, shop-product — these are functional surfaces, not marketing pages.
-- No images on the quiz itself — keeping cognitive load low is the point.
-- No video, no Lottie, no carousels.
+## Inquiry submission
+
+`Inquire.tsx` form CTA changes from "Submit inquiry" to **"Send proposal & book consultation"**. Submitted payload still includes the structured stack (`platforms`, `bundles`, `services`, `recurring`, `customPlatform`, computed `laborSubtotal`, `volumeDiscount`, `passThroughs`, `monthlyEstimate`) so the human reviewing it has the same breakdown the client saw.
+
+Confirmation screen copy:
+
+```text
+Proposal received.
+
+We'll reply within one business day to schedule your free
+30-minute walkthrough. No invoice is issued until after that call
+and your written go-ahead.
+```
+
+---
+
+## Files affected
+
+Same set as prior plan — only string changes plus the confirmation copy. No additional components, no state changes.
+
+- **`src/pages/FindYourFit.tsx`** — copy swap, header reframe, CTA rename, "Editable on the call" hints.
+- **`src/pages/Inquire.tsx`** — CTA rename, confirmation copy, drop any "needs review" badge logic.
+- **`src/data/catalog.ts`** — no schema changes from this revision; drop the `requiresReview` boolean if I'd added one in earlier drafts (it isn't needed).
+- **`src/components/BundleCard.tsx`** — change any "Add to cart" → "Add to proposal" if present.
+- **`src/components/CartDrawer.tsx`** — verify nothing in the drawer says "checkout"; if it does, swap to "Review proposal" / "Send to JITTS".
+
+---
 
 ## Order of operations
-1. Refactor `catalog.ts` (data + helper).
-2. Rewrite `FindYourFit.tsx` wizard.
-3. Patch `Inquire.tsx` for `?bundles=` CSV.
-4. Generate 8 images in parallel.
-5. Wire images into the listed pages and extend `BundleCard` with optional image.
+
+Unchanged from prior plan, with the copy swap folded into each file edit as it's touched. No extra step.
