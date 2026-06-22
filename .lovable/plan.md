@@ -1,42 +1,36 @@
-# Make the ladder rungs actually visual
+## Goal
+Allow users to opt out of "core" (auto-included) services in the wizard. Someone doing their own foundational setup, for example, should be able to uncheck Google Business Profile or Brand Foundations and have those drop out of the proposal and pricing.
 
-## What's wrong now
-Each of the 6 zig-zag rows currently shows a huge gold "01"–"06" inside an empty dark frame. That was the placeholder "option A" from the previous plan. On a real screen it reads as: half the page is empty boxes. The argument the page is trying to make — *look at all the different concrete things we do* — gets undercut by a column of identical voids.
+## Behavior change
+- Core items in Step 3 stay **pre-checked** and visually marked as "Recommended for your situation" (replacing the current "Lock" / "non-optional" framing), but the checkbox is now interactive.
+- Unchecking a core item:
+  - Removes it from the final service list, proposal totals, and the recurring-opt-in surface on Step 4.
+  - Persists across step navigation and across re-deriving `coreSlugs` (e.g. if the user changes platforms later, newly-added core items appear pre-checked again, but previously-opted-out items stay opted out).
+- The "Included for your situation" summary panel at the top of Step 3 reflects only core items still selected; opted-out cores are listed in a second muted row labeled "You're handling yourself" with a one-click "Add back" affordance.
+- Auto-enabling a phase because it contains a core service still happens, but only when at least one of that phase's core services is still selected.
 
-## Fix: generate one real, situation-specific image per rung
+## Technical details
+In `src/pages/FindYourFit.tsx`:
 
-Each rung gets a purpose-built visual that shows the **outcome of that rung** in something physical the eye can latch onto. Photographic, cinematic, on-brand (dark backdrop, gold accents, premium product-shot lighting). No fake UI mocks of competitor platforms, no fabricated logos or screenshots — concrete physical objects and environments only.
-
-| # | Situation | Image direction |
-|---|---|---|
-| 01 | credibility — look legitimate online | An iPhone on a desk showing a clean Google business listing for a Sialkot factory; warm desk lamp, leather notebook, espresso cup. Tight, intimate. |
-| 02 | expo — win the next buyer meeting | A trade-show booth at night after closing: branded backdrop, NFC business cards fanned on the counter, a tablet showing a digital catalog cover. |
-| 03 | eu-customs — clear EU customs | A folded textile product on dark wood with an NFC hangtag visible, EU customs paperwork stack and a passport-style document beside it. |
-| 04 | us-now — sell into the US this quarter | A brown shipping carton with US warehouse aisle bokeh behind it, "Dignitas" wordmark stencil on the box (allowed — our own brand), forklift silhouette. |
-| 05 | own-brand — launch your own brand | A flat-lay brand kit: logo card, business card, leather product sample, brass keychain (representing "every login transferred"), all on dark slate. |
-| 06 | already-selling — grow what's already selling | A laptop on a worktable angled away from camera, screen glow only (no readable UI), notebook with handwritten growth metrics, coffee, morning light. |
-
-All six rendered with the same lighting language so the page reads as one series, not six stock photos. `imagegen` with `model: "standard"`, `1280x1600` (4:5, matches the current aspect frame), `.jpg`, dark moody palette to sit in the page's existing charcoal/gold system.
-
-## Layout tweak per row
-
-- Replace the giant-number frame with the new image, same `aspect-[4/5] md:aspect-square` slot, `object-cover`, `rounded-2xl border border-primary/30`.
-- Keep the small "Rung 01 / 06" pill in the top-left corner of the image, over a subtle gradient scrim so it stays readable.
-- Move the eyebrow chip *out* of the image overlay (currently bottom-right corner) — it's already shown in the copy column, so the image stays clean.
-- Subtle scroll-parallax on the image (translate-y on scroll, 8–12px range) using `framer-motion`'s `useScroll` + `useTransform` for the cinematic feel — no per-row complexity, one shared hook.
-
-## Files
-
-- **Create** `src/assets/rung-01-credibility.jpg` … `src/assets/rung-06-growth.jpg` via `imagegen--generate_image`.
-- **Edit** `src/pages/Index.tsx` — import the 6 assets, map them onto `LADDER`, swap the number-frame block for an `<img>` block, add parallax wrapper.
+1. Extend `Picks` with `excludedCoreSlugs: string[]` (init `[]`). Add to `EMPTY_PICKS` and to any reset path.
+2. New `toggleCore(slug)` helper that adds/removes from `excludedCoreSlugs`.
+3. Derive `effectiveCoreSlugs = coreSlugs.filter(s => !picks.excludedCoreSlugs.includes(s))` and use it everywhere `coreSlugs` currently drives inclusion:
+   - `finalServiceSlugs` seed set
+   - Phase auto-enable effect (only enable a phase if it still has at least one effective core)
+   - Step 3 "Included for your situation" chip list
+   - `proposalInput` / `buildProposal` core set (verify `buildProposal` doesn't re-derive cores independently; if it does, pass `effectiveCoreSlugs` or extend its input).
+4. Step 3 atomic-checkbox row (lines ~528–558):
+   - Remove `disabled={isCore}` and `cursor-not-allowed`.
+   - `checked` = `isIn` (already correct since it'll fall out of `finalServiceSlugs` when excluded).
+   - `onChange`: if `isCore`, call `toggleCore(svc.slug)`; else `toggleService(svc.slug)`.
+   - Replace the `Lock` icon next to the title with a small "Recommended" pill; keep amber tint so it still reads as situation-driven.
+5. Step 3 top summary panel (lines ~442–465):
+   - Rename heading to "Recommended for your situation".
+   - Render two groups: still-included cores (existing amber chips) and excluded cores as muted chips with an "Add back" button that clears them from `excludedCoreSlugs`.
+   - Drop the "non-optional" sentence; replace with "These are pre-selected based on your situation. Uncheck anything you'll handle yourself."
+6. URL-seeded entries (the bundle prefill effect): no change — seeded picks still go through `pickedServiceSlugs`, and `excludedCoreSlugs` stays empty by default.
+7. Analytics: include `excludedCore: picks.excludedCoreSlugs` in the `proposal_complete` event payload so we can see how often people opt out.
 
 ## Out of scope
-- Hero image, proof tiles, macro strip, final CTA — unchanged.
-- Copy on each rung — unchanged.
-- Wizard, bundle pages, header/footer.
-
-## Verification
-- `/` shows 6 distinct, photo-real rungs alternating left/right on desktop, stacked image-above-copy on mobile.
-- Each image loads (`network 200`), no broken imports.
-- Mobile (390px) renders without horizontal scroll; images don't dominate the fold.
-- The "Rung 0X / 06" marker remains visible on each image.
+- Pricing formula, copy on other steps, homepage rungs, contact form, SEO/OG work from the previous turn.
+- Changing what counts as a "core" service in `getCoreServiceSlugs` — only the UI gate around it changes.
