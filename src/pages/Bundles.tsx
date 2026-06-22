@@ -22,8 +22,8 @@ const RAILS: { id: string; label: string; blurb: string; slugs: string[] }[] = [
   },
   {
     id: "sovereign",
-    label: "Sovereign & Banner",
-    blurb: "Own your US brand, or ship under our Dignitas\u2122 banner.",
+    label: "Sovereign & Fast-Track",
+    blurb: "Own your US brand, or ship fast under our Dignitas\u2122 trademark \u2014 branded or generic.",
     slugs: ["lean-brand-tester", "omnichannel-empire", "dignitas-fast-track"],
   },
 ];
