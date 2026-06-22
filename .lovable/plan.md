@@ -1,94 +1,58 @@
-## The hybrid
+## What's broken on /bundles today
 
-Pathways die as a route. Their **marketing-page DNA** (headline, narrative, fit/not-fit, phase-anchored stages, wizard CTA) gets transplanted **into the bundle pages** — bundles are the ad-funnel landing pages with flat-rate offers in hand. Wizard + service catalog stay as the consultative path.
+Looking at the page on mobile (390px) and desktop:
 
-## Bundle lineup — revisited
+1. **Wall of 12 cards.** Three rails × four bundles, each card crammed with: tier chip, "Bundle N · Label" badge, savings chip, name, headline, price, à-la-carte strikethrough, "launch month included" line, "or 3× $X/mo 0% interest" line, hover arrow. Six pieces of metadata before the user has decided they care. On mobile they stack vertically into one endless column.
+2. **Redundant comparison table.** Right below the 12 cards we render a 12-row "What's included" table that repeats Bundle / Rail / Best for / Investment — the same info the cards already showed, with worse scannability on mobile (horizontal scroll).
+3. **No triage.** Every bundle has equal visual weight. Nothing tells a first-time visitor "start here" or which 2–3 are the most-requested. The wizard CTA is a thin outline button in the hero that's easy to skip.
+4. **Rail intros are long.** 2–3 sentences of dense prose before you reach the cards of that rail. Combined with 12 cards, the scroll-to-first-decision is enormous.
+5. **Tier color system fights the rail system.** Cards are grouped by rail but ringed/chipped by tier (essentials/beginner/enterprise/growth) — two overlapping taxonomies with no legend, so the colors read as noise.
 
-Treating the existing 10 bundles as a draft. Proposed lineup, **organized by 3 rails** (these are the only navigation grouping that survives):
+## Plan: rebuild /bundles as a decision page, not a catalog dump
 
-**Foundation rail** — local manufacturer needs to look legitimate now
-1. `factory-credibility-starter` (was Trust Foundation) — GBP + WhatsApp catalog + domain/Workspace + 1-pager + social profiles + founder NFC
-2. `expo-domination-kit` (kept) — full buyer-meeting kit for ISPO/Medica/Canton
-3. `eu-dpp-launchpad` (was EU Compliance Launchpad) — DPP audit + schema + 100 tagged SKUs + insurance navigation
-4. **NEW** `alibaba-gold-launch` — Alibaba Gold onboarding + line sheet + 5-page factory showcase + sizzle reel (a real ad-funnel landing for the "get me on Alibaba" query, currently buried inside Expo bundle)
+### A. Hero becomes a real decision prompt
+- Keep eyebrow + H1, tighten subhead to one line.
+- Promote the wizard from a thin outline link to a **primary gold CTA** ("Find my bundle in 4 questions") with a secondary ghost link ("Or browse all 12 below"). This is the actual right answer for most visitors and we should say so.
+- Add 3 small "rail jump" pills under the CTAs (`Foundation` · `Sovereign` · `Fast-Track & Growth`) anchoring to each rail section, so the page has a built-in TOC on mobile.
 
-**Sovereign rail** — own your US brand, 0% equity
-5. `lean-brand-tester` (kept) — Clean Hands + Shopify base + GS1 + 10 SKU listings
-6. `omnichannel-export-empire` (kept) — Clean Hands + Shopify + Amazon + Walmart + 3PL + 25 SKUs
-7. **NEW** `us-clean-hands-only` — just the foundation layer (LLC + EIN + bank + telecom + digital silo) for factories that want sovereignty but aren't ready to build a storefront yet. Common ad query: "how do I open a US LLC from Pakistan."
-8. `us-market-intelligence` (kept, repositioned) — competitor + margin + expansion matrix research-only engagement
+### B. Rails get a featured + rest treatment
+For each rail:
+- Compact rail header: label + a single-sentence intro (current intros trimmed to ~20 words). Full intro moves to the rail's "featured" bundle card as a quote-style aside, or to a `<details>` "Why this rail" expander.
+- **One featured bundle per rail** rendered as a wider, taller card (spans 2 cols on desktop, full-width on mobile) — the one we'd recommend most often. Shows headline, 3 bullet outcomes, price, savings, single CTA.
+- **Remaining 3 bundles** in a slim card variant: name, one-line tagline, price, savings chip, arrow. No tier badge, no monthly split line, no "launch month included" line — those live on the detail page.
 
-**Fast-Track & Growth rail** — ship under Dignitas™ or accelerate what's already live
-9. `dignitas-fast-track` (kept) — seller-of-record bypass, branded or generic, any platform
-10. `always-on-social-studio` (kept) — brand kit + content engine + launch month
-11. `paid-ads-ignition` (kept) — Google/Meta + Klaviyo + launch month
-12. `amazon-growth-engine` (kept) — A+ + PPC + listing optimization launch month
+This collapses ~6 metadata lines per card down to ~2 for the non-featured bundles and uses size/density to triage attention.
 
-Net: **12 bundles** (was 10). Two adds (`alibaba-gold-launch`, `us-clean-hands-only`), zero removals, four renames. Rail of each bundle drives `/bundles` grouping; `pathway` field on Bundle is dropped.
+### C. Kill the comparison table, replace with a compact "compare all" drawer
+- Remove the always-rendered table.
+- Replace with a single button: "Compare all 12 side-by-side" that opens a Sheet/Drawer containing the table. Power-users get it; everyone else stops scrolling sooner.
 
-## Flat-rate pricing — re-derived
+### D. Resolve the tier-vs-rail color clash
+- Cards on /bundles drop the tier chip and tier-colored ring. Rail grouping carries the taxonomy.
+- Tier label moves to the detail page where it can be explained.
+- A subtle accent (primary border on featured, muted border on slim) replaces the four-color tier ring.
 
-Every bundle's `investment` is recomputed as:
+### E. Footer CTA simplification
+- Replace the standalone "Start an inquiry" gold button with a two-up: "Take the wizard" (primary) + "Talk to us on WhatsApp" (ghost). Inquiry form is still reachable from header; it's not the right next step from a browsing state.
 
-```
-sum(price.amount of every anchorSlug + every flat deliverable) × (1 − bundleDiscount)
-```
+## Files to touch
 
-- **Discount tiers**: essentials 10%, beginner 15%, enterprise/growth 20%.
-- **Round** to nearest $9 (e.g. $1,049 not $1,047) — preserves the "ends in 9" pattern already in use.
-- **Recurring services** stay billed monthly outside the flat price (the launch month is the only recurring slice baked in, same as today).
-- `investmentNote` is regenerated to reflect actual included counts (GTINs, SKU slots, hardware units).
-- `bundleSavings()` (already exists) automatically picks up the new math because it diffs flat vs sum-of-services.
+- `src/pages/Bundles.tsx` — full layout rewrite per above
+- `src/components/BundleCard.tsx` — add a `variant: "featured" | "slim" | "default"` prop; slim drops tier chip, monthly/split lines, à-la-carte strikethrough; featured adds 3-bullet outcomes slot
+- `src/data/catalog.ts` — add an optional `featured?: boolean` flag on Bundle and mark one per rail; add optional `outcomes?: string[]` (3 short bullets) for featured cards. No pricing/lineup changes.
+- Use existing `Sheet` from `@/components/ui/sheet` for the compare drawer — no new deps.
 
-For the two new bundles, I'll compose their anchor lists from existing atomic services first, then price.
+## Out of scope
 
-## Narrative blocks — authored for all 12
+- BundleDetail.tsx stays as-is (separate page, working well).
+- No changes to bundle lineup, pricing, narratives, or wizard logic.
+- No changes to /find-your-fit.
 
-Every bundle gets the full pathway-grade narrative kit:
+## Open question for you
 
-- `headline` — 1-line punchline (already present on most; rewritten where weak)
-- `narrative` — 2 short paragraphs, senior-operator voice, name the buyer's actual pain
-- `forYouIf` — 3–5 bullets
-- `notForYouIf` — 2–4 bullets, send-them-elsewhere
-- `stages` — 2–4 phase-anchored cards (`{ phase, label, beats[], anchorSlugs[] }`) — same shape PathwayPage uses today
-- `wizardSituation` — `SituationId` for the secondary CTA into `/find-your-fit`
-- `engagementNote` — one closing line above the dual CTA
-- Rail-level intro copy on `/bundles` (2–3 sentences per rail, hero-grade)
+Which bundle should be **featured** in each rail? My default picks based on the catalog would be:
+- Foundation → `eu-dpp-launchpad` (broadest applicability)
+- Sovereign → `lean-brand-tester` (entry point of the rail)
+- Fast-Track & Growth → `dignitas-fast-track` (the namesake offer)
 
-The 3 dying pathway narratives are reused verbatim as raw material for the lead bundle in each rail; the other 9 are written from scratch using only facts already in the catalog (deliverables, atomic anchor descriptions, pitch/proofPoint).
-
-## `BundleDetail.tsx` rewrite
-
-Top-to-bottom: hero (image + name + tagline) → punchline + narrative → **flat-rate offer card** (investment / savings / 0% equity) moved above the fold → fit/not-fit grid → phase-anchored stages with atomic anchors and live `PriceTag` → flat-rate deliverables → composed-of services → payment plans → dual CTA (`Start with this bundle` → `/inquire?bundle=…` primary, `Build a custom scope` → `/find-your-fit?situation={wizardSituation}` secondary, WhatsApp tertiary).
-
-## `/bundles` index (`Bundles.tsx`)
-
-Three rails with rich intros. Comparison table drops the "Pathway" column → "Rail".
-
-## Routing
-
-- Delete `src/pages/pathways/` (4 files).
-- `/pathways/foundation` → `/bundles/factory-credibility-starter`
-- `/pathways/sovereign` → `/bundles/lean-brand-tester`
-- `/pathways/dignitas` → `/bundles/dignitas-fast-track`
-
-## Catalog cleanup (`src/data/catalog.ts`)
-
-- Drop `PATHWAYS`, `PathwayDef`, `Pathway` type, `getPathway()`.
-- Drop `pathway` field on Bundle (replaced by `rail`).
-- Drop `pathwayTags` on every Service (77 entries) — `service.bundles` already gives back-references.
-- New anchor slugs added to existing services' `bundles` arrays as needed.
-
-## Propagation
-
-- `SiteHeader.tsx`: nav becomes `Find your fit · Services · Bundles · About`.
-- `SiteFooter.tsx`: pathway links → one lead bundle per rail.
-- `Index.tsx`: "Three pathways" section → "Three flat-rate ways in" — 3 rail cards, each with its lead bundle + rail blurb.
-- `Inquire.tsx`: remove Pathway radio block; keep `?bundle=` / `?services=` pre-fill.
-- `ServiceDetail.tsx`: drop "Appears in pathways" badge; keep existing "Included in bundles" section.
-- `Services.tsx`: remove pathway filter pills.
-- `About.tsx`: "three pathways" → "three flat-rate rails".
-
-## Files touched
-
-`src/data/catalog.ts`, `src/App.tsx`, `src/components/SiteHeader.tsx`, `src/components/SiteFooter.tsx`, `src/pages/Index.tsx`, `src/pages/Inquire.tsx`, `src/pages/Services.tsx`, `src/pages/ServiceDetail.tsx`, `src/pages/Bundles.tsx`, `src/pages/BundleDetail.tsx`, `src/pages/About.tsx`, plus deletion of `src/pages/pathways/`.
+If you'd rather feature different ones, tell me and I'll swap before building.
