@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, Pencil, Info, ChevronDown, ChevronRight, Lock } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -65,12 +65,51 @@ const STEP_TITLES: { title: string; blurb: string }[] = [
 const FindYourFit = () => {
   useDocumentTitle("Find Your Fit — JITTS");
   const { trackEvent } = useAnalytics("/find-your-fit");
+  const [searchParams] = useSearchParams();
 
   const [step, setStep] = useState(0);
   const [picks, setPicks] = useState<Picks>(EMPTY_PICKS);
   const [openPhases, setOpenPhases] = useState<Record<Phase, boolean>>({
     foundation: true, storefront: false, "market-access": false, growth: false,
   });
+
+  // ---- URL seeding: a bundle landing page can drop the user here with a
+  // pre-selected situation and a comma-separated list of service slugs.
+  // We pre-fill the picks, enable every phase those services live in, and
+  // jump straight to the proposal step.
+  useEffect(() => {
+    const situation = searchParams.get("situation") as SituationId | null;
+    const servicesCsv = searchParams.get("services") || "";
+    const platformsCsv = searchParams.get("platforms") || "";
+    const seededServices = servicesCsv.split(",").filter(Boolean);
+    const seededPlatforms = platformsCsv.split(",").filter(Boolean);
+    if (!situation && seededServices.length === 0 && seededPlatforms.length === 0) return;
+
+    const phases = new Set<Phase>();
+    for (const slug of seededServices) {
+      const svc = getService(slug);
+      if (svc) phases.add(svc.phase);
+    }
+    if (phases.size === 0) {
+      (["foundation", "storefront", "market-access", "growth"] as Phase[]).forEach((p) => phases.add(p));
+    }
+
+    setPicks((prev) => ({
+      ...prev,
+      situationId: (situation ?? prev.situationId) as SituationId | undefined,
+      enabledPhases: Array.from(phases),
+      pickedServiceSlugs: Array.from(new Set([...prev.pickedServiceSlugs, ...seededServices])),
+      platformIds: Array.from(new Set([...prev.platformIds, ...seededPlatforms])),
+    }));
+    setOpenPhases({
+      foundation: phases.has("foundation"),
+      storefront: phases.has("storefront"),
+      "market-access": phases.has("market-access"),
+      growth: phases.has("growth"),
+    });
+    setStep(TOTAL_STEPS); // jump to the assembled proposal
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onResult = step >= TOTAL_STEPS;
 
