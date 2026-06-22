@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Compass, MessageCircle, Table2 } from "lucide-react";
+import { Compass, MessageCircle, Table2 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BundleCard } from "@/components/BundleCard";
