@@ -13,6 +13,7 @@ import {
   buildProposal,
   getService,
   getCoreServiceSlugs,
+  getCoreReasons,
   formatPrice,
   type Phase,
   type ProposalInput,
@@ -123,6 +124,14 @@ const FindYourFit = () => {
     () => getCoreServiceSlugs({ situationId: picks.situationId, platformIds: picks.platformIds }),
     [picks.situationId, picks.platformIds]
   );
+
+  const coreReasonsBySlug = useMemo(() => {
+    const map: Record<string, string[]> = {};
+    for (const r of getCoreReasons({ situationId: picks.situationId, platformIds: picks.platformIds })) {
+      map[r.slug] = r.reasons;
+    }
+    return map;
+  }, [picks.situationId, picks.platformIds]);
 
   // Cores the user has explicitly opted out of (still allowed; reduces scope/price)
   const effectiveCoreSlugs = useMemo(
