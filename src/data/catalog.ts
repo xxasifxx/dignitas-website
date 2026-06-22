@@ -1812,6 +1812,12 @@ export const BUNDLES: Bundle[] = [
     proofPoint: "Over 80% of international Walmart applicants are rejected. We're already approved.",
     ctaLabel: "Pick your platforms",
     image: usWarehouseImg,
+    featured: true,
+    outcomes: [
+      "Live on US marketplaces in weeks, not quarters — no LLC required",
+      "Dignitas™ brand licensing + liability firewall protecting both sides",
+      "GS1 GTINs and cross-border payment rails handled for you",
+    ],
   },
   {
     slug: "always-on-social-studio",
