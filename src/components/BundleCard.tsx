@@ -48,7 +48,7 @@ export function BundleCard({ bundle, featured = false }: { bundle: Bundle; featu
           )}
           {splitPlan && (
             <p className="text-[10px] uppercase tracking-wider text-emerald-300/80 mt-0.5">
-              or {splitPlan.months}\u00d7 ${splitPlan.perMonth}/mo \u00b7 0% interest
+              or {splitPlan.months}× ${splitPlan.perMonth}/mo · 0% interest
             </p>
           )}
         </div>
