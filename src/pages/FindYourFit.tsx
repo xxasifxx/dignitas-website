@@ -469,13 +469,13 @@ const FindYourFit = () => {
                     {coreSlugs.length > 0 && (
                       <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
                         <div className="flex items-center gap-2 mb-3">
-                          <Lock className="h-3.5 w-3.5 text-amber-300/90" />
+                          <Sparkle className="h-3.5 w-3.5 text-amber-300/90" />
                           <p className="text-xs uppercase tracking-wider font-medium text-amber-300/90">
-                            Included for your situation
+                            Recommended for your situation
                           </p>
                         </div>
                         <div className="flex flex-wrap gap-1.5">
-                          {coreSlugs.map((slug) => {
+                          {effectiveCoreSlugs.map((slug) => {
                             const svc = getService(slug);
                             if (!svc) return null;
                             return (
@@ -484,9 +484,38 @@ const FindYourFit = () => {
                               </span>
                             );
                           })}
+                          {effectiveCoreSlugs.length === 0 && (
+                            <span className="text-[11px] text-muted-foreground italic">
+                              All recommended items opted out — you're handling the foundation yourself.
+                            </span>
+                          )}
                         </div>
+                        {excludedActiveCores.length > 0 && (
+                          <div className="mt-3 pt-3 border-t border-amber-500/15">
+                            <p className="text-[11px] uppercase tracking-wider font-medium text-muted-foreground mb-2">
+                              You're handling yourself
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {excludedActiveCores.map((slug) => {
+                                const svc = getService(slug);
+                                if (!svc) return null;
+                                return (
+                                  <button
+                                    key={slug}
+                                    type="button"
+                                    onClick={() => reAddCore(slug)}
+                                    className="inline-flex items-center gap-1 rounded-md border border-border/50 bg-background/40 px-2 py-1 text-[11px] text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                                  >
+                                    <Plus className="h-2.5 w-2.5" />
+                                    {svc.title}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                         <p className="mt-3 text-[11px] text-muted-foreground">
-                          These are non-optional given what you told me in steps 1–3. Everything below is yes/no on top.
+                          Pre-selected based on your situation. Uncheck anything you'll handle yourself — it drops out of the proposal and the price.
                         </p>
                       </div>
                     )}
@@ -561,20 +590,23 @@ const FindYourFit = () => {
                                             key={svc.slug}
                                             className={`flex items-start gap-3 rounded-md border p-2.5 cursor-pointer transition-colors ${
                                               isIn ? "border-primary/40 bg-primary/5" : "border-border/40 hover:border-primary/30"
-                                            } ${isCore ? "cursor-not-allowed opacity-90" : ""}`}
+                                            }`}
                                           >
                                             <input
                                               type="checkbox"
                                               checked={isIn}
-                                              disabled={isCore}
-                                              onChange={() => !isCore && toggleService(svc.slug)}
+                                              onChange={() => (isCore ? toggleCore(svc.slug) : toggleService(svc.slug))}
                                               className="mt-1 h-3.5 w-3.5 rounded border-border/70 accent-primary"
                                             />
                                             <div className="flex-1 min-w-0">
                                               <div className="flex items-baseline justify-between gap-2 flex-wrap">
                                                 <p className="text-sm font-medium leading-snug">
                                                   {svc.title}
-                                                  {isCore && <Lock className="inline-block h-2.5 w-2.5 ml-1.5 text-amber-300/80" />}
+                                                  {isCore && (
+                                                    <span className="inline-flex items-center gap-1 ml-1.5 rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-amber-300/90 align-middle">
+                                                      Recommended
+                                                    </span>
+                                                  )}
                                                 </p>
                                                 <p className="text-xs font-semibold text-primary whitespace-nowrap">{formatPrice(svc.price)}</p>
                                               </div>
