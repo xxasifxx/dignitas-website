@@ -1102,229 +1102,172 @@ export function paymentPlans(investment: number): PaymentPlan[] {
 }
 
 // ---------- Find Your Fit: needs-checklist quiz ----------
-export type QuizNeedGroup = "found" | "abroad" | "grow";
+// ---------- Find Your Fit: slot-based wizard ----------
+// Mirrors the real bundle architecture: Foundation (0-2) → US Route (0-1, mutually
+// exclusive) → Add-ons (any) → Orphan services (any). Bundles are the unit of
+// recommendation; orphan services cover the few items that don't live in a bundle.
 
-export type QuizNeed = {
+export type QuizSlotId = "foundation" | "route" | "addons" | "orphans";
+
+export type QuizOption = {
   id: string;
+  bundleSlug?: string;
+  serviceSlug?: string;
   label: string;
   description: string;
-  group: QuizNeedGroup;
-  serviceSlugs: string[];
+  // Soft affinity hint shown only when none of the user's other picks satisfy it.
+  affinity?: string;
+  affinitySatisfiedBy?: string[];
 };
 
-export const QUIZ_NEED_GROUPS: Record<QuizNeedGroup, { label: string; blurb: string }> = {
-  found: { label: "Get found & credible", blurb: "Look legitimate to buyers and keep showing up." },
-  abroad: { label: "Ship & sell abroad", blurb: "Expos, EU clearance, and US marketplace access." },
-  grow: { label: "Grow & optimize", blurb: "Once you're live, turn listings into revenue." },
+export type QuizSlot = {
+  id: QuizSlotId;
+  title: string;
+  blurb: string;
+  kind: "radio" | "checkbox";
+  skipLabel?: string; // radio only — value for "none of these"
+  options: QuizOption[];
 };
 
-export const QUIZ_NEEDS: QuizNeed[] = [
-  {
-    id: "basic-presence",
-    label: "Get a basic professional web presence",
-    description: "Google Maps, .com inbox, 1-page site, and social profiles.",
-    group: "found",
-    serviceSlugs: [
-      "google-maps-verification",
-      "corporate-domain-workspace",
-      "social-media-foundation",
-      "digital-business-card-site",
+export const QUIZ_SLOTS: Record<QuizSlotId, QuizSlot> = {
+  foundation: {
+    id: "foundation",
+    title: "Foundation",
+    blurb: "Look credible to buyers and arrive at expos with a polished kit. Pick either, both, or neither.",
+    kind: "checkbox",
+    options: [
+      {
+        id: "trust-foundation",
+        bundleSlug: "trust-foundation",
+        label: "Look credible to international buyers",
+        description: "Google Maps verification, professional .com inbox, 1-page mobile site, social profiles, NFC business cards.",
+      },
+      {
+        id: "expo-domination-kit",
+        bundleSlug: "expo-domination-kit",
+        label: "Walk into an expo with a complete kit",
+        description: "Sourcing profile, catalog, 5-page showcase site, brand kit, NFC cards, factory walkthrough video, sizzle reel — for ISPO, Medica, Canton.",
+      },
     ],
   },
-  {
-    id: "showcase-site",
-    label: "Build a serious factory showcase site",
-    description: "Multi-page brochure site with brand identity to send to international buyers.",
-    group: "found",
-    serviceSlugs: ["factory-showcase-site", "brand-identity-kit"],
-  },
-  {
-    id: "recover-assets",
-    label: "Recover lost domains, hosting, or social accounts",
-    description: "Track down old assets left behind by former employees or vendors.",
-    group: "found",
-    serviceSlugs: ["legacy-asset-audit-rescue", "legacy-website-modernization"],
-  },
-  {
-    id: "photos-videos",
-    label: "Get product photos and short-form videos",
-    description: "Studio shoots, edits, and 9:16 reels for marketplace and social.",
-    group: "found",
-    serviceSlugs: ["product-photo-shoot", "product-video-pack", "product-photography-direction"],
-  },
-  {
-    id: "social-monthly",
-    label: "Keep social content running every month",
-    description: "Done-for-you monthly content engine across IG, FB, LinkedIn.",
-    group: "found",
-    serviceSlugs: ["social-content-pro", "brand-identity-kit"],
-  },
-  {
-    id: "expo-prep",
-    label: "Prep for an upcoming expo (ISPO / Medica / Canton)",
-    description: "Sourcing profile, catalog, NFC cards, walkthrough video, sizzle reel.",
-    group: "abroad",
-    serviceSlugs: [
-      "alibaba-tradekey-optimization",
-      "digital-catalog-pitch-deck",
-      "nfc-smart-cards",
-      "whatsapp-business-catalog",
-      "factory-walkthrough-video",
-      "expo-promo-reel",
+  route: {
+    id: "route",
+    title: "US go-to-market",
+    blurb: "How you'll sell into the US. These are competing strategies — pick one.",
+    kind: "radio",
+    skipLabel: "Not selling to the US yet",
+    options: [
+      {
+        id: "dignitas-fast-track",
+        bundleSlug: "dignitas-fast-track",
+        label: "Fastest path — no US LLC needed",
+        description: "We list under our Dignitas\u2122 trademark (logo permanently affixed) or as generic SKUs on our seller account. You skip 8+ months of legal setup.",
+      },
+      {
+        id: "lean-brand-tester",
+        bundleSlug: "lean-brand-tester",
+        label: "Own my US brand, test on Shopify first",
+        description: "Full Clean Hands stack (LLC, EIN, banking, Shopify, USPTO). You own every asset. 0% equity to us.",
+      },
+      {
+        id: "omnichannel-empire",
+        bundleSlug: "omnichannel-empire",
+        label: "Own my US brand on Shopify + Amazon + Walmart",
+        description: "Everything in Lean Brand Tester plus marketplace approvals, brand registry, multichannel inventory sync, US returns 3PL.",
+      },
     ],
   },
-  {
-    id: "eu-customs",
-    label: "Clear EU customs (ESPR / Digital Product Passport)",
-    description: "DPP mapping, NFC/QR tags on every SKU, product liability cover.",
-    group: "abroad",
-    serviceSlugs: ["dpp-supply-chain-mapping", "qr-nfc-tag-integration", "product-liability-insurance"],
-  },
-  {
-    id: "us-fasttrack",
-    label: "Sell on US Walmart / Amazon fast — without setting up a US LLC",
-    description: "List under our Dignitas™ trademark (logo affixed) or as generic SKUs.",
-    group: "abroad",
-    serviceSlugs: [
-      "dignitas-brand-licensing",
-      "gs1-gtin-pack",
-      "cross-border-payment-routing",
-      "dignitas-listing-creation",
+  addons: {
+    id: "addons",
+    title: "Add-ons",
+    blurb: "These stack with anything above. Pick whatever applies.",
+    kind: "checkbox",
+    options: [
+      {
+        id: "eu-compliance-launchpad",
+        bundleSlug: "eu-compliance-launchpad",
+        label: "Clear EU customs (ESPR / Digital Product Passport)",
+        description: "DPP mapping, NFC/QR tags on every SKU, product-liability cover.",
+      },
+      {
+        id: "always-on-social-studio",
+        bundleSlug: "always-on-social-studio",
+        label: "Always-on social content",
+        description: "Brand kit, product photo shoot, video pack, plus a monthly content engine across IG / FB / LinkedIn.",
+      },
+      {
+        id: "us-market-intelligence",
+        bundleSlug: "us-market-intelligence",
+        label: "Know what to manufacture next",
+        description: "Modeled WFS/FBA margins plus US demand research before you commit factory capacity.",
+      },
+      {
+        id: "paid-ads-ignition",
+        bundleSlug: "paid-ads-ignition",
+        label: "Run paid ads (Google + Meta)",
+        description: "Ad infrastructure wired to Klaviyo retention flows before the first dollar lands.",
+        affinity: "Most useful when there's a destination to send traffic to — a Shopify store, a landing page, or your Amazon/Walmart listings.",
+        affinitySatisfiedBy: ["lean-brand-tester", "omnichannel-empire", "dignitas-fast-track", "trust-foundation", "expo-domination-kit"],
+      },
+      {
+        id: "amazon-growth-engine",
+        bundleSlug: "amazon-growth-engine",
+        label: "Grow on Amazon (A+ content, PPC, optimization)",
+        description: "Turn listings into rankings on your top SKUs.",
+        affinity: "Most useful when there's an Amazon listing to work on — your own via Omnichannel, or ours via Dignitas Fast-Track.",
+        affinitySatisfiedBy: ["omnichannel-empire", "dignitas-fast-track"],
+      },
     ],
   },
-  {
-    id: "own-us-brand",
-    label: "Stand up my own US brand (LLC, EIN, banking, Shopify, trademark)",
-    description: "Full Clean Hands stack so the brand equity stays yours.",
-    group: "abroad",
-    serviceSlugs: [
-      "us-corporate-shell",
-      "us-ein",
-      "us-digital-silo",
-      "us-siloed-banking",
-      "us-trust-telecom",
-      "shopify-use-in-commerce-build",
+  orphans: {
+    id: "orphans",
+    title: "Anything else?",
+    blurb: "A few one-off services that don't live in a bundle. Skip if nothing applies.",
+    kind: "checkbox",
+    options: [
+      {
+        id: "legacy-asset-audit-rescue",
+        serviceSlug: "legacy-asset-audit-rescue",
+        label: "Recover lost domains, hosting, or social accounts",
+        description: "Track down old assets left behind by former employees or vendors.",
+      },
+      {
+        id: "legacy-website-modernization",
+        serviceSlug: "legacy-website-modernization",
+        label: "Modernize an existing outdated website",
+        description: "Port your legacy site onto a fast, mobile-responsive framework.",
+      },
+      {
+        id: "b2b-size-run-matrix",
+        serviceSlug: "b2b-size-run-matrix",
+        label: "B2B size-run matrix portal (Shopify Wholesale)",
+        description: "Grid-view portals so US buyers can order full size runs across colorways at once.",
+      },
     ],
   },
-  {
-    id: "marketplace-approval",
-    label: "Get approved on Amazon / Walmart under my own brand",
-    description: "Seller account approval, video verification prep, brand registry.",
-    group: "abroad",
-    serviceSlugs: ["amazon-walmart-approval", "brand-registry-enrollment"],
-  },
-  {
-    id: "b2b-wholesale",
-    label: "B2B wholesale tools + multichannel inventory sync",
-    description: "Size-run portals, Faire/Tundra, multichannel sync, US 3PL returns.",
-    group: "abroad",
-    serviceSlugs: [
-      "b2b-size-run-matrix",
-      "multichannel-integration",
-      "reverse-logistics-3pl",
-      "wholesale-syndication-faire-tundra",
-    ],
-  },
-  {
-    id: "paid-ads",
-    label: "Run paid ads (Google + Meta) with retention flows",
-    description: "Ad infrastructure wired to Klaviyo before the first dollar lands.",
-    group: "grow",
-    serviceSlugs: [
-      "negative-cac-ads-setup",
-      "google-ads-management",
-      "meta-ads-management",
-      "klaviyo-retention-flows",
-    ],
-  },
-  {
-    id: "amazon-growth",
-    label: "Grow on Amazon (A+ content, PPC, listing optimization)",
-    description: "Turn listings into rankings on your top SKUs.",
-    group: "grow",
-    serviceSlugs: [
-      "amazon-aplus-content",
-      "amazon-ppc-management",
-      "marketplace-listing-optimization",
-      "product-video-pack",
-    ],
-  },
-  {
-    id: "what-to-make",
-    label: "Research what to manufacture next (margins + demand)",
-    description: "Modeled WFS/FBA margins and US demand before you commit capacity.",
-    group: "grow",
-    serviceSlugs: ["us-competitor-margin-blueprint", "product-expansion-matrix"],
-  },
-  {
-    id: "ugc-reviews",
-    label: "US UGC creators + review management",
-    description: "Source US creators and run a compliant review program.",
-    group: "grow",
-    serviceSlugs: ["ugc-creator-sourcing", "review-management-consulting"],
-  },
-];
-
-export type NeedsRecommendation = {
-  bundle: Bundle | null;
-  bundleCoverage: number; // 0..1, fraction of bundle services in selected set
-  bundleHits: number;
-  bundleCoveredServices: Service[];
-  extras: Service[];       // selected services NOT in the bundle
-  allSelected: Service[];  // every selected service, de-duped
 };
 
-export function recommendFromNeeds(needIds: string[]): NeedsRecommendation {
-  // 1. Expand needs → unique service set.
-  const slugSet = new Set<string>();
-  for (const id of needIds) {
-    const need = QUIZ_NEEDS.find((n) => n.id === id);
-    if (!need) continue;
-    for (const s of need.serviceSlugs) slugSet.add(s);
-  }
-  const allSelected = Array.from(slugSet)
-    .map((s) => getService(s))
-    .filter((s): s is Service => !!s);
+export type StackInput = {
+  foundationIds: string[]; // bundle slugs (0-2)
+  routeId: string;          // bundle slug or "" for none
+  addonIds: string[];       // bundle slugs
+  orphanIds: string[];      // service slugs
+};
 
-  if (allSelected.length === 0) {
-    return { bundle: null, bundleCoverage: 0, bundleHits: 0, bundleCoveredServices: [], extras: [], allSelected: [] };
-  }
+export type StackResult = {
+  bundles: Bundle[];        // in display order: foundation → route → add-ons
+  orphanServices: Service[];
+  totalUpfront: number;
+  monthlyAfter: number;
+};
 
-  // 2. Score every bundle.
-  let best: { bundle: Bundle; coverage: number; hits: number; covered: Service[]; score: number } | null = null;
-  for (const b of BUNDLES) {
-    const bundleServices = servicesByBundle(b.slug);
-    if (bundleServices.length === 0) continue;
-    const covered = bundleServices.filter((s) => slugSet.has(s.slug));
-    const coverage = covered.length / bundleServices.length;
-    const hits = covered.length;
-    const score = coverage * 0.7 + (hits / allSelected.length) * 0.3;
-    if (!best || score > best.score) {
-      best = { bundle: b, coverage, hits, covered, score };
-    }
-  }
-
-  // 3. Apply threshold.
-  const qualifies = best && best.coverage >= 0.5 && best.hits >= 3;
-  if (!qualifies || !best) {
-    return {
-      bundle: null,
-      bundleCoverage: 0,
-      bundleHits: 0,
-      bundleCoveredServices: [],
-      extras: allSelected,
-      allSelected,
-    };
-  }
-
-  const coveredSlugs = new Set(best.covered.map((s) => s.slug));
-  const extras = allSelected.filter((s) => !coveredSlugs.has(s.slug));
-  return {
-    bundle: best.bundle,
-    bundleCoverage: best.coverage,
-    bundleHits: best.hits,
-    bundleCoveredServices: best.covered,
-    extras,
-    allSelected,
-  };
+export function buildStack({ foundationIds, routeId, addonIds, orphanIds }: StackInput): StackResult {
+  const orderedSlugs = [...foundationIds, ...(routeId ? [routeId] : []), ...addonIds];
+  const bundles = orderedSlugs.map((s) => getBundle(s)).filter((b): b is Bundle => !!b);
+  const orphanServices = orphanIds.map((s) => getService(s)).filter((s): s is Service => !!s);
+  const totalUpfront =
+    bundles.reduce((sum, b) => sum + b.investment, 0) +
+    orphanServices.reduce((sum, s) => sum + s.price.amount, 0);
+  const monthlyAfter = bundles.reduce((sum, b) => sum + (b.monthlyAfter ?? 0), 0);
+  return { bundles, orphanServices, totalUpfront, monthlyAfter };
 }
