@@ -998,18 +998,18 @@ const BUNDLE_EXTRAS: Record<string, BundleExtras> = {
   "always-on-social-studio": {
     "product-photo-shoot": { qty: 10 }, // $80 setup + 10 * $2
     "product-video-pack": { qty: 3 },  // 3 * $25
-    "social-content-pro": { monthMonths: 1 },
+    "social-content-pro": { monthMonths: 1 }, // launch month is real setup work, valued at 1mo
   },
   "paid-ads-ignition": {
-    "google-ads-management": { monthMonths: 1 },
-    "meta-ads-management": { monthMonths: 1 },
+    "google-ads-management": { monthMonths: 1 }, // launch month of active mgmt
+    "meta-ads-management": { monthMonths: 1 },   // launch month of active mgmt
   },
   "amazon-growth-engine": {
     "amazon-aplus-content": { qty: 3 },
     "dignitas-listing-creation": { qty: 10 },
     "product-video-pack": { qty: 3 },
-    "amazon-ppc-management": { monthMonths: 1 },
-    "marketplace-listing-optimization": { monthMonths: 1 },
+    "amazon-ppc-management": { monthMonths: 1 },          // launch month included
+    "marketplace-listing-optimization": { monthMonths: 1 }, // launch month included
   },
   "dignitas-fast-track": {
     "dignitas-listing-creation": { qty: 5 },
