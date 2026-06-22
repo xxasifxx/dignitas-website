@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import dignitasLogo from "@/assets/dignitas-logo.png";
 
 const NAV = [
+  { to: "/find-your-fit", label: "Find your fit" },
   { to: "/services", label: "Services" },
   { to: "/bundles", label: "Bundles" },
   { to: "/pathways/foundation", label: "Foundation" },

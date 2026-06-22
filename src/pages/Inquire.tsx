@@ -32,6 +32,12 @@ const Inquire = () => {
   const initialPathway = (params.get("pathway") || "") as "" | "foundation" | "sovereign" | "dignitas";
   const initialBundle = params.get("bundle") || "";
   const initialServices = (params.get("services") || "").split(",").filter(Boolean);
+  const initialAddon = params.get("addon") || "";
+
+  const addonBundle = initialAddon ? getBundle(initialAddon) : undefined;
+  const initialNotes = addonBundle
+    ? `Recommended add-on from the Find Your Fit quiz: ${addonBundle.name} ($${addonBundle.investment.toLocaleString()}).`
+    : "";
 
   // If a bundle is preselected via URL, infer its pathway for context.
   const inferredPathway = initialPathway || (initialBundle ? getBundle(initialBundle)?.pathway ?? "" : "");
@@ -39,7 +45,7 @@ const Inquire = () => {
   const [bundle, setBundle] = useState<string>(initialBundle);
   const [services, setServices] = useState<string[]>(initialServices);
   const [planMonths, setPlanMonths] = useState<string>("1");
-  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", notes: "" });
+  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", notes: initialNotes });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);

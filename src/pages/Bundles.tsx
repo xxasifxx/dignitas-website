@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BundleCard } from "@/components/BundleCard";
@@ -38,9 +38,12 @@ const Bundles = () => {
         <section className="mx-auto max-w-5xl px-4 md:px-6 text-center">
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-primary">Core Strategy Bundles</p>
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Pick a starting point.</h1>
-          <p className="mx-auto max-w-2xl text-muted-foreground">
-            Packaged routes from local credibility to recurring marketing engines and a full omnichannel US launch. Flat investments. 0% equity.
-          </p>
+          <Link
+            to="/find-your-fit"
+            className="mt-2 inline-flex items-center gap-2 rounded-md border border-primary/40 bg-primary/5 px-5 py-2.5 text-sm text-primary hover:bg-primary/10"
+          >
+            <Compass className="h-4 w-4" /> Not sure? Take the 3-question quiz
+          </Link>
         </section>
 
         {RAILS.map((rail) => (

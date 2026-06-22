@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck, Sparkles, Smartphone } from "lucide-react";
+import { ArrowRight, ShieldCheck, Sparkles, Smartphone, Compass } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { BundleCard } from "@/components/BundleCard";
-import { PATHWAYS, BUNDLES } from "@/data/catalog";
+import { PATHWAYS } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const fadeUp = {
@@ -36,11 +35,11 @@ const Index = () => {
             Infrastructure-as-a-Service for export-oriented factories. <span className="text-foreground font-medium">0% equity. Flat fees. 100% brand sovereignty.</span>
           </motion.p>
           <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/services" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
-              Browse the catalog <ArrowRight className="h-4 w-4" />
+            <Link to="/find-your-fit" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
+              Find your fit in 3 questions <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/bundles" className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
-              See bundles
+              Or browse all bundles
             </Link>
           </motion.div>
         </div>
@@ -90,26 +89,20 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Bundles */}
-      <section className="py-20 md:py-24 px-4 md:px-6 border-t border-border/30 bg-card/20">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-12">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-2">Core strategy bundles</p>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-3">Or start with a packaged route.</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">Four flat-investment routes from local credibility to a full omnichannel US launch.</p>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {BUNDLES.map((b, i) => (
-              <motion.div key={b.slug} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}>
-                <BundleCard bundle={b} />
-              </motion.div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link to="/bundles" className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline">
-              Compare all bundles <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+      {/* Quiz nudge */}
+      <section className="py-16 md:py-20 px-4 md:px-6 border-t border-border/30 bg-card/20">
+        <div className="mx-auto max-w-3xl text-center">
+          <Compass className="h-8 w-8 text-primary mx-auto mb-4" />
+          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-3">Not sure which route fits?</h2>
+          <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
+            Three quick questions — stage, goal, and one optional add-on. We map you to the right bundle.
+          </p>
+          <Link to="/find-your-fit" className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
+            Take the 3-question quiz <ArrowRight className="h-4 w-4" />
+          </Link>
+          <p className="mt-4 text-xs text-muted-foreground">
+            Or <Link to="/bundles" className="text-primary hover:underline">compare all 10 bundles</Link>.
+          </p>
         </div>
       </section>
 

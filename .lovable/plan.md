@@ -1,74 +1,59 @@
-## Cheaper photo/video, honest review services, payment plans
+## Goal
+Replace the long browse with a 3-question guided quiz: **Stage → Goal → Add-on**. Returns one primary bundle + up to one recommended add-on, mapped to the actual catalog (not invented categories).
 
-### A. PK 2025 benchmarks gathered this round
+## The Three Questions
 
-| Item | Market reality | Source |
-|---|---|---|
-| Product photo editing | PKR 50-200/image (~$0.20-0.75) | Pak Web Creator |
-| Product photo shoot | PKR 300-1,000/image (~$1-4) | HOOP, Delenzo (Lahore) |
-| Short-form reel editing | $5-15/reel (Fiverr PK) | Fiverr |
-| Factory / corporate video | PKR 50-300k (~$180-1,100) | Kenneyz, Hamza's Production |
-| Amazon review services (compliant) | $50-200/mo | SupplyKick, Fiverr PK |
+### Q1 — Stage (where you are today)
+- **Pre-export factory** — still on Gmail/WhatsApp, no real site, not selling abroad yet
+- **Expo-bound** — heading to ISPO / Medica / Canton soon and need a booth-ready kit
+- **Already exporting B2B** — taking wholesale orders, now shipping (or about to ship) to the EU
+- **Ready to sell direct in the US** — want to reach US consumers via Walmart / Amazon / Shopify
+- **Already live in the US** — accounts approved, listings up, need growth
 
-### B. Photo & video price drops (PK-grounded)
+### Q2 — Goal (what success looks like next)
+Options shown depend on Q1. Each option maps 1-to-1 to a primary bundle:
 
-| Service | Was | **New** |
-|---|---|---|
-| `product-photography-direction` (editing only) | $60 setup + $1.50/image | **$40 setup + $0.75/image** |
-| `product-photo-shoot` | $120 setup + $6/SKU | **$80 setup + $2/SKU** |
-| `product-video-pack` (3 vids/SKU) | $60/SKU | **$25/SKU** |
-| `factory-walkthrough-video` | $350 flat | **$200 flat** |
-| `expo-promo-reel` | $250 flat | **$120 flat** |
-| `ugc-creator-sourcing` | $200 admin | **$120 admin** (creator fees pass-through) |
-
-### C. Honest review service (no generation)
-
-- Do NOT add any "review generation" / "tester network" service \u2014 account-ending under Amazon TOS.
-- Add `review-management-consulting`: **$80/mo** (sovereign, recurring). Scope: automated "Request a Review" sends on shipped orders, negative-review monitoring + drafted public responses, monthly sentiment report, escalation on policy-violating reviews. Pure white-hat.
-
-### D. Bundle recompute (capped at 50% off)
-
-| Bundle | À la carte (month-1) | **Investment** | Off | Tail |
-|---|---|---|---|---|
-| Expo Domination Kit | $1,520 | **$799** | 47% | — |
-| Always-On Social Studio | $770 | **$449** | 42% | $300/mo |
-| Amazon Growth Engine | $515 | **$299** | 42% | $230/mo |
-
-Others unchanged.
-
-### E. Flexible payment plans (presentation only this round)
-
-| Investment | Plans offered (interest-free unless noted) |
+| Q1 Stage | Q2 Options → Primary Bundle |
 |---|---|
-| $0-$299 | Single payment |
-| $300-$799 | 3\u00d7 monthly split |
-| $800-$1,499 | 3\u00d7 or 6\u00d7 monthly split |
-| $1,500+ | 3\u00d7, 6\u00d7, or 12\u00d7 (12\u00d7 adds +5% admin fee) |
+| Pre-export factory | Look legitimate to buyers → `trust-foundation` |
+| Expo-bound | Complete booth + follow-up kit → `expo-domination-kit` |
+| Already exporting B2B | Clear EU customs (ESPR/DPP) → `eu-compliance-launchpad` |
+| Ready to sell direct in US | Fastest path, no LLC overhead (branded or generic) → `dignitas-fast-track` |
+| Ready to sell direct in US | Own my US brand, test lean → `lean-brand-tester` |
+| Ready to sell direct in US | Launch Shopify + Amazon + Walmart together → `omnichannel-empire` |
+| Already live in the US | Grow on Amazon → `amazon-growth-engine` |
+| Already live in the US | Spend on paid ads (Google + Meta) → `paid-ads-ignition` |
+| Already live in the US | Decide what to manufacture next → `us-market-intelligence` |
 
-Recurring monthly services keep month-by-month billing. No Stripe/Paddle wiring this round \u2014 plans are displayed and captured in inquiries; we wire real billing in a follow-up.
+### Q3 — Add-on (one optional booster)
+Always offered, independent of Q1/Q2. Skippable.
+- Keep social presence alive every month → `always-on-social-studio`
+- Get EU-cleared on the side → `eu-compliance-launchpad` (suppressed if already primary)
+- Verify margins before producing → `us-market-intelligence` (suppressed if already primary)
+- None — just the primary bundle
 
-### F. Technical changes
+## Result Screen
+- Headline: *"Your fit: {primary.name}"*
+- `BundleCard` for the primary bundle (full pricing, payment plans already wired).
+- If add-on chosen: smaller "Recommended add-on" `BundleCard` underneath.
+- Secondary link: *"Show me all 10 bundles instead"* → `/bundles`.
+- Tertiary: *"Talk to us"* → `/inquire?bundles=primary,addon` (prefilled).
 
-1. **`src/data/catalog.ts`**
-   - Update 5 photo/video service prices.
-   - Lower `ugc-creator-sourcing` to $120 admin.
-   - Add `review-management-consulting` ($80 monthly, sovereign).
-   - Update `BUNDLE_EXTRAS` math: `product-photo-shoot` becomes ($80 + $2 \u00d7 qty); `product-video-pack` covered by existing perUnit branch ($25 \u00d7 qty); `product-photography-direction` extras lowered to $0.75/image.
-   - Update bundle `investment` and `investmentNote` for the 3 affected bundles.
-   - Add `paymentPlans(investment)` helper returning `Array<{ months, perMonth, feePercent }>` per tier above.
+## Files Touched
+- **New** `src/pages/FindYourFit.tsx` — 3-step state machine, single route `/find-your-fit`.
+- **New** `src/components/QuizStep.tsx` — chip-select step (reused for all 3).
+- **Edit** `src/data/catalog.ts` — append small `QUIZ_FLOW` constant (stages → goals → bundle slug map) and `recommendFromQuiz(answers)` helper. **No changes to bundle pricing, copy, or order.**
+- **Edit** `src/App.tsx` — register `/find-your-fit`.
+- **Edit** `src/components/SiteHeader.tsx` — add primary nav link "Find your fit"; keep "Bundles" as secondary.
+- **Edit** `src/pages/Index.tsx` — replace the long bundle dump with a single hero CTA "Find your fit in 3 questions" + a compact 3-tile pathway summary (Foundation / Sovereign / Dignitas Fast-Track). Trim duplicate sections.
+- **Edit** `src/pages/Bundles.tsx` — drop the long preamble; add a top banner "Not sure? Take the 3-question quiz."
+- **Edit** `src/pages/Inquire.tsx` — accept `?bundles=slug1,slug2` query param to prefill the inquiry.
 
-2. **`src/components/BundleCard.tsx`** \u2014 under price line, compact "or 3\u00d7 $X/mo" when eligible.
+## Out of Scope
+- No pricing changes.
+- No bundle rewrites.
+- No backend/analytics changes beyond existing `useAnalytics`.
+- Pathway detail pages (`Sovereign.tsx`, `Dignitas.tsx`, `Foundation.tsx`) left intact for direct-link landings.
 
-3. **`src/pages/BundleDetail.tsx`** \u2014 dedicated "Payment plans" section listing all eligible splits with no-interest / +5% admin notes.
-
-4. **`src/pages/Inquire.tsx`** \u2014 "Preferred payment plan" select populated from the chosen bundle's eligibility.
-
-No backend, no payment provider wiring.
-
-### G. Still deferred
-
-EU multilingual translation per SKU, cold B2B / LinkedIn outreach recurring.
-
-### H. Open question
-
-Should `ugc-creator-sourcing` be surfaced for **Dignitas banner** clients too (we'd source US creators on their behalf to drive Walmart/Amazon traffic), or stay sovereign-only? Quick yes/no and I'll bake it into the same build.
+## Open Question
+The quiz never asks budget on purpose — bundles already have payment plans wired. Confirm that's the right call, or say the word and I'll add a Q1.5 ("Budget comfort") that downgrades a too-expensive primary to the next-cheaper bundle on the same pathway.

@@ -18,6 +18,7 @@ import ServiceDetail from "./pages/ServiceDetail";
 import Bundles from "./pages/Bundles";
 import BundleDetail from "./pages/BundleDetail";
 import Inquire from "./pages/Inquire";
+import FindYourFit from "./pages/FindYourFit";
 import Foundation from "./pages/pathways/Foundation";
 import Sovereign from "./pages/pathways/Sovereign";
 import Dignitas from "./pages/pathways/Dignitas";
@@ -43,6 +44,7 @@ const App = () => (
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/bundles" element={<Bundles />} />
             <Route path="/bundles/:slug" element={<BundleDetail />} />
+            <Route path="/find-your-fit" element={<FindYourFit />} />
             <Route path="/pathways/foundation" element={<Foundation />} />
             <Route path="/pathways/sovereign" element={<Sovereign />} />
             <Route path="/pathways/dignitas" element={<Dignitas />} />
