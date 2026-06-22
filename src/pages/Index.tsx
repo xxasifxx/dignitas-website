@@ -1,10 +1,12 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, Sparkles, Smartphone, Check } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITUATION_LANDINGS } from "@/data/situations";
-import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { useAnalytics } from "@/hooks/useAnalytics";
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
 import rung01 from "@/assets/rung-01-credibility.jpg";
 import rung02 from "@/assets/rung-02-expo.jpg";
@@ -46,9 +48,42 @@ const fadeUp = {
 };
 
 const Index = () => {
-  useDocumentTitle("Just In Time Tech Services — Sialkot to Global E-Commerce");
+  const { trackEvent, observeSection } = useAnalytics("/");
+  const rungRefs = useRef<Record<string, HTMLElement | null>>({});
+
+  useEffect(() => {
+    LADDER.forEach(({ s }) => {
+      const el = rungRefs.current[s.id];
+      if (el) observeSection(el, `rung_${s.id}`);
+    });
+  }, [observeSection]);
+
+  const itemListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    name: "Six rungs — from Google listing to fully managed global brand",
+    itemListElement: LADDER.map(({ s }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `https://dignitas.pk/bundles/${s.slug}`,
+      name: s.h1,
+      description: s.sub,
+    })),
+  };
+
   return (
     <div className="dark min-h-screen bg-background text-foreground">
+      <Helmet>
+        <title>Just In Time Tech Services — Sialkot to Global E-Commerce</title>
+        <meta name="description" content="Infrastructure-as-a-Service for Sialkot exporters. From a Google listing to a global brand we run for you. 0% equity, flat fees, EU DPP, US marketplaces." />
+        <link rel="canonical" href="https://dignitas.pk/" />
+        <meta property="og:title" content="Just In Time Tech Services — Sialkot to Global E-Commerce" />
+        <meta property="og:description" content="From a Google listing to a global brand we run for you. Six rungs. One ladder." />
+        <meta property="og:url" content="https://dignitas.pk/" />
+        <meta property="og:image" content="https://dignitas.pk/og/rung-01-credibility.jpg" />
+        <script type="application/ld+json">{JSON.stringify(itemListLd)}</script>
+      </Helmet>
       <SiteHeader />
 
       {/* Hero */}
@@ -73,10 +108,18 @@ const Index = () => {
             Infrastructure-as-a-Service for export-oriented factories. <span className="text-foreground font-medium">0% equity. Flat fees. 100% brand sovereignty.</span>
           </motion.p>
           <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/find-your-fit" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
+            <Link
+              to="/find-your-fit?source=hero"
+              onClick={() => trackEvent("hero_cta_click", { target: "wizard" })}
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+            >
               Find your fit <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/bundles" className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
+            <Link
+              to="/bundles"
+              onClick={() => trackEvent("hero_cta_click", { target: "bundles" })}
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
+            >
               Or browse all bundles
             </Link>
           </motion.div>
@@ -117,6 +160,8 @@ const Index = () => {
         return (
           <section
             key={s.slug}
+            id={`rung-${s.id}`}
+            ref={(el) => { rungRefs.current[s.id] = el; }}
             className={`relative px-4 md:px-6 py-16 md:py-24 ${altBg ? "bg-card/40 border-y border-border/30" : ""}`}
           >
             <motion.div
@@ -167,12 +212,14 @@ const Index = () => {
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                   <Link
                     to={`/bundles/${s.slug}`}
+                    onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "bundle" })}
                     className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
                   >
                     See the full breakdown <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
-                    to={`/find-your-fit?situation=${s.id}`}
+                    to={`/find-your-fit?situation=${s.id}&source=rung_${i + 1}`}
+                    onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "wizard" })}
                     className="inline-flex items-center gap-1 text-muted-foreground hover:text-primary underline-offset-4 hover:underline"
                   >
                     Or start here in the wizard →
@@ -216,11 +263,22 @@ const Index = () => {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Ready to ship globally?</h2>
           <p className="text-muted-foreground mb-8">
-            Tell us about your factory and what you want to export. We'll send a scope, a timeline, and a flat fee.
+            Take the wizard — it scopes the work for you and pre-fills a proposal. Or just say hi.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/inquire" className="rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
-              Start an inquiry
+            <Link
+              to="/find-your-fit?source=footer_cta"
+              onClick={() => trackEvent("footer_cta_click", { target: "wizard" })}
+              className="rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+            >
+              Find your fit
+            </Link>
+            <Link
+              to="/contact"
+              onClick={() => trackEvent("footer_cta_click", { target: "contact" })}
+              className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
+            >
+              Contact us
             </Link>
             <a href="https://wa.me/923091617191" target="_blank" rel="noreferrer" className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
               WhatsApp +92 309 161 7191
