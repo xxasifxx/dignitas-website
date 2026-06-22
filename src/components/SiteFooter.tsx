@@ -10,7 +10,7 @@ export function SiteFooter() {
             Infrastructure-as-a-Service for Sialkot's export manufacturers. 0% equity, flat fees, 100% brand sovereignty.
           </p>
           <p className="mt-4 text-xs text-muted-foreground">
-            Just In Time Tech Services (Pakistan) &middot; Just In Time Trading Company (USA) &middot; Operator of the Dignitas&trade; banner.
+            Just In Time Tech Services (Pakistan) &middot; Just In Time Trading Company (USA) &middot; Operator of the Dignitas&trade; trademark.
           </p>
         </div>
         <div>
