@@ -194,24 +194,10 @@ const Inquire = () => {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-8">
-            <section>
-              <Label className="text-sm font-semibold mb-3 block">Pathway</Label>
-              <RadioGroup value={pathway} onValueChange={(v) => { setPathway(v); setBundle(""); }} className="grid sm:grid-cols-2 gap-2">
-                {PATHWAYS.map((p) => (
-                  <label key={p.slug} className={`flex items-start gap-3 rounded-lg border p-4 cursor-pointer transition-colors ${pathway === p.slug ? "border-primary bg-primary/5" : "border-border/50 hover:border-primary/30"}`}>
-                    <RadioGroupItem value={p.slug} className="mt-0.5" />
-                    <div>
-                      <p className="font-medium text-sm">{p.name.replace("The ", "")}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">{p.tagline}</p>
-                    </div>
-                  </label>
-                ))}
-                <label className={`flex items-center gap-3 rounded-lg border p-4 cursor-pointer transition-colors ${pathway === "" ? "border-primary bg-primary/5" : "border-border/50 hover:border-primary/30"}`}>
-                  <RadioGroupItem value="" className="mt-0.5" />
-                  <p className="text-sm">Not sure yet — help me decide.</p>
-                </label>
-              </RadioGroup>
-            </section>
+            <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm text-foreground/85">
+              Not sure what you need? <Link to="/find-your-fit" className="text-primary font-medium hover:underline">Take the 4-step wizard</Link> — it
+              assembles the exact atomic services for your situation, then sends you back here pre-filled.
+            </div>
 
             {relevantBundles.length > 0 && (
               <section>
