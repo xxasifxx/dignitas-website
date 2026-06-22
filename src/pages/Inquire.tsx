@@ -12,7 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
-import { PATHWAYS, BUNDLES, SERVICES, getService, getBundle, getPathway, paymentPlans } from "@/data/catalog";
+import { PATHWAYS, BUNDLES, SERVICES, getService, getBundle, getPathway, getPlatform, paymentPlans } from "@/data/catalog";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { z } from "zod";
@@ -37,6 +37,9 @@ const Inquire = () => {
   const extraBundles = initialBundlesList.slice(1);
   const initialServices = (params.get("services") || "").split(",").filter(Boolean);
   const initialAddon = params.get("addon") || "";
+  const initialPlatforms = (params.get("platforms") || "").split(",").filter(Boolean);
+  const initialCustomPlatform = params.get("customPlatform") || "";
+  const initialRecurring = (params.get("recurring") || "").split(",").filter(Boolean);
 
   const addonBundle = initialAddon ? getBundle(initialAddon) : undefined;
   const extraBundleNotes = extraBundles
@@ -44,13 +47,31 @@ const Inquire = () => {
     .filter(Boolean)
     .map((b) => `+ ${b!.name} ($${b!.investment.toLocaleString()})`)
     .join("\n");
+  const platformNotes = initialPlatforms
+    .map((id) => getPlatform(id))
+    .filter(Boolean)
+    .map((p) => {
+      const passLine = p!.passThroughFee > 0
+        ? ` (+ $${p!.passThroughFee.toLocaleString()} ${p!.passThroughLabel} \u2014 paid directly to platform)`
+        : "";
+      return `- ${p!.label}: $${p!.laborFee.toLocaleString()} labor${passLine}`;
+    })
+    .join("\n");
+  const recurringNotes = initialRecurring
+    .map((slug) => getService(slug))
+    .filter(Boolean)
+    .map((s) => `- ${s!.title}: $${s!.price.amount}/mo (opt-in, starts month 2)`)
+    .join("\n");
   const initialNotesParts = [
     addonBundle
-      ? `Recommended add-on from the Find Your Fit quiz: ${addonBundle.name} ($${addonBundle.investment.toLocaleString()}).`
+      ? `Recommended add-on from your proposal: ${addonBundle.name} ($${addonBundle.investment.toLocaleString()}).`
       : null,
     extraBundleNotes
-      ? `Additional bundles from your Find Your Fit stack:\n${extraBundleNotes}`
+      ? `Additional bundles in your proposal:\n${extraBundleNotes}`
       : null,
+    platformNotes ? `Platforms selected:\n${platformNotes}` : null,
+    initialCustomPlatform ? `Other platform requested (to be priced on the call): ${initialCustomPlatform}` : null,
+    recurringNotes ? `Ongoing management you opted into (starts month 2):\n${recurringNotes}` : null,
   ].filter(Boolean);
   const initialNotes = initialNotesParts.join("\n\n");
 
@@ -150,9 +171,9 @@ const Inquire = () => {
         <main className="flex-1 flex items-center justify-center pt-24 pb-20 px-4">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="max-w-md text-center">
             <CheckCircle2 className="h-14 w-14 text-primary mx-auto mb-4" />
-            <h1 className="font-serif text-3xl font-bold mb-3">Inquiry received.</h1>
+            <h1 className="font-serif text-3xl font-bold mb-3">Proposal received.</h1>
             <p className="text-muted-foreground mb-6">
-              We'll review and reply within one business day with a scope, timeline, and flat fee.
+              We'll reply within one business day to schedule your free 30-minute walkthrough. No invoice is issued until after that call and your written go-ahead.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link to="/" className="rounded-md border border-border/50 px-5 py-2.5 text-sm hover:border-primary/40">Back to home</Link>
@@ -172,10 +193,10 @@ const Inquire = () => {
       <SiteHeader />
       <main className="pt-24 md:pt-28 pb-20">
         <div className="mx-auto max-w-3xl px-4 md:px-6">
-          <p className="text-xs uppercase tracking-[0.18em] text-primary mb-3">Start an inquiry</p>
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3">Tell us what you need.</h1>
+          <p className="text-xs uppercase tracking-[0.18em] text-primary mb-3">Send your proposal</p>
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3">Book your free 30-min consultation.</h1>
           <p className="text-muted-foreground mb-8">
-            Pick a pathway, bundle, or specific services. Flat fees, transparent scope, 0% equity.
+            Nothing here is final. Send your draft and we'll walk through every line on a call before any invoice is issued.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-8">
@@ -284,7 +305,7 @@ const Inquire = () => {
 
             <div className="flex flex-col sm:flex-row gap-3">
               <Button type="submit" disabled={submitting} className="bg-gold-gradient text-primary-foreground hover:opacity-90 flex-1">
-                {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send inquiry"}
+                {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send proposal & book consultation"}
               </Button>
               <a href="https://wa.me/923091617191" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-2.5 text-sm font-medium hover:border-primary/40">
                 <MessageCircle className="h-4 w-4" /> WhatsApp instead

@@ -193,7 +193,7 @@ export const SERVICES: Service[] = [
     title: "DPP Supply Chain Mapping & Generation",
     summary: "Map raw material data, origins, and sustainability metrics into a compliant digital ledger.",
     description: "The EU's Ecodesign for Sustainable Products Regulation (ESPR) now mandates digital traceability. If your apparel, leather, or textile goods do not carry a digital passport, they will be blocked at EU customs. We take your raw material data, manufacturing origins, and sustainability metrics and map them into a compliant digital ledger.",
-    price: { type: "base", amount: 150 },
+    price: { type: "base", amount: 450 },
     pathwayTags: ["foundation", "sovereign", "dignitas"],
     bundles: ["eu-compliance-launchpad"],
     icon: ShieldCheck,
@@ -303,7 +303,7 @@ export const SERVICES: Service[] = [
     title: "Product Liability Insurance Navigation",
     summary: "Guidance through digital broker applications (e.g. NEXT Insurance) and policy exclusions.",
     description: "Guiding you through digital broker applications (e.g. NEXT Insurance) to secure compliant coverage, specifically advising on policy exclusions that commonly trip up apparel and sport-goods exporters.",
-    price: { type: "admin", amount: 175 },
+    price: { type: "admin", amount: 120 },
     pathwayTags: ["sovereign"],
     bundles: ["eu-compliance-launchpad"],
     icon: ShieldCheck,
@@ -363,7 +363,7 @@ export const SERVICES: Service[] = [
     title: "The US Competitor & Margin Blueprint",
     summary: "Mathematical verification of margins (WFS / FBA fees vs. retail) before you manufacture.",
     description: "Mathematical verification of margins \u2014 Walmart WFS and Amazon FBA fee structures modeled against current retail prices \u2014 before you commit factory capacity to a product.",
-    price: { type: "flat", amount: 300 },
+    price: { type: "flat", amount: 450 },
     pathwayTags: ["sovereign", "dignitas"],
     bundles: ["us-market-intelligence"],
     icon: Calculator,
@@ -375,7 +375,7 @@ export const SERVICES: Service[] = [
     title: "The Product Expansion Matrix",
     summary: "Use licensed keyword tools to find high-margin Blue Ocean gaps that fit your factory.",
     description: "We use licensed keyword and demand-research tools (Helium 10, Jungle Scout, Semrush) to identify high-margin Blue Ocean product gaps that fit your existing manufacturing capabilities \u2014 so you expand into proven demand, not guesswork. No scrapers, no terms-of-service grey areas.",
-    price: { type: "flat", amount: 350 },
+    price: { type: "flat", amount: 500 },
     pathwayTags: ["sovereign", "dignitas"],
     bundles: ["us-market-intelligence"],
     icon: Search,
@@ -399,7 +399,7 @@ export const SERVICES: Service[] = [
     title: 'The "Negative CAC" Ads Infrastructure Setup',
     summary: "Architect campaigns structured to trigger Google's $500 New Advertiser Match.",
     description: "Architecting campaigns structured to trigger Google's $500 New Advertiser Match \u2014 turning your first month of ad spend into a net-positive customer acquisition cost.",
-    price: { type: "flat", amount: 200, note: "Setup" },
+    price: { type: "flat", amount: 400, note: "Setup" },
     pathwayTags: ["sovereign"],
     bundles: ["paid-ads-ignition"],
     icon: Megaphone,
@@ -412,7 +412,7 @@ export const SERVICES: Service[] = [
     title: "Dignitas\u2122 Brand Licensing & Liability Firewall",
     summary: "License the Dignitas\u2122 mark + liability firewall so we can list under our trademark. Requires the logo to be permanently affixed to the product.",
     description: "Legal templating that lets your goods sell on US channels under our pre-approved Dignitas\u2122 trademark. As a condition of the license, the Dignitas\u2122 logo must be permanently affixed to every unit (woven label, heat transfer, engraving, or molded mark depending on category) so the trademark stays defensible. Includes a clean liability split between your factory and the Dignitas entity.",
-    price: { type: "admin", amount: 300 },
+    price: { type: "admin", amount: 750 },
     pathwayTags: ["dignitas"],
     bundles: ["dignitas-fast-track"],
     icon: Briefcase,
@@ -449,7 +449,7 @@ export const SERVICES: Service[] = [
     title: "Marketplace Listing Creation",
     summary: "Per-SKU listing drafting and upload to Walmart / Amazon \u2014 either Dignitas\u2122-branded or generic/unbranded.",
     description: "Per-SKU listing creation: title, bullets, description, keyword research, category mapping, and upload through Seller Central. Choose Dignitas\u2122-branded listings (logo affixed to product, full trademark protection) or generic listings on Walmart for commodity SKUs where you don't want our branding. VA-led so per-SKU pricing stays competitive.",
-    price: { type: "perUnit", amount: 3, unit: "SKU listing" },
+    price: { type: "perUnit", amount: 15, unit: "SKU listing" },
     pathwayTags: ["dignitas", "sovereign"],
     bundles: ["dignitas-fast-track", "amazon-growth-engine", "lean-brand-tester", "omnichannel-empire"],
     icon: ListPlus,
@@ -534,7 +534,7 @@ export const SERVICES: Service[] = [
     title: "Amazon A+ Content Design",
     summary: "Brand-registered A+ module design with comparison charts and feature callouts.",
     description: "Designed A+ content modules for a single product: hero banner, feature callouts, comparison chart, and brand story \u2014 built around your registered brand to lift conversion and ranking.",
-    price: { type: "perUnit", amount: 60, unit: "product" },
+    price: { type: "perUnit", amount: 120, unit: "product" },
     pathwayTags: ["sovereign"],
     bundles: ["amazon-growth-engine"],
     icon: Layout,
@@ -583,7 +583,7 @@ export const SERVICES: Service[] = [
     title: "Google Ads Management",
     summary: "Search, Shopping, and Performance Max campaigns managed to ROAS.",
     description: "Ongoing Google Ads management: campaign build, keyword and negative-keyword grooming, bid management, conversion tracking, and a monthly performance report. Ad spend billed directly to you.",
-    price: { type: "monthly", amount: 120 },
+    price: { type: "monthly", amount: 250 },
     pathwayTags: ["sovereign"],
     bundles: ["paid-ads-ignition"],
     icon: Target,
@@ -596,7 +596,7 @@ export const SERVICES: Service[] = [
     title: "Meta (Facebook + Instagram) Ads Management",
     summary: "Prospecting and retargeting campaigns across Facebook and Instagram.",
     description: "Meta Ads management: audience builds, creative briefing, prospecting and retargeting campaigns, pixel/CAPI setup, and monthly performance review. Ad spend billed directly to you.",
-    price: { type: "monthly", amount: 120 },
+    price: { type: "monthly", amount: 250 },
     pathwayTags: ["sovereign"],
     bundles: ["paid-ads-ignition"],
     icon: Users,
@@ -609,7 +609,7 @@ export const SERVICES: Service[] = [
     title: "Amazon PPC Management",
     summary: "Sponsored Products, Brands, and Display managed against ACoS targets.",
     description: "Ongoing Amazon PPC: Sponsored Products, Sponsored Brands, and Sponsored Display campaigns built and tuned to your ACoS target, with weekly bid/keyword grooming and a monthly report.",
-    price: { type: "monthly", amount: 150 },
+    price: { type: "monthly", amount: 300 },
     pathwayTags: ["sovereign"],
     bundles: ["amazon-growth-engine"],
     icon: ShoppingBag,
@@ -634,7 +634,7 @@ export const SERVICES: Service[] = [
     title: "Klaviyo Retention Flows Setup",
     summary: "Welcome, abandoned cart, post-purchase, and winback flows wired into Shopify.",
     description: "Klaviyo account setup plus 4 core lifecycle flows \u2014 welcome series, abandoned cart, post-purchase, and winback \u2014 wired into Shopify with branded templates and segmentation.",
-    price: { type: "flat", amount: 175, note: "Setup" },
+    price: { type: "flat", amount: 450, note: "Setup" },
     pathwayTags: ["sovereign"],
     bundles: ["paid-ads-ignition"],
     icon: Mail,
@@ -646,7 +646,7 @@ export const SERVICES: Service[] = [
     title: "Marketplace Listing Optimization",
     summary: "Ongoing A/B tests on titles, images, and copy across your top SKUs.",
     description: "Monthly listing optimization: A/B tests on titles, hero images, bullets, and A+ blocks for your top SKUs, plus review monitoring and response support.",
-    price: { type: "monthly", amount: 80 },
+    price: { type: "monthly", amount: 200 },
     pathwayTags: ["sovereign"],
     bundles: ["amazon-growth-engine"],
     icon: TrendingUp,
@@ -707,20 +707,21 @@ export const BUNDLES: Bundle[] = [
     pathway: "dignitas",
     number: 1,
     name: "The Dignitas Fast-Track",
-    tagline: "Immediate Walmart (WFS) retail volume \u2014 Dignitas\u2122-branded or generic.",
-    profile: "Manufacturers seeking immediate Walmart (WFS) retail volume with zero corporate overhead. Two routes: (1) Dignitas\u2122-branded \u2014 we list under our trademark and you permanently affix our logo to each unit; or (2) generic/unbranded \u2014 we list commodity SKUs on Walmart under our seller account without applying our brand to your goods.",
+    tagline: "Seller-of-record fast-track \u2014 launch on any US marketplace without your own LLC.",
+    profile: "Manufacturers who want immediate US retail volume without spending 8+ months on a US LLC, EIN, banking, and trademark. We act as seller of record across the platforms you choose (Walmart, Amazon, eBay, Etsy, TikTok Shop, Faire and others). Two licensing routes: Dignitas\u2122-branded (logo permanently affixed to each unit) or generic/unbranded for commodity SKUs.",
     deliverables: [
       "Dignitas\u2122 Brand Licensing & Liability Firewall (branded route) \u2014 or unbranded seller-of-record agreement (generic route)",
       "First 5 GS1 GTIN allocations included",
       "Cross-Border Payment & Routing integration (setup)",
       "Marketplace listing creation for your first 5 SKUs (branded or generic)",
+      "Platform setup line items added per platform you select",
     ],
-    investment: 399,
-    investmentNote: "Includes up to 5 SKUs. A 1.5%\u20132.5% technical routing fee applies on sales. Branded route requires the Dignitas\u2122 logo to be permanently affixed to each unit.",
-    headline: "Immediate US Walmart & Amazon volume with zero corporate overhead.",
-    pitch: "Getting approved on Walmart Marketplace is notoriously difficult and a USPTO trademark takes 8+ months. We provide the operational bypass two ways: list your goods under our pre-approved Dignitas\u2122 trademark (logo permanently affixed to each unit), or list generic/commodity SKUs on Walmart under our seller account with no branding applied to your product.",
-    proofPoint: "Over 80% of international Walmart applicants are rejected. We list under our pre-approved Dignitas\u2122 trademark \u2014 or, for generic goods, under our active Walmart seller account.",
-    ctaLabel: "Launch on Walmart US",
+    investment: 799,
+    investmentNote: "Includes 5 GTINs and 5 SKU listings. Per-platform setup fees added on top (see Platforms step). A 1.5\u20132.5% technical routing fee applies on sales. Branded route requires the Dignitas\u2122 logo to be permanently affixed to each unit.",
+    headline: "Skip the LLC. Launch on the US marketplaces you choose \u2014 we're the seller of record.",
+    pitch: "Getting approved on Walmart, Amazon Brand Registry, or TikTok Shop is hard and a USPTO trademark takes 8+ months. We provide the operational bypass on any platform you want to be on: list under our pre-approved Dignitas\u2122 trademark (logo permanently affixed), or list generic/commodity SKUs under our seller accounts with no branding applied. We've taken clients live on Walmart, Amazon, eBay, Etsy, TikTok Shop and verticals like Faire \u2014 even niche programs like WeddingPro for services. We have the relationships; you skip the wait.",
+    proofPoint: "Over 80% of international Walmart applicants are rejected. We're already approved on the platforms most exporters can't get into.",
+    ctaLabel: "Pick your platforms",
     image: usWarehouseImg,
   },
   {
@@ -738,8 +739,8 @@ export const BUNDLES: Bundle[] = [
       "GS1 prefix setup with first 5 GTINs included",
       "Marketplace/storefront listing creation for your first 10 SKUs",
     ],
-    investment: 849,
-    investmentNote: "Includes 5 GTINs and 10 SKU listings. Additional GTINs at GS1 rates; additional SKU listings at $3 each. Client pays direct infrastructure fees. 0% Equity.",
+    investment: 999,
+    investmentNote: "Includes 5 GTINs and 10 SKU listings. Additional GTINs at GS1 rates; additional SKU listings at $15 each. Client pays direct infrastructure fees. 0% Equity.",
     headline: "Own your US brand. Minimize your capital risk.",
     pitch: "Test your flagship products directly to the US consumer before committing tens of thousands of dollars to massive inventory runs. You own the LLC, the domain, and the brand equity — we provide the technical administration.",
     proofPoint: "Sovereign Clean Hands model: every asset is yours, every infrastructure invoice is billed directly to you. JITTS takes 0% equity.",
@@ -763,8 +764,8 @@ export const BUNDLES: Bundle[] = [
       "Reverse-logistics 3PL setup",
       "Multi-channel software integration",
     ],
-    investment: 1299,
-    investmentNote: "Includes 5 GTINs and 25 SKU listings. Additional GTINs at GS1 rates; additional SKU listings at $3 each. 0% Equity. Direct infrastructure fees billed to you.",
+    investment: 1599,
+    investmentNote: "Includes 5 GTINs and 25 SKU listings. Additional GTINs at GS1 rates; additional SKU listings at $15 each. 0% Equity. Direct infrastructure fees billed to you.",
     headline: "Dominate Shopify, Amazon, and Walmart simultaneously.",
     pitch: "For established factories with proven catalogs ready to capture maximum US market share. Managing inventory across three massive platforms requires flawless technical integration and strict corporate compliance — we administer the whole stack.",
     proofPoint: "Triple-platform approval, marketplace brand registry enrollment, and instant multi-channel inventory sync to prevent overselling.",
@@ -810,7 +811,7 @@ export const BUNDLES: Bundle[] = [
       "100 tagged SKUs with NFC/QR hardware and programming",
       "Product liability insurance navigation",
     ],
-    investment: 249,
+    investment: 449,
     investmentNote: "Includes hardware for 100 tagged SKUs. Insurance premium billed by carrier.",
     headline: "Clear EU customs once, then keep shipping.",
     pitch: "ESPR enforcement is here. Without a Digital Product Passport on every SKU, your container gets held. This bundle gets the paperwork, the tags, and the liability cover in one pass.",
@@ -830,10 +831,10 @@ export const BUNDLES: Bundle[] = [
       "Social Media Foundation across FB, IG, LinkedIn",
       "Studio product photo shoot for 10 SKUs",
       "Short-form video pack (3 vertical videos each) for 3 SKUs",
-      "Month-1 of Social Content Pro (16 posts + 4 reels, 3 platforms)",
+      "Launch month of Social Content Pro \u2014 16 posts + 4 reels drafted, scheduled, and published across 3 platforms",
     ],
-    investment: 449,
-    investmentNote: "Then $300/mo to keep Social Content Pro running.",
+    investment: 649,
+    investmentNote: "Launch month of active content management is included in the setup price. Continuing past launch is $300/mo, opt-in, cancel anytime.",
     headline: "Stop ghosting your followers between expos.",
     pitch: "Buyers vet you on Instagram before they reply to your email. This bundle stands up the brand, captures the imagery, and keeps the content calendar full \u2014 every month.",
     ctaLabel: "Turn on the content engine",
@@ -851,11 +852,11 @@ export const BUNDLES: Bundle[] = [
     deliverables: [
       'Negative-CAC Google Ads infrastructure (the $500 New Advertiser Match play)',
       "Klaviyo retention flows (welcome, cart, post-purchase, winback)",
-      "Month-1 of Google Ads management",
-      "Month-1 of Meta (Facebook + Instagram) Ads management",
+      "Launch month of Google Ads \u2014 campaigns built, launched, and optimized",
+      "Launch month of Meta (Facebook + Instagram) Ads \u2014 campaigns built, launched, and optimized",
     ],
-    investment: 349,
-    investmentNote: "Then $240/mo for combined Google + Meta management. Ad spend billed directly to platforms.",
+    investment: 649,
+    investmentNote: "Launch month of active campaign management is included. Continuing is $250/mo per channel, opt-in. Ad spend billed directly to Google and Meta.",
     headline: "Spend your first ad dollar with a retention flow already waiting for it.",
     pitch: "Most factories burn their first $2k in ads with no email capture, no retargeting, and no follow-up. This bundle wires the ignition stack so paid traffic compounds instead of evaporating.",
     ctaLabel: "Ignite paid traffic",
@@ -874,11 +875,11 @@ export const BUNDLES: Bundle[] = [
       "Amazon A+ Content design for 3 products",
       "Marketplace listing creation for 10 SKUs",
       "Short-form video pack (3 vertical videos each) for 3 SKUs",
-      "Month-1 of Amazon PPC management",
-      "Month-1 of Marketplace Listing Optimization",
+      "Launch month of Amazon PPC \u2014 account structured, campaigns launched and tuned",
+      "Launch month of Marketplace Listing Optimization",
     ],
-    investment: 299,
-    investmentNote: "Then $230/mo for combined PPC + listing optimization. Ad spend billed directly to Amazon.",
+    investment: 649,
+    investmentNote: "Launch month of active PPC + listing management is included. Continuing is $300/mo PPC and $200/mo listing optimization, each opt-in. Ad spend billed directly to Amazon.",
     headline: "Turn listings into rankings.",
     pitch: "Amazon rewards velocity, content, and conversion. This bundle builds the A+ pages, runs the PPC, and keeps optimizing the listings until your top SKUs climb the page.",
     ctaLabel: "Grow on Amazon",
@@ -896,7 +897,7 @@ export const BUNDLES: Bundle[] = [
       "US Competitor & Margin Blueprint",
       "Product Expansion Matrix",
     ],
-    investment: 399,
+    investment: 549,
     investmentNote: "One-time research engagement.",
     headline: "Stop guessing which SKUs to ship.",
     pitch: "Modeled WFS and FBA margins, plus scraped US search demand, so your next production run goes into a real Blue Ocean instead of a price war.",
@@ -997,18 +998,18 @@ const BUNDLE_EXTRAS: Record<string, BundleExtras> = {
   "always-on-social-studio": {
     "product-photo-shoot": { qty: 10 }, // $80 setup + 10 * $2
     "product-video-pack": { qty: 3 },  // 3 * $25
-    "social-content-pro": { monthMonths: 1 },
+    "social-content-pro": { monthMonths: 1 }, // launch month is real setup work, valued at 1mo
   },
   "paid-ads-ignition": {
-    "google-ads-management": { monthMonths: 1 },
-    "meta-ads-management": { monthMonths: 1 },
+    "google-ads-management": { monthMonths: 1 }, // launch month of active mgmt
+    "meta-ads-management": { monthMonths: 1 },   // launch month of active mgmt
   },
   "amazon-growth-engine": {
     "amazon-aplus-content": { qty: 3 },
     "dignitas-listing-creation": { qty: 10 },
     "product-video-pack": { qty: 3 },
-    "amazon-ppc-management": { monthMonths: 1 },
-    "marketplace-listing-optimization": { monthMonths: 1 },
+    "amazon-ppc-management": { monthMonths: 1 },          // launch month included
+    "marketplace-listing-optimization": { monthMonths: 1 }, // launch month included
   },
   "dignitas-fast-track": {
     "dignitas-listing-creation": { qty: 5 },
@@ -1279,4 +1280,374 @@ export function buildStack({ foundationIds, routeId, addonIds, orphanIds }: Stac
     orphanServices.reduce((sum, s) => sum + s.price.amount, 0);
   const monthlyAfter = bundles.reduce((sum, b) => sum + (b.monthlyAfter ?? 0), 0);
   return { bundles, orphanServices, totalUpfront, monthlyAfter };
+}
+
+// ============================================================
+// Proposal builder v2: situation-first quiz, platform-aware,
+// labor + pass-through split, volume discount, opt-in retainers.
+// ============================================================
+
+export type Situation = {
+  id: string;
+  label: string;
+  description: string;
+  primaryBundle: string;             // recommended bundle slug
+  suggestedAddons: string[];         // bundle slugs to pre-flag
+  suggestedPlatforms: string[];      // platform ids to pre-check
+};
+
+export const SITUATIONS: Situation[] = [
+  {
+    id: "credibility",
+    label: "I look unprofessional to international buyers",
+    description: "Your factory has no real online presence — buyers can't find or verify you.",
+    primaryBundle: "trust-foundation",
+    suggestedAddons: ["always-on-social-studio"],
+    suggestedPlatforms: [],
+  },
+  {
+    id: "expo",
+    label: "I'm about to attend an international expo",
+    description: "ISPO, Medica, Canton Fair, MAGIC — you need to walk in with a polished kit.",
+    primaryBundle: "expo-domination-kit",
+    suggestedAddons: ["trust-foundation"],
+    suggestedPlatforms: ["alibaba-gold"],
+  },
+  {
+    id: "eu-customs",
+    label: "My goods are getting blocked at EU customs",
+    description: "ESPR / Digital Product Passport enforcement is hitting your shipments.",
+    primaryBundle: "eu-compliance-launchpad",
+    suggestedAddons: [],
+    suggestedPlatforms: [],
+  },
+  {
+    id: "us-now",
+    label: "I want US revenue fast \u2014 don't want to set up an LLC",
+    description: "Skip the trademark and entity setup. Sell under our seller-of-record.",
+    primaryBundle: "dignitas-fast-track",
+    suggestedAddons: ["us-market-intelligence"],
+    suggestedPlatforms: ["walmart", "amazon"],
+  },
+  {
+    id: "own-brand",
+    label: "I want to build my own US brand",
+    description: "Your own LLC, EIN, trademark, and storefront. You own everything.",
+    primaryBundle: "lean-brand-tester",
+    suggestedAddons: ["paid-ads-ignition"],
+    suggestedPlatforms: ["shopify"],
+  },
+  {
+    id: "already-selling",
+    label: "I'm already selling \u2014 I need growth",
+    description: "You have listings live. You need rankings, ads, content, and retention.",
+    primaryBundle: "amazon-growth-engine",
+    suggestedAddons: ["always-on-social-studio", "paid-ads-ignition"],
+    suggestedPlatforms: ["amazon", "shopify"],
+  },
+];
+
+export type BudgetTier = {
+  id: string;
+  label: string;
+  oneTimeMin: number;
+  oneTimeMax: number;
+  blurb: string;
+};
+
+export const BUDGET_TIERS: BudgetTier[] = [
+  { id: "starter",   label: "Under $500",      oneTimeMin: 0,    oneTimeMax: 500,   blurb: "One focused bundle, no growth retainers." },
+  { id: "small",     label: "$500 \u2013 $1,500", oneTimeMin: 500,  oneTimeMax: 1500,  blurb: "One bundle plus one platform, room for a small add-on." },
+  { id: "mid",       label: "$1,500 \u2013 $3,500", oneTimeMin: 1500, oneTimeMax: 3500, blurb: "Multi-platform launch with one growth bundle layered in." },
+  { id: "large",     label: "$3,500+",         oneTimeMin: 3500, oneTimeMax: Infinity, blurb: "Full stack \u2014 enterprise pricing, biggest volume discount." },
+];
+
+export type Platform = {
+  id: string;
+  label: string;
+  category: "marketplace" | "d2c" | "b2b" | "social-commerce" | "vertical";
+  laborFee: number;
+  passThroughFee: number;           // annual or one-time, in USD
+  passThroughLabel: string;         // "" if none
+  passThroughNote: string;          // empty allowed
+  growthBundleSlug?: string;        // the bundle/program we recommend for this platform
+  growthRetainers?: { serviceSlug: string; label: string; monthly: number }[];
+  blurb: string;
+};
+
+export const PLATFORMS: Platform[] = [
+  {
+    id: "amazon",
+    label: "Amazon US (Seller Central)",
+    category: "marketplace",
+    laborFee: 499,
+    passThroughFee: 0,
+    passThroughLabel: "",
+    passThroughNote: "Amazon's $39.99/mo Pro Seller plan is billed by Amazon directly. Brand Registry requires a registered trademark \u2014 USPTO filing add-on available.",
+    growthBundleSlug: "amazon-growth-engine",
+    growthRetainers: [
+      { serviceSlug: "amazon-ppc-management", label: "Amazon PPC management", monthly: 300 },
+      { serviceSlug: "marketplace-listing-optimization", label: "Listing optimization", monthly: 200 },
+    ],
+    blurb: "Largest US marketplace. Seller-of-record route available if you don't have a US LLC.",
+  },
+  {
+    id: "walmart",
+    label: "Walmart Marketplace (WFS)",
+    category: "marketplace",
+    laborFee: 399,
+    passThroughFee: 0,
+    passThroughLabel: "",
+    passThroughNote: "Walmart takes commission per order. Dignitas seller-of-record route bypasses their 80%+ rejection rate on international applicants.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Walmart listing management", monthly: 200 },
+    ],
+    blurb: "US retail traffic at lower CPC than Amazon. Notoriously hard to get approved \u2014 we have the seat.",
+  },
+  {
+    id: "shopify",
+    label: "Shopify (your own D2C store)",
+    category: "d2c",
+    laborFee: 449,
+    passThroughFee: 0,
+    passThroughLabel: "Shopify subscription billed by Shopify",
+    passThroughNote: "Shopify Basic is $39/mo, billed by Shopify directly to you.",
+    growthBundleSlug: "paid-ads-ignition",
+    growthRetainers: [
+      { serviceSlug: "google-ads-management", label: "Google Ads management", monthly: 250 },
+      { serviceSlug: "meta-ads-management", label: "Meta (FB+IG) Ads management", monthly: 250 },
+    ],
+    blurb: "Own your storefront, own your customer data. Pairs with Klaviyo + paid ads.",
+  },
+  {
+    id: "ebay",
+    label: "eBay",
+    category: "marketplace",
+    laborFee: 249,
+    passThroughFee: 0,
+    passThroughLabel: "",
+    passThroughNote: "Store subscription optional, billed by eBay. Final-value fees per sale.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Promoted Listings management", monthly: 200 },
+    ],
+    blurb: "Underrated channel for refurb, factory-direct, and sport-goods categories.",
+  },
+  {
+    id: "etsy",
+    label: "Etsy",
+    category: "marketplace",
+    laborFee: 199,
+    passThroughFee: 0,
+    passThroughLabel: "Listing fees billed by Etsy",
+    passThroughNote: "Roughly $0.20 per listing plus transaction fees, billed by Etsy.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Etsy Ads management", monthly: 180 },
+    ],
+    blurb: "Handmade and small-batch categories \u2014 leather goods, textiles, accessories.",
+  },
+  {
+    id: "tiktok-shop",
+    label: "TikTok Shop US",
+    category: "social-commerce",
+    laborFee: 349,
+    passThroughFee: 0,
+    passThroughLabel: "",
+    passThroughNote: "Requires US LLC + EIN. If you don't have one, Clean Hands stack is needed first.",
+    growthRetainers: [
+      { serviceSlug: "social-content-pro", label: "TikTok creator content + ads", monthly: 300 },
+    ],
+    blurb: "Fastest-growing social-commerce channel in the US. Video-first.",
+  },
+  {
+    id: "faire",
+    label: "Faire (B2B wholesale)",
+    category: "b2b",
+    laborFee: 299,
+    passThroughFee: 0,
+    passThroughLabel: "",
+    passThroughNote: "Faire takes commission per first-order and on reorders, billed by Faire.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Faire merchandising", monthly: 180 },
+    ],
+    blurb: "Reach 700k+ US independent retailers without an outside sales team.",
+  },
+  {
+    id: "alibaba-gold",
+    label: "Alibaba Gold Supplier",
+    category: "b2b",
+    laborFee: 499,
+    passThroughFee: 1999,
+    passThroughLabel: "Alibaba Gold Supplier membership (year 1)",
+    passThroughNote: "Basic Gold Supplier tier is $1,999/yr billed by Alibaba. Renewal year 2+ is the same, paid directly to Alibaba.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Alibaba RFQ + keyword ads", monthly: 250 },
+    ],
+    blurb: "Required if you want serious B2B inbound from Alibaba. Verification + showcase setup included.",
+  },
+  {
+    id: "alibaba-verified",
+    label: "Alibaba Verified Supplier (upgrade)",
+    category: "b2b",
+    laborFee: 799,
+    passThroughFee: 5999,
+    passThroughLabel: "Alibaba Verified tier + third-party audit",
+    passThroughNote: "Verified tier (with onsite audit by SGS/TUV) is roughly $5,999/yr billed by Alibaba. Strong trust signal for serious importers.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Alibaba RFQ + keyword ads", monthly: 250 },
+    ],
+    blurb: "Top-tier Alibaba badge \u2014 only worth it if Alibaba is a primary channel and budget is large.",
+  },
+];
+
+export function getPlatform(id: string) {
+  return PLATFORMS.find((p) => p.id === id);
+}
+
+// Volume discount tiers \u2014 applied to one-time LABOR subtotal only.
+// Pass-throughs and recurring retainers are excluded.
+export const VOLUME_DISCOUNT_TIERS: { min: number; pct: number; label: string }[] = [
+  { min: 0,    pct: 0,  label: "" },
+  { min: 1000, pct: 5,  label: "5% off at $1,000+" },
+  { min: 2000, pct: 8,  label: "8% off at $2,000+" },
+  { min: 3500, pct: 12, label: "12% off at $3,500+" },
+  { min: 6000, pct: 15, label: "15% off at $6,000+" },
+];
+
+export function volumeTierFor(laborSubtotal: number) {
+  let active = VOLUME_DISCOUNT_TIERS[0];
+  for (const t of VOLUME_DISCOUNT_TIERS) {
+    if (laborSubtotal >= t.min) active = t;
+  }
+  const next = VOLUME_DISCOUNT_TIERS.find((t) => t.min > laborSubtotal);
+  return { active, next };
+}
+
+// ---------- Proposal v2 ----------
+
+export type ProposalLineItem = {
+  kind: "bundle" | "platform-labor" | "platform-passthrough" | "service" | "recurring";
+  slug: string;
+  label: string;
+  sublabel?: string;
+  amount: number;
+  monthly?: number;
+  passThrough?: boolean;
+};
+
+export type ProposalInput = {
+  situationId?: string;
+  budgetId?: string;
+  primaryBundleSlug?: string;
+  addonBundleSlugs: string[];
+  platformIds: string[];
+  customPlatform?: string;
+  recurringSlugs: string[]; // service slugs of opt-in retainers
+};
+
+export type ProposalResult = {
+  labor: ProposalLineItem[];
+  passThrough: ProposalLineItem[];
+  recurring: ProposalLineItem[];
+  laborSubtotal: number;
+  volumeDiscountPct: number;
+  volumeDiscountAmt: number;
+  passThroughSubtotal: number;
+  oneTimeTotal: number;
+  monthlyTotal: number;
+  yearOneTotal: number; // oneTime + 11 * monthly (launch month is in setup)
+  nextTier?: { min: number; pct: number; label: string };
+  amountToNextTier?: number;
+};
+
+export function buildProposal(input: ProposalInput): ProposalResult {
+  const labor: ProposalLineItem[] = [];
+  const passThrough: ProposalLineItem[] = [];
+  const recurring: ProposalLineItem[] = [];
+
+  // Primary + add-on bundles
+  const bundleSlugs = [
+    ...(input.primaryBundleSlug ? [input.primaryBundleSlug] : []),
+    ...input.addonBundleSlugs.filter((s) => s !== input.primaryBundleSlug),
+  ];
+  for (const slug of bundleSlugs) {
+    const b = getBundle(slug);
+    if (!b) continue;
+    labor.push({
+      kind: "bundle",
+      slug: b.slug,
+      label: b.name,
+      sublabel: b.monthlyAfter ? "Launch month of active management included" : undefined,
+      amount: b.investment,
+    });
+  }
+
+  // Platforms
+  for (const pid of input.platformIds) {
+    const p = getPlatform(pid);
+    if (!p) continue;
+    labor.push({
+      kind: "platform-labor",
+      slug: p.id,
+      label: `${p.label} \u2014 setup`,
+      sublabel: p.passThroughNote || undefined,
+      amount: p.laborFee,
+    });
+    if (p.passThroughFee > 0) {
+      passThrough.push({
+        kind: "platform-passthrough",
+        slug: `${p.id}-passthrough`,
+        label: p.passThroughLabel,
+        sublabel: `Paid by you directly to ${p.label.split(" ")[0]}. Not collected by JITTS.`,
+        amount: p.passThroughFee,
+        passThrough: true,
+      });
+    }
+  }
+
+  if (input.customPlatform && input.customPlatform.trim()) {
+    labor.push({
+      kind: "platform-labor",
+      slug: "custom-platform",
+      label: `${input.customPlatform.trim()} \u2014 setup (quoted on call)`,
+      sublabel: "We'll price this on your free consultation. Typically $200\u2013$600 labor depending on the platform.",
+      amount: 0,
+    });
+  }
+
+  // Opt-in recurring retainers
+  for (const slug of input.recurringSlugs) {
+    const svc = getService(slug);
+    if (!svc || svc.price.type !== "monthly") continue;
+    recurring.push({
+      kind: "recurring",
+      slug: svc.slug,
+      label: svc.title,
+      sublabel: "Starts month 2 \u2014 cancel anytime",
+      amount: 0,
+      monthly: svc.price.amount,
+    });
+  }
+
+  const laborSubtotal = labor.reduce((s, i) => s + i.amount, 0);
+  const { active, next } = volumeTierFor(laborSubtotal);
+  const volumeDiscountAmt = Math.round((laborSubtotal * active.pct) / 100);
+  const passThroughSubtotal = passThrough.reduce((s, i) => s + i.amount, 0);
+  const monthlyTotal = recurring.reduce((s, i) => s + (i.monthly ?? 0), 0);
+  const oneTimeTotal = laborSubtotal - volumeDiscountAmt + passThroughSubtotal;
+  const yearOneTotal = oneTimeTotal + 11 * monthlyTotal;
+
+  return {
+    labor,
+    passThrough,
+    recurring,
+    laborSubtotal,
+    volumeDiscountPct: active.pct,
+    volumeDiscountAmt,
+    passThroughSubtotal,
+    oneTimeTotal,
+    monthlyTotal,
+    yearOneTotal,
+    nextTier: next,
+    amountToNextTier: next ? Math.max(0, next.min - laborSubtotal) : undefined,
+  };
 }
