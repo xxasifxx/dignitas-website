@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Info } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PriceTag } from "@/components/PriceTag";
-import { getService, getBundle, getPathway, PART_LABELS } from "@/data/catalog";
+import { getService, getBundle, getPathway, getPhase, getSubgroup } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const ServiceDetail = () => {
@@ -29,9 +29,12 @@ const ServiceDetail = () => {
             </div>
             <div className="flex-1">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-1">
-                {PART_LABELS[service.part].title} &middot; {service.section}
+                {getPhase(service.phase)?.label} &middot; {getSubgroup(service.phase, service.subgroup)?.label ?? service.subgroup}
               </p>
               <h1 className="font-serif text-3xl md:text-4xl font-bold">{service.title}</h1>
+              <p className="text-[11px] uppercase tracking-wider text-amber-300/80 mt-2">
+                {service.delivery === "recurring" ? "Recurring · monthly" : service.delivery === "per-unit" ? "Per-unit pricing" : service.delivery === "pass-through" ? "Pass-through fee" : "One-time"}
+              </p>
             </div>
           </div>
 

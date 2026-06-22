@@ -1,119 +1,187 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, Pencil, Info } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, Pencil, Info, ChevronDown, ChevronRight, Lock } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   SITUATIONS,
   BUDGET_TIERS,
   PLATFORMS,
-  BUNDLES,
+  PHASES,
+  SERVICES,
   buildProposal,
-  getBundle,
-  getPlatform,
+  getService,
+  getCoreServiceSlugs,
+  formatPrice,
+  type Phase,
   type ProposalInput,
+  type SituationId,
 } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useAnalytics } from "@/hooks/useAnalytics";
 
 const TOTAL_STEPS = 5;
 
-type Picks = ProposalInput;
+type Picks = {
+  situationId?: SituationId;
+  budgetId?: string;
+  enabledPhases: Phase[];
+  pickedServiceSlugs: string[];      // user-picked atomic services only (core auto-included)
+  platformIds: string[];
+  customPlatform?: string;
+  recurringOptIns: string[];          // additional recurring slugs beyond core/picked
+};
 
 const EMPTY_PICKS: Picks = {
   situationId: undefined,
   budgetId: undefined,
-  primaryBundleSlug: undefined,
-  addonBundleSlugs: [],
+  enabledPhases: [],
+  pickedServiceSlugs: [],
   platformIds: [],
   customPlatform: "",
-  recurringSlugs: [],
+  recurringOptIns: [],
 };
 
 const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
+
+// Senior-operator voice intros between steps
+const STEP_INTROS: Record<number, string> = {
+  0: "Before I draft anything: tell me what's actually keeping you up at night. I'll size the rest of the consult to that.",
+  1: "Budget shapes scope. A factory with $400 and a factory with $4,000 get different stacks — both honest, both useful.",
+  2: "Where do you actually want to be sold? Don't pick everything. Pick the channels you'll have inventory and patience for in the next 90 days.",
+  3: "Now the real work. I've pre-flagged what your situation usually demands. Open each section and tell me yes/no on the rest.",
+  4: "The launch month of any active retainer is in your one-time scope. These are the engines you'd keep running afterward.",
+};
+
+const STEP_TITLES: { title: string; blurb: string }[] = [
+  { title: "What's blocking you right now?",        blurb: "Pick the one that fits best. We'll tailor everything to it." },
+  { title: "What's your comfortable one-time budget?", blurb: "Setup investment only — ongoing management is opt-in at the end." },
+  { title: "Which platforms do you want to be on?",    blurb: "Pick as many as apply. Some include a platform fee paid directly to the platform." },
+  { title: "Scope the work",                            blurb: "Each section is a yes/no. Open it and trim what you don't need." },
+  { title: "Ongoing management (optional)",            blurb: "Launch month is in your one-time. Toggle the ones you'd want to keep running after." },
+];
 
 const FindYourFit = () => {
   useDocumentTitle("Find Your Fit — JITTS");
   const { trackEvent } = useAnalytics("/find-your-fit");
 
-  const [step, setStep] = useState(0); // 0..4 = steps, 5 = result
+  const [step, setStep] = useState(0);
   const [picks, setPicks] = useState<Picks>(EMPTY_PICKS);
+  const [openPhases, setOpenPhases] = useState<Record<Phase, boolean>>({
+    foundation: true, storefront: false, "market-access": false, growth: false,
+  });
 
   const onResult = step >= TOTAL_STEPS;
-  const proposal = useMemo(() => buildProposal(picks), [picks]);
 
+  // ----- Derived: core (auto-included) services from steps 1–3 -----
+  const coreSlugs = useMemo(
+    () => getCoreServiceSlugs({ situationId: picks.situationId, platformIds: picks.platformIds }),
+    [picks.situationId, picks.platformIds]
+  );
+
+  // Final service slug set = core ∪ user-picked, dedup, but ONLY from phases the user enabled
+  // (core items always carry regardless of phase gate).
+  const finalServiceSlugs = useMemo(() => {
+    const out = new Set<string>(coreSlugs);
+    for (const slug of picks.pickedServiceSlugs) {
+      const svc = getService(slug);
+      if (!svc) continue;
+      if (picks.enabledPhases.includes(svc.phase)) out.add(slug);
+    }
+    return Array.from(out);
+  }, [coreSlugs, picks.pickedServiceSlugs, picks.enabledPhases]);
+
+  // Recurring slugs available to opt into = any recurring service in the final set
+  // (we surface them as toggles on step 5 so the user can decide to continue past launch month)
   const availableRetainers = useMemo(() => {
-    const seen = new Set<string>();
-    const out: { serviceSlug: string; label: string; monthly: number; from: string }[] = [];
+    const out: { slug: string; label: string; monthly: number; phase: Phase }[] = [];
+    for (const slug of finalServiceSlugs) {
+      const svc = getService(slug);
+      if (!svc || svc.delivery !== "recurring") continue;
+      out.push({ slug: svc.slug, label: svc.title, monthly: svc.price.amount, phase: svc.phase });
+    }
+    // Also any platform-attached growth retainer worth surfacing
     for (const pid of picks.platformIds) {
-      const p = getPlatform(pid);
+      const p = PLATFORMS.find((x) => x.id === pid);
       if (!p?.growthRetainers) continue;
       for (const r of p.growthRetainers) {
-        if (seen.has(r.serviceSlug)) continue;
-        seen.add(r.serviceSlug);
-        out.push({ ...r, from: p.label });
-      }
-    }
-    const bundleSlugs = [
-      ...(picks.primaryBundleSlug ? [picks.primaryBundleSlug] : []),
-      ...picks.addonBundleSlugs,
-    ];
-    const bundleRetainerMap: Record<string, { serviceSlug: string; label: string; monthly: number }[]> = {
-      "always-on-social-studio": [{ serviceSlug: "social-content-pro", label: "Social Content Pro", monthly: 300 }],
-      "paid-ads-ignition": [
-        { serviceSlug: "google-ads-management", label: "Google Ads management", monthly: 250 },
-        { serviceSlug: "meta-ads-management", label: "Meta (FB+IG) Ads management", monthly: 250 },
-      ],
-      "amazon-growth-engine": [
-        { serviceSlug: "amazon-ppc-management", label: "Amazon PPC management", monthly: 300 },
-        { serviceSlug: "marketplace-listing-optimization", label: "Listing optimization", monthly: 200 },
-      ],
-    };
-    for (const slug of bundleSlugs) {
-      const list = bundleRetainerMap[slug] ?? [];
-      for (const r of list) {
-        if (seen.has(r.serviceSlug)) continue;
-        seen.add(r.serviceSlug);
-        out.push({ ...r, from: getBundle(slug)?.name ?? slug });
+        if (out.some((o) => o.slug === r.serviceSlug)) continue;
+        const svc = getService(r.serviceSlug);
+        if (!svc) continue;
+        out.push({ slug: r.serviceSlug, label: r.label, monthly: r.monthly, phase: svc.phase });
       }
     }
     return out;
-  }, [picks.platformIds, picks.primaryBundleSlug, picks.addonBundleSlugs]);
+  }, [finalServiceSlugs, picks.platformIds]);
 
-  const choosePrimary = (slug: string) => setPicks((p) => ({ ...p, primaryBundleSlug: slug }));
-  const toggleAddon = (slug: string) =>
-    setPicks((p) => ({
-      ...p,
-      addonBundleSlugs: p.addonBundleSlugs.includes(slug)
-        ? p.addonBundleSlugs.filter((s) => s !== slug)
-        : [...p.addonBundleSlugs, slug],
-    }));
-  const togglePlatform = (id: string) =>
-    setPicks((p) => ({
-      ...p,
-      platformIds: p.platformIds.includes(id)
-        ? p.platformIds.filter((x) => x !== id)
-        : [...p.platformIds, id],
-    }));
-  const toggleRecurring = (slug: string) =>
-    setPicks((p) => ({
-      ...p,
-      recurringSlugs: p.recurringSlugs.includes(slug)
-        ? p.recurringSlugs.filter((s) => s !== slug)
-        : [...p.recurringSlugs, slug],
-    }));
+  const proposalInput: ProposalInput = useMemo(() => ({
+    situationId: picks.situationId,
+    budgetId: picks.budgetId,
+    serviceSlugs: finalServiceSlugs,
+    platformIds: picks.platformIds,
+    customPlatform: picks.customPlatform,
+    recurringSlugs: picks.recurringOptIns,
+  }), [picks, finalServiceSlugs]);
 
-  const pickSituation = (id: string) => {
+  const proposal = useMemo(() => buildProposal(proposalInput), [proposalInput]);
+
+  // ----- Actions -----
+  const pickSituation = (id: SituationId) => {
     const s = SITUATIONS.find((x) => x.id === id);
     if (!s) return;
     setPicks((p) => ({
       ...p,
       situationId: id,
-      primaryBundleSlug: p.primaryBundleSlug ?? s.primaryBundle,
       platformIds: p.platformIds.length ? p.platformIds : [...s.suggestedPlatforms],
     }));
   };
+
+  const togglePlatform = (id: string) =>
+    setPicks((p) => ({
+      ...p,
+      platformIds: p.platformIds.includes(id) ? p.platformIds.filter((x) => x !== id) : [...p.platformIds, id],
+    }));
+
+  const togglePhaseGate = (phase: Phase) => {
+    setPicks((p) => {
+      const enabled = p.enabledPhases.includes(phase);
+      return enabled
+        ? { ...p, enabledPhases: p.enabledPhases.filter((x) => x !== phase) }
+        : { ...p, enabledPhases: [...p.enabledPhases, phase] };
+    });
+    setOpenPhases((o) => ({ ...o, [phase]: true }));
+  };
+
+  const toggleService = (slug: string) =>
+    setPicks((p) => ({
+      ...p,
+      pickedServiceSlugs: p.pickedServiceSlugs.includes(slug)
+        ? p.pickedServiceSlugs.filter((s) => s !== slug)
+        : [...p.pickedServiceSlugs, slug],
+    }));
+
+  const toggleRecurring = (slug: string) =>
+    setPicks((p) => ({
+      ...p,
+      recurringOptIns: p.recurringOptIns.includes(slug)
+        ? p.recurringOptIns.filter((s) => s !== slug)
+        : [...p.recurringOptIns, slug],
+    }));
+
+  // Auto-enable phases that contain any core/included service
+  useEffect(() => {
+    if (coreSlugs.length === 0) return;
+    const phasesToEnable = new Set<Phase>(picks.enabledPhases);
+    for (const slug of coreSlugs) {
+      const svc = getService(slug);
+      if (svc) phasesToEnable.add(svc.phase);
+    }
+    if (phasesToEnable.size !== picks.enabledPhases.length) {
+      setPicks((p) => ({ ...p, enabledPhases: Array.from(phasesToEnable) }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [coreSlugs]);
 
   const advance = () => {
     if (step < TOTAL_STEPS) {
@@ -125,40 +193,26 @@ const FindYourFit = () => {
           situation: picks.situationId,
           budget: picks.budgetId,
           platforms: picks.platformIds,
-          primary: picks.primaryBundleSlug,
-          addons: picks.addonBundleSlugs,
-          recurring: picks.recurringSlugs,
+          services: finalServiceSlugs,
+          recurring: picks.recurringOptIns,
         });
       }
     }
   };
-  const back = () => {
-    if (step > 0) {
-      setStep(step - 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-  const retake = () => {
-    setPicks(EMPTY_PICKS);
-    setStep(0);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const back = () => { if (step > 0) { setStep(step - 1); window.scrollTo({ top: 0, behavior: "smooth" }); } };
+  const retake = () => { setPicks(EMPTY_PICKS); setStep(0); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
   const inquireQuery = useMemo(() => {
     const params = new URLSearchParams();
-    const bundleSlugs = [
-      ...(picks.primaryBundleSlug ? [picks.primaryBundleSlug] : []),
-      ...picks.addonBundleSlugs,
-    ];
-    if (bundleSlugs.length) params.set("bundles", bundleSlugs.join(","));
+    if (finalServiceSlugs.length) params.set("services", finalServiceSlugs.join(","));
     if (picks.platformIds.length) params.set("platforms", picks.platformIds.join(","));
     if (picks.customPlatform?.trim()) params.set("customPlatform", picks.customPlatform.trim());
-    if (picks.recurringSlugs.length) params.set("recurring", picks.recurringSlugs.join(","));
+    if (picks.recurringOptIns.length) params.set("recurring", picks.recurringOptIns.join(","));
     if (picks.situationId) params.set("situation", picks.situationId);
     if (picks.budgetId) params.set("budget", picks.budgetId);
     const q = params.toString();
     return q ? `?${q}` : "";
-  }, [picks]);
+  }, [finalServiceSlugs, picks]);
 
   const hasPicks = proposal.labor.length > 0 || proposal.recurring.length > 0;
 
@@ -173,16 +227,9 @@ const FindYourFit = () => {
         picks.situationId === "expo" ||
         picks.situationId === "eu-customs"
       );
+    if (step === 3) return finalServiceSlugs.length > 0;
     return true;
   })();
-
-  const STEP_TITLES: { title: string; blurb: string }[] = [
-    { title: "What's blocking you right now?", blurb: "Pick the one that fits best. We'll tailor the rest of the proposal to it." },
-    { title: "What's your comfortable one-time budget?", blurb: "Setup investment only — ongoing management is opt-in later." },
-    { title: "Which platforms do you want to be on?", blurb: "Pick as many as apply. Some include a third-party program fee paid directly to the platform." },
-    { title: "Your primary bundle and add-ons", blurb: "We pre-picked one based on your situation. Swap or layer on extras." },
-    { title: "Ongoing management (optional)", blurb: "Your launch month is included in setup. Want us to keep running things after that? Toggle on what you need." },
-  ];
 
   const currentStepMeta = step < TOTAL_STEPS ? STEP_TITLES[step] : null;
 
@@ -197,11 +244,7 @@ const FindYourFit = () => {
               <span
                 key={i}
                 className={`h-1.5 rounded-full transition-all ${
-                  onResult || i < step
-                    ? "w-8 bg-primary"
-                    : i === step
-                      ? "w-8 bg-primary/80"
-                      : "w-4 bg-border/60"
+                  onResult || i < step ? "w-8 bg-primary" : i === step ? "w-8 bg-primary/80" : "w-4 bg-border/60"
                 }`}
               />
             ))}
@@ -226,6 +269,11 @@ const FindYourFit = () => {
                   <p className="mx-auto max-w-xl text-sm text-muted-foreground">{currentStepMeta.blurb}</p>
                 </div>
 
+                {/* Operator voice intro */}
+                <div className="mb-6 rounded-lg border-l-2 border-primary/60 bg-primary/5 px-4 py-3">
+                  <p className="text-sm text-foreground/85 italic leading-relaxed">{STEP_INTROS[step]}</p>
+                </div>
+
                 {/* Step 0: Situation */}
                 {step === 0 && (
                   <div className="space-y-3">
@@ -241,11 +289,7 @@ const FindYourFit = () => {
                           }`}
                         >
                           <div className="flex items-start gap-3">
-                            <span
-                              className={`mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border ${
-                                active ? "border-primary bg-primary" : "border-border/70"
-                              }`}
-                            >
+                            <span className={`mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border ${active ? "border-primary bg-primary" : "border-border/70"}`}>
                               {active && <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground" />}
                             </span>
                             <div className="flex-1 min-w-0">
@@ -274,11 +318,7 @@ const FindYourFit = () => {
                           }`}
                         >
                           <div className="flex items-start gap-3">
-                            <span
-                              className={`mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border ${
-                                active ? "border-primary bg-primary" : "border-border/70"
-                              }`}
-                            >
+                            <span className={`mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border ${active ? "border-primary bg-primary" : "border-border/70"}`}>
                               {active && <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground" />}
                             </span>
                             <div className="flex-1 min-w-0">
@@ -310,11 +350,7 @@ const FindYourFit = () => {
                           }`}
                         >
                           <div className="flex items-start gap-3">
-                            <span
-                              className={`mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border ${
-                                active ? "border-primary bg-primary text-primary-foreground" : "border-border/70"
-                              }`}
-                            >
+                            <span className={`mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border ${active ? "border-primary bg-primary text-primary-foreground" : "border-border/70"}`}>
                               {active && <Check className="h-2.5 w-2.5" />}
                             </span>
                             <div className="flex-1 min-w-0">
@@ -347,82 +383,157 @@ const FindYourFit = () => {
                         type="text"
                         value={picks.customPlatform ?? ""}
                         onChange={(e) => setPicks((prev) => ({ ...prev, customPlatform: e.target.value }))}
-                        placeholder="e.g. Houzz Pro, Zalando, Noon, WeddingPro (services only)"
+                        placeholder="e.g. Houzz Pro, Zalando, Noon, WeddingPro"
                         className="w-full rounded-md bg-background/50 border border-border/50 px-3 py-2 text-sm placeholder:text-muted-foreground/60 focus:border-primary/60 outline-none"
                       />
                       <p className="mt-1.5 text-[11px] text-muted-foreground">
-                        Typically $200–$600 labor depending on the platform. We've taken clients live on niche vertical platforms before.
+                        Typically $200–$600 labor depending on the platform.
                       </p>
                     </div>
                   </div>
                 )}
 
-                {/* Step 3: Primary bundle + add-ons */}
+                {/* Step 3: Scope the work — phase gates with nested atomic checkboxes */}
                 {step === 3 && (
                   <div className="space-y-6">
-                    <div>
-                      <p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">Primary bundle</p>
-                      <div className="space-y-2">
-                        {BUNDLES.map((b) => {
-                          const active = picks.primaryBundleSlug === b.slug;
-                          return (
+                    {/* Auto-included summary */}
+                    {coreSlugs.length > 0 && (
+                      <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
+                        <div className="flex items-center gap-2 mb-3">
+                          <Lock className="h-3.5 w-3.5 text-amber-300/90" />
+                          <p className="text-xs uppercase tracking-wider font-medium text-amber-300/90">
+                            Included for your situation
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {coreSlugs.map((slug) => {
+                            const svc = getService(slug);
+                            if (!svc) return null;
+                            return (
+                              <span key={slug} className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[11px] text-amber-100/90">
+                                {svc.title}
+                              </span>
+                            );
+                          })}
+                        </div>
+                        <p className="mt-3 text-[11px] text-muted-foreground">
+                          These are non-optional given what you told me in steps 1–3. Everything below is yes/no on top.
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Phase gates */}
+                    {PHASES.map((phase) => {
+                      const enabled = picks.enabledPhases.includes(phase.id);
+                      const open = openPhases[phase.id];
+                      // total atomic services in this phase
+                      const phaseServices = SERVICES.filter((s) => s.phase === phase.id);
+                      // how many already picked / core
+                      const inFinal = phaseServices.filter((s) => finalServiceSlugs.includes(s.slug)).length;
+                      return (
+                        <div
+                          key={phase.id}
+                          className={`rounded-xl border overflow-hidden transition-all ${
+                            enabled ? "border-primary/50 bg-card/50" : "border-border/40 bg-card/20"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 p-4">
                             <button
-                              key={b.slug}
                               type="button"
-                              onClick={() => choosePrimary(b.slug)}
-                              className={`w-full text-left rounded-xl border p-3 transition-all ${
-                                active ? "border-primary bg-primary/10" : "border-border/50 bg-card/40 hover:border-primary/40"
+                              onClick={() => togglePhaseGate(phase.id)}
+                              className={`flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${
+                                enabled ? "bg-primary" : "bg-border/60"
                               }`}
                             >
-                              <div className="flex items-start justify-between gap-3">
-                                <div className="flex-1 min-w-0">
-                                  <p className="text-sm font-medium">{b.name}</p>
-                                  <p className="text-xs text-muted-foreground mt-0.5 truncate">{b.tagline}</p>
-                                </div>
-                                <p className="text-sm font-semibold text-primary whitespace-nowrap">{fmt(b.investment)}</p>
-                              </div>
+                              <span
+                                className={`inline-block h-4 w-4 rounded-full bg-background transition-transform ${
+                                  enabled ? "translate-x-4" : "translate-x-0.5"
+                                }`}
+                              />
                             </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                    <div>
-                      <p className="text-xs uppercase tracking-wider text-muted-foreground mb-3">Add-on bundles (optional)</p>
-                      <div className="space-y-2">
-                        {BUNDLES.filter((b) => b.slug !== picks.primaryBundleSlug).map((b) => {
-                          const active = picks.addonBundleSlugs.includes(b.slug);
-                          return (
                             <button
-                              key={b.slug}
                               type="button"
-                              onClick={() => toggleAddon(b.slug)}
-                              className={`w-full text-left rounded-xl border p-3 transition-all ${
-                                active ? "border-primary bg-primary/10" : "border-border/50 bg-card/40 hover:border-primary/40"
-                              }`}
+                              onClick={() => setOpenPhases((o) => ({ ...o, [phase.id]: !o[phase.id] }))}
+                              className="flex-1 min-w-0 text-left"
                             >
-                              <div className="flex items-start gap-3">
-                                <span
-                                  className={`mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border ${
-                                    active ? "border-primary bg-primary text-primary-foreground" : "border-border/70"
-                                  }`}
-                                >
-                                  {active && <Check className="h-2.5 w-2.5" />}
-                                </span>
-                                <div className="flex-1 min-w-0">
-                                  <p className="text-sm font-medium">{b.name}</p>
-                                  <p className="text-xs text-muted-foreground mt-0.5">{b.tagline}</p>
-                                </div>
-                                <p className="text-sm font-semibold text-primary whitespace-nowrap">{fmt(b.investment)}</p>
+                              <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                                <p className="text-sm font-semibold">{phase.label}</p>
+                                <p className="text-[11px] text-muted-foreground">
+                                  {inFinal} of {phaseServices.length} included
+                                </p>
                               </div>
+                              <p className="text-xs text-muted-foreground mt-0.5">{phase.oneLiner}</p>
                             </button>
-                          );
-                        })}
-                      </div>
-                    </div>
+                            <button
+                              type="button"
+                              onClick={() => setOpenPhases((o) => ({ ...o, [phase.id]: !o[phase.id] }))}
+                              className="text-muted-foreground"
+                            >
+                              {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                            </button>
+                          </div>
+
+                          {open && enabled && (
+                            <div className="border-t border-border/30 px-4 py-4 space-y-5">
+                              {phase.subgroups.map((sg) => {
+                                const subServices = phaseServices.filter((s) => s.subgroup === sg.id);
+                                if (subServices.length === 0) return null;
+                                return (
+                                  <div key={sg.id}>
+                                    <p className="text-[11px] uppercase tracking-wider font-semibold text-primary/80 mb-1">{sg.label}</p>
+                                    <p className="text-[11px] text-muted-foreground mb-2 leading-snug">{sg.blurb}</p>
+                                    <div className="space-y-1.5">
+                                      {subServices.map((svc) => {
+                                        const isCore = coreSlugs.includes(svc.slug);
+                                        const isPicked = picks.pickedServiceSlugs.includes(svc.slug);
+                                        const isIn = finalServiceSlugs.includes(svc.slug);
+                                        return (
+                                          <label
+                                            key={svc.slug}
+                                            className={`flex items-start gap-3 rounded-md border p-2.5 cursor-pointer transition-colors ${
+                                              isIn ? "border-primary/40 bg-primary/5" : "border-border/40 hover:border-primary/30"
+                                            } ${isCore ? "cursor-not-allowed opacity-90" : ""}`}
+                                          >
+                                            <input
+                                              type="checkbox"
+                                              checked={isIn}
+                                              disabled={isCore}
+                                              onChange={() => !isCore && toggleService(svc.slug)}
+                                              className="mt-1 h-3.5 w-3.5 rounded border-border/70 accent-primary"
+                                            />
+                                            <div className="flex-1 min-w-0">
+                                              <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                                                <p className="text-sm font-medium leading-snug">
+                                                  {svc.title}
+                                                  {isCore && <Lock className="inline-block h-2.5 w-2.5 ml-1.5 text-amber-300/80" />}
+                                                </p>
+                                                <p className="text-xs font-semibold text-primary whitespace-nowrap">{formatPrice(svc.price)}</p>
+                                              </div>
+                                              <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">{svc.summary}</p>
+                                            </div>
+                                          </label>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                          {!enabled && (
+                            <div className="border-t border-border/30 px-4 py-3 bg-background/30">
+                              <p className="text-[11px] text-muted-foreground italic">
+                                Toggle on to scope this phase. Leaving it off means nothing from {phase.label.toLowerCase()} goes into the proposal.
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
 
-                {/* Step 4: Recurring */}
+                {/* Step 4: Ongoing management */}
                 {step === 4 && (
                   <div className="space-y-3">
                     {availableRetainers.length === 0 ? (
@@ -437,22 +548,18 @@ const FindYourFit = () => {
                           Each toggle below kicks in <em>after</em> your launch month. Cancel anytime.
                         </p>
                         {availableRetainers.map((r) => {
-                          const active = picks.recurringSlugs.includes(r.serviceSlug);
+                          const active = picks.recurringOptIns.includes(r.slug);
                           return (
                             <button
-                              key={r.serviceSlug}
+                              key={r.slug}
                               type="button"
-                              onClick={() => toggleRecurring(r.serviceSlug)}
+                              onClick={() => toggleRecurring(r.slug)}
                               className={`w-full text-left rounded-xl border p-4 transition-all ${
                                 active ? "border-primary bg-primary/10" : "border-border/50 bg-card/40 hover:border-primary/40"
                               }`}
                             >
                               <div className="flex items-start gap-3">
-                                <span
-                                  className={`mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border ${
-                                    active ? "border-primary bg-primary text-primary-foreground" : "border-border/70"
-                                  }`}
-                                >
+                                <span className={`mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border ${active ? "border-primary bg-primary text-primary-foreground" : "border-border/70"}`}>
                                   {active && <Check className="h-2.5 w-2.5" />}
                                 </span>
                                 <div className="flex-1 min-w-0">
@@ -460,7 +567,7 @@ const FindYourFit = () => {
                                     <p className="text-sm font-medium">Continue {r.label}</p>
                                     <p className="text-sm font-semibold text-primary whitespace-nowrap">{fmt(r.monthly)}/mo</p>
                                   </div>
-                                  <p className="text-xs text-muted-foreground mt-1">From {r.from}. Starts month 2.</p>
+                                  <p className="text-xs text-muted-foreground mt-1">Starts month 2.</p>
                                 </div>
                               </div>
                             </button>
@@ -495,7 +602,7 @@ const FindYourFit = () => {
                 </div>
 
                 <p className="mt-6 text-center text-xs text-muted-foreground">
-                  Rather just browse? <Link to="/bundles" className="text-primary hover:underline">See all bundles</Link>
+                  Rather just browse? <Link to="/services" className="text-primary hover:underline">See the full services catalog</Link>
                 </p>
               </motion.section>
             )}
@@ -516,31 +623,61 @@ const FindYourFit = () => {
                   </h1>
                   <p className="mx-auto max-w-xl text-sm text-muted-foreground">
                     {hasPicks
-                      ? "Nothing here is final. Send it over and we'll walk through every line on a free 30-min call — adjust platforms, swap services, change the launch timing. You only see an invoice after we both agree."
+                      ? "Nothing here is final. Send it over and we'll walk through every line on a free 30-min call — adjust, swap, or trim. You only see an invoice after we both agree."
                       : "Go back and pick what you need — we'll assemble the right scope."}
                   </p>
                 </div>
 
                 {hasPicks && (
                   <>
-                    {/* Labor line items */}
-                    <section className="rounded-xl border border-border/50 bg-card/40 overflow-hidden divide-y divide-border/30">
-                      {proposal.labor.map((item) => (
-                        <div key={`${item.kind}-${item.slug}`} className="flex items-start gap-3 p-4">
-                          <Pencil className="h-3.5 w-3.5 text-muted-foreground/50 mt-1 flex-shrink-0" aria-hidden />
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium">{item.label}</p>
-                            {item.sublabel && (
-                              <p className="text-xs text-muted-foreground mt-0.5">{item.sublabel}</p>
-                            )}
-                            <p className="text-[11px] text-muted-foreground/60 mt-1 italic">Editable on the call</p>
+                    {/* Labor line items, grouped by phase */}
+                    {PHASES.map((phase) => {
+                      const items = proposal.labor.filter((it) => it.phase === phase.id);
+                      if (items.length === 0) return null;
+                      return (
+                        <section key={phase.id} className="mb-5">
+                          <h2 className="font-serif text-base font-semibold mb-2 text-primary/90">{phase.label}</h2>
+                          <div className="rounded-xl border border-border/50 bg-card/40 overflow-hidden divide-y divide-border/30">
+                            {items.map((item) => (
+                              <div key={`${item.kind}-${item.slug}`} className="flex items-start gap-3 p-4">
+                                <Pencil className="h-3.5 w-3.5 text-muted-foreground/50 mt-1 flex-shrink-0" aria-hidden />
+                                <div className="flex-1 min-w-0">
+                                  <p className="text-sm font-medium">{item.label}</p>
+                                  {item.sublabel && (
+                                    <p className="text-xs text-muted-foreground mt-0.5">{item.sublabel}</p>
+                                  )}
+                                  <p className="text-[11px] text-muted-foreground/60 mt-1 italic">Editable on the call</p>
+                                </div>
+                                <p className="text-sm font-semibold text-primary whitespace-nowrap">
+                                  {item.amount > 0 ? fmt(item.amount) : "TBD"}
+                                </p>
+                              </div>
+                            ))}
                           </div>
-                          <p className="text-sm font-semibold text-primary whitespace-nowrap">
-                            {item.amount > 0 ? fmt(item.amount) : "TBD"}
-                          </p>
+                        </section>
+                      );
+                    })}
+
+                    {/* Platform line items not tied to phases */}
+                    {proposal.labor.some((it) => !it.phase) && (
+                      <section className="mb-5">
+                        <h2 className="font-serif text-base font-semibold mb-2 text-primary/90">Platform setup</h2>
+                        <div className="rounded-xl border border-border/50 bg-card/40 overflow-hidden divide-y divide-border/30">
+                          {proposal.labor.filter((it) => !it.phase).map((item) => (
+                            <div key={`${item.kind}-${item.slug}`} className="flex items-start gap-3 p-4">
+                              <Pencil className="h-3.5 w-3.5 text-muted-foreground/50 mt-1 flex-shrink-0" aria-hidden />
+                              <div className="flex-1 min-w-0">
+                                <p className="text-sm font-medium">{item.label}</p>
+                                {item.sublabel && <p className="text-xs text-muted-foreground mt-0.5">{item.sublabel}</p>}
+                              </div>
+                              <p className="text-sm font-semibold text-primary whitespace-nowrap">
+                                {item.amount > 0 ? fmt(item.amount) : "TBD"}
+                              </p>
+                            </div>
+                          ))}
                         </div>
-                      ))}
-                    </section>
+                      </section>
+                    )}
 
                     {/* Pass-throughs */}
                     {proposal.passThrough.length > 0 && (
@@ -621,7 +758,6 @@ const FindYourFit = () => {
                         </>
                       )}
 
-                      {/* Discount progress */}
                       {proposal.nextTier && proposal.amountToNextTier !== undefined && proposal.amountToNextTier > 0 && (
                         <div className="border-t border-border/40 pt-3">
                           <p className="text-xs text-emerald-300/90">
@@ -673,7 +809,6 @@ const FindYourFit = () => {
                 )}
 
                 <p className="mt-8 text-center text-xs text-muted-foreground">
-                  <Link to="/bundles" className="text-primary hover:underline">See all bundles</Link> {" "}· {" "}
                   <Link to="/services" className="text-primary hover:underline">See all services</Link>
                 </p>
               </motion.section>
