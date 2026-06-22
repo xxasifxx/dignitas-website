@@ -697,7 +697,7 @@ export const SERVICES: Service[] = [
     description: "Named registered agent in your state of formation, receiving and forwarding legal mail and state notices.",
     price: { type: "monthly", amount: 20 },
     delivery: "recurring",
-    bundles: [],
+    bundles: ["us-clean-hands-only"],
     icon: Stamp,
   },
   {
@@ -708,7 +708,7 @@ export const SERVICES: Service[] = [
     description: "Premium US street address (not a PO box) with mail scan + forward — used for marketplace verification, banking KYC, and buyer trust.",
     price: { type: "monthly", amount: 15 },
     delivery: "recurring",
-    bundles: [],
+    bundles: ["us-clean-hands-only"],
     icon: Inbox,
   },
   {
