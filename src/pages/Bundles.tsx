@@ -7,8 +7,30 @@ import { BundleCard } from "@/components/BundleCard";
 import { BUNDLES } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
+const RAILS: { id: string; label: string; blurb: string; slugs: string[] }[] = [
+  {
+    id: "foundation",
+    label: "Foundation",
+    blurb: "Get credible, EU-cleared, and expo-ready.",
+    slugs: ["trust-foundation", "expo-domination-kit", "eu-compliance-launchpad"],
+  },
+  {
+    id: "growth",
+    label: "Marketing & Growth",
+    blurb: "Recurring engines for content, paid traffic, and marketplace ranking.",
+    slugs: ["always-on-social-studio", "paid-ads-ignition", "amazon-growth-engine", "us-market-intelligence"],
+  },
+  {
+    id: "sovereign",
+    label: "Sovereign & Banner",
+    blurb: "Own your US brand, or ship under our Dignitas\u2122 banner.",
+    slugs: ["lean-brand-tester", "omnichannel-empire", "dignitas-fast-track"],
+  },
+];
+
 const Bundles = () => {
   useDocumentTitle("Strategy Bundles — Just In Time Tech Services");
+  const bySlug = Object.fromEntries(BUNDLES.map((b) => [b.slug, b]));
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -17,25 +39,35 @@ const Bundles = () => {
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-primary">Core Strategy Bundles</p>
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Pick a starting point.</h1>
           <p className="mx-auto max-w-2xl text-muted-foreground">
-            Four packaged routes from local credibility to a full omnichannel US launch. Flat investments. 0% equity.
+            Packaged routes from local credibility to recurring marketing engines and a full omnichannel US launch. Flat investments. 0% equity.
           </p>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 md:px-6 mt-12">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {BUNDLES.map((b, i) => (
-              <motion.div
-                key={b.slug}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-              >
-                <BundleCard bundle={b} />
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        {RAILS.map((rail) => (
+          <section key={rail.id} className="mx-auto max-w-6xl px-4 md:px-6 mt-14">
+            <div className="mb-5 border-l-2 border-primary pl-4">
+              <h2 className="font-serif text-2xl md:text-3xl font-bold">{rail.label}</h2>
+              <p className="text-sm text-muted-foreground mt-1">{rail.blurb}</p>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {rail.slugs.map((slug, i) => {
+                const b = bySlug[slug];
+                if (!b) return null;
+                return (
+                  <motion.div
+                    key={b.slug}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.06 }}
+                  >
+                    <BundleCard bundle={b} />
+                  </motion.div>
+                );
+              })}
+            </div>
+          </section>
+        ))}
 
         <section className="mx-auto max-w-6xl px-4 md:px-6 mt-16">
           <h2 className="font-serif text-2xl md:text-3xl font-bold mb-6 text-center">What's included</h2>
