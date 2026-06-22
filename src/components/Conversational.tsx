@@ -7,10 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import {
   buildProposal,
   getService,
-  formatPrice,
   SITUATIONS,
-  BUDGET_TIERS,
-  PLATFORMS,
   type ProposalInput,
   type SituationId,
 } from "@/data/catalog";
