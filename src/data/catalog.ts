@@ -884,6 +884,83 @@ export function servicesByBundle(bundleSlug: string) {
   return SERVICES.filter((s) => s.bundles.includes(bundleSlug));
 }
 
+// Per-bundle quantities for services priced perUnit / monthly / with extras.
+// Used by bundleSavings() to compute realistic à la carte sums.
+type BundleExtras = Record<string, { qty?: number; monthMonths?: number; extraImages?: number }>;
+
+const BUNDLE_EXTRAS: Record<string, BundleExtras> = {
+  "trust-foundation": {
+    "nfc-smart-cards": { qty: 2 }, // 2 cards * $8 = $16 added on top of $75 setup
+  },
+  "expo-domination-kit": {
+    "nfc-smart-cards": { qty: 5 }, // 5 cards * $8 = $40 on top of $75 setup
+  },
+  "eu-compliance-launchpad": {
+    "qr-nfc-tag-integration": { qty: 100 }, // 100 tagged SKUs at $1
+  },
+  "always-on-social-studio": {
+    "product-photography-direction": { extraImages: 15 }, // 15 * $1.50 = $22.50
+    "social-content-pro": { monthMonths: 1 },
+  },
+  "paid-ads-ignition": {
+    "google-ads-management": { monthMonths: 1 },
+    "meta-ads-management": { monthMonths: 1 },
+  },
+  "amazon-growth-engine": {
+    "amazon-aplus-content": { qty: 3 },
+    "dignitas-listing-creation": { qty: 10 },
+    "amazon-ppc-management": { monthMonths: 1 },
+    "marketplace-listing-optimization": { monthMonths: 1 },
+  },
+  "dignitas-fast-track": {
+    "dignitas-listing-creation": { qty: 5 },
+  },
+};
+
+export type BundleSavings = {
+  listPrice: number;
+  savings: number;
+  percent: number; // displayed percent, clamped to 50
+  monthlyAfter: number | null;
+};
+
+export function bundleSavings(slug: string): BundleSavings | null {
+  const bundle = getBundle(slug);
+  if (!bundle) return null;
+  const composed = servicesByBundle(slug);
+  if (composed.length === 0) return null;
+  const extras = BUNDLE_EXTRAS[slug] ?? {};
+  let listPrice = 0;
+  let monthlyAfter = 0;
+  for (const s of composed) {
+    const ex = extras[s.slug] ?? {};
+    if (s.price.type === "perUnit") {
+      const qty = ex.qty ?? 1;
+      listPrice += s.price.amount * qty;
+    } else if (s.price.type === "monthly") {
+      const months = ex.monthMonths ?? 1;
+      listPrice += s.price.amount * months;
+      monthlyAfter += s.price.amount;
+    } else if (s.slug === "nfc-smart-cards") {
+      listPrice += s.price.amount + 8 * (ex.qty ?? 0);
+    } else if (s.slug === "product-photography-direction") {
+      listPrice += s.price.amount + 1.5 * (ex.extraImages ?? 0);
+    } else {
+      listPrice += s.price.amount;
+    }
+  }
+  if (bundle.monthlyAfter != null) monthlyAfter = bundle.monthlyAfter;
+  const savings = Math.max(0, Math.round(listPrice - bundle.investment));
+  const rawPercent = listPrice > 0 ? (savings / listPrice) * 100 : 0;
+  const percent = Math.min(50, Math.round(rawPercent));
+  return {
+    listPrice: Math.round(listPrice),
+    savings,
+    percent,
+    monthlyAfter: monthlyAfter > 0 ? monthlyAfter : null,
+  };
+}
+
 export const PART_LABELS: Record<Part, { title: string; subtitle: string }> = {
   foundation: { title: "Part 1 \u2014 Pre-Export Foundation", subtitle: "Local identity, upgrades, and expo readiness." },
   compliance: { title: "Part 2 \u2014 Global Supply Chain & Compliance", subtitle: "EU DPP, US Clean Hands, marketplace approval, storefronts." },
@@ -897,5 +974,6 @@ export function formatPrice(p: Service["price"]): string {
     case "admin": return `${amt} Admin Fee`;
     case "base": return `${amt} Base Build`;
     case "perUnit": return `${amt} per ${p.unit ?? "unit"}`;
+    case "monthly": return `${amt} / month`;
   }
 }
