@@ -17,8 +17,22 @@ export function BundleCard({ bundle, featured = false }: { bundle: Bundle; featu
   return (
     <Link
       to={`/bundles/${bundle.slug}`}
-      className={`group flex flex-col rounded-xl border bg-card/60 p-6 transition-all hover:bg-card hover:shadow-[0_0_40px_-12px_hsl(var(--primary)/0.2)] ${t.ring} ${featured ? "ring-1 ring-primary/30" : ""}`}
+      className={`group flex flex-col overflow-hidden rounded-xl border bg-card/60 transition-all hover:bg-card hover:shadow-[0_0_40px_-12px_hsl(var(--primary)/0.2)] ${t.ring} ${featured ? "ring-1 ring-primary/30" : ""}`}
     >
+      {bundle.image && (
+        <div className="relative h-32 w-full overflow-hidden bg-secondary/30">
+          <img
+            src={bundle.image}
+            alt=""
+            loading="lazy"
+            width={1536}
+            height={1024}
+            className="h-full w-full object-cover opacity-70 transition-opacity group-hover:opacity-90"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-card/95 via-card/30 to-transparent" />
+        </div>
+      )}
+      <div className="flex flex-col flex-1 p-6">
       <div className="flex items-center justify-between mb-3">
         <span className={`rounded-full px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-medium ${t.chip}`}>
           Bundle {bundle.number} &middot; {t.label}
@@ -55,6 +69,7 @@ export function BundleCard({ bundle, featured = false }: { bundle: Bundle; featu
         <span className="inline-flex items-center gap-1 text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
           View <ArrowRight className="h-3 w-3" />
         </span>
+      </div>
       </div>
     </Link>
   );

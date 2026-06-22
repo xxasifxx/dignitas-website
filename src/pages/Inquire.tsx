@@ -30,14 +30,29 @@ const Inquire = () => {
   const { trackEvent } = useAnalytics("/inquire");
 
   const initialPathway = (params.get("pathway") || "") as "" | "foundation" | "sovereign" | "dignitas";
-  const initialBundle = params.get("bundle") || "";
+  // ?bundles=a,b,c (CSV from Find Your Fit) takes precedence; ?bundle=slug kept for back-compat.
+  const initialBundlesCsv = params.get("bundles") || "";
+  const initialBundlesList = initialBundlesCsv.split(",").filter(Boolean);
+  const initialBundle = initialBundlesList[0] || params.get("bundle") || "";
+  const extraBundles = initialBundlesList.slice(1);
   const initialServices = (params.get("services") || "").split(",").filter(Boolean);
   const initialAddon = params.get("addon") || "";
 
   const addonBundle = initialAddon ? getBundle(initialAddon) : undefined;
-  const initialNotes = addonBundle
-    ? `Recommended add-on from the Find Your Fit quiz: ${addonBundle.name} ($${addonBundle.investment.toLocaleString()}).`
-    : "";
+  const extraBundleNotes = extraBundles
+    .map((slug) => getBundle(slug))
+    .filter(Boolean)
+    .map((b) => `+ ${b!.name} ($${b!.investment.toLocaleString()})`)
+    .join("\n");
+  const initialNotesParts = [
+    addonBundle
+      ? `Recommended add-on from the Find Your Fit quiz: ${addonBundle.name} ($${addonBundle.investment.toLocaleString()}).`
+      : null,
+    extraBundleNotes
+      ? `Additional bundles from your Find Your Fit stack:\n${extraBundleNotes}`
+      : null,
+  ].filter(Boolean);
+  const initialNotes = initialNotesParts.join("\n\n");
 
   // If a bundle is preselected via URL, infer its pathway for context.
   const inferredPathway = initialPathway || (initialBundle ? getBundle(initialBundle)?.pathway ?? "" : "");
