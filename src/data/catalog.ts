@@ -1518,6 +1518,12 @@ export const BUNDLES: Bundle[] = [
     proofPoint: "Sovereign Clean Hands model — every asset is yours. JITTS takes 0% equity.",
     ctaLabel: "Build your sovereign US brand",
     image: usWarehouseImg,
+    featured: true,
+    outcomes: [
+      "Clean US LLC, EIN, banking, and digital silo in your name",
+      "Shopify storefront live with your first 10 SKUs",
+      "0% equity — every login transferred to you",
+    ],
   },
   {
     slug: "omnichannel-empire",
