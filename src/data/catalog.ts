@@ -23,7 +23,6 @@ import paidAdsImg from "@/assets/paid-ads-dashboard.jpg";
 // ============================================================
 export type Phase = "foundation" | "storefront" | "market-access" | "growth";
 export type Delivery = "one-time" | "recurring" | "per-unit" | "pass-through";
-export type BundleRail = "foundation" | "sovereign" | "fast-track";
 export type SituationId =
   | "credibility"
   | "expo"
@@ -124,38 +123,6 @@ export type Service = {
   bundles: string[];
   icon: LucideIcon;
   clientPaysDirect?: string;
-};
-
-export type Bundle = {
-  slug: string;
-  tier: "essentials" | "beginner" | "enterprise" | "growth";
-  rail: BundleRail;
-  number: number;
-  name: string;
-  tagline: string;
-  profile: string;
-  deliverables: string[];
-  investment: number;
-  investmentNote: string;
-  headline: string;
-  narrative: string[];
-  forYouIf: string[];
-  notForYouIf: string[];
-  stages: {
-    phase: Phase;
-    label: string;
-    beats: string[];
-    anchorSlugs: string[];
-  }[];
-  wizardSituation: SituationId;
-  engagementNote: string;
-  pitch?: string;
-  proofPoint?: string;
-  ctaLabel?: string;
-  monthlyAfter?: number;
-  image?: string;
-  featured?: boolean;
-  outcomes?: string[];
 };
 
 // ============================================================
