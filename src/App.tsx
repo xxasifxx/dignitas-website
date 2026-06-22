@@ -19,6 +19,7 @@ import Bundles from "./pages/Bundles";
 import LegacyBundleRedirect from "./pages/LegacyBundleRedirect";
 import Inquire from "./pages/Inquire";
 import FindYourFit from "./pages/FindYourFit";
+import Contact from "./pages/Contact";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +47,7 @@ const App = () => (
             <Route path="/pathways/sovereign" element={<Navigate to="/bundles/launch-your-own-brand" replace />} />
             <Route path="/pathways/dignitas" element={<Navigate to="/bundles/sell-into-us-this-quarter" replace />} />
             <Route path="/inquire" element={<Inquire />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="/manufacturers" element={<Navigate to="/services" replace />} />
             <Route path="/dignitas" element={<Navigate to="/bundles/sell-into-us-this-quarter" replace />} />
             <Route path="/product/:id" element={<ProductPassport />} />

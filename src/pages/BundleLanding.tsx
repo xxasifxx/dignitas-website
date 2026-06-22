@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Compass, MessageCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -10,6 +11,15 @@ import {
   SITUATION_LANDINGS,
   getSituationLanding,
 } from "@/data/situations";
+
+const RUNG_OG: Record<string, string> = {
+  credibility: "/og/rung-01-credibility.jpg",
+  expo: "/og/rung-02-expo.jpg",
+  "eu-customs": "/og/rung-03-eu-customs.jpg",
+  "us-now": "/og/rung-04-us-now.jpg",
+  "own-brand": "/og/rung-05-own-brand.jpg",
+  "already-selling": "/og/rung-06-growth.jpg",
+};
 
 const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
 
@@ -59,6 +69,25 @@ const BundleLanding = () => {
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
+      <Helmet>
+        <title>{landing.metaTitle}</title>
+        <meta name="description" content={landing.metaDesc} />
+        <link rel="canonical" href={`https://dignitas.pk/bundles/${landing.slug}`} />
+        <meta property="og:title" content={landing.metaTitle} />
+        <meta property="og:description" content={landing.metaDesc} />
+        <meta property="og:url" content={`https://dignitas.pk/bundles/${landing.slug}`} />
+        <meta property="og:image" content={`https://dignitas.pk${RUNG_OG[landing.id] ?? "/og/rung-01-credibility.jpg"}`} />
+        <meta name="twitter:image" content={`https://dignitas.pk${RUNG_OG[landing.id] ?? "/og/rung-01-credibility.jpg"}`} />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: landing.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        })}</script>
+      </Helmet>
       <SiteHeader />
       <main className="pt-24 md:pt-28 pb-20">
         {/* HERO */}
