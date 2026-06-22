@@ -124,17 +124,27 @@ const FindYourFit = () => {
     [picks.situationId, picks.platformIds]
   );
 
+  // Cores the user has explicitly opted out of (still allowed; reduces scope/price)
+  const effectiveCoreSlugs = useMemo(
+    () => coreSlugs.filter((s) => !picks.excludedCoreSlugs.includes(s)),
+    [coreSlugs, picks.excludedCoreSlugs]
+  );
+  const excludedActiveCores = useMemo(
+    () => coreSlugs.filter((s) => picks.excludedCoreSlugs.includes(s)),
+    [coreSlugs, picks.excludedCoreSlugs]
+  );
+
   // Final service slug set = core ∪ user-picked, dedup, but ONLY from phases the user enabled
   // (core items always carry regardless of phase gate).
   const finalServiceSlugs = useMemo(() => {
-    const out = new Set<string>(coreSlugs);
+    const out = new Set<string>(effectiveCoreSlugs);
     for (const slug of picks.pickedServiceSlugs) {
       const svc = getService(slug);
       if (!svc) continue;
       if (picks.enabledPhases.includes(svc.phase)) out.add(slug);
     }
     return Array.from(out);
-  }, [coreSlugs, picks.pickedServiceSlugs, picks.enabledPhases]);
+  }, [effectiveCoreSlugs, picks.pickedServiceSlugs, picks.enabledPhases]);
 
   // Recurring slugs available to opt into = any recurring service in the final set
   // (we surface them as toggles on step 5 so the user can decide to continue past launch month)
@@ -213,11 +223,25 @@ const FindYourFit = () => {
         : [...p.recurringOptIns, slug],
     }));
 
+  // Opt a recommended/core service in or out of the proposal
+  const toggleCore = (slug: string) =>
+    setPicks((p) => ({
+      ...p,
+      excludedCoreSlugs: p.excludedCoreSlugs.includes(slug)
+        ? p.excludedCoreSlugs.filter((s) => s !== slug)
+        : [...p.excludedCoreSlugs, slug],
+    }));
+  const reAddCore = (slug: string) =>
+    setPicks((p) => ({
+      ...p,
+      excludedCoreSlugs: p.excludedCoreSlugs.filter((s) => s !== slug),
+    }));
+
   // Auto-enable phases that contain any core/included service
   useEffect(() => {
-    if (coreSlugs.length === 0) return;
+    if (effectiveCoreSlugs.length === 0) return;
     const phasesToEnable = new Set<Phase>(picks.enabledPhases);
-    for (const slug of coreSlugs) {
+    for (const slug of effectiveCoreSlugs) {
       const svc = getService(slug);
       if (svc) phasesToEnable.add(svc.phase);
     }
@@ -225,7 +249,7 @@ const FindYourFit = () => {
       setPicks((p) => ({ ...p, enabledPhases: Array.from(phasesToEnable) }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [coreSlugs]);
+  }, [effectiveCoreSlugs]);
 
   const advance = () => {
     if (step < TOTAL_STEPS) {
@@ -239,6 +263,7 @@ const FindYourFit = () => {
           platforms: picks.platformIds,
           services: finalServiceSlugs,
           recurring: picks.recurringOptIns,
+          excludedCore: picks.excludedCoreSlugs,
         });
       }
     }
