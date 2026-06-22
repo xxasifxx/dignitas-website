@@ -1313,8 +1313,8 @@ export const SITUATIONS: Situation[] = [
   },
   {
     id: "own-brand",
-    label: "I want to build my own US brand",
-    description: "Your own LLC, EIN, trademark, and storefront. You own everything.",
+    label: "I want to launch or relocate a brand into a new market",
+    description: "Whether you're a PK factory going greenfield, a PK brand expanding abroad, an established foreign brand (Canada/UK/AU/EU) entering the US, or a US-based founder sourcing abroad — this is the build-it-yourself path. Your own LLC, trademark, storefront, every login.",
     suggestedPlatforms: ["shopify"],
   },
   {
