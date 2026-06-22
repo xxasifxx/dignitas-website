@@ -1342,6 +1342,12 @@ export const BUNDLES: Bundle[] = [
     pitch: "ESPR enforcement is here. Without a DPP on every SKU, your container gets held.",
     ctaLabel: "Get EU-cleared",
     image: euCustomsImg,
+    featured: true,
+    outcomes: [
+      "DPP schema mapped to ESPR's expected fields",
+      "100 SKUs tagged with NFC or QR — passports live",
+      "Liability carrier lined up before your next shipment",
+    ],
   },
   {
     slug: "alibaba-gold-launch",
