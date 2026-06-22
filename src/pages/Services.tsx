@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PriceTag } from "@/components/PriceTag";
-import { SERVICES, PART_LABELS, type Part, type Pathway } from "@/data/catalog";
+import { SERVICES, PHASES, type Pathway } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import craftsmanImg from "@/assets/craftsman-hands.jpg";
 
@@ -15,8 +15,6 @@ const PATHS: { value: "all" | Pathway; label: string }[] = [
   { value: "sovereign", label: "Sovereign" },
   { value: "dignitas", label: "Dignitas" },
 ];
-
-const PARTS_ORDER: Part[] = ["foundation", "compliance", "intelligence"];
 
 const Services = () => {
   useDocumentTitle("Services Catalog — Just In Time Tech Services");
@@ -67,22 +65,25 @@ const Services = () => {
         </section>
 
         <section className="mx-auto max-w-5xl px-4 md:px-6 pb-24">
-          {PARTS_ORDER.map((part) => {
-            const items = filtered.filter((s) => s.part === part);
+          {PHASES.map((phase) => {
+            const items = filtered.filter((s) => s.phase === phase.id);
             if (items.length === 0) return null;
-            const sections = Array.from(new Set(items.map((i) => i.section)));
             return (
-              <div key={part} id={part} className="mt-12 first:mt-0">
+              <div key={phase.id} id={phase.id} className="mt-12 first:mt-0">
                 <div className="mb-6 border-l-2 border-primary pl-4">
-                  <h2 className="font-serif text-2xl md:text-3xl font-bold">{PART_LABELS[part].title}</h2>
-                  <p className="text-sm text-muted-foreground mt-1">{PART_LABELS[part].subtitle}</p>
+                  <h2 className="font-serif text-2xl md:text-3xl font-bold">{phase.label}</h2>
+                  <p className="text-sm text-muted-foreground mt-1">{phase.blurb}</p>
                 </div>
 
-                {sections.map((section) => (
-                  <div key={section} className="mb-8">
-                    <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary/80">{section}</h3>
+                {phase.subgroups.map((sg) => {
+                  const subItems = items.filter((s) => s.subgroup === sg.id);
+                  if (subItems.length === 0) return null;
+                  return (
+                  <div key={sg.id} className="mb-8">
+                    <h3 className="mb-1 text-sm font-semibold uppercase tracking-wider text-primary/80">{sg.label}</h3>
+                    <p className="mb-3 text-xs text-muted-foreground">{sg.blurb}</p>
                     <div className="divide-y divide-border/30 rounded-xl border border-border/40 bg-card/40 overflow-hidden">
-                      {items.filter((s) => s.section === section).map((s, i) => (
+                      {subItems.map((s, i) => (
                         <motion.div
                           key={s.slug}
                           initial={{ opacity: 0, y: 10 }}
@@ -112,7 +113,8 @@ const Services = () => {
                       ))}
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             );
           })}
