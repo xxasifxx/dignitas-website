@@ -8,6 +8,7 @@ import {
   Briefcase, Barcode, ArrowRightLeft, ListPlus, Mail, Palette,
   Camera, Layout, MessageCircle, CalendarDays, Film, Target,
   Users, ShoppingBag, FileSearch, TrendingUp,
+  Video, Sparkles, Star,
 } from "lucide-react";
 
 export type Pathway = "foundation" | "sovereign" | "dignitas";
