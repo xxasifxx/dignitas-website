@@ -5,6 +5,9 @@ import {
   Landmark, Hash, Globe2, CreditCard, Phone,
   Store as StoreIcon, Grid3x3, Network, RotateCcw,
   Calculator, Search, Truck, Megaphone,
+  Briefcase, Barcode, ArrowRightLeft, ListPlus, Mail, Palette,
+  Camera, Layout, MessageCircle, CalendarDays, Film, Target,
+  Users, ShoppingBag, FileSearch, TrendingUp,
 } from "lucide-react";
 
 export type Pathway = "foundation" | "sovereign" | "dignitas";
@@ -17,7 +20,7 @@ export type Service = {
   title: string;
   summary: string;
   description: string;
-  price: { type: "flat" | "admin" | "perUnit" | "base"; amount: number; unit?: string; note?: string };
+  price: { type: "flat" | "admin" | "perUnit" | "base" | "monthly"; amount: number; unit?: string; note?: string };
   pathwayTags: Pathway[];
   bundles: string[];
   icon: LucideIcon;
@@ -25,10 +28,10 @@ export type Service = {
 };
 
 export type Bundle = {
-  slug: "trust-foundation" | "dignitas-fast-track" | "lean-brand-tester" | "omnichannel-empire";
-  tier: "essentials" | "beginner" | "enterprise";
+  slug: string;
+  tier: "essentials" | "beginner" | "enterprise" | "growth";
   pathway: Pathway;
-  number: 0 | 1 | 2 | 3;
+  number: number;
   name: string;
   tagline: string;
   profile: string;
@@ -39,6 +42,7 @@ export type Bundle = {
   pitch?: string;
   proofPoint?: string;
   ctaLabel?: string;
+  monthlyAfter?: number;
 };
 
 export type PathwayDef = {
@@ -49,8 +53,8 @@ export type PathwayDef = {
   whoItsFor: string;
   whatYouGet: string[];
   notes?: string[];
-  bundleSlug: Bundle["slug"];
-  bundleSlugs?: Bundle["slug"][];
+  bundleSlug: string;
+  bundleSlugs?: string[];
 };
 
 export const SERVICES: Service[] = [
