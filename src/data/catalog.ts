@@ -154,6 +154,8 @@ export type Bundle = {
   ctaLabel?: string;
   monthlyAfter?: number;
   image?: string;
+  featured?: boolean;
+  outcomes?: string[];
 };
 
 // ============================================================
@@ -1340,6 +1342,12 @@ export const BUNDLES: Bundle[] = [
     pitch: "ESPR enforcement is here. Without a DPP on every SKU, your container gets held.",
     ctaLabel: "Get EU-cleared",
     image: euCustomsImg,
+    featured: true,
+    outcomes: [
+      "DPP schema mapped to ESPR's expected fields",
+      "100 SKUs tagged with NFC or QR — passports live",
+      "Liability carrier lined up before your next shipment",
+    ],
   },
   {
     slug: "alibaba-gold-launch",
@@ -1510,6 +1518,12 @@ export const BUNDLES: Bundle[] = [
     proofPoint: "Sovereign Clean Hands model — every asset is yours. JITTS takes 0% equity.",
     ctaLabel: "Build your sovereign US brand",
     image: usWarehouseImg,
+    featured: true,
+    outcomes: [
+      "Clean US LLC, EIN, banking, and digital silo in your name",
+      "Shopify storefront live with your first 10 SKUs",
+      "0% equity — every login transferred to you",
+    ],
   },
   {
     slug: "omnichannel-empire",
@@ -1798,6 +1812,12 @@ export const BUNDLES: Bundle[] = [
     proofPoint: "Over 80% of international Walmart applicants are rejected. We're already approved.",
     ctaLabel: "Pick your platforms",
     image: usWarehouseImg,
+    featured: true,
+    outcomes: [
+      "Live on US marketplaces in weeks, not quarters — no LLC required",
+      "Dignitas™ brand licensing + liability firewall protecting both sides",
+      "GS1 GTINs and cross-border payment rails handled for you",
+    ],
   },
   {
     slug: "always-on-social-studio",
