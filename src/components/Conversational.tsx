@@ -12,7 +12,6 @@ import {
   type SituationId,
 } from "@/data/catalog";
 import {
-  SCRIPT,
   nextQuestion,
   picksFromLog,
   truncateLogTo,
