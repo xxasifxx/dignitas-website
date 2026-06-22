@@ -6,6 +6,14 @@ import { BundleCard } from "@/components/BundleCard";
 import { PriceTag } from "@/components/PriceTag";
 import { getPathway, getBundle, servicesByPathway, type Pathway as PT } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import expoBoothImg from "@/assets/expo-booth.jpg";
+import usWarehouseImg from "@/assets/us-warehouse.jpg";
+
+const PATHWAY_IMAGES: Record<PT, string> = {
+  foundation: expoBoothImg,
+  sovereign: usWarehouseImg,
+  dignitas: usWarehouseImg,
+};
 
 export function PathwayPage({ slug }: { slug: PT }) {
   const pathway = getPathway(slug);
@@ -15,19 +23,32 @@ export function PathwayPage({ slug }: { slug: PT }) {
   const services = servicesByPathway(slug);
   const primaryBundle = getBundle(pathway.bundleSlug);
   const allBundleSlugs = pathway.bundleSlugs ?? [pathway.bundleSlug];
+  const heroImage = PATHWAY_IMAGES[slug];
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <SiteHeader />
-      <main className="pt-24 md:pt-28 pb-20">
-        <div className="mx-auto max-w-5xl px-4 md:px-6">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6">
-            <ArrowLeft className="h-4 w-4" /> Home
-          </Link>
+      <main className="pb-20">
+        <section className="relative overflow-hidden">
+          <img
+            src={heroImage}
+            alt=""
+            width={1536}
+            height={1024}
+            className="absolute inset-0 h-full w-full object-cover opacity-35"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/80 to-background" />
+          <div className="relative mx-auto max-w-5xl px-4 md:px-6 pt-28 md:pt-36 pb-12">
+            <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6">
+              <ArrowLeft className="h-4 w-4" /> Home
+            </Link>
+            <p className="text-xs uppercase tracking-[0.18em] text-primary mb-3">Pathway {pathway.number}</p>
+            <h1 className="font-serif text-4xl md:text-6xl font-bold leading-tight">{pathway.name}</h1>
+            <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl">{pathway.tagline}</p>
+          </div>
+        </section>
 
-          <p className="text-xs uppercase tracking-[0.18em] text-primary mb-3">Pathway {pathway.number}</p>
-          <h1 className="font-serif text-4xl md:text-6xl font-bold leading-tight">{pathway.name}</h1>
-          <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl">{pathway.tagline}</p>
+        <div className="mx-auto max-w-5xl px-4 md:px-6">
 
           <section className="mt-10 grid gap-8 md:grid-cols-[1.4fr_1fr]">
             <div>

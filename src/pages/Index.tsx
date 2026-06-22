@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PATHWAYS } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import heroFactoryImg from "@/assets/hero-factory-night.jpg";
+import craftsmanImg from "@/assets/craftsman-hands.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -23,7 +25,15 @@ const Index = () => {
 
       {/* Hero */}
       <section className="relative pt-28 md:pt-36 pb-20 md:pb-28 px-4 md:px-6 text-center overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.12),transparent_60%)] pointer-events-none" />
+        <img
+          src={heroFactoryImg}
+          alt=""
+          width={1536}
+          height={1024}
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.18),transparent_60%)] pointer-events-none" />
         <div className="relative mx-auto max-w-4xl">
           <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={0} className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-primary">
             Just In Time Tech Services &middot; Sialkot to Global
@@ -36,7 +46,7 @@ const Index = () => {
           </motion.p>
           <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link to="/find-your-fit" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
-              Find your fit in 3 questions <ArrowRight className="h-4 w-4" />
+              Find your fit <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/bundles" className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
               Or browse all bundles
@@ -90,18 +100,27 @@ const Index = () => {
       </section>
 
       {/* Quiz nudge */}
-      <section className="py-16 md:py-20 px-4 md:px-6 border-t border-border/30 bg-card/20">
-        <div className="mx-auto max-w-3xl text-center">
+      <section className="relative py-16 md:py-20 px-4 md:px-6 border-t border-border/30 overflow-hidden">
+        <img
+          src={craftsmanImg}
+          alt=""
+          loading="lazy"
+          width={1536}
+          height={1024}
+          className="absolute inset-0 h-full w-full object-cover opacity-15"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/85 to-background/90" />
+        <div className="relative mx-auto max-w-3xl text-center">
           <Compass className="h-8 w-8 text-primary mx-auto mb-4" />
           <h2 className="font-serif text-3xl md:text-4xl font-bold mb-3">Not sure which route fits?</h2>
           <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-            Three quick questions — stage, goal, and one optional add-on. We map you to the right bundle.
+            Four short steps — foundation, US go-to-market, add-ons, anything else. We assemble the right stack.
           </p>
           <Link to="/find-your-fit" className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">
-            Take the 3-question quiz <ArrowRight className="h-4 w-4" />
+            Find your fit <ArrowRight className="h-4 w-4" />
           </Link>
           <p className="mt-4 text-xs text-muted-foreground">
-            Or <Link to="/bundles" className="text-primary hover:underline">compare all 10 bundles</Link>.
+            Or <Link to="/bundles" className="text-primary hover:underline">compare all bundles</Link>.
           </p>
         </div>
       </section>

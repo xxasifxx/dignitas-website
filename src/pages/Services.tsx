@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PriceTag } from "@/components/PriceTag";
 import { SERVICES, PART_LABELS, type Part, type Pathway } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import craftsmanImg from "@/assets/craftsman-hands.jpg";
 
 const PATHS: { value: "all" | Pathway; label: string }[] = [
   { value: "all", label: "All" },
@@ -30,13 +31,26 @@ const Services = () => {
     <div className="dark min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main className="pt-24 md:pt-28">
-        <section className="mx-auto max-w-5xl px-4 md:px-6 pb-10 text-center">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-primary">Strategic Capability Catalog</p>
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Services</h1>
-          <p className="mx-auto max-w-2xl text-muted-foreground">
-            Pick line items, build a package, or jump straight to a bundle. Flat, transparent fees. 0% equity.
-          </p>
+        <section className="relative mb-10 overflow-hidden border-b border-border/30">
+          <img
+            src={craftsmanImg}
+            alt=""
+            loading="lazy"
+            width={1536}
+            height={1024}
+            className="absolute inset-0 h-full w-full object-cover opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
+          <div className="relative mx-auto max-w-5xl px-4 md:px-6 py-14 md:py-20 text-center">
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-primary">Strategic Capability Catalog</p>
+            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Services</h1>
+            <p className="mx-auto max-w-2xl text-muted-foreground">
+              Pick line items, build a package, or jump straight to a bundle. Flat, transparent fees. 0% equity.
+            </p>
+          </div>
+        </section>
 
+        <section className="mx-auto max-w-5xl px-4 md:px-6 pb-10 text-center">
           <div className="mt-8 inline-flex flex-wrap justify-center gap-2 rounded-lg border border-border/50 bg-secondary/20 p-1.5">
             {PATHS.map((p) => (
               <button
