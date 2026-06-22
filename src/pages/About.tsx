@@ -17,8 +17,8 @@ const About = () => {
             We engineer the e-commerce pipeline for Sialkot's manufacturers.
           </h1>
           <p className="text-lg text-muted-foreground mb-10">
-            Just In Time is two companies and three pathways to market &mdash; built so that the factory keeps its brand,
-            its margin, and its enterprise value.
+            Just In Time is two companies and one consultative wizard that assembles the right atomic services
+            &mdash; built so that the factory keeps its brand, its margin, and its enterprise value.
           </p>
 
           <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid gap-5 sm:grid-cols-2 mb-12">

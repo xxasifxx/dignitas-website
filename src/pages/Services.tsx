@@ -1,29 +1,37 @@
-import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PriceTag } from "@/components/PriceTag";
-import { SERVICES, PHASES, type Pathway } from "@/data/catalog";
+import { SERVICES, PHASES, type Phase } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import craftsmanImg from "@/assets/craftsman-hands.jpg";
 
-const PATHS: { value: "all" | Pathway; label: string }[] = [
-  { value: "all", label: "All" },
+const PHASE_FILTERS: { value: "all" | Phase; label: string }[] = [
+  { value: "all", label: "All phases" },
   { value: "foundation", label: "Foundation" },
-  { value: "sovereign", label: "Sovereign" },
-  { value: "dignitas", label: "Dignitas" },
+  { value: "storefront", label: "Storefront" },
+  { value: "market-access", label: "Market access" },
+  { value: "growth", label: "Growth" },
 ];
 
 const Services = () => {
   useDocumentTitle("Services Catalog — Just In Time Tech Services");
-  const [filter, setFilter] = useState<"all" | Pathway>("all");
+  const [params, setParams] = useSearchParams();
+  const initial = (params.get("phase") as Phase | null) ?? "all";
+  const [filter, setFilter] = useState<"all" | Phase>(initial);
 
-  const filtered = useMemo(
-    () => (filter === "all" ? SERVICES : SERVICES.filter((s) => s.pathwayTags.includes(filter))),
-    [filter]
-  );
+  useEffect(() => {
+    const next = new URLSearchParams(params);
+    if (filter === "all") next.delete("phase");
+    else next.set("phase", filter);
+    setParams(next, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter]);
+
+  const filtered = filter === "all" ? SERVICES : SERVICES.filter((s) => s.phase === filter);
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
@@ -50,7 +58,7 @@ const Services = () => {
 
         <section className="mx-auto max-w-5xl px-4 md:px-6 pb-10 text-center">
           <div className="mt-8 inline-flex flex-wrap justify-center gap-2 rounded-lg border border-border/50 bg-secondary/20 p-1.5">
-            {PATHS.map((p) => (
+            {PHASE_FILTERS.map((p) => (
               <button
                 key={p.value}
                 onClick={() => setFilter(p.value)}
@@ -122,13 +130,13 @@ const Services = () => {
           <div className="mt-16 rounded-xl border border-primary/30 bg-primary/5 px-6 py-10 text-center">
             <h2 className="font-serif text-2xl font-bold mb-2">Not sure what you need?</h2>
             <p className="text-sm text-muted-foreground mb-5 max-w-md mx-auto">
-              Tell us about your factory and what you're trying to ship. We'll point you at the right pathway and bundle.
+              Take the 4-step wizard. We'll assemble the right atomic services for what you're trying to ship.
             </p>
             <Link
-              to="/inquire"
+              to="/find-your-fit"
               className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Start an inquiry <ArrowRight className="h-4 w-4" />
+              Find your fit <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>

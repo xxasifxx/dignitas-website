@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Info } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PriceTag } from "@/components/PriceTag";
-import { getService, getBundle, getPathway, getPhase, getSubgroup } from "@/data/catalog";
+import { getService, getBundle, getPhase, getSubgroup } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const ServiceDetail = () => {
@@ -40,18 +40,6 @@ const ServiceDetail = () => {
 
           <div className="flex flex-wrap items-center gap-2 mb-8">
             <PriceTag price={service.price} />
-            {service.pathwayTags.map((p) => {
-              const pw = getPathway(p);
-              return (
-                <Link
-                  key={p}
-                  to={`/pathways/${p}`}
-                  className="rounded-md border border-border/50 px-2.5 py-1 text-xs text-muted-foreground hover:text-primary hover:border-primary/40"
-                >
-                  {pw?.name.replace("The ", "")}
-                </Link>
-              );
-            })}
           </div>
 
           <p className="text-base md:text-lg text-foreground/90 leading-relaxed">{service.description}</p>
