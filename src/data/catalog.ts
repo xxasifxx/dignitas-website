@@ -977,7 +977,8 @@ const BUNDLE_EXTRAS: Record<string, BundleExtras> = {
     "qr-nfc-tag-integration": { qty: 100 }, // 100 tagged SKUs at $1
   },
   "always-on-social-studio": {
-    "product-photography-direction": { extraImages: 15 }, // 15 * $1.50 = $22.50
+    "product-photo-shoot": { qty: 10 }, // $80 setup + 10 * $2
+    "product-video-pack": { qty: 3 },  // 3 * $25
     "social-content-pro": { monthMonths: 1 },
   },
   "paid-ads-ignition": {
@@ -987,6 +988,7 @@ const BUNDLE_EXTRAS: Record<string, BundleExtras> = {
   "amazon-growth-engine": {
     "amazon-aplus-content": { qty: 3 },
     "dignitas-listing-creation": { qty: 10 },
+    "product-video-pack": { qty: 3 },
     "amazon-ppc-management": { monthMonths: 1 },
     "marketplace-listing-optimization": { monthMonths: 1 },
   },
