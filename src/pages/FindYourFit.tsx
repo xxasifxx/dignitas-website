@@ -34,7 +34,7 @@ const EMPTY_PICKS: Picks = {
 const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
 
 const FindYourFit = () => {
-  useDocumentTitle("Find Your Fit \u2014 JITTS");
+  useDocumentTitle("Find Your Fit — JITTS");
   const { trackEvent } = useAnalytics("/find-your-fit");
 
   const [step, setStep] = useState(0); // 0..4 = steps, 5 = result
@@ -178,7 +178,7 @@ const FindYourFit = () => {
 
   const STEP_TITLES: { title: string; blurb: string }[] = [
     { title: "What's blocking you right now?", blurb: "Pick the one that fits best. We'll tailor the rest of the proposal to it." },
-    { title: "What's your comfortable one-time budget?", blurb: "Setup investment only \u2014 ongoing management is opt-in later." },
+    { title: "What's your comfortable one-time budget?", blurb: "Setup investment only — ongoing management is opt-in later." },
     { title: "Which platforms do you want to be on?", blurb: "Pick as many as apply. Some include a third-party program fee paid directly to the platform." },
     { title: "Your primary bundle and add-ons", blurb: "We pre-picked one based on your situation. Swap or layer on extras." },
     { title: "Ongoing management (optional)", blurb: "Your launch month is included in setup. Want us to keep running things after that? Toggle on what you need." },
@@ -296,7 +296,7 @@ const FindYourFit = () => {
                 {step === 2 && (
                   <div className="space-y-3">
                     <p className="text-xs text-muted-foreground text-center mb-2">
-                      Most clients pick 1\u20133 to start. Skip if your situation doesn't involve selling on a platform.
+                      Most clients pick 1–3 to start. Skip if your situation doesn't involve selling on a platform.
                     </p>
                     {PLATFORMS.map((p) => {
                       const active = picks.platformIds.includes(p.id);
@@ -351,7 +351,7 @@ const FindYourFit = () => {
                         className="w-full rounded-md bg-background/50 border border-border/50 px-3 py-2 text-sm placeholder:text-muted-foreground/60 focus:border-primary/60 outline-none"
                       />
                       <p className="mt-1.5 text-[11px] text-muted-foreground">
-                        Typically $200\u2013$600 labor depending on the platform. We've taken clients live on niche vertical platforms before.
+                        Typically $200–$600 labor depending on the platform. We've taken clients live on niche vertical platforms before.
                       </p>
                     </div>
                   </div>
@@ -516,8 +516,8 @@ const FindYourFit = () => {
                   </h1>
                   <p className="mx-auto max-w-xl text-sm text-muted-foreground">
                     {hasPicks
-                      ? "Nothing here is final. Send it over and we'll walk through every line on a free 30-min call \u2014 adjust platforms, swap services, change the launch timing. You only see an invoice after we both agree."
-                      : "Go back and pick what you need \u2014 we'll assemble the right scope."}
+                      ? "Nothing here is final. Send it over and we'll walk through every line on a free 30-min call — adjust platforms, swap services, change the launch timing. You only see an invoice after we both agree."
+                      : "Go back and pick what you need — we'll assemble the right scope."}
                   </p>
                 </div>
 
@@ -595,7 +595,7 @@ const FindYourFit = () => {
                       {proposal.volumeDiscountPct > 0 && (
                         <div className="flex items-baseline justify-between text-emerald-300">
                           <span className="text-xs uppercase tracking-wider">Volume discount ({proposal.volumeDiscountPct}%)</span>
-                          <span className="text-sm font-medium">\u2212{fmt(proposal.volumeDiscountAmt)}</span>
+                          <span className="text-sm font-medium">−{fmt(proposal.volumeDiscountAmt)}</span>
                         </div>
                       )}
                       {proposal.passThroughSubtotal > 0 && (
@@ -673,7 +673,7 @@ const FindYourFit = () => {
                 )}
 
                 <p className="mt-8 text-center text-xs text-muted-foreground">
-                  <Link to="/bundles" className="text-primary hover:underline">See all bundles</Link> {" "}\u00b7 {" "}
+                  <Link to="/bundles" className="text-primary hover:underline">See all bundles</Link> {" "}· {" "}
                   <Link to="/services" className="text-primary hover:underline">See all services</Link>
                 </p>
               </motion.section>
