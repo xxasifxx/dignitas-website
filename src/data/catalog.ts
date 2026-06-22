@@ -154,6 +154,8 @@ export type Bundle = {
   ctaLabel?: string;
   monthlyAfter?: number;
   image?: string;
+  featured?: boolean;
+  outcomes?: string[];
 };
 
 // ============================================================
