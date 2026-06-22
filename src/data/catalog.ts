@@ -1069,6 +1069,38 @@ export const SERVICES: Service[] = [
 
 
 // ============================================================
+// Helpers
+// ============================================================
+export function getService(slug: string) {
+  return SERVICES.find((s) => s.slug === slug);
+}
+export function servicesByPhase(phase: Phase) {
+  return SERVICES.filter((s) => s.phase === phase);
+}
+export function servicesBySubgroup(phase: Phase, subgroup: string) {
+  return SERVICES.filter((s) => s.phase === phase && s.subgroup === subgroup);
+}
+
+/**
+ * Atomic services flagged as "core" for a given situation or platform stack —
+ * used by the wizard and the bundle landing pages to pre-fill a starting stack.
+ */
+export function getCoreServiceSlugs(input: {
+  situationId?: SituationId;
+  platformIds?: string[];
+}): string[] {
+  const out = new Set<string>();
+  for (const s of SERVICES) {
+    if (!s.appliesTo) continue;
+    const sitMatch = !!input.situationId && (s.appliesTo.situations ?? []).includes(input.situationId);
+    const platMatch =
+      (input.platformIds ?? []).some((p) => (s.appliesTo!.platforms ?? []).includes(p));
+    if (sitMatch || platMatch) out.add(s.slug);
+  }
+  return Array.from(out);
+}
+
+// ============================================================
 // Pricing helpers
 // ============================================================
 export function formatPrice(p: Service["price"]): string {
