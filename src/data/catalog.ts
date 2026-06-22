@@ -1106,17 +1106,11 @@ export function getService(slug: string) {
 export function getBundle(slug: string) {
   return BUNDLES.find((b) => b.slug === slug);
 }
-export function getPathway(slug: string) {
-  return PATHWAYS.find((p) => p.slug === slug);
-}
 export function servicesByPhase(phase: Phase) {
   return SERVICES.filter((s) => s.phase === phase);
 }
 export function servicesBySubgroup(phase: Phase, subgroup: string) {
   return SERVICES.filter((s) => s.phase === phase && s.subgroup === subgroup);
-}
-export function servicesByPathway(p: Pathway) {
-  return SERVICES.filter((s) => s.pathwayTags.includes(p));
 }
 export function servicesByBundle(bundleSlug: string) {
   return SERVICES.filter((s) => s.bundles.includes(bundleSlug));
@@ -1168,6 +1162,8 @@ const BUNDLE_EXTRAS: Record<string, BundleExtras> = {
   "dignitas-fast-track": { "dignitas-listing-creation": { qty: 5 } },
   "lean-brand-tester": { "amazon-listing-creation": { qty: 10 } },
   "omnichannel-empire": { "amazon-listing-creation": { qty: 25 } },
+  "alibaba-gold-launch": {},
+  "us-clean-hands-only": {},
 };
 
 export type BundleSavings = {
