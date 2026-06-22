@@ -7,9 +7,6 @@ const NAV = [
   { to: "/find-your-fit", label: "Find your fit" },
   { to: "/services", label: "Services" },
   { to: "/bundles", label: "Bundles" },
-  { to: "/pathways/foundation", label: "Foundation" },
-  { to: "/pathways/sovereign", label: "Sovereign" },
-  { to: "/pathways/dignitas", label: "Dignitas" },
   { to: "/store", label: "Dignitas" },
   { to: "/about", label: "About" },
 ];

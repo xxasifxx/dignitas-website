@@ -18,9 +18,10 @@ export function SiteFooter() {
           <ul className="space-y-2 text-sm">
             <li><Link to="/services" className="hover:text-primary">All services</Link></li>
             <li><Link to="/bundles" className="hover:text-primary">Bundles</Link></li>
-            <li><Link to="/pathways/foundation" className="hover:text-primary">Foundation pathway</Link></li>
-            <li><Link to="/pathways/sovereign" className="hover:text-primary">Sovereign pathway</Link></li>
-            <li><Link to="/pathways/dignitas" className="hover:text-primary">Dignitas pathway</Link></li>
+            <li><Link to="/find-your-fit" className="hover:text-primary">Find your fit (wizard)</Link></li>
+            <li><Link to="/bundles/trust-foundation" className="hover:text-primary">Foundation rail</Link></li>
+            <li><Link to="/bundles/lean-brand-tester" className="hover:text-primary">Sovereign rail</Link></li>
+            <li><Link to="/bundles/dignitas-fast-track" className="hover:text-primary">Fast-Track rail</Link></li>
           </ul>
         </div>
         <div>
