@@ -1,99 +1,63 @@
-## Goal
-Rebuild `/find-your-fit` as a **needs checklist** that recommends real services, then surfaces the best-fitting bundle (if any) plus the leftover services as add-ons. No more forcing one bundle per stage.
 
-## UX
+## Part 1 — Smart slot-based quiz (final)
 
-One screen. User checks any combination of ~14 plain-English needs (multi-select chips, grouped into 3 columns: *Get found / Sell abroad / Grow*). "Show my fit" button at the bottom.
+Replace the overlap-scoring quiz with a 4-step wizard that mirrors the real bundle architecture. Only one hard rule (the US-route trichotomy); everything else stacks freely with soft affinity hints.
 
-```text
-                  Needs Checklist (1 screen)
-                            │
-                            ▼
-              expand needs → set of services
-                            │
-                            ▼
-   score every bundle by coverage of selected services
-                            │
-                  ┌─────────┴──────────┐
-       coverage ≥ 50%               otherwise
-       AND ≥ 3 services
-              │                         │
-              ▼                         ▼
-   "Best-fit bundle" card +    Plain service list,
-   "Plus add these"            grouped by section,
-   leftover services           with running total
-```
+### Steps
+1. **Foundation** (checkbox group, 0–2 picks): Trust Foundation · Expo Domination Kit. Not mutually exclusive.
+2. **US route** (radio, the only hard mutex): Not selling US yet · Dignitas Fast-Track · Lean Brand Tester · Omnichannel Empire. Each card spells out the trade-off so picking is informed.
+3. **Add-ons** (checkboxes, all five always visible): EU Compliance Launchpad · Always-On Social Studio · US Market Intelligence · Paid Ads Ignition · Amazon Growth Engine. Paid Ads + Amazon Growth show a one-line "pairs well with…" affinity note when the Step-2 route doesn't naturally supply a destination — never disabled, never hidden.
+4. **Anything else?** (optional, skippable): orphan à-la-carte services with no bundle home (Legacy Asset Audit, Legacy Website Modernization, B2B Size Run Matrix).
 
-## The 14 Needs → Service Map
+### Result screen
+- Vertical stack of `BundleCard`s in dependency order + orphan service list + totals (one-time and monthly).
+- Per-bundle savings line where the bundled price beats the à-la-carte sum: `Bundle $849 · à la carte $1,420 · save ~$570`.
+- CTA: `/inquire?bundles=a,b,c&services=x,y`.
 
-| # | Need (user-facing) | Services |
+### Files
+- `src/data/catalog.ts`: add `QUIZ_SLOTS` config + `buildStack()` helper; delete `QUIZ_NEEDS`, `QUIZ_NEED_GROUPS`, `recommendFromNeeds`, `NeedsRecommendation`.
+- `src/pages/FindYourFit.tsx`: rewrite as 4-step wizard with progress dots and back/next nav.
+- `src/pages/Inquire.tsx`: parse `?bundles=` (CSV) alongside `?bundle=` for back-compat.
+
+## Part 2 — Image pass to break up the text wall
+
+Audit reveals the heaviest text-only surfaces are: home (`Index.tsx`), `Bundles`, `BundleDetail`, `Services`, `ServiceDetail`, `Manufacturers`, `Pakistan`, and the three pathway pages (`Foundation`, `Sovereign`, `Dignitas`). Most rely on icons + serif headlines on flat charcoal backgrounds — no imagery.
+
+Per memory rules: luxury dark/gold aesthetic, never alter product colors, never hallucinate packaging text. So images will be **atmosphere / context shots**, not product photos: factory floors, leather goods in production, expo halls, US warehouses, EU customs, port logistics, hands-on craftsmanship. Stylized, moody, gold-rim lighting — not stock-photo bright.
+
+### Image plan (8 generated assets, `src/assets/`)
+
+| Slot | Use | Prompt direction |
 |---|---|---|
-| 1 | Get a basic professional web presence | `google-maps-verification`, `corporate-domain-workspace`, `social-media-foundation`, `digital-business-card-site` |
-| 2 | Build a serious factory showcase site | `factory-showcase-site`, `brand-identity-kit` |
-| 3 | Recover lost domains, hosting, or social accounts | `legacy-asset-audit-rescue`, `legacy-website-modernization` |
-| 4 | Prep for an upcoming expo (ISPO / Medica / Canton) | `alibaba-tradekey-optimization`, `digital-catalog-pitch-deck`, `nfc-smart-cards`, `whatsapp-business-catalog`, `factory-walkthrough-video`, `expo-promo-reel` |
-| 5 | Get product photos and short-form videos | `product-photo-shoot`, `product-video-pack`, `product-photography-direction` |
-| 6 | Clear EU customs (ESPR / Digital Product Passport) | `dpp-supply-chain-mapping`, `qr-nfc-tag-integration`, `product-liability-insurance` |
-| 7 | Sell on US Walmart / Amazon **fast** without setting up a US LLC | `dignitas-brand-licensing`, `gs1-gtin-pack`, `cross-border-payment-routing`, `dignitas-listing-creation` |
-| 8 | Stand up my **own** US brand (LLC, EIN, banking, Shopify, trademark) | `us-corporate-shell`, `us-ein`, `us-digital-silo`, `us-siloed-banking`, `us-trust-telecom`, `shopify-use-in-commerce-build` |
-| 9 | Get approved on Amazon / Walmart under my own brand | `amazon-walmart-approval`, `brand-registry-enrollment` |
-| 10 | B2B wholesale tools + multichannel inventory sync | `b2b-size-run-matrix`, `multichannel-integration`, `reverse-logistics-3pl`, `wholesale-syndication-faire-tundra` |
-| 11 | Keep social content running every month | `social-content-pro`, `brand-identity-kit` |
-| 12 | Run paid ads (Google + Meta) with retention flows | `negative-cac-ads-setup`, `google-ads-management`, `meta-ads-management`, `klaviyo-retention-flows` |
-| 13 | Grow on Amazon (A+, PPC, listing optimization) | `amazon-aplus-content`, `amazon-ppc-management`, `marketplace-listing-optimization`, `product-video-pack` |
-| 14 | Research what to manufacture next (margins + demand) | `us-competitor-margin-blueprint`, `product-expansion-matrix` |
-| 15 | US UGC creators + review management | `ugc-creator-sourcing`, `review-management-consulting` |
+| `hero-factory-night.jpg` | Home hero background | Sialkot leather factory at dusk, warm interior light spilling out, moody, cinematic |
+| `expo-booth.jpg` | Bundles "Expo Domination Kit" + Foundation pathway | International trade expo hall, brand booth lit gold, blurred crowd, dusk lighting |
+| `eu-customs.jpg` | Bundles "EU Compliance" + Foundation pathway | EU customs checkpoint at port, container ship at golden hour, official feel |
+| `us-warehouse.jpg` | Bundles "Omnichannel/Lean/Dignitas" + Sovereign/Dignitas pathways | US fulfillment warehouse interior, rows of branded boxes, warm overhead light |
+| `craftsman-hands.jpg` | Manufacturers page hero + Services page header | Close-up of hands stitching premium leather, gold thread, shallow DOF |
+| `social-studio.jpg` | Always-On Social Studio bundle | Product on minimalist set, ring-light reflection, behind-camera frame |
+| `paid-ads-dashboard.jpg` | Paid Ads Ignition bundle | Moody dark dashboard screens with gold accent graphs, over-the-shoulder angle |
+| `sialkot-skyline.jpg` | Pakistan page hero | Sialkot rooftop golden hour, minarets and industrial chimneys, warm haze |
 
-Groupings on the page:
-- **Get found & credible:** 1, 2, 3, 5, 11
-- **Ship & sell abroad:** 4, 6, 7, 8, 9, 10
-- **Grow & optimize:** 12, 13, 14, 15
+All generated at `model: standard`, JPG, 1536×1024 (≈3:2). Imported as ES6 image imports; no `lovable-assets` migration (keeps the migration commit reversible separately).
 
-## Matching Algorithm (`src/data/catalog.ts`)
+### Where they land
+- **Home (`Index.tsx`)**: hero gets `hero-factory-night.jpg` as a darkened backdrop with gradient overlay so existing serif headline + gold CTA stay legible.
+- **Bundles (`Bundles.tsx` + `BundleCard`)**: extend `BundleCard` to optionally render a top image strip (~h-32) when a bundle has an associated image. Add an `image` field on `Bundle` and wire the 5 mapped bundles above.
+- **Services (`Services.tsx`)**: thin banner image (`craftsman-hands.jpg`) at top of the page header.
+- **Manufacturers (`Manufacturers.tsx`)**: hero swap to `craftsman-hands.jpg` with overlay.
+- **Pakistan (`Pakistan.tsx`)**: hero swap to `sialkot-skyline.jpg`.
+- **Pathway pages**: each pathway's hero gets the matching image (`expo-booth` for Foundation, `us-warehouse` for Sovereign + Dignitas).
 
-```text
-selectedServices = union(needs[].services)
+All overlays use existing gold-gradient + charcoal tokens — no new colors. Text stays the primary visual; images are atmosphere, not decoration competing with copy.
 
-for each bundle b in BUNDLES:
-  bundleServices = servicesByBundle(b.slug)
-  coverage = |bundleServices ∩ selectedServices| / |bundleServices|
-  hits     = |bundleServices ∩ selectedServices|
-  score    = coverage * 0.7 + (hits / |selectedServices|) * 0.3
+### What I'm not touching
+- Product passport, product detail, custom-order, admin, store, shop-product — these are functional surfaces, not marketing pages.
+- No images on the quiz itself — keeping cognitive load low is the point.
+- No video, no Lottie, no carousels.
 
-bestBundle = bundle with max score WHERE coverage ≥ 0.5 AND hits ≥ 3
-extras     = selectedServices − servicesByBundle(bestBundle.slug)
-```
-
-If no bundle qualifies, `bestBundle = null` and the full list is rendered à la carte.
-
-## Result Screen
-
-- **If bestBundle:**
-  - `BundleCard` (featured) for the recommended bundle.
-  - Mini "Why this fits" list: which of the user's checked needs the bundle already covers.
-  - Below: *"Add these to your scope"* — a checkbox list of `extras` services (pre-checked, user can uncheck). Running total updates live.
-  - CTA: "Start an inquiry" → `/inquire?bundle={slug}&services={extras csv}`.
-- **If no bestBundle:**
-  - Plain service list grouped by `Service.section`, with prices and running total.
-  - CTA: `/inquire?services={all csv}`.
-- Secondary: "Retake quiz" + "See all bundles".
-
-## Files Touched
-
-- **Edit** `src/data/catalog.ts`
-  - Replace `QUIZ_STAGES` / `QUIZ_ADDONS` / `recommendFromQuiz` with:
-    - `QUIZ_NEEDS: { id, label, group, serviceSlugs[] }[]` (15 entries).
-    - `recommendFromNeeds(needIds): { bundle: Bundle|null, hits: number, coverage: number, extras: Service[], allServices: Service[] }`.
-  - Confirm `paymentPlans`, `bundleSavings`, etc. untouched.
-- **Rewrite** `src/pages/FindYourFit.tsx` — single-screen checklist + result panel. Drop the 3-step state machine and `QuizStep` import.
-- **Delete** `src/components/QuizStep.tsx` (no longer used).
-- **Inquire** already handles `?bundle=` and `?services=` — no change needed. The `?addon=` notes prefill from the previous quiz becomes dead code; leave it (still works if someone bookmarks an old URL) **or** remove it. Default: leave it.
-- `SiteHeader`, `Bundles.tsx`, `Index.tsx` quiz CTAs already point to `/find-your-fit` — no change.
-
-## Out of Scope
-- No pricing changes.
-- No service/bundle copy edits.
-- No backend changes.
-
-## Open Question
-The matching threshold (`coverage ≥ 50% AND ≥ 3 hits`) is the dial. Default feels right for the 7-service bundles like Expo Domination Kit and Omnichannel Empire. If you'd rather **always** suggest a bundle (even on weak overlap), say so and I'll drop the threshold to "≥ 2 hits, no coverage minimum."
+## Order of operations
+1. Refactor `catalog.ts` (data + helper).
+2. Rewrite `FindYourFit.tsx` wizard.
+3. Patch `Inquire.tsx` for `?bundles=` CSV.
+4. Generate 8 images in parallel.
+5. Wire images into the listed pages and extend `BundleCard` with optional image.
