@@ -1281,3 +1281,373 @@ export function buildStack({ foundationIds, routeId, addonIds, orphanIds }: Stac
   const monthlyAfter = bundles.reduce((sum, b) => sum + (b.monthlyAfter ?? 0), 0);
   return { bundles, orphanServices, totalUpfront, monthlyAfter };
 }
+
+// ============================================================
+// Proposal builder v2: situation-first quiz, platform-aware,
+// labor + pass-through split, volume discount, opt-in retainers.
+// ============================================================
+
+export type Situation = {
+  id: string;
+  label: string;
+  description: string;
+  primaryBundle: string;             // recommended bundle slug
+  suggestedAddons: string[];         // bundle slugs to pre-flag
+  suggestedPlatforms: string[];      // platform ids to pre-check
+};
+
+export const SITUATIONS: Situation[] = [
+  {
+    id: "credibility",
+    label: "I look unprofessional to international buyers",
+    description: "Your factory has no real online presence — buyers can't find or verify you.",
+    primaryBundle: "trust-foundation",
+    suggestedAddons: ["always-on-social-studio"],
+    suggestedPlatforms: [],
+  },
+  {
+    id: "expo",
+    label: "I'm about to attend an international expo",
+    description: "ISPO, Medica, Canton Fair, MAGIC — you need to walk in with a polished kit.",
+    primaryBundle: "expo-domination-kit",
+    suggestedAddons: ["trust-foundation"],
+    suggestedPlatforms: ["alibaba-gold"],
+  },
+  {
+    id: "eu-customs",
+    label: "My goods are getting blocked at EU customs",
+    description: "ESPR / Digital Product Passport enforcement is hitting your shipments.",
+    primaryBundle: "eu-compliance-launchpad",
+    suggestedAddons: [],
+    suggestedPlatforms: [],
+  },
+  {
+    id: "us-now",
+    label: "I want US revenue fast \u2014 don't want to set up an LLC",
+    description: "Skip the trademark and entity setup. Sell under our seller-of-record.",
+    primaryBundle: "dignitas-fast-track",
+    suggestedAddons: ["us-market-intelligence"],
+    suggestedPlatforms: ["walmart", "amazon"],
+  },
+  {
+    id: "own-brand",
+    label: "I want to build my own US brand",
+    description: "Your own LLC, EIN, trademark, and storefront. You own everything.",
+    primaryBundle: "lean-brand-tester",
+    suggestedAddons: ["paid-ads-ignition"],
+    suggestedPlatforms: ["shopify"],
+  },
+  {
+    id: "already-selling",
+    label: "I'm already selling \u2014 I need growth",
+    description: "You have listings live. You need rankings, ads, content, and retention.",
+    primaryBundle: "amazon-growth-engine",
+    suggestedAddons: ["always-on-social-studio", "paid-ads-ignition"],
+    suggestedPlatforms: ["amazon", "shopify"],
+  },
+];
+
+export type BudgetTier = {
+  id: string;
+  label: string;
+  oneTimeMin: number;
+  oneTimeMax: number;
+  blurb: string;
+};
+
+export const BUDGET_TIERS: BudgetTier[] = [
+  { id: "starter",   label: "Under $500",      oneTimeMin: 0,    oneTimeMax: 500,   blurb: "One focused bundle, no growth retainers." },
+  { id: "small",     label: "$500 \u2013 $1,500", oneTimeMin: 500,  oneTimeMax: 1500,  blurb: "One bundle plus one platform, room for a small add-on." },
+  { id: "mid",       label: "$1,500 \u2013 $3,500", oneTimeMin: 1500, oneTimeMax: 3500, blurb: "Multi-platform launch with one growth bundle layered in." },
+  { id: "large",     label: "$3,500+",         oneTimeMin: 3500, oneTimeMax: Infinity, blurb: "Full stack \u2014 enterprise pricing, biggest volume discount." },
+];
+
+export type Platform = {
+  id: string;
+  label: string;
+  category: "marketplace" | "d2c" | "b2b" | "social-commerce" | "vertical";
+  laborFee: number;
+  passThroughFee: number;           // annual or one-time, in USD
+  passThroughLabel: string;         // "" if none
+  passThroughNote: string;          // empty allowed
+  growthBundleSlug?: string;        // the bundle/program we recommend for this platform
+  growthRetainers?: { serviceSlug: string; label: string; monthly: number }[];
+  blurb: string;
+};
+
+export const PLATFORMS: Platform[] = [
+  {
+    id: "amazon",
+    label: "Amazon US (Seller Central)",
+    category: "marketplace",
+    laborFee: 499,
+    passThroughFee: 0,
+    passThroughLabel: "",
+    passThroughNote: "Amazon's $39.99/mo Pro Seller plan is billed by Amazon directly. Brand Registry requires a registered trademark \u2014 USPTO filing add-on available.",
+    growthBundleSlug: "amazon-growth-engine",
+    growthRetainers: [
+      { serviceSlug: "amazon-ppc-management", label: "Amazon PPC management", monthly: 300 },
+      { serviceSlug: "marketplace-listing-optimization", label: "Listing optimization", monthly: 200 },
+    ],
+    blurb: "Largest US marketplace. Seller-of-record route available if you don't have a US LLC.",
+  },
+  {
+    id: "walmart",
+    label: "Walmart Marketplace (WFS)",
+    category: "marketplace",
+    laborFee: 399,
+    passThroughFee: 0,
+    passThroughLabel: "",
+    passThroughNote: "Walmart takes commission per order. Dignitas seller-of-record route bypasses their 80%+ rejection rate on international applicants.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Walmart listing management", monthly: 200 },
+    ],
+    blurb: "US retail traffic at lower CPC than Amazon. Notoriously hard to get approved \u2014 we have the seat.",
+  },
+  {
+    id: "shopify",
+    label: "Shopify (your own D2C store)",
+    category: "d2c",
+    laborFee: 449,
+    passThroughFee: 0,
+    passThroughLabel: "Shopify subscription billed by Shopify",
+    passThroughNote: "Shopify Basic is $39/mo, billed by Shopify directly to you.",
+    growthBundleSlug: "paid-ads-ignition",
+    growthRetainers: [
+      { serviceSlug: "google-ads-management", label: "Google Ads management", monthly: 250 },
+      { serviceSlug: "meta-ads-management", label: "Meta (FB+IG) Ads management", monthly: 250 },
+    ],
+    blurb: "Own your storefront, own your customer data. Pairs with Klaviyo + paid ads.",
+  },
+  {
+    id: "ebay",
+    label: "eBay",
+    category: "marketplace",
+    laborFee: 249,
+    passThroughFee: 0,
+    passThroughLabel: "",
+    passThroughNote: "Store subscription optional, billed by eBay. Final-value fees per sale.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Promoted Listings management", monthly: 200 },
+    ],
+    blurb: "Underrated channel for refurb, factory-direct, and sport-goods categories.",
+  },
+  {
+    id: "etsy",
+    label: "Etsy",
+    category: "marketplace",
+    laborFee: 199,
+    passThroughFee: 0,
+    passThroughLabel: "Listing fees billed by Etsy",
+    passThroughNote: "Roughly $0.20 per listing plus transaction fees, billed by Etsy.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Etsy Ads management", monthly: 180 },
+    ],
+    blurb: "Handmade and small-batch categories \u2014 leather goods, textiles, accessories.",
+  },
+  {
+    id: "tiktok-shop",
+    label: "TikTok Shop US",
+    category: "social-commerce",
+    laborFee: 349,
+    passThroughFee: 0,
+    passThroughLabel: "",
+    passThroughNote: "Requires US LLC + EIN. If you don't have one, Clean Hands stack is needed first.",
+    growthRetainers: [
+      { serviceSlug: "social-content-pro", label: "TikTok creator content + ads", monthly: 300 },
+    ],
+    blurb: "Fastest-growing social-commerce channel in the US. Video-first.",
+  },
+  {
+    id: "faire",
+    label: "Faire (B2B wholesale)",
+    category: "b2b",
+    laborFee: 299,
+    passThroughFee: 0,
+    passThroughLabel: "",
+    passThroughNote: "Faire takes commission per first-order and on reorders, billed by Faire.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Faire merchandising", monthly: 180 },
+    ],
+    blurb: "Reach 700k+ US independent retailers without an outside sales team.",
+  },
+  {
+    id: "alibaba-gold",
+    label: "Alibaba Gold Supplier",
+    category: "b2b",
+    laborFee: 499,
+    passThroughFee: 1999,
+    passThroughLabel: "Alibaba Gold Supplier membership (year 1)",
+    passThroughNote: "Basic Gold Supplier tier is $1,999/yr billed by Alibaba. Renewal year 2+ is the same, paid directly to Alibaba.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Alibaba RFQ + keyword ads", monthly: 250 },
+    ],
+    blurb: "Required if you want serious B2B inbound from Alibaba. Verification + showcase setup included.",
+  },
+  {
+    id: "alibaba-verified",
+    label: "Alibaba Verified Supplier (upgrade)",
+    category: "b2b",
+    laborFee: 799,
+    passThroughFee: 5999,
+    passThroughLabel: "Alibaba Verified tier + third-party audit",
+    passThroughNote: "Verified tier (with onsite audit by SGS/TUV) is roughly $5,999/yr billed by Alibaba. Strong trust signal for serious importers.",
+    growthRetainers: [
+      { serviceSlug: "marketplace-listing-optimization", label: "Alibaba RFQ + keyword ads", monthly: 250 },
+    ],
+    blurb: "Top-tier Alibaba badge \u2014 only worth it if Alibaba is a primary channel and budget is large.",
+  },
+];
+
+export function getPlatform(id: string) {
+  return PLATFORMS.find((p) => p.id === id);
+}
+
+// Volume discount tiers \u2014 applied to one-time LABOR subtotal only.
+// Pass-throughs and recurring retainers are excluded.
+export const VOLUME_DISCOUNT_TIERS: { min: number; pct: number; label: string }[] = [
+  { min: 0,    pct: 0,  label: "" },
+  { min: 1000, pct: 5,  label: "5% off at $1,000+" },
+  { min: 2000, pct: 8,  label: "8% off at $2,000+" },
+  { min: 3500, pct: 12, label: "12% off at $3,500+" },
+  { min: 6000, pct: 15, label: "15% off at $6,000+" },
+];
+
+export function volumeTierFor(laborSubtotal: number) {
+  let active = VOLUME_DISCOUNT_TIERS[0];
+  for (const t of VOLUME_DISCOUNT_TIERS) {
+    if (laborSubtotal >= t.min) active = t;
+  }
+  const next = VOLUME_DISCOUNT_TIERS.find((t) => t.min > laborSubtotal);
+  return { active, next };
+}
+
+// ---------- Proposal v2 ----------
+
+export type ProposalLineItem = {
+  kind: "bundle" | "platform-labor" | "platform-passthrough" | "service" | "recurring";
+  slug: string;
+  label: string;
+  sublabel?: string;
+  amount: number;
+  monthly?: number;
+  passThrough?: boolean;
+};
+
+export type ProposalInput = {
+  situationId?: string;
+  budgetId?: string;
+  primaryBundleSlug?: string;
+  addonBundleSlugs: string[];
+  platformIds: string[];
+  customPlatform?: string;
+  recurringSlugs: string[]; // service slugs of opt-in retainers
+};
+
+export type ProposalResult = {
+  labor: ProposalLineItem[];
+  passThrough: ProposalLineItem[];
+  recurring: ProposalLineItem[];
+  laborSubtotal: number;
+  volumeDiscountPct: number;
+  volumeDiscountAmt: number;
+  passThroughSubtotal: number;
+  oneTimeTotal: number;
+  monthlyTotal: number;
+  yearOneTotal: number; // oneTime + 11 * monthly (launch month is in setup)
+  nextTier?: { min: number; pct: number; label: string };
+  amountToNextTier?: number;
+};
+
+export function buildProposal(input: ProposalInput): ProposalResult {
+  const labor: ProposalLineItem[] = [];
+  const passThrough: ProposalLineItem[] = [];
+  const recurring: ProposalLineItem[] = [];
+
+  // Primary + add-on bundles
+  const bundleSlugs = [
+    ...(input.primaryBundleSlug ? [input.primaryBundleSlug] : []),
+    ...input.addonBundleSlugs.filter((s) => s !== input.primaryBundleSlug),
+  ];
+  for (const slug of bundleSlugs) {
+    const b = getBundle(slug);
+    if (!b) continue;
+    labor.push({
+      kind: "bundle",
+      slug: b.slug,
+      label: b.name,
+      sublabel: b.monthlyAfter ? "Launch month of active management included" : undefined,
+      amount: b.investment,
+    });
+  }
+
+  // Platforms
+  for (const pid of input.platformIds) {
+    const p = getPlatform(pid);
+    if (!p) continue;
+    labor.push({
+      kind: "platform-labor",
+      slug: p.id,
+      label: `${p.label} \u2014 setup`,
+      sublabel: p.passThroughNote || undefined,
+      amount: p.laborFee,
+    });
+    if (p.passThroughFee > 0) {
+      passThrough.push({
+        kind: "platform-passthrough",
+        slug: `${p.id}-passthrough`,
+        label: p.passThroughLabel,
+        sublabel: `Paid by you directly to ${p.label.split(" ")[0]}. Not collected by JITTS.`,
+        amount: p.passThroughFee,
+        passThrough: true,
+      });
+    }
+  }
+
+  if (input.customPlatform && input.customPlatform.trim()) {
+    labor.push({
+      kind: "platform-labor",
+      slug: "custom-platform",
+      label: `${input.customPlatform.trim()} \u2014 setup (quoted on call)`,
+      sublabel: "We'll price this on your free consultation. Typically $200\u2013$600 labor depending on the platform.",
+      amount: 0,
+    });
+  }
+
+  // Opt-in recurring retainers
+  for (const slug of input.recurringSlugs) {
+    const svc = getService(slug);
+    if (!svc || svc.price.type !== "monthly") continue;
+    recurring.push({
+      kind: "recurring",
+      slug: svc.slug,
+      label: svc.title,
+      sublabel: "Starts month 2 \u2014 cancel anytime",
+      amount: 0,
+      monthly: svc.price.amount,
+    });
+  }
+
+  const laborSubtotal = labor.reduce((s, i) => s + i.amount, 0);
+  const { active, next } = volumeTierFor(laborSubtotal);
+  const volumeDiscountAmt = Math.round((laborSubtotal * active.pct) / 100);
+  const passThroughSubtotal = passThrough.reduce((s, i) => s + i.amount, 0);
+  const monthlyTotal = recurring.reduce((s, i) => s + (i.monthly ?? 0), 0);
+  const oneTimeTotal = laborSubtotal - volumeDiscountAmt + passThroughSubtotal;
+  const yearOneTotal = oneTimeTotal + 11 * monthlyTotal;
+
+  return {
+    labor,
+    passThrough,
+    recurring,
+    laborSubtotal,
+    volumeDiscountPct: active.pct,
+    volumeDiscountAmt,
+    passThroughSubtotal,
+    oneTimeTotal,
+    monthlyTotal,
+    yearOneTotal,
+    nextTier: next,
+    amountToNextTier: next ? Math.max(0, next.min - laborSubtotal) : undefined,
+  };
+}
