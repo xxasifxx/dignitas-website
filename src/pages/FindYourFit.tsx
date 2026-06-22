@@ -1,100 +1,138 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Compass, Info, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, Pencil } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { BundleCard } from "@/components/BundleCard";
 import {
-  QUIZ_SLOTS,
-  buildStack,
-  bundleSavings,
-  formatPrice,
-  type QuizSlotId,
-  type QuizOption,
+  SITUATIONS,
+  BUDGET_TIERS,
+  PLATFORMS,
+  BUNDLES,
+  buildProposal,
+  getBundle,
+  getPlatform,
+  type ProposalInput,
 } from "@/data/catalog";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useAnalytics } from "@/hooks/useAnalytics";
 
-const SLOT_ORDER: QuizSlotId[] = ["foundation", "route", "addons", "orphans"];
+const TOTAL_STEPS = 5;
 
-type Picks = {
-  foundationIds: string[];
-  routeId: string;
-  addonIds: string[];
-  orphanIds: string[];
-};
+type Picks = ProposalInput;
 
 const EMPTY_PICKS: Picks = {
-  foundationIds: [],
-  routeId: "",
-  addonIds: [],
-  orphanIds: [],
+  situationId: undefined,
+  budgetId: undefined,
+  primaryBundleSlug: undefined,
+  addonBundleSlugs: [],
+  platformIds: [],
+  customPlatform: "",
+  recurringSlugs: [],
 };
 
+const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
+
 const FindYourFit = () => {
-  useDocumentTitle("Find Your Fit — JITTS");
+  useDocumentTitle("Find Your Fit \u2014 JITTS");
   const { trackEvent } = useAnalytics("/find-your-fit");
 
-  const [step, setStep] = useState(0); // 0..3 = slots, 4 = result
+  const [step, setStep] = useState(0); // 0..4 = steps, 5 = result
   const [picks, setPicks] = useState<Picks>(EMPTY_PICKS);
 
-  const currentSlot = step < SLOT_ORDER.length ? QUIZ_SLOTS[SLOT_ORDER[step]] : null;
-  const onResult = step === SLOT_ORDER.length;
+  const onResult = step >= TOTAL_STEPS;
+  const proposal = useMemo(() => buildProposal(picks), [picks]);
 
-  // All bundle slugs the user has currently selected across all slots.
-  const allSelectedBundleSlugs = useMemo(
-    () => [...picks.foundationIds, ...(picks.routeId ? [picks.routeId] : []), ...picks.addonIds],
-    [picks],
-  );
-
-  const stack = useMemo(() => buildStack(picks), [picks]);
-
-  const toggleOption = (slotId: QuizSlotId, opt: QuizOption) => {
-    setPicks((prev) => {
-      const next = { ...prev };
-      if (slotId === "foundation") {
-        const id = opt.bundleSlug!;
-        next.foundationIds = prev.foundationIds.includes(id)
-          ? prev.foundationIds.filter((x) => x !== id)
-          : [...prev.foundationIds, id];
-      } else if (slotId === "route") {
-        next.routeId = opt.bundleSlug ?? "";
-      } else if (slotId === "addons") {
-        const id = opt.bundleSlug!;
-        next.addonIds = prev.addonIds.includes(id)
-          ? prev.addonIds.filter((x) => x !== id)
-          : [...prev.addonIds, id];
-      } else if (slotId === "orphans") {
-        const id = opt.serviceSlug!;
-        next.orphanIds = prev.orphanIds.includes(id)
-          ? prev.orphanIds.filter((x) => x !== id)
-          : [...prev.orphanIds, id];
+  // Available retainers come from selected platforms + selected bundles.
+  const availableRetainers = useMemo(() => {
+    const seen = new Set<string>();
+    const out: { serviceSlug: string; label: string; monthly: number; from: string }[] = [];
+    for (const pid of picks.platformIds) {
+      const p = getPlatform(pid);
+      if (!p?.growthRetainers) continue;
+      for (const r of p.growthRetainers) {
+        if (seen.has(r.serviceSlug)) continue;
+        seen.add(r.serviceSlug);
+        out.push({ ...r, from: p.label });
       }
-      return next;
-    });
-  };
+    }
+    // Also expose retainers tied to growth-bundle picks (in case user picked the bundle without the platform)
+    const bundleSlugs = [
+      ...(picks.primaryBundleSlug ? [picks.primaryBundleSlug] : []),
+      ...picks.addonBundleSlugs,
+    ];
+    const bundleRetainerMap: Record<string, { serviceSlug: string; label: string; monthly: number }[]> = {
+      "always-on-social-studio": [{ serviceSlug: "social-content-pro", label: "Social Content Pro", monthly: 300 }],
+      "paid-ads-ignition": [
+        { serviceSlug: "google-ads-management", label: "Google Ads management", monthly: 250 },
+        { serviceSlug: "meta-ads-management", label: "Meta (FB+IG) Ads management", monthly: 250 },
+      ],
+      "amazon-growth-engine": [
+        { serviceSlug: "amazon-ppc-management", label: "Amazon PPC management", monthly: 300 },
+        { serviceSlug: "marketplace-listing-optimization", label: "Listing optimization", monthly: 200 },
+      ],
+    };
+    for (const slug of bundleSlugs) {
+      const list = bundleRetainerMap[slug] ?? [];
+      for (const r of list) {
+        if (seen.has(r.serviceSlug)) continue;
+        seen.add(r.serviceSlug);
+        out.push({ ...r, from: getBundle(slug)?.name ?? slug });
+      }
+    }
+    return out;
+  }, [picks.platformIds, picks.primaryBundleSlug, picks.addonBundleSlugs]);
 
-  const setRouteSkip = () => setPicks((p) => ({ ...p, routeId: "" }));
+  const choosePrimary = (slug: string) => setPicks((p) => ({ ...p, primaryBundleSlug: slug }));
 
-  const isSelected = (slotId: QuizSlotId, opt: QuizOption): boolean => {
-    if (slotId === "foundation") return picks.foundationIds.includes(opt.bundleSlug!);
-    if (slotId === "route") return picks.routeId === opt.bundleSlug;
-    if (slotId === "addons") return picks.addonIds.includes(opt.bundleSlug!);
-    if (slotId === "orphans") return picks.orphanIds.includes(opt.serviceSlug!);
-    return false;
+  const toggleAddon = (slug: string) =>
+    setPicks((p) => ({
+      ...p,
+      addonBundleSlugs: p.addonBundleSlugs.includes(slug)
+        ? p.addonBundleSlugs.filter((s) => s !== slug)
+        : [...p.addonBundleSlugs, slug],
+    }));
+
+  const togglePlatform = (id: string) =>
+    setPicks((p) => ({
+      ...p,
+      platformIds: p.platformIds.includes(id)
+        ? p.platformIds.filter((x) => x !== id)
+        : [...p.platformIds, id],
+    }));
+
+  const toggleRecurring = (slug: string) =>
+    setPicks((p) => ({
+      ...p,
+      recurringSlugs: p.recurringSlugs.includes(slug)
+        ? p.recurringSlugs.filter((s) => s !== slug)
+        : [...p.recurringSlugs, slug],
+    }));
+
+  const pickSituation = (id: string) => {
+    const s = SITUATIONS.find((x) => x.id === id);
+    if (!s) return;
+    setPicks((p) => ({
+      ...p,
+      situationId: id,
+      primaryBundleSlug: p.primaryBundleSlug ?? s.primaryBundle,
+      platformIds: p.platformIds.length ? p.platformIds : [...s.suggestedPlatforms],
+    }));
   };
 
   const next = () => {
-    if (step < SLOT_ORDER.length) {
-      setStep(step + 1);
+    if (step < TOTAL_STEPS) {
+      const nextStep = step + 1;
+      setStep(nextStep);
       window.scrollTo({ top: 0, behavior: "smooth" });
-      if (step === SLOT_ORDER.length - 1) {
-        trackEvent("quiz_complete", {
-          foundation: picks.foundationIds,
-          route: picks.routeId,
-          addons: picks.addonIds,
-          orphans: picks.orphanIds,
+      if (nextStep === TOTAL_STEPS) {
+        trackEvent("proposal_complete", {
+          situation: picks.situationId,
+          budget: picks.budgetId,
+          platforms: picks.platformIds,
+          primary: picks.primaryBundleSlug,
+          addons: picks.addonBundleSlugs,
+          recurring: picks.recurringSlugs,
         });
       }
     }
@@ -115,16 +153,37 @@ const FindYourFit = () => {
 
   const inquireQuery = useMemo(() => {
     const params = new URLSearchParams();
-    const bundleSlugs = stack.bundles.map((b) => b.slug);
+    const bundleSlugs = [
+      ...(picks.primaryBundleSlug ? [picks.primaryBundleSlug] : []),
+      ...picks.addonBundleSlugs,
+    ];
     if (bundleSlugs.length) params.set("bundles", bundleSlugs.join(","));
-    if (stack.orphanServices.length)
-      params.set("services", stack.orphanServices.map((s) => s.slug).join(","));
+    if (picks.platformIds.length) params.set("platforms", picks.platformIds.join(","));
+    if (picks.customPlatform?.trim()) params.set("customPlatform", picks.customPlatform.trim());
+    if (picks.recurringSlugs.length) params.set("recurring", picks.recurringSlugs.join(","));
+    if (picks.situationId) params.set("situation", picks.situationId);
+    if (picks.budgetId) params.set("budget", picks.budgetId);
     const q = params.toString();
     return q ? `?${q}` : "";
-  }, [stack]);
+  }, [picks]);
 
-  // Did the user actually select anything?
-  const hasPicks = stack.bundles.length > 0 || stack.orphanServices.length > 0;
+  const hasPicks = proposal.labor.length > 0 || proposal.recurring.length > 0;
+
+  // Step gating
+  const canAdvance = (() => {
+    if (step === 0) return !!picks.situationId;
+    if (step === 1) return !!picks.budgetId;
+    if (step === 2) return picks.platformIds.length > 0 || !!picks.customPlatform?.trim() || picks.situationId === "credibility" || picks.situationId === "expo" || picks.situationId === "eu-customs";
+    return true;
+  })();
+
+  const STEP_TITLES = [
+    { title: "What's blocking you right now?", blurb: "Pick the one that fits best. We'll tailor the rest of the proposal to it." },
+    { title: "What's your comfortable one-time budget?", blurb: "Setup investment only \u2014 ongoing management is opt-in later." },
+    { title: "Which platforms do you want to be on?", blurb: "Pick as many as apply. Each one adds a setup line item. Some include a third-party program fee paid directly to the platform." },
+    { title: "Your primary bundle and add-ons", blurb: "We pre-picked one based on your situation. Swap or layer on extras." },
+    { title: "Ongoing management (optional)", blurb: "Your launch month is included in setup. Want us to keep running things after that? Toggle on what you need." },
+  ];
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
