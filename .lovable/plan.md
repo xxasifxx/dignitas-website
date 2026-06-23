@@ -1,64 +1,57 @@
-## Problem
+## Confirmed UX issues (from Playwright at 390×588)
 
-Current discount math is too timid:
+Each issue is reproducible — `scrollY` after the action stays mid‑page, leaving the user staring at the wrong content.
 
-- **Volume tiers** start at 5% ($1k), only hit **15% at $6k+**. Below $1k = 0%. Sub-10% doesn't move people.
-- **Preset bundle landings** advertise a flat **10%**, *only if user keeps ≥4 modules* — so the bundle page often shows the same price as à la carte.
-- Atomic per-deliverable pricing only earns its keep if the bundled total is visibly, dramatically cheaper.
+| Flow | Action | scrollY after | What user sees |
+|---|---|---|---|
+| Conversational `/find-your-fit` | Click answer on Q2 | 1076 | Sidebar/footer; new question is offscreen above |
+| Conversational | Click answer on Q3 | 1327 | Same — new question hidden |
+| Conversational | Click a transcript chip to edit | 600 | Edit lands mid‑page; the re‑opened question is at top, invisible |
+| Router nav | `/bundles` → `/bundles/:slug` | 1500 | Lands deep in the service list; hero/title hidden |
+| Router nav | `/services` → `/services/:slug` | 1123 | Lands mid service body |
+| Router nav | `/` (scrolled) → `/services` via header | 3000 | New page renders at old scroll position |
+| Advanced wizard | Next/Back | 0 | Already correct — keep as reference |
+
+Root cause is two‑fold: (a) the app has no global `ScrollToTop` listener on route changes, so every `<Link>` navigation preserves the previous page's scroll; (b) the `Conversational` component never scrolls when the question swaps or a chip is edited.
 
 ## Fix
 
-Two layered discounts, both deeper.
+### 1. Global `ScrollToTop` on route change
+Add `src/components/ScrollToTop.tsx`:
 
-### 1. Rebuild volume tiers (`src/data/catalog.ts`)
+- Reads `useLocation()`.
+- On `pathname` change, calls `window.scrollTo({ top: 0, left: 0, behavior: "auto" })`.
+- Skips when the URL has a `#hash` (so anchor links still work).
 
-Lower entry, raise ceiling, bigger jumps:
+Mount it once inside `BrowserRouter` in `src/App.tsx`, above `<Routes>`. This fixes every list→detail and nav→page jump (bundles, services, header nav, etc.) without touching individual pages.
 
-```text
-$500+   →  10%
-$1,000+ →  18%
-$2,000+ →  25%
-$3,500+ →  35%
-$6,000+ →  45%   (volume cap)
-```
+### 2. Conversational scroll‑to‑question
+In `src/components/Conversational.tsx`:
 
-At $500 we already cross your 10% interest threshold. Pass-through fees (Amazon, Alibaba, EU rep) stay un-discounted — we never subsidize someone else's invoice.
+- After each answer (`answerSingle`, `answerYesNo`, `commitMulti`) and on `editChip` / `restart`, scroll the window to the top of the question card.
+- Implementation: attach a `ref` to the wrapping `<section>` (left column) and call `ref.current?.scrollIntoView({ block: "start", behavior: "smooth" })` inside a `useEffect` keyed on `current?.id` and `log.length`. Falling back to `window.scrollTo({ top: 0, behavior: "smooth" })` if the ref offset is above the sticky header.
+- Account for the fixed `SiteHeader` (`pt-24 md:pt-28`) by scrolling to `ref.current.offsetTop - 96` so the new question heading isn't tucked under the header.
 
-### 2. Preset-bundle bonus stacks on top (`src/data/situations.ts`, `BundleLanding.tsx`)
-
-Today: flat 10% gated at ≥4 modules, *replaces* volume math. Change to:
-
-- Each landing carries a `bundleBonusPct` *applied to labor subtotal after volume discount*.
-- Defaults: Trust Foundation 15%, EU Compliance Launchpad 15%, Always-On Studio 12%, Omnichannel Empire 20%, others 10%.
-- Gate becomes "preset's own count minus 1" — removing one module is fine, gutting kills the bonus.
-- Show both lines + combined headline: *"You save $N (NN%) vs. à la carte"*.
-
-### 3. Hard cap: 60% off labor
-
-Per your direction, combined volume + bundle bonus is capped at **60%** of labor subtotal. Anything that would push higher is clamped, with a small "max bundle savings reached" note so it doesn't look like a bug. Pass-through and recurring lines are never discounted.
-
-### 4. Conversational live proposal (`src/components/Conversational.tsx`)
-
-- Strike-through "à la carte: $X,XXX" above the discounted total.
-- Single bold `You save $N (NN%)` line — the whole point of atomic pricing.
-- Sharper next-tier nudge ("Add one more module → jump to 25%").
-- When a preset is seeded via `?situation=...`, show the bundle bonus as its own line so removing items visibly costs the bonus.
+### 3. Keep what already works
+`AdvancedEditor` (`src/pages/FindYourFit.tsx`) already calls `window.scrollTo` inside `advance` / `back` / `retake`. Leave it. Once the global `ScrollToTop` exists, those calls remain harmless (same target).
 
 ## Files touched
 
-- `src/data/catalog.ts` — rewrite `VOLUME_DISCOUNT_TIERS`; extend `ProposalInput` with `bundleBonusPct` + `bundleGateMet`; extend `ProposalResult` with `bundleBonusPct/Amt` and `combinedDiscountPct`; apply 60% cap.
-- `src/data/situations.ts` — add per-landing `bundleBonusPct`.
-- `src/pages/BundleLanding.tsx` — feed bundle bonus into `buildProposal`; show stacked discount rows + combined %.
-- `src/components/Conversational.tsx` — pass bundle bonus on preset seed; show strike-through à la carte + bold savings headline; sharper next-tier nudge.
+- `src/components/ScrollToTop.tsx` — new, ~15 lines
+- `src/App.tsx` — import + mount inside `<BrowserRouter>`
+- `src/components/Conversational.tsx` — add ref + effect for scroll on question change / edit
 
 ## Out of scope
 
-Repricing atomic services, changing bundle contents, discounting pass-through or recurring retainers, backend, copy rewrites elsewhere.
+- Layout, copy, colors, discount logic, catalog data — untouched
+- No changes to the advanced wizard's existing scroll calls
+- No smooth‑scroll on bundle list cards (handled by the global behavior)
 
 ## Validation
 
-Walk three stacks in preview:
-
-1. $400 single-service → 0% (under $500 floor) — no fake discount.
-2. Trust Foundation preset (~$1.8k labor) → 18% volume + 15% bundle → headline ~**30% off**.
-3. Omnichannel Empire preset (~$7k labor) → 45% volume + 20% bundle → clamped to **60% off** with cap note.
+Re‑run the same Playwright script and assert:
+- After each conversational click: `scrollY ≤ 100`
+- After `/bundles` → landing: `scrollY ≤ 50`
+- After `/services` → detail: `scrollY ≤ 50`
+- After header nav from a scrolled home: `scrollY ≤ 50`
+- Advanced wizard Next/Back: still `scrollY === 0`
