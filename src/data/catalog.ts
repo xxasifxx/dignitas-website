@@ -776,7 +776,7 @@ export const SERVICES: Service[] = [
     slug: "cross-border-payment-routing",
     phase: "market-access", subgroup: "marketplaces",
     title: "Cross-border payment routing setup",
-    summary: "Rails that route US marketplace payouts back to you (1.5–2.5% tech fee on sales).",
+    summary: "Setup that routes US marketplace payouts back to you (1.5–2.5% tech fee on sales).",
     description: "Sets up the corridors and reconciliation flow so Walmart and Amazon payouts collected under our seller account reach your account cleanly. A 1.5–2.5% technical routing fee applies on sales.",
     price: { type: "admin", amount: 150 },
     delivery: "one-time",

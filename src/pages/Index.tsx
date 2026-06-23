@@ -133,7 +133,7 @@ const Index = () => {
           <div className="flex-1">
             <p className="text-sm md:text-base text-foreground/90">
               <span className="font-semibold">The macroeconomic moment:</span> the State Bank of Pakistan has abolished mandatory E-Forms for B2C consignments under $5,000.
-              Registered couriers file your Goods Declaration directly via WeBOC. We build the rails so you can ship direct.
+              Registered couriers file your Goods Declaration directly via WeBOC. We build the infrastructure so you can ship direct.
             </p>
           </div>
         </div>

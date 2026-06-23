@@ -53,7 +53,7 @@ const About = () => {
             <p className="text-muted-foreground leading-relaxed">
               <Link to="/store" className="text-primary hover:underline">Dignitas</Link> is our showcase brand: a curated catalog of NFC-authenticated,
               EU-DPP-ready products that demonstrates exactly what the pipeline produces &mdash; from manufacturing to compliance to a tap-to-verify
-              digital passport. When you engage us, your factory's products run on the same rails.
+              digital passport. When you engage us, your factory's products run on the same infrastructure.
             </p>
           </section>
 
