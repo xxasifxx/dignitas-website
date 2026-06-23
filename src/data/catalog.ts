@@ -1448,11 +1448,15 @@ export function getPlatform(id: string) {
 // Volume discount tiers — applied to one-time LABOR subtotal only.
 export const VOLUME_DISCOUNT_TIERS: { min: number; pct: number; label: string }[] = [
   { min: 0,    pct: 0,  label: "" },
-  { min: 1000, pct: 5,  label: "5% off at $1,000+" },
-  { min: 2000, pct: 8,  label: "8% off at $2,000+" },
-  { min: 3500, pct: 12, label: "12% off at $3,500+" },
-  { min: 6000, pct: 15, label: "15% off at $6,000+" },
+  { min: 500,  pct: 10, label: "10% off at $500+" },
+  { min: 1000, pct: 18, label: "18% off at $1,000+" },
+  { min: 2000, pct: 25, label: "25% off at $2,000+" },
+  { min: 3500, pct: 35, label: "35% off at $3,500+" },
+  { min: 6000, pct: 45, label: "45% off at $6,000+" },
 ];
+
+/** Hard ceiling on combined labor discount (volume + preset bundle bonus). */
+export const MAX_COMBINED_LABOR_DISCOUNT_PCT = 60;
 
 export function volumeTierFor(laborSubtotal: number) {
   let active = VOLUME_DISCOUNT_TIERS[0];
@@ -1483,6 +1487,10 @@ export type ProposalInput = {
   platformIds: string[];
   customPlatform?: string;
   recurringSlugs: string[];
+  /** Extra % off labor when the user is on a curated preset bundle stack. */
+  bundleBonusPct?: number;
+  /** Whether the preset bundle gate is satisfied (kept enough modules). */
+  bundleGateMet?: boolean;
 };
 
 export type ProposalResult = {
@@ -1492,6 +1500,11 @@ export type ProposalResult = {
   laborSubtotal: number;
   volumeDiscountPct: number;
   volumeDiscountAmt: number;
+  bundleBonusPct: number;
+  bundleBonusAmt: number;
+  combinedDiscountPct: number;
+  combinedDiscountAmt: number;
+  capReached: boolean;
   passThroughSubtotal: number;
   oneTimeTotal: number;
   monthlyTotal: number;
@@ -1590,9 +1603,30 @@ export function buildProposal(input: ProposalInput): ProposalResult {
   const laborSubtotal = labor.reduce((s, i) => s + i.amount, 0);
   const { active, next } = volumeTierFor(laborSubtotal);
   const volumeDiscountAmt = Math.round((laborSubtotal * active.pct) / 100);
+
+  // Preset bundle bonus stacks on top of the volume discount, applied to the
+  // *remaining* labor after volume comes off. Only active when the gate is met.
+  const bonusPctRequested =
+    input.bundleGateMet && input.bundleBonusPct ? input.bundleBonusPct : 0;
+  const laborAfterVolume = laborSubtotal - volumeDiscountAmt;
+  let bundleBonusAmt = Math.round((laborAfterVolume * bonusPctRequested) / 100);
+
+  // Hard cap on combined labor discount.
+  const maxCombined = Math.round((laborSubtotal * MAX_COMBINED_LABOR_DISCOUNT_PCT) / 100);
+  let combinedDiscountAmt = volumeDiscountAmt + bundleBonusAmt;
+  let capReached = false;
+  if (combinedDiscountAmt > maxCombined) {
+    bundleBonusAmt = Math.max(0, maxCombined - volumeDiscountAmt);
+    combinedDiscountAmt = volumeDiscountAmt + bundleBonusAmt;
+    capReached = true;
+  }
+  const bundleBonusPct = bonusPctRequested; // displayed pct (cap shown separately)
+  const combinedDiscountPct =
+    laborSubtotal > 0 ? Math.round((combinedDiscountAmt / laborSubtotal) * 100) : 0;
+
   const passThroughSubtotal = passThrough.reduce((s, i) => s + i.amount, 0);
   const monthlyTotal = recurring.reduce((s, i) => s + (i.monthly ?? 0), 0);
-  const oneTimeTotal = laborSubtotal - volumeDiscountAmt + passThroughSubtotal;
+  const oneTimeTotal = laborSubtotal - combinedDiscountAmt + passThroughSubtotal;
   const yearOneTotal = oneTimeTotal + 11 * monthlyTotal;
 
   return {
@@ -1600,6 +1634,11 @@ export function buildProposal(input: ProposalInput): ProposalResult {
     laborSubtotal,
     volumeDiscountPct: active.pct,
     volumeDiscountAmt,
+    bundleBonusPct,
+    bundleBonusAmt,
+    combinedDiscountPct,
+    combinedDiscountAmt,
+    capReached,
     passThroughSubtotal,
     oneTimeTotal,
     monthlyTotal,

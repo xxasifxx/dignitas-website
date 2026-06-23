@@ -8,9 +8,11 @@ import {
   buildProposal,
   getService,
   SITUATIONS,
+  MAX_COMBINED_LABOR_DISCOUNT_PCT,
   type ProposalInput,
   type SituationId,
 } from "@/data/catalog";
+import { getSituationLandingById } from "@/data/situations";
 import {
   nextQuestion,
   picksFromLog,
@@ -76,6 +78,14 @@ export const Conversational = () => {
   // Working set of choice ids for multi-select questions (committed on "Continue")
   const [draftMulti, setDraftMulti] = useState<string[]>([]);
 
+  // Preset bundle context: when seeded from a /bundles/* landing, we know which
+  // services the curated stack started with, so we can gate the bonus on
+  // "user kept most of the modules".
+  const [presetSeed, setPresetSeed] = useState<{
+    situationId: SituationId;
+    serviceSlugs: string[];
+  } | null>(null);
+
   // ---- URL seeding: bundle landings drop the user here pre-filled.
   useEffect(() => {
     const situation = searchParams.get("situation") as SituationId | null;
@@ -83,6 +93,13 @@ export const Conversational = () => {
     const sitQ = getQuestion("situation");
     if (!sitQ?.options?.find((o) => o.id === situation)) return;
     setLog([{ questionId: "situation", choiceIds: [situation] }]);
+    const seededServices = (searchParams.get("services") ?? "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (seededServices.length > 0) {
+      setPresetSeed({ situationId: situation, serviceSlugs: seededServices });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -94,6 +111,24 @@ export const Conversational = () => {
     setDraftMulti([]);
   }, [current?.id]);
 
+  // Bundle bonus is active only when the user is still on the original preset
+  // situation AND has kept at least (presetCount - 1) of the seeded modules.
+  const { bundleBonusPct, bundleGateMet } = useMemo(() => {
+    if (!presetSeed || presetSeed.situationId !== picks.situationId) {
+      return { bundleBonusPct: 0, bundleGateMet: false };
+    }
+    const landing = getSituationLandingById(presetSeed.situationId);
+    if (!landing) return { bundleBonusPct: 0, bundleGateMet: false };
+    const kept = presetSeed.serviceSlugs.filter((s) =>
+      picks.serviceSlugs.includes(s),
+    ).length;
+    const need = Math.max(1, presetSeed.serviceSlugs.length - 1);
+    return {
+      bundleBonusPct: landing.bundleBonusPct,
+      bundleGateMet: kept >= need,
+    };
+  }, [presetSeed, picks.situationId, picks.serviceSlugs]);
+
   const proposalInput: ProposalInput = useMemo(() => ({
     situationId: picks.situationId,
     budgetId: picks.budgetId,
@@ -101,7 +136,9 @@ export const Conversational = () => {
     platformIds: picks.platformIds,
     customPlatform: picks.customPlatform,
     recurringSlugs: picks.recurringSlugs,
-  }), [picks]);
+    bundleBonusPct,
+    bundleGateMet,
+  }), [picks, bundleBonusPct, bundleGateMet]);
 
   const proposal = useMemo(() => buildProposal(proposalInput), [proposalInput]);
   const isDone = current === null && log.length > 0;
@@ -378,11 +415,33 @@ export const Conversational = () => {
                     )}
 
                     <div className="mt-4 pt-4 border-t border-border/30 space-y-1">
+                      {proposal.combinedDiscountAmt > 0 && (
+                        <div className="flex items-baseline justify-between text-[11px]">
+                          <span className="text-muted-foreground">À la carte</span>
+                          <span className="text-muted-foreground line-through">{fmt(proposal.laborSubtotal)}</span>
+                        </div>
+                      )}
                       {proposal.volumeDiscountPct > 0 && (
                         <div className="flex items-baseline justify-between text-[11px]">
                           <span className="text-muted-foreground">Volume discount</span>
                           <span className="text-amber-300/90">–{fmt(proposal.volumeDiscountAmt)} ({proposal.volumeDiscountPct}%)</span>
                         </div>
+                      )}
+                      {proposal.bundleBonusAmt > 0 && (
+                        <div className="flex items-baseline justify-between text-[11px]">
+                          <span className="text-muted-foreground">Bundle bonus</span>
+                          <span className="text-amber-300/90">–{fmt(proposal.bundleBonusAmt)} ({proposal.bundleBonusPct}% on remainder)</span>
+                        </div>
+                      )}
+                      {proposal.capReached && (
+                        <p className="text-[10px] text-muted-foreground italic">
+                          Max savings reached ({MAX_COMBINED_LABOR_DISCOUNT_PCT}% cap on labor).
+                        </p>
+                      )}
+                      {proposal.nextTier && proposal.amountToNextTier !== undefined && proposal.amountToNextTier > 0 && proposal.laborSubtotal > 0 && (
+                        <p className="text-[10px] text-primary/80 italic">
+                          Add {fmt(proposal.amountToNextTier)} more → jump to {proposal.nextTier.pct}% volume off.
+                        </p>
                       )}
                       {proposal.passThroughSubtotal > 0 && (
                         <div className="flex items-baseline justify-between text-[11px]">
@@ -394,6 +453,12 @@ export const Conversational = () => {
                         <span className="text-xs font-semibold">One-time</span>
                         <span className="text-sm font-bold text-primary">{fmt(proposal.oneTimeTotal)}</span>
                       </div>
+                      {proposal.combinedDiscountAmt > 0 && (
+                        <div className="flex items-baseline justify-between pt-0.5">
+                          <span className="text-[11px] font-semibold text-primary">You save</span>
+                          <span className="text-[11px] font-bold text-primary">{fmt(proposal.combinedDiscountAmt)} ({proposal.combinedDiscountPct}% off)</span>
+                        </div>
+                      )}
                       {proposal.monthlyTotal > 0 && (
                         <div className="flex items-baseline justify-between">
                           <span className="text-xs font-semibold">From month 2</span>

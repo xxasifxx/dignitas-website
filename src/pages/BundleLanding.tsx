@@ -6,7 +6,14 @@ import { ArrowRight, Check, Compass, MessageCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
-import { SERVICES, getPhase, PHASE_LABEL, type Phase } from "@/data/catalog";
+import {
+  SERVICES,
+  getPhase,
+  PHASE_LABEL,
+  buildProposal,
+  MAX_COMBINED_LABOR_DISCOUNT_PCT,
+  type Phase,
+} from "@/data/catalog";
 import {
   SITUATION_LANDINGS,
   getSituationLanding,
@@ -38,16 +45,45 @@ const BundleLanding = () => {
   }, [landing]);
 
   const totals = useMemo(() => {
-    if (!landing) return { subtotal: 0, discount: 0, total: 0, monthly: 0 };
-    let subtotal = 0;
-    let monthly = 0;
-    for (const s of stack) {
-      if (s.price.type === "monthly") monthly += s.price.amount;
-      else subtotal += s.price.amount;
-    }
-    const discount =
-      stack.length >= 4 ? Math.round((subtotal * landing.discountPct) / 100) : 0;
-    return { subtotal, discount, total: subtotal - discount, monthly };
+    if (!landing)
+      return {
+        subtotal: 0,
+        volumePct: 0,
+        volumeAmt: 0,
+        bonusPct: 0,
+        bonusAmt: 0,
+        combinedPct: 0,
+        combinedAmt: 0,
+        capReached: false,
+        total: 0,
+        monthly: 0,
+      };
+    const oneTimeSlugs = stack
+      .filter((s) => s.price.type !== "monthly")
+      .map((s) => s.slug);
+    const recurringSlugs = stack
+      .filter((s) => s.price.type === "monthly")
+      .map((s) => s.slug);
+    const p = buildProposal({
+      situationId: landing.id,
+      serviceSlugs: oneTimeSlugs,
+      platformIds: [],
+      recurringSlugs,
+      bundleBonusPct: landing.bundleBonusPct,
+      bundleGateMet: true, // landing page always shows the full curated stack
+    });
+    return {
+      subtotal: p.laborSubtotal,
+      volumePct: p.volumeDiscountPct,
+      volumeAmt: p.volumeDiscountAmt,
+      bonusPct: p.bundleBonusPct,
+      bonusAmt: p.bundleBonusAmt,
+      combinedPct: p.combinedDiscountPct,
+      combinedAmt: p.combinedDiscountAmt,
+      capReached: p.capReached,
+      total: p.laborSubtotal - p.combinedDiscountAmt,
+      monthly: p.monthlyTotal,
+    };
   }, [stack, landing]);
 
   const grouped = useMemo(() => {
@@ -173,19 +209,36 @@ const BundleLanding = () => {
 
             <div className="px-5 py-4 bg-secondary/10 border-t border-border/30">
               <div className="flex justify-between text-sm text-muted-foreground">
-                <span>One-time subtotal</span>
-                <span>{fmt(totals.subtotal)}</span>
+                <span>À la carte ({stack.filter((s) => s.price.type !== "monthly").length} modules)</span>
+                <span className="line-through">{fmt(totals.subtotal)}</span>
               </div>
-              {totals.discount > 0 && (
-                <div className="flex justify-between text-sm mt-1 text-primary">
-                  <span>Bundle discount ({landing.discountPct}% — {stack.length} modules)</span>
-                  <span>− {fmt(totals.discount)}</span>
+              {totals.volumeAmt > 0 && (
+                <div className="flex justify-between text-xs mt-1 text-amber-300/90">
+                  <span>Volume discount ({totals.volumePct}%)</span>
+                  <span>− {fmt(totals.volumeAmt)}</span>
                 </div>
+              )}
+              {totals.bonusAmt > 0 && (
+                <div className="flex justify-between text-xs mt-1 text-amber-300/90">
+                  <span>Preset bundle bonus ({totals.bonusPct}% on remainder)</span>
+                  <span>− {fmt(totals.bonusAmt)}</span>
+                </div>
+              )}
+              {totals.capReached && (
+                <p className="text-[10px] text-muted-foreground mt-1 italic">
+                  Max bundle savings reached ({MAX_COMBINED_LABOR_DISCOUNT_PCT}% cap on labor).
+                </p>
               )}
               <div className="flex justify-between text-base font-semibold mt-2 pt-2 border-t border-border/30">
                 <span>One-time total</span>
                 <span className="text-primary">{fmt(totals.total)}</span>
               </div>
+              {totals.combinedAmt > 0 && (
+                <div className="flex justify-between text-xs mt-1 font-semibold text-primary">
+                  <span>You save</span>
+                  <span>{fmt(totals.combinedAmt)} ({totals.combinedPct}% off à la carte)</span>
+                </div>
+              )}
               {totals.monthly > 0 && (
                 <div className="flex justify-between text-xs text-muted-foreground mt-2">
                   <span>Optional retainers (month two onward)</span>

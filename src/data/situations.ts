@@ -15,8 +15,13 @@ export type SituationLanding = {
   intro: string[];
   /** Long-tail FAQ for SEO surface + buyer reassurance. */
   faq: { q: string; a: string }[];
-  /** Discount applied when the prefilled stack has >= 4 services. */
-  discountPct: number;
+  /**
+   * Extra % off LABOR applied on top of the auto volume tier, when the user
+   * is still on this preset's curated stack (gate: keep at least
+   * presetCount - 1 modules). Stacks with volume discount and is clamped by
+   * MAX_COMBINED_LABOR_DISCOUNT_PCT.
+   */
+  bundleBonusPct: number;
   /** What the buyer walks away with — used in proposal card. */
   outcomes: string[];
 };
@@ -49,7 +54,7 @@ export const SITUATION_LANDINGS: SituationLanding[] = [
       { q: "Do I pay you for the domain and email seats?", a: "No. You pay Google, Namecheap, and Microsoft directly for the recurring infrastructure. We only charge our flat labor fee." },
       { q: "What if I'm headed to an expo soon?", a: "Then add the Expo kit on top — branded catalog, factory video, sales-rep NFC cards. See the 'Win the next buyer meeting' page." },
     ],
-    discountPct: 10,
+    bundleBonusPct: 15,
     outcomes: [
       "A buyer's pre-meeting Google search returns the same answer everywhere: real exporter.",
       "Your sales emails stop landing in spam.",
@@ -84,7 +89,7 @@ export const SITUATION_LANDINGS: SituationLanding[] = [
       { q: "Will the NFC cards work on every phone?", a: "Yes — iPhones since XR and almost every Android. We test each card before handing it over." },
       { q: "Can you handle the printed booth graphics too?", a: "We hand off print-ready files. Local print partner of your choice runs production." },
     ],
-    discountPct: 10,
+    bundleBonusPct: 10,
     outcomes: [
       "Every booth meeting ends with the buyer's phone holding your catalog and your contact.",
       "Your Alibaba profile passes the hotel-room sanity check.",
@@ -119,7 +124,7 @@ export const SITUATION_LANDINGS: SituationLanding[] = [
       { q: "Who issues the authorised rep?", a: "A regulated EU partner. We arrange and contract it; you don't have to find one." },
       { q: "How many NFC tags do I get?", a: "100 included by default. Reorders are per-unit at cost." },
     ],
-    discountPct: 10,
+    bundleBonusPct: 15,
     outcomes: [
       "Every shipment leaves Sialkot with a valid DPP scannable at the EU border.",
       "Your EU-side identity (EORI + rep + liability) is in place and renewable.",
@@ -154,7 +159,7 @@ export const SITUATION_LANDINGS: SituationLanding[] = [
       { q: "How does payment work?", a: "Marketplaces pay us; we remit to you on a clear schedule, net of marketplace fees and a transparent service fee." },
       { q: "What if my product gets a recall?", a: "We carry US product liability cover and we are the US-side respondent. That's part of what you're paying for." },
     ],
-    discountPct: 10,
+    bundleBonusPct: 10,
     outcomes: [
       "Your product is live on a US marketplace within weeks, not quarters.",
       "No US LLC, EIN, trademark, or bank account required.",
@@ -189,7 +194,7 @@ export const SITUATION_LANDINGS: SituationLanding[] = [
       { q: "Do I have to fly to the US?", a: "No. The entire stack can be built without you setting foot in the country." },
       { q: "What ongoing US-side maintenance do I need?", a: "Annual LLC franchise tax, registered-agent renewal, and sales-tax filings in any nexus state. We hand you a one-page calendar." },
     ],
-    discountPct: 10,
+    bundleBonusPct: 20,
     outcomes: [
       "A US brand you own outright — LLC, trademark, bank, every login in your hands.",
       "An isolated digital identity no marketplace can confuse with another seller's.",
@@ -224,7 +229,7 @@ export const SITUATION_LANDINGS: SituationLanding[] = [
       { q: "Will you manage my existing ad accounts?", a: "Yes — we plug into what you already have. We don't force a rebuild unless the account is genuinely broken." },
       { q: "Can I add channels later?", a: "Yes. Each engine is independent and stacks cleanly." },
     ],
-    discountPct: 10,
+    bundleBonusPct: 12,
     outcomes: [
       "Weekly-managed ad accounts on every channel you sell through.",
       "Klaviyo flows recovering revenue from the email list you already paid to build.",
