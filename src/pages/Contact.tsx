@@ -101,7 +101,7 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = schema.safeParse(form);
+    const parsed = (hasProposalContext ? proposalSchema : generalSchema).safeParse(form);
     if (!parsed.success) {
       const errs: Record<string, string> = {};
       parsed.error.errors.forEach((er) => { errs[er.path[0] as string] = er.message; });
