@@ -271,17 +271,17 @@ const Index = () => {
               onClick={() => trackEvent("footer_cta_click", { target: "wizard" })}
               className="rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Find your fit
+              Open the wizard
             </Link>
             <Link
               to="/contact"
               onClick={() => trackEvent("footer_cta_click", { target: "contact" })}
               className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              Contact us
+              Contact
             </Link>
             <a href="https://wa.me/923091617191" target="_blank" rel="noreferrer" className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
-              WhatsApp +92 309 161 7191
+              Message on WhatsApp
             </a>
           </div>
         </div>
