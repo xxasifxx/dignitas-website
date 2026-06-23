@@ -352,10 +352,10 @@ export const Conversational = () => {
                       </div>
                       <div className="flex flex-col sm:flex-row gap-2 mt-4">
                         <Link
-                          to={`/inquire${inquireQuery}`}
+                          to={`/contact${inquireQuery}`}
                           className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
                         >
-                          Send this proposal to Dignitas
+                          Send proposal & book consultation
                           <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                         <Link
