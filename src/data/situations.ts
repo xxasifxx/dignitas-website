@@ -54,7 +54,7 @@ export const SITUATION_LANDINGS: SituationLanding[] = [
       { q: "Do I pay you for the domain and email seats?", a: "No. You pay Google, Namecheap, and Microsoft directly for the recurring infrastructure. We only charge our flat labor fee." },
       { q: "What if I'm headed to an expo soon?", a: "Then add the Expo kit on top — branded catalog, factory video, sales-rep NFC cards. See the 'Win the next buyer meeting' page." },
     ],
-    bundleBonusPct: 15,
+    bundleBonusPct: 10,
     outcomes: [
       "A buyer's pre-meeting Google search returns the same answer everywhere: real exporter.",
       "Your sales emails stop landing in spam.",
@@ -156,7 +156,7 @@ export const SITUATION_LANDINGS: SituationLanding[] = [
     faq: [
       { q: "Whose brand is on the product?", a: "Your call. Sell under our Dignitas mark for speed, or license your own mark to us. Both routes are common." },
       { q: "Who keeps the customer reviews when I graduate?", a: "You do. Listings and review histories transfer when you move to your own US entity." },
-      { q: "How does payment work?", a: "Marketplaces pay us; we remit to you on a clear schedule, net of marketplace fees and a transparent service fee." },
+      { q: "How does payment work?", a: "Marketplaces pay us; we remit to you on a clear schedule, net of marketplace fees and a transparent 3–5% technical routing fee (tiered by monthly GMV — 5% under $25k, 4% to $100k, 3% above)." },
       { q: "What if my product gets a recall?", a: "We carry US product liability cover and we are the US-side respondent. That's part of what you're paying for." },
     ],
     bundleBonusPct: 10,
