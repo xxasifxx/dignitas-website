@@ -15,8 +15,13 @@ export type SituationLanding = {
   intro: string[];
   /** Long-tail FAQ for SEO surface + buyer reassurance. */
   faq: { q: string; a: string }[];
-  /** Discount applied when the prefilled stack has >= 4 services. */
-  discountPct: number;
+  /**
+   * Extra % off LABOR applied on top of the auto volume tier, when the user
+   * is still on this preset's curated stack (gate: keep at least
+   * presetCount - 1 modules). Stacks with volume discount and is clamped by
+   * MAX_COMBINED_LABOR_DISCOUNT_PCT.
+   */
+  bundleBonusPct: number;
   /** What the buyer walks away with — used in proposal card. */
   outcomes: string[];
 };
