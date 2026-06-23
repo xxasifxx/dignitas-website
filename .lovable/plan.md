@@ -1,70 +1,64 @@
-## What I got wrong
+## Problem
 
-The six situations were silently scoped to "Pakistani factory as the starting point." That excludes whole categories of real clients — established Canadian/UK/AU/EU brands crossing into the US being the obvious one, plus several others I should have surfaced without being prompted (US Amazon sellers expanding to EU, PK brands with no factory, diaspora founders, B2B-only factories adding their first DTC channel, urgent retroactive DPP/Gold requests, etc.).
+Current discount math is too timid:
 
-The fix isn't a 7th card — it's making the conversational tree's **first real question** (after situation) be **origin**, so the same card covers every starting point and the downstream questions branch correctly.
+- **Volume tiers** start at 5% ($1k), only hit **15% at $6k+**. Below $1k = 0%. Sub-10% doesn't move people.
+- **Preset bundle landings** advertise a flat **10%**, *only if user keeps ≥4 modules* — so the bundle page often shows the same price as à la carte.
+- Atomic per-deliverable pricing only earns its keep if the bundled total is visibly, dramatically cheaper.
 
-## The change
+## Fix
 
-### 1. `own-brand` — origin becomes Q1
+Two layered discounts, both deeper.
 
-Rewrite the card copy from "Sialkot factory launching abroad" to "Launch or relocate a brand into a new market." Then in the conversational script:
+### 1. Rebuild volume tiers (`src/data/catalog.ts`)
 
-`Q1 (origin): Where are you starting from?`
-- PK factory, no brand yet → current greenfield path (Clean Hands LLC + trademark filing + brand identity from scratch + Shopify build + marketplace seats)
-- PK brand with local/online sales → skip brand identity, add asset migration (logo/photography audit), trademark filing in US (with priority claim if registered in PK), Shopify rebuild or migration
-- **Established foreign brand (CA/UK/AU/EU) entering US** → skip brand identity entirely, skip Shopify rebuild (migrate .ca/.co.uk store or add .com locale), US trademark via Madrid Protocol extension OR fresh filing, Clean Hands LLC + EIN + US bank, marketplace seats under existing brand, **optional Dignitas-as-bridge** for 6-12mo while LLC/trademark bake so revenue starts in weeks not quarters
-- US-based founder sourcing from PK → skip LLC (already have one) or upgrade structure, focus on sourcing/QC retainer + brand + Shopify + marketplaces
+Lower entry, raise ceiling, bigger jumps:
 
-Each origin branches into 4-6 follow-ups. Total taps to proposal stays ≤ 6 because origin prunes the tree.
+```text
+$500+   →  10%
+$1,000+ →  18%
+$2,000+ →  25%
+$3,500+ →  35%
+$6,000+ →  45%   (volume cap)
+```
 
-### 2. `already-selling` — current → target market becomes Q1
+At $500 we already cross your 10% interest threshold. Pass-through fees (Amazon, Alibaba, EU rep) stay un-discounted — we never subsidize someone else's invoice.
 
-`Q1 (where now): Where are you selling today?` (Shopify-only, Amazon US, Amazon EU, Etsy, retail wholesale, multi-channel)
-`Q2 (where next): What's the next channel?` (add Amazon, add EU, add Walmart/TikTok, add wholesale, add DTC to B2B)
+### 2. Preset-bundle bonus stacks on top (`src/data/situations.ts`, `BundleLanding.tsx`)
 
-The cross-product surfaces the missing real cases:
-- US Amazon seller adding EU → routes through `eu-customs` paperwork stack as a sub-flow
-- Shopify-only adding Amazon → A+ content + brand registry + PPC launch
-- B2B factory adding first DTC → mini own-brand flow + Shopify + initial ad spend
-- Multi-channel needing consolidation → audit sprint, not a launch
+Today: flat 10% gated at ≥4 modules, *replaces* volume math. Change to:
 
-### 3. `us-now` (Dignitas) — surface bridge use proactively
+- Each landing carries a `bundleBonusPct` *applied to labor subtotal after volume discount*.
+- Defaults: Trust Foundation 15%, EU Compliance Launchpad 15%, Always-On Studio 12%, Omnichannel Empire 20%, others 10%.
+- Gate becomes "preset's own count minus 1" — removing one module is fine, gutting kills the bonus.
+- Show both lines + combined headline: *"You save $N (NN%) vs. à la carte"*.
 
-`Q1 (intent): Is Dignitas the destination or a bridge?`
-- Destination (test product, no entity ambitions) → current flow
-- Bridge while own US entity is built in parallel → flags the proposal to include Clean Hands LLC stub from `own-brand` running alongside; sets expectation that listings transfer in 6-12mo
-- Bridge specifically because foreign brand needs US revenue now → same as above but skips trademark-from-scratch (foreign mark exists)
+### 3. Hard cap: 60% off labor
 
-### 4. Other gaps to bake in (without adding cards)
+Per your direction, combined volume + bundle bonus is capped at **60%** of labor subtotal. Anything that would push higher is clamped, with a small "max bundle savings reached" note so it doesn't look like a bug. Pass-through and recurring lines are never discounted.
 
-- **Urgent retroactive compliance** (buyer demanded DPP/Gold *now*) — add a top-of-tree express lane on `eu-customs` and `expo`: `Q1: Is this for a specific shipment/booth already booked?` → compresses timeline, drops nice-to-haves, prices the rush.
-- **PK brand with no factory** — handled by `own-brand` origin branch ("PK brand with local sales") plus a `Q: Do you have manufacturing locked in?` → if no, add sourcing/QC retainer from catalog.
-- **Diaspora founder** — handled by `own-brand` origin "US-based founder sourcing from PK."
-- **Trademark already filed elsewhere** — universal sub-question on any branch that touches US trademark, so we file Madrid extension instead of fresh.
+### 4. Conversational live proposal (`src/components/Conversational.tsx`)
 
-## New catalog stubs implied
+- Strike-through "à la carte: $X,XXX" above the discounted total.
+- Single bold `You save $N (NN%)` line — the whole point of atomic pricing.
+- Sharper next-tier nudge ("Add one more module → jump to 25%").
+- When a preset is seeded via `?situation=...`, show the bundle bonus as its own line so removing items visibly costs the bonus.
 
-`madrid-protocol-extension`, `brand-asset-migration-audit`, `shopify-locale-expansion`, `dignitas-bridge-with-parallel-llc`, `sourcing-qc-retainer`, `b2b-to-dtc-sprint`, `eu-expansion-from-us`, `rush-compliance-sprint`, `rush-expo-sprint`. Placeholder prices, marked `[STUB — confirm pricing]` in the catalog comment so they're visible during review.
+## Files touched
 
-## What stays the same
-
-Six situation cards, same slugs, same SEO landings. The conversational shell from the prior plan is unchanged. `?advanced=1` editor unchanged. Bundle deep-links unchanged. The only structural addition is that two of the six scripts (`own-brand`, `already-selling`) now have a branching Q1 instead of jumping straight to budget.
-
-## Validation
-
-Walk these eight real client shapes end-to-end and confirm each produces a sensible proposal in ≤ 6 taps:
-1. Sialkot factory, no brand, wants US — `own-brand` → PK factory greenfield
-2. **Lahore brand selling on local Shopify, wants US — `own-brand` → PK brand with sales**
-3. **Toronto brand on Shopify.ca, wants full US rollout — `own-brand` → foreign brand + Dignitas bridge**
-4. **US-based founder sourcing in Sialkot — `own-brand` → US founder**
-5. **Existing US Amazon seller adding EU — `already-selling` → US Amazon → EU**
-6. **Shopify-only brand adding Amazon — `already-selling` → Shopify → Amazon**
-7. **B2B factory adding first DTC channel — `already-selling` → wholesale → DTC**
-8. Factory whose buyer just demanded a DPP for a shipment next month — `eu-customs` → rush lane
-
-If any of those eight feels forced, the tree gets another branch before I claim done.
+- `src/data/catalog.ts` — rewrite `VOLUME_DISCOUNT_TIERS`; extend `ProposalInput` with `bundleBonusPct` + `bundleGateMet`; extend `ProposalResult` with `bundleBonusPct/Amt` and `combinedDiscountPct`; apply 60% cap.
+- `src/data/situations.ts` — add per-landing `bundleBonusPct`.
+- `src/pages/BundleLanding.tsx` — feed bundle bonus into `buildProposal`; show stacked discount rows + combined %.
+- `src/components/Conversational.tsx` — pass bundle bonus on preset seed; show strike-through à la carte + bold savings headline; sharper next-tier nudge.
 
 ## Out of scope
 
-LLM/free-text routing, pricing recalibration of existing services, copy rewrites on the six landing pages, new SEO pages, contact form, backend.
+Repricing atomic services, changing bundle contents, discounting pass-through or recurring retainers, backend, copy rewrites elsewhere.
+
+## Validation
+
+Walk three stacks in preview:
+
+1. $400 single-service → 0% (under $500 floor) — no fake discount.
+2. Trust Foundation preset (~$1.8k labor) → 18% volume + 15% bundle → headline ~**30% off**.
+3. Omnichannel Empire preset (~$7k labor) → 45% volume + 20% bundle → clamped to **60% off** with cap note.
