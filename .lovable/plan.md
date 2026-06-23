@@ -1,133 +1,97 @@
-## UX/IA audit — what the sweep actually surfaced
 
-I drove Playwright through all 13 primary pages on both mobile (390×844) and desktop (1440×900), opened the mobile menu, and inspected every chrome surface. Issues below are ranked by harm to the four audiences you named (factory owner, foreign buyer, returning client, crawler). Each comes with 2–3 options + my recommendation — you pick before I build.
-
----
-
-### 1. Header nav vocabulary is incoherent
-
-Today: `Find your fit | Services | Bundles | Dignitas | About | [Contact]`. Four discovery surfaces compete and "Dignitas" reads as the company name, not "the showcase storefront." Foreign buyers can't tell what's a tool, what's a catalog, what's a portfolio.
-
-- **A. Outcome-led nav** — `Start here (wizard) | What we do (services) | Packages (bundles) | Work (Dignitas + Made-to-Order) | About`. Groups the two portfolio surfaces under one label, makes the wizard the obvious entry point.
-- **B. Audience-led nav** — `For factories | For brands/buyers | Packages | About`. Front-loads who each path is for; demotes the catalog to a sub-page.
-- **C. Minimal nav** — `Wizard | Services | Bundles | About` + a persistent right-side `WhatsApp` chip alongside `Contact`. Cuts the Dignitas item entirely; the showcase becomes a section on the home page instead of a top-level route.
-
-**Recommend A.** Lowest disruption, fixes the "Dignitas" confusion, gives the wizard the prominence it earns.
+The researcher's findings break cleanly into four work-streams. Below is exactly what I propose to change in code and what I propose to defer for your call.
 
 ---
 
-### 2. Footer is a sitemap masquerading as branding (your "rails" complaint)
+### Stream A — Price adjustments to existing services (`src/data/catalog.ts`)
 
-Today: two columns of mixed links, "Find your fit (wizard)" listed twice, three dead "rail" labels, no legal/trust block, no social proof, no address. Buyers doing due diligence bounce off a footer that says nothing they can verify.
+Apply the researcher's recommended raises and MOQ rules. All are pure data edits in `SERVICES[]`. No UI work required.
 
-- **A. Three-column trust footer** — Brand+blurb / **Explore** (Services, Bundles, Wizard, Showcase, Made-to-Order) / **Company** (About, Contact, WhatsApp, LinkedIn) / **Legal & entities** (PK + USA legal names, trademark notice, Privacy, Terms, address). Drops the rail labels; surfaces the two-entity structure as a credibility asset.
-- **B. Two-column lean footer** — Brand+blurb on the left, a single column of essentials on the right (Services, Bundles, Wizard, About, Contact, WhatsApp, Privacy). Anything else lives on the About page.
-- **C. Editorial mega-footer** — Four columns where each bundle's friendly label gets its own link, plus a "Why us" mini-blurb above the columns. Heavier, better for SEO internal linking.
+| Slug | Current | New | Note added |
+|---|---|---|---|
+| `legacy-asset-audit-rescue` | $200 admin | **$350 admin** | — |
+| `brand-identity-kit` | $120 flat | **$180 flat** | — |
+| `legacy-website-modernization` | $200 flat | **$400 flat** | — |
+| `factory-walkthrough-video` | $200 flat | **$350 flat** | — |
+| `eu-authorised-representative` | $80/mo | **$120/mo** | (researcher said "$100+"; pick mid) |
+| `amazon-walmart-approval` | $225 admin | **$350 admin** | — |
+| `amazon-listing-creation` | $15/SKU | **$30/SKU** | add `note: "10-SKU minimum"` |
+| `dignitas-listing-creation` | $15/SKU | **$30/SKU** | add `note: "10-SKU minimum"` |
+| `paid-ads-launch-build` | $300 flat | **$500 flat** | — |
+| `ugc-creator-program` | $120/mo | **$250/mo** | — |
+| `product-video-pack` | $25/SKU | **$50/SKU (3 videos)** | — |
+| `per-sku-shot` | $4/SKU | keep $4/SKU | add `note: "15-SKU MOQ or $150 project minimum"` |
+| `hero-retouch` | $8/image | keep $8/image | add `note: "15-image MOQ or $150 project minimum"` |
+| `qr-nfc-tag-integration` | $1/SKU | keep $1/SKU | add `note: "500-unit minimum; $1.50/SKU below 500"` |
 
-**Recommend A.** Trust block addresses the buyer audience; SEO crawler still gets primary internal links; no duplicate wizard entries.
+`madrid-protocol-extension` stub fix: change from `$650 flat` to **`$350 admin`** and add `clientPaysDirect: "WIPO basic fee (~653 CHF / ~$730 USD) and USPTO designation fees billed by WIPO."` This is a correctness fix, not a pricing call — the current price ships at a loss.
 
----
+Retainer "perceived value" bumps the researcher suggested (Google/Meta/Amazon ads +20-30%) — **deferred to your decision** (see Open questions).
 
-### 3. Three competing discovery surfaces, no "start here"
+### Stream B — New services to add (catalog gaps)
 
-`/services` (60+ atomic) vs `/bundles` (6 curated) vs `/find-your-fit` (wizard) all link sideways to each other with no precedence. New visitors don't know where to begin.
+Append to `SERVICES[]`:
 
-- **A. Wizard-first IA** — Home + nav promote the wizard as the default entry. `/bundles` and `/services` become "browse modes" for users who already know what they want. Add a one-line "Not sure? Try the wizard →" banner on both list pages.
-- **B. Bundles-first IA** — Promote the 6 bundles as the front door; demote the wizard to "Don't see your situation? Build a custom stack." Atomic services become an expandable detail on each bundle page.
-- **C. Keep three peers, add a single chooser strip** — A persistent 3-card "How do you want to explore?" block at the top of each discovery page so the choice is always visible.
+1. `uspto-trademark-filing` — Foundation/brand-identity or market-access/us-clean-hands — **$250 admin** + `clientPaysDirect: "USPTO base fee $350 per class billed by USPTO."`
+2. `pk-pre-shipment-inspection` — market-access/marketplaces or a new "ops" subgroup — **$250 flat / day** (per-unit by inspection day).
+3. `third-party-lab-testing-coordination` — market-access/eu-compliance — **$150 admin** + `clientPaysDirect: "CE / CPSC / OEKO-TEX / REACH lab fees billed by the lab."`
 
-**Recommend A.** Matches the conversational tone of the brand; bundles still discoverable; reduces decision fatigue for the factory-owner audience.
+I'll slot them into the existing `Phase × subgroup` taxonomy — no schema changes.
 
----
+### Stream C — Bundle composition changes (`src/data/situations.ts`)
 
-### 4. "Contact us" has four front doors
+The bundles in `situations.ts` don't currently store an item list — they only store a `bundleBonusPct` and rely on `getCoreServiceSlugs()` in `catalog.ts` to derive items from each service's `appliesTo.situations`. So bundle composition changes happen by editing each service's `appliesTo.situations` array, not by editing `situations.ts`.
 
-`/contact` (form), `/inquire` (wizard-prefilled form), header `Contact` button, footer `WhatsApp`, plus per-page WhatsApp CTAs. Same intent, four URLs, no consistent label.
+Concrete edits:
 
-- **A. Merge `/inquire` into `/contact`** — Single page that reads the same query params. Header CTA stays "Contact." WhatsApp is a secondary button on that page + a persistent floating action button site-wide.
-- **B. Keep both, rename for intent** — `/contact` → "General contact", `/inquire` → "Send me a proposal." Linked from different surfaces (wizard sends to `/inquire`, header sends to `/contact`).
-- **C. Status quo + glossary fix** — Just align the labels everywhere ("Talk to us" on WhatsApp, "Send proposal" for `/inquire`, "Contact" for `/contact`) without merging.
+- **B1 "Look legitimate online" (`credibility`)**
+  - Add `credibility` to `email-deliverability-tuning.appliesTo.situations`.
+  - Remove `credibility` from `digital-business-card-site.appliesTo.situations`.
+  - Drop `bundleBonusPct` from `15 → 10` in `situations.ts`.
+- **B2 "Win the next buyer meeting" (`expo`)**
+  - Add `expo` to `b2b-size-run-matrix.appliesTo.situations`.
+  - Remove `expo` from `whatsapp-business-catalog.appliesTo.situations` (note: this will also remove it from the `credibility` bundle if it was there — re-check; current code has it in both `credibility` and `expo`, so we keep `credibility` only).
+- **B3 "Clear EU customs" (`eu-customs`)** — no item changes (researcher confirmed structurally sound; `dpp-schema-build` already in).
+- **B4 "Sell into US this quarter" (`us-now`)**
+  - Add `us-now` to `multichannel-sync-retainer.appliesTo.situations`.
+- **B5 "Launch your own brand" (`own-brand`)**
+  - Add `own-brand` to `us-ein-application.appliesTo.situations` (it's currently only flagged for `own-brand` — verify; if already present, no-op).
+- **B6 "Grow what's already selling" (`already-selling`)**
+  - Add `already-selling` to `marketplace-listing-optimization.appliesTo.situations`.
+  - Remove `already-selling` from `social-content-calendar-build.appliesTo.situations`.
 
-**Recommend A.** Returning clients won't need to relearn; the prefilled-vs-blank distinction is invisible UX value.
+### Stream D — Dignitas seller-of-record rev-share
 
----
+Researcher recommends widening from **1.5–2.5%** to **3–5%** depending on GMV. This is copy + price-display-only — it lives in:
+- `dignitas-brand-licensing.description` and `summary` (catalog.ts ~line 768)
+- `cross-border-payment-routing.description` and `summary` (catalog.ts ~line 779)
+- `situations.ts` "us-now" intro paragraph
+- Any mention on Manufacturers page / About page
 
-### 5. Mobile menu has no active state and no WhatsApp
-
-Active route on mobile uses `bg-primary/10` which reads as nothing on the dark theme. WhatsApp — the most-used buyer channel — is absent from the open menu.
-
-- **A. Add gold underline + WhatsApp row** — Active item gets a 2px gold underline (matches desktop hover). Append a WhatsApp row with the green icon below the Contact CTA.
-- **B. Full-screen menu redesign** — Replace the dropdown panel with a full-screen sheet, large tap targets, sectioned by Explore / Company / Talk to us.
-
-**Recommend A.** Tiny change, big legibility win; B is overkill given current item count.
-
----
-
-### 6. Conversational wizard hides its live proposal on mobile
-
-On 390px viewport the proposal sidebar drops below the question card with no indicator. Users finish the entire flow before realizing pricing was forming live.
-
-- **A. Sticky "view proposal" pill** — Bottom-right floating pill on mobile only, shows running total + service count, taps to scroll/peek the proposal panel.
-- **B. Inline proposal summary above each question** — One-line "Proposal so far: $X / N services" right under the chips strip.
-- **C. Auto-open proposal as a bottom sheet on mobile** — A persistent collapsed drawer that the user can drag up.
-
-**Recommend A.** Doesn't compete with the question for attention but makes the live-pricing promise visible.
-
----
-
-### 7. Stale taxonomy still in copy + dead data
-
-- Footer "Foundation/Sovereign/Fast-Track rail" → handled by issue 2.
-- `service.bundles[]` field on 4 services in `src/data/catalog.ts` references deleted bundle slugs and has zero consumers — delete the field.
-- "Rails that route US marketplace payouts" copy in `catalog.ts` line 837 + About page "run on the same rails" → reword to remove the abandoned metaphor.
-- `Conversational.tsx`'s `chipPrefixFor` switch leaks internal IDs (`ob-marketplaces`, `cred-stack`) — move human labels onto the question definitions in `conversation-scripts.ts` and drop the switch.
-- `/pathways/*` 301 redirects in `App.tsx` — keep (external SEO insurance) but add a one-line comment so the next reader doesn't delete them.
-
-No options needed here — straight cleanup if you greenlight it.
+I'll grep and update all occurrences in one pass.
 
 ---
 
-### 8. Two "portfolio" surfaces buried (`/store`, `/custom`, `/pakistan`)
+### What I will NOT touch without your explicit OK
 
-`/store` (Dignitas showcase), `/custom` (Made-to-Order), and `/pakistan` (Sialkot storefront) are only discoverable via the footer. The returning-client and brand-buyer audiences need them in nav.
+1. **Retainer "perceived value" bumps** (Google Ads $250→$350 etc.). Researcher said "raise 20-30%". This affects every recurring relationship — your call.
+2. **`us-digital-silo` policy change.** Researcher recommends enforcing "1 profile = 1 dedicated residential IP" or refusing the engagement. This is a policy decision, not a code edit. I can add a `note` to the service description if you want.
+3. **60% combined-discount cap.** Researcher confirmed survivable; recommends no change. I'll leave `MAX_COMBINED_LABOR_DISCOUNT_PCT = 60` alone.
+4. **B1 bundle bonus reduction (15→10).** Listed under Stream C above but flagging it here — this lowers conversion incentive on your highest-volume entry bundle. Confirm.
 
-- **A. Group under "Work" in header** (per option 1A) — Dropdown reveals Showcase / Made-to-Order / Sialkot storefront.
-- **B. Promote `/store` only, demote the other two to About page** — Treats the showcase as the public-facing proof and the other two as deep links.
-- **C. Status quo + Pakistan in footer** — Add `/pakistan` to the footer Company column, leave the rest.
+### Open questions for you (one batch)
 
-**Recommend A** if you pick header option 1A; otherwise C.
+1. Apply retainer +25% across `google-ads-management`, `meta-ads-management`, `amazon-ppc-management`?
+2. Widen Dignitas rev-share to a stated 3–5% range (or pick a flat number like 3.5%)?
+3. Reduce B1 "Look legitimate online" bonus from 15% to 10% as researcher suggests?
+4. For the three new services in Stream B — keep my proposed subgroup placement, or move? (`uspto-trademark-filing` could live in either Foundation/brand-identity or Market-access/us-clean-hands; I'd put it in us-clean-hands.)
 
----
+### Execution order once approved
 
-### 9. CTA vocabulary varies per page
+1. Stream A price edits (single patch on `catalog.ts`).
+2. Stream B new services appended (same patch).
+3. Stream C `appliesTo` flips + `bundleBonusPct` edits (two files).
+4. Stream D Dignitas rev-share copy sweep (grep + patch).
+5. Quick Playwright pass on `/bundles/*` to confirm preset stacks render correctly.
 
-Same destination, four labels: "Find your fit" / "Skip ahead — open the wizard" / "Take the wizard" / "Open in advanced editor." Same for "Talk to us on WhatsApp" vs "WhatsApp us" vs footer raw phone.
-
-- **A. Glossary pass** — Single string per intent, used everywhere: "Open the wizard" / "Message on WhatsApp" / "Send proposal." Pull from a small `src/data/ctas.ts` constants file so future drift is impossible.
-- **B. Leave the variety** — Different voices on different pages can feel hand-written.
-
-**Recommend A.** The factory-owner audience parses labels literally; consistency reads as trustworthy.
-
----
-
-## How I'd sequence this
-
-If you approve every item, build order minimizes rework:
-
-1. Glossary (#9) + dead-data cleanup (#7) — foundation, no UI risk
-2. Footer rebuild (#2) — uses the new glossary
-3. Header nav (#1) + portfolio surfaces (#8) — coupled decision
-4. IA precedence on discovery pages (#3)
-5. Contact consolidation (#4)
-6. Mobile menu (#5) + Conversational mobile proposal (#6)
-
-## What I will NOT do without your go-ahead
-
-- Touch page bodies beyond the chrome decisions you approve
-- Redesign visual style (palette/type/motion) — that's a separate ask
-- Restructure data models or routes you didn't approve
-- Rewrite copy beyond the stale-metaphor sweep in #7
-
----
-
-**Pick per issue** — reply with the letters (e.g. `1A, 2A, 3A, 4A, 5A, 6A, 7 yes, 8A, 9A`) and I'll build in the sequence above. Or tell me which items to drop entirely.
+No new components, no routing changes, no migrations. Everything is data and copy.
