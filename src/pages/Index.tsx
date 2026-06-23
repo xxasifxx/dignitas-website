@@ -113,14 +113,14 @@ const Index = () => {
               onClick={() => trackEvent("hero_cta_click", { target: "wizard" })}
               className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Find your fit <ArrowRight className="h-4 w-4" />
+              Open the wizard <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/bundles"
               onClick={() => trackEvent("hero_cta_click", { target: "bundles" })}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              Or browse all bundles
+              Or browse packages
             </Link>
           </motion.div>
         </div>

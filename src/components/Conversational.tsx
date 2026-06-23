@@ -512,6 +512,26 @@ export const Conversational = () => {
           </div>
         </div>
       </main>
+
+      {/* Mobile-only sticky proposal pill. Hidden until at least one
+          service has been added, hidden on lg+ where the aside is
+          already sticky in-view. */}
+      {(proposal.labor.length > 0 || proposal.recurring.length > 0) && (
+        <button
+          type="button"
+          onClick={scrollToProposal}
+          className="lg:hidden fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-gold-gradient text-primary-foreground px-4 py-2.5 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] active:scale-[0.98] transition"
+          aria-label="View live proposal"
+        >
+          <Receipt className="h-4 w-4" />
+          <span className="text-xs font-semibold">
+            {fmt(proposal.oneTimeTotal)}
+            <span className="font-normal opacity-80"> · {proposal.labor.length + proposal.recurring.length} item{proposal.labor.length + proposal.recurring.length === 1 ? "" : "s"}</span>
+          </span>
+          <ChevronUp className="h-3.5 w-3.5" />
+        </button>
+      )}
+
       <SiteFooter />
     </div>
   );
