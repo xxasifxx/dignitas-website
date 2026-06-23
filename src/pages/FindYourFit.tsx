@@ -927,7 +927,7 @@ const AdvancedEditor = () => {
 
                     <div className="mt-6 flex flex-col sm:flex-row gap-3">
                       <Link
-                        to={`/inquire${inquireQuery}`}
+                        to={`/contact${inquireQuery}`}
                         className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-gold-gradient px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
                       >
                         Send proposal & book consultation <ArrowRight className="h-4 w-4" />

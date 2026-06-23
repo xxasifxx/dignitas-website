@@ -113,14 +113,14 @@ const Index = () => {
               onClick={() => trackEvent("hero_cta_click", { target: "wizard" })}
               className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Find your fit <ArrowRight className="h-4 w-4" />
+              Open the wizard <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/bundles"
               onClick={() => trackEvent("hero_cta_click", { target: "bundles" })}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              Or browse all bundles
+              Or browse packages
             </Link>
           </motion.div>
         </div>
@@ -133,7 +133,7 @@ const Index = () => {
           <div className="flex-1">
             <p className="text-sm md:text-base text-foreground/90">
               <span className="font-semibold">The macroeconomic moment:</span> the State Bank of Pakistan has abolished mandatory E-Forms for B2C consignments under $5,000.
-              Registered couriers file your Goods Declaration directly via WeBOC. We build the rails so you can ship direct.
+              Registered couriers file your Goods Declaration directly via WeBOC. We build the infrastructure so you can ship direct.
             </p>
           </div>
         </div>
@@ -271,17 +271,17 @@ const Index = () => {
               onClick={() => trackEvent("footer_cta_click", { target: "wizard" })}
               className="rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Find your fit
+              Open the wizard
             </Link>
             <Link
               to="/contact"
               onClick={() => trackEvent("footer_cta_click", { target: "contact" })}
               className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              Contact us
+              Contact
             </Link>
             <a href="https://wa.me/923091617191" target="_blank" rel="noreferrer" className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
-              WhatsApp +92 309 161 7191
+              Message on WhatsApp
             </a>
           </div>
         </div>

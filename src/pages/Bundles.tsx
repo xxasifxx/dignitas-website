@@ -30,7 +30,7 @@ const Bundles = () => {
               to="/find-your-fit"
               className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              <Compass className="h-4 w-4" /> Skip ahead — open the wizard
+              <Compass className="h-4 w-4" /> Open the wizard
             </Link>
             <a
               href="https://wa.me/923091617191"
@@ -38,7 +38,7 @@ const Bundles = () => {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              <MessageCircle className="h-4 w-4" /> WhatsApp us
+              <MessageCircle className="h-4 w-4" /> Message on WhatsApp
             </a>
           </div>
         </section>

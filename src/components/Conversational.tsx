@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Check, RotateCcw, Pencil, Sparkle, Settings2 } from "lucide-react";
+import { ArrowRight, Check, RotateCcw, Pencil, Sparkle, Settings2, Receipt, ChevronUp } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
@@ -83,6 +83,17 @@ export const Conversational = () => {
   // the user is left staring at the sidebar or footer because the doc
   // doesn't reset on a state change.
   const conversationRef = useRef<HTMLElement | null>(null);
+  const proposalRef = useRef<HTMLElement | null>(null);
+
+  // Mobile sticky pill — clicking scrolls the proposal aside into view
+  // so users on small screens can actually see the live pricing form
+  // before they reach the end of the wizard.
+  const scrollToProposal = () => {
+    const el = proposalRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  };
 
   // Preset bundle context: when seeded from a /bundles/* landing, we know which
   // services the curated stack started with, so we can gate the bonus on
@@ -352,10 +363,10 @@ export const Conversational = () => {
                       </div>
                       <div className="flex flex-col sm:flex-row gap-2 mt-4">
                         <Link
-                          to={`/inquire${inquireQuery}`}
+                          to={`/contact${inquireQuery}`}
                           className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
                         >
-                          Send this proposal to Dignitas
+                          Send proposal & book consultation
                           <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                         <Link
@@ -390,7 +401,7 @@ export const Conversational = () => {
             </section>
 
             {/* RIGHT: live proposal */}
-            <aside className="lg:sticky lg:top-28 lg:self-start">
+            <aside ref={proposalRef} className="lg:sticky lg:top-28 lg:self-start">
               <div className="rounded-xl border border-border/50 bg-card/50 p-5">
                 <div className="flex items-baseline justify-between mb-3">
                   <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">Draft proposal</p>
@@ -501,6 +512,26 @@ export const Conversational = () => {
           </div>
         </div>
       </main>
+
+      {/* Mobile-only sticky proposal pill. Hidden until at least one
+          service has been added, hidden on lg+ where the aside is
+          already sticky in-view. */}
+      {(proposal.labor.length > 0 || proposal.recurring.length > 0) && (
+        <button
+          type="button"
+          onClick={scrollToProposal}
+          className="lg:hidden fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-gold-gradient text-primary-foreground px-4 py-2.5 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] active:scale-[0.98] transition"
+          aria-label="View live proposal"
+        >
+          <Receipt className="h-4 w-4" />
+          <span className="text-xs font-semibold">
+            {fmt(proposal.oneTimeTotal)}
+            <span className="font-normal opacity-80"> · {proposal.labor.length + proposal.recurring.length} item{proposal.labor.length + proposal.recurring.length === 1 ? "" : "s"}</span>
+          </span>
+          <ChevronUp className="h-3.5 w-3.5" />
+        </button>
+      )}
+
       <SiteFooter />
     </div>
   );

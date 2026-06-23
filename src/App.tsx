@@ -18,9 +18,9 @@ import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Bundles from "./pages/Bundles";
 import LegacyBundleRedirect from "./pages/LegacyBundleRedirect";
-import Inquire from "./pages/Inquire";
 import FindYourFit from "./pages/FindYourFit";
 import Contact from "./pages/Contact";
+import InquireRedirect from "./pages/InquireRedirect";
 
 const queryClient = new QueryClient();
 
@@ -45,10 +45,15 @@ const App = () => (
             <Route path="/bundles" element={<Bundles />} />
             <Route path="/bundles/:slug" element={<LegacyBundleRedirect />} />
             <Route path="/find-your-fit" element={<FindYourFit />} />
+            {/* Legacy three-rail taxonomy — kept for external SEO/inbound
+                links. Do not delete without checking referral logs. */}
             <Route path="/pathways/foundation" element={<Navigate to="/bundles/look-legitimate-online" replace />} />
             <Route path="/pathways/sovereign" element={<Navigate to="/bundles/launch-your-own-brand" replace />} />
             <Route path="/pathways/dignitas" element={<Navigate to="/bundles/sell-into-us-this-quarter" replace />} />
-            <Route path="/inquire" element={<Inquire />} />
+            {/* Inquire was merged into Contact (query params trigger the
+                prefilled "send proposal" view). Keep route as a redirect
+                so old bookmarks and emails still land. */}
+            <Route path="/inquire" element={<InquireRedirect />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/manufacturers" element={<Navigate to="/services" replace />} />
             <Route path="/dignitas" element={<Navigate to="/bundles/sell-into-us-this-quarter" replace />} />

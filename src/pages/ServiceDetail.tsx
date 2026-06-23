@@ -82,10 +82,10 @@ const ServiceDetail = () => {
 
           <div className="mt-12 flex flex-col sm:flex-row gap-3">
             <Link
-              to={`/inquire?services=${service.slug}`}
+              to={`/contact?services=${service.slug}`}
               className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              <CheckCircle2 className="h-4 w-4" /> Add to inquiry
+              <CheckCircle2 className="h-4 w-4" /> Send proposal
             </Link>
             <a
               href="https://wa.me/923091617191"
@@ -93,7 +93,7 @@ const ServiceDetail = () => {
               rel="noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              Ask on WhatsApp <ArrowRight className="h-4 w-4" />
+              Message on WhatsApp <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </div>

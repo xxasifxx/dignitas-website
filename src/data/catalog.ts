@@ -120,7 +120,7 @@ export type Service = {
   price: { type: "flat" | "admin" | "perUnit" | "base" | "monthly"; amount: number; unit?: string; note?: string };
   delivery: Delivery;
   appliesTo?: { situations?: SituationId[]; platforms?: string[] };
-  bundles: string[];
+
   icon: LucideIcon;
   clientPaysDirect?: string;
 };
@@ -139,7 +139,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 40 },
     delivery: "one-time",
     appliesTo: { situations: ["credibility", "expo"] },
-    bundles: ["trust-foundation"],
     icon: MapPin,
   },
   {
@@ -151,7 +150,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 40 },
     delivery: "one-time",
     appliesTo: { situations: ["credibility", "expo"] },
-    bundles: ["trust-foundation", "expo-domination-kit"],
     icon: MessageCircle,
   },
   {
@@ -163,7 +161,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 200 },
     delivery: "one-time",
     appliesTo: { platforms: ["alibaba-gold"] },
-    bundles: ["expo-domination-kit", "alibaba-gold-launch"],
     icon: BadgeCheck,
     clientPaysDirect: "Alibaba Gold Supplier membership ($1,999/yr) billed by Alibaba.",
   },
@@ -175,7 +172,6 @@ export const SERVICES: Service[] = [
     description: "Audit and rebuild of your TradeKey premium profile — company info, structured product categories, and verification artifacts.",
     price: { type: "flat", amount: 150 },
     delivery: "one-time",
-    bundles: [],
     icon: Globe,
   },
   {
@@ -186,7 +182,6 @@ export const SERVICES: Service[] = [
     description: "Track down registrars, recover passwords, migrate domains to secure control, and consolidate your digital assets in one place.",
     price: { type: "admin", amount: 200 },
     delivery: "one-time",
-    bundles: [],
     icon: KeyRound,
   },
 
@@ -200,7 +195,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 120 },
     delivery: "one-time",
     appliesTo: { situations: ["credibility", "expo", "own-brand"] },
-    bundles: ["expo-domination-kit", "alibaba-gold-launch", "always-on-social-studio"],
     icon: Palette,
   },
   {
@@ -211,7 +205,6 @@ export const SERVICES: Service[] = [
     description: "Long-form guidelines: clear-space rules, color usage in print and digital, type hierarchy, voice and tone, application examples for packaging, social, and marketplace listings.",
     price: { type: "flat", amount: 180 },
     delivery: "one-time",
-    bundles: [],
     icon: BookText,
   },
   {
@@ -222,7 +215,6 @@ export const SERVICES: Service[] = [
     description: "Print-ready templates for the packaging surfaces a factory actually controls: hangtags, woven labels, inner-pack stickers. Includes spec sheets for your printer.",
     price: { type: "flat", amount: 150 },
     delivery: "one-time",
-    bundles: [],
     icon: Tag,
   },
 
@@ -236,7 +228,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 60 },
     delivery: "one-time",
     appliesTo: { situations: ["credibility", "expo", "own-brand"] },
-    bundles: ["trust-foundation", "lean-brand-tester", "omnichannel-empire"],
     icon: Globe2,
     clientPaysDirect: "Annual domain registration fee billed directly to you.",
   },
@@ -249,7 +240,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 90 },
     delivery: "one-time",
     appliesTo: { situations: ["credibility", "expo", "own-brand"] },
-    bundles: ["trust-foundation"],
     icon: Inbox,
     clientPaysDirect: "Workspace/M365 seat subscriptions billed directly to you.",
   },
@@ -261,7 +251,6 @@ export const SERVICES: Service[] = [
     description: "Configure and verify SPF, DKIM, and DMARC records, set up a DMARC aggregate report inbox, and run send-tests to Gmail, Outlook, and Yahoo.",
     price: { type: "admin", amount: 80 },
     delivery: "one-time",
-    bundles: ["trust-foundation"],
     icon: FileCheck,
   },
 
@@ -275,7 +264,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 60 },
     delivery: "one-time",
     appliesTo: { situations: ["credibility", "expo"] },
-    bundles: ["trust-foundation"],
     icon: Linkedin,
   },
   {
@@ -286,7 +274,6 @@ export const SERVICES: Service[] = [
     description: "Convert/create a Business account, set branded bio and avatar, design highlight covers, and configure a link-in-bio.",
     price: { type: "flat", amount: 60 },
     delivery: "one-time",
-    bundles: ["trust-foundation"],
     icon: Instagram,
   },
   {
@@ -297,7 +284,6 @@ export const SERVICES: Service[] = [
     description: "Facebook Page creation with branded assets, About section, and Business Manager linkage so Meta Ads can run cleanly later.",
     price: { type: "flat", amount: 55 },
     delivery: "one-time",
-    bundles: ["trust-foundation"],
     icon: Share2,
   },
   {
@@ -309,7 +295,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 55, note: "Includes 1 physical card + programming" },
     delivery: "one-time",
     appliesTo: { situations: ["expo", "credibility"] },
-    bundles: ["trust-foundation", "expo-domination-kit"],
     icon: Contact,
   },
   {
@@ -320,7 +305,6 @@ export const SERVICES: Service[] = [
     description: "Each additional NFC card for sales reps, programmed to their individual contact and your shared catalog page.",
     price: { type: "perUnit", amount: 35, unit: "card" },
     delivery: "per-unit",
-    bundles: ["expo-domination-kit", "alibaba-gold-launch"],
     icon: Contact,
   },
 
@@ -334,7 +318,6 @@ export const SERVICES: Service[] = [
     price: { type: "base", amount: 200 },
     delivery: "one-time",
     appliesTo: { situations: ["credibility"] },
-    bundles: ["trust-foundation"],
     icon: FileText,
   },
   {
@@ -346,7 +329,6 @@ export const SERVICES: Service[] = [
     price: { type: "base", amount: 600 },
     delivery: "one-time",
     appliesTo: { situations: ["expo"] },
-    bundles: ["expo-domination-kit", "alibaba-gold-launch"],
     icon: Building2,
   },
   {
@@ -357,7 +339,6 @@ export const SERVICES: Service[] = [
     description: "Port your outdated, non-mobile-friendly website onto a modern, lightning-fast, mobile-responsive framework — preserving content while rebuilding structure for speed and SEO.",
     price: { type: "flat", amount: 200 },
     delivery: "one-time",
-    bundles: [],
     icon: RefreshCw,
   },
   {
@@ -369,7 +350,6 @@ export const SERVICES: Service[] = [
     price: { type: "base", amount: 450 },
     delivery: "one-time",
     appliesTo: { platforms: ["shopify"] },
-    bundles: ["lean-brand-tester", "omnichannel-empire", "us-clean-hands-only"],
     icon: StoreIcon,
     clientPaysDirect: "Shopify subscription billed by Shopify.",
   },
@@ -382,7 +362,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 150 },
     delivery: "one-time",
     appliesTo: { platforms: ["shopify"] },
-    bundles: ["lean-brand-tester"],
     icon: Stamp,
   },
   {
@@ -393,7 +372,6 @@ export const SERVICES: Service[] = [
     description: "Custom Size Run Matrix grid-view portals on Shopify Wholesale, allowing legacy US buyers to order full size runs across multiple colorways simultaneously — instead of fighting a variant dropdown.",
     price: { type: "base", amount: 600 },
     delivery: "one-time",
-    bundles: [],
     icon: Grid3x3,
   },
 
@@ -406,7 +384,6 @@ export const SERVICES: Service[] = [
     description: "PK studio booked for a full shoot day — lighting, paper/cyc, stylist, and crew. Bookable in half-days for small catalogs.",
     price: { type: "flat", amount: 220 },
     delivery: "one-time",
-    bundles: ["always-on-social-studio"],
     icon: Camera,
   },
   {
@@ -417,7 +394,6 @@ export const SERVICES: Service[] = [
     description: "Each SKU shot during your studio day: one clean white-background hero, styled and lit to marketplace specs.",
     price: { type: "perUnit", amount: 4, unit: "SKU" },
     delivery: "per-unit",
-    bundles: ["always-on-social-studio"],
     icon: Camera,
   },
   {
@@ -428,7 +404,6 @@ export const SERVICES: Service[] = [
     description: "Per-image premium retouch: dust and thread removal, color truing, edge cleanup, marketplace-spec export.",
     price: { type: "perUnit", amount: 8, unit: "image" },
     delivery: "per-unit",
-    bundles: [],
     icon: Wand2,
   },
   {
@@ -439,7 +414,6 @@ export const SERVICES: Service[] = [
     description: "Per-SKU lifestyle frame: on-model, in-use, or contextual composite using brand-aligned backdrops and props.",
     price: { type: "perUnit", amount: 25, unit: "image" },
     delivery: "per-unit",
-    bundles: [],
     icon: ImageIcon,
   },
   {
@@ -450,7 +424,6 @@ export const SERVICES: Service[] = [
     description: "Three 9:16 short-form videos per SKU — hero spotlight, lifestyle cut, feature demo — ready for Reels, TikTok, Shorts, and marketplace video slots.",
     price: { type: "perUnit", amount: 25, unit: "SKU (3 videos)" },
     delivery: "per-unit",
-    bundles: ["always-on-social-studio", "amazon-growth-engine"],
     icon: Video,
   },
   {
@@ -461,7 +434,6 @@ export const SERVICES: Service[] = [
     description: "We brief your in-house or local photographer with a shot list, lighting and background setup, then edit each image for marketplace and e-commerce specs.",
     price: { type: "base", amount: 40, note: "+ $0.75 per edited image" },
     delivery: "one-time",
-    bundles: [],
     icon: Camera,
   },
 
@@ -475,7 +447,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 175 },
     delivery: "one-time",
     appliesTo: { situations: ["expo"] },
-    bundles: ["expo-domination-kit", "alibaba-gold-launch"],
     icon: BookOpen,
   },
   {
@@ -487,7 +458,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 120 },
     delivery: "one-time",
     appliesTo: { situations: ["expo"] },
-    bundles: ["expo-domination-kit", "alibaba-gold-launch"],
     icon: ClipboardList,
   },
   {
@@ -498,7 +468,6 @@ export const SERVICES: Service[] = [
     description: "A 3–5 minute branded walkthrough film of your facility — machinery, QC stations, team — designed to anchor your Alibaba profile, About page, and expo follow-ups.",
     price: { type: "flat", amount: 200 },
     delivery: "one-time",
-    bundles: ["expo-domination-kit", "alibaba-gold-launch"],
     icon: Film,
   },
   {
@@ -510,7 +479,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 120 },
     delivery: "one-time",
     appliesTo: { situations: ["expo"] },
-    bundles: ["expo-domination-kit", "alibaba-gold-launch"],
     icon: Sparkles,
   },
 
@@ -524,7 +492,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 200 },
     delivery: "one-time",
     appliesTo: { situations: ["eu-customs"] },
-    bundles: ["eu-compliance-launchpad"],
     icon: ClipboardList,
   },
   {
@@ -536,7 +503,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 250 },
     delivery: "one-time",
     appliesTo: { situations: ["eu-customs"] },
-    bundles: ["eu-compliance-launchpad"],
     icon: ShieldCheck,
   },
   {
@@ -548,7 +514,6 @@ export const SERVICES: Service[] = [
     price: { type: "perUnit", amount: 1, unit: "tagged SKU" },
     delivery: "per-unit",
     appliesTo: { situations: ["eu-customs"] },
-    bundles: ["eu-compliance-launchpad"],
     icon: QrCode,
   },
   {
@@ -560,7 +525,6 @@ export const SERVICES: Service[] = [
     price: { type: "monthly", amount: 30 },
     delivery: "recurring",
     appliesTo: { situations: ["eu-customs"] },
-    bundles: [],
     icon: Globe,
   },
   {
@@ -572,7 +536,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 180 },
     delivery: "one-time",
     appliesTo: { situations: ["eu-customs"] },
-    bundles: [],
     icon: ScrollText,
   },
   {
@@ -584,7 +547,6 @@ export const SERVICES: Service[] = [
     price: { type: "monthly", amount: 80 },
     delivery: "recurring",
     appliesTo: { situations: ["eu-customs"] },
-    bundles: [],
     icon: Scale,
   },
   {
@@ -596,7 +558,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 120 },
     delivery: "one-time",
     appliesTo: { situations: ["eu-customs", "own-brand"] },
-    bundles: ["eu-compliance-launchpad"],
     icon: ShieldCheck,
     clientPaysDirect: "Insurance premiums billed by the carrier.",
   },
@@ -611,7 +572,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 200 },
     delivery: "one-time",
     appliesTo: { situations: ["own-brand"] },
-    bundles: ["lean-brand-tester", "omnichannel-empire", "us-clean-hands-only"],
     icon: Landmark,
     clientPaysDirect: "State filing fees and virtual lease subscription billed directly to you.",
   },
@@ -623,7 +583,6 @@ export const SERVICES: Service[] = [
     description: "Delaware C-Corp formation — Certificate of Incorporation, bylaws, founder stock structure — for founders planning to raise from US investors.",
     price: { type: "admin", amount: 280 },
     delivery: "one-time",
-    bundles: [],
     icon: Landmark,
     clientPaysDirect: "Delaware filing and franchise tax billed directly to you.",
   },
@@ -636,7 +595,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 150 },
     delivery: "one-time",
     appliesTo: { situations: ["own-brand"] },
-    bundles: ["lean-brand-tester", "omnichannel-empire", "us-clean-hands-only"],
     icon: Hash,
   },
   {
@@ -647,7 +605,6 @@ export const SERVICES: Service[] = [
     description: "Named registered agent in your state of formation, receiving and forwarding legal mail and state notices.",
     price: { type: "monthly", amount: 20 },
     delivery: "recurring",
-    bundles: ["us-clean-hands-only"],
     icon: Stamp,
   },
   {
@@ -658,7 +615,6 @@ export const SERVICES: Service[] = [
     description: "Premium US street address (not a PO box) with mail scan + forward — used for marketplace verification, banking KYC, and buyer trust.",
     price: { type: "monthly", amount: 15 },
     delivery: "recurring",
-    bundles: ["us-clean-hands-only"],
     icon: Inbox,
   },
   {
@@ -669,7 +625,6 @@ export const SERVICES: Service[] = [
     description: "Antidetect browser with a dedicated US residential proxy to isolate your digital footprint — keeps marketplace algorithms from cross-linking your account with other sellers.",
     price: { type: "admin", amount: 150 },
     delivery: "one-time",
-    bundles: ["lean-brand-tester", "omnichannel-empire", "us-clean-hands-only"],
     icon: Globe2,
     clientPaysDirect: "Proxy subscription billed directly to you.",
   },
@@ -682,7 +637,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 175 },
     delivery: "one-time",
     appliesTo: { situations: ["own-brand"] },
-    bundles: ["lean-brand-tester", "omnichannel-empire", "us-clean-hands-only"],
     icon: CreditCard,
   },
   {
@@ -693,7 +647,6 @@ export const SERVICES: Service[] = [
     description: "Dedicated US VoIP phone line with professional IVR — required for marketplace verification calls and buyer trust signals.",
     price: { type: "admin", amount: 90 },
     delivery: "one-time",
-    bundles: ["lean-brand-tester", "omnichannel-empire", "us-clean-hands-only"],
     icon: Phone,
   },
 
@@ -707,7 +660,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 225 },
     delivery: "one-time",
     appliesTo: { platforms: ["amazon", "walmart"] },
-    bundles: ["omnichannel-empire"],
     icon: StoreIcon,
   },
   {
@@ -719,7 +671,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 250 },
     delivery: "one-time",
     appliesTo: { platforms: ["tiktok-shop"] },
-    bundles: [],
     icon: Video,
   },
   {
@@ -731,7 +682,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 100 },
     delivery: "one-time",
     appliesTo: { platforms: ["amazon", "walmart"] },
-    bundles: ["omnichannel-empire"],
     icon: BadgeCheck,
   },
   {
@@ -743,7 +693,6 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 50, note: "Includes 5 GTINs" },
     delivery: "one-time",
     appliesTo: { platforms: ["amazon", "walmart"] },
-    bundles: ["dignitas-fast-track", "lean-brand-tester", "omnichannel-empire"],
     icon: Barcode,
     clientPaysDirect: "GS1 membership and per-GTIN fees billed directly to you.",
   },
@@ -756,7 +705,6 @@ export const SERVICES: Service[] = [
     price: { type: "perUnit", amount: 15, unit: "SKU listing" },
     delivery: "per-unit",
     appliesTo: { platforms: ["amazon", "walmart", "ebay"] },
-    bundles: ["amazon-growth-engine", "lean-brand-tester", "omnichannel-empire"],
     icon: ListPlus,
   },
   {
@@ -768,7 +716,6 @@ export const SERVICES: Service[] = [
     price: { type: "perUnit", amount: 120, unit: "product" },
     delivery: "per-unit",
     appliesTo: { platforms: ["amazon"] },
-    bundles: ["amazon-growth-engine"],
     icon: Layout,
   },
   {
@@ -780,7 +727,6 @@ export const SERVICES: Service[] = [
     price: { type: "base", amount: 350 },
     delivery: "one-time",
     appliesTo: { platforms: ["amazon", "walmart", "shopify"] },
-    bundles: ["omnichannel-empire"],
     icon: Network,
   },
   {
@@ -791,7 +737,6 @@ export const SERVICES: Service[] = [
     description: "Monthly monitoring of the sync engine, mapping fixes when new SKUs are added, and a monthly reconciliation report.",
     price: { type: "monthly", amount: 80 },
     delivery: "recurring",
-    bundles: [],
     icon: RefreshCw,
   },
   {
@@ -802,7 +747,6 @@ export const SERVICES: Service[] = [
     description: "Setup of a US 3PL account to receive and liquidate your domestic returns — so customer returns never have to ship back to Pakistan.",
     price: { type: "admin", amount: 200 },
     delivery: "one-time",
-    bundles: ["omnichannel-empire"],
     icon: RotateCcw,
   },
   {
@@ -814,7 +758,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 300 },
     delivery: "one-time",
     appliesTo: { platforms: ["faire"] },
-    bundles: [],
     icon: Truck,
   },
   // ---- Dignitas seller-of-record route (lives inside Marketplaces) ----
@@ -827,19 +770,17 @@ export const SERVICES: Service[] = [
     price: { type: "admin", amount: 750 },
     delivery: "one-time",
     appliesTo: { situations: ["us-now"] },
-    bundles: ["dignitas-fast-track"],
     icon: Briefcase,
   },
   {
     slug: "cross-border-payment-routing",
     phase: "market-access", subgroup: "marketplaces",
     title: "Cross-border payment routing setup",
-    summary: "Rails that route US marketplace payouts back to you (1.5–2.5% tech fee on sales).",
+    summary: "Setup that routes US marketplace payouts back to you (1.5–2.5% tech fee on sales).",
     description: "Sets up the corridors and reconciliation flow so Walmart and Amazon payouts collected under our seller account reach your account cleanly. A 1.5–2.5% technical routing fee applies on sales.",
     price: { type: "admin", amount: 150 },
     delivery: "one-time",
     appliesTo: { situations: ["us-now"] },
-    bundles: ["dignitas-fast-track"],
     icon: ArrowRightLeft,
   },
   {
@@ -851,7 +792,6 @@ export const SERVICES: Service[] = [
     price: { type: "perUnit", amount: 15, unit: "SKU listing" },
     delivery: "per-unit",
     appliesTo: { situations: ["us-now"] },
-    bundles: ["dignitas-fast-track"],
     icon: ListPlus,
   },
 
@@ -865,7 +805,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 400 },
     delivery: "one-time",
     appliesTo: { situations: ["own-brand", "already-selling"] },
-    bundles: ["paid-ads-ignition"],
     icon: Megaphone,
   },
   {
@@ -876,7 +815,6 @@ export const SERVICES: Service[] = [
     description: "Stand up Google Ads + Meta Ads accounts: account structure, pixel and Conversions API, conversion event mapping, audience seeds, and a creative starter pack ready for launch month.",
     price: { type: "flat", amount: 300 },
     delivery: "one-time",
-    bundles: [],
     icon: Target,
   },
   {
@@ -888,7 +826,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 450 },
     delivery: "one-time",
     appliesTo: { platforms: ["shopify"] },
-    bundles: ["paid-ads-ignition"],
     icon: Mail,
   },
   {
@@ -900,7 +837,6 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 400 },
     delivery: "one-time",
     appliesTo: { platforms: ["amazon"] },
-    bundles: ["amazon-growth-engine"],
     icon: ShoppingBag,
   },
   {
@@ -911,7 +847,6 @@ export const SERVICES: Service[] = [
     description: "First 90 days of content slotted into a calendar across your active platforms — pillar buckets, brand voice doc, hashtag sets, and posting cadence.",
     price: { type: "flat", amount: 200 },
     delivery: "one-time",
-    bundles: ["always-on-social-studio"],
     icon: CalendarDays,
   },
 
@@ -924,7 +859,6 @@ export const SERVICES: Service[] = [
     description: "Monthly content engine: 8 posts across 2 platforms (typically Instagram + LinkedIn or Facebook), with captions, hashtags, and basic on-brand graphics.",
     price: { type: "monthly", amount: 120 },
     delivery: "recurring",
-    bundles: [],
     icon: CalendarDays,
   },
   {
@@ -935,7 +869,6 @@ export const SERVICES: Service[] = [
     description: "Done-for-you content program: 16 static/carousel posts and 4 short-form video reels across 3 platforms, plus monthly performance review.",
     price: { type: "monthly", amount: 300 },
     delivery: "recurring",
-    bundles: ["always-on-social-studio"],
     icon: Film,
   },
   {
@@ -946,7 +879,6 @@ export const SERVICES: Service[] = [
     description: "Ongoing Google Ads management: campaign build, keyword and negative-keyword grooming, bid management, conversion tracking, monthly report.",
     price: { type: "monthly", amount: 250 },
     delivery: "recurring",
-    bundles: ["paid-ads-ignition"],
     icon: Target,
     clientPaysDirect: "Ad spend paid directly to Google.",
   },
@@ -958,7 +890,6 @@ export const SERVICES: Service[] = [
     description: "Meta Ads management: audience builds, creative briefing, prospecting and retargeting campaigns, pixel/CAPI setup, monthly review.",
     price: { type: "monthly", amount: 250 },
     delivery: "recurring",
-    bundles: ["paid-ads-ignition"],
     icon: Users,
     clientPaysDirect: "Ad spend paid directly to Meta.",
   },
@@ -970,7 +901,6 @@ export const SERVICES: Service[] = [
     description: "Ongoing Amazon PPC: Sponsored Products / Brands / Display tuned to your ACoS target, with weekly bid/keyword grooming and a monthly report.",
     price: { type: "monthly", amount: 300 },
     delivery: "recurring",
-    bundles: ["amazon-growth-engine"],
     icon: ShoppingBag,
     clientPaysDirect: "Ad spend paid directly to Amazon.",
   },
@@ -982,7 +912,6 @@ export const SERVICES: Service[] = [
     description: "Monthly listing optimization: A/B tests on titles, hero images, bullets, and A+ blocks for top SKUs, plus review monitoring and response support.",
     price: { type: "monthly", amount: 200 },
     delivery: "recurring",
-    bundles: ["amazon-growth-engine"],
     icon: TrendingUp,
   },
   {
@@ -993,7 +922,6 @@ export const SERVICES: Service[] = [
     description: "Monthly Klaviyo work: 2 campaigns, ongoing flow tuning, list cleaning, and a monthly performance report.",
     price: { type: "monthly", amount: 180 },
     delivery: "recurring",
-    bundles: [],
     icon: Mail,
   },
   {
@@ -1004,7 +932,6 @@ export const SERVICES: Service[] = [
     description: "Monthly SEO program: keyword research, 4 long-form articles, on-page optimization, internal linking.",
     price: { type: "monthly", amount: 180 },
     delivery: "recurring",
-    bundles: [],
     icon: FileSearch,
   },
   {
@@ -1015,7 +942,6 @@ export const SERVICES: Service[] = [
     description: "Pure white-hat review program: automated Amazon Request-a-Review sends, daily negative-review monitoring with drafted public responses, monthly sentiment reporting, escalation on policy-violating reviews.",
     price: { type: "monthly", amount: 80 },
     delivery: "recurring",
-    bundles: [],
     icon: Star,
   },
   {
@@ -1026,7 +952,6 @@ export const SERVICES: Service[] = [
     description: "Each cycle we source 5 vetted US-based UGC creators in your niche, handle briefing and contracting, and deliver creator videos. Creator fees pass through to you at cost.",
     price: { type: "monthly", amount: 120 },
     delivery: "recurring",
-    bundles: [],
     icon: Users,
     clientPaysDirect: "Creator fees billed at cost.",
   },
@@ -1040,7 +965,6 @@ export const SERVICES: Service[] = [
     description: "Mathematical verification of margins — Walmart WFS and Amazon FBA fee structures modeled against current retail prices — before you commit factory capacity.",
     price: { type: "flat", amount: 450 },
     delivery: "one-time",
-    bundles: ["us-market-intelligence"],
     icon: Calculator,
   },
   {
@@ -1051,7 +975,6 @@ export const SERVICES: Service[] = [
     description: "Licensed keyword and demand-research tools (Helium 10, Jungle Scout, Semrush) used to identify high-margin Blue Ocean product gaps that fit your existing manufacturing capabilities.",
     price: { type: "flat", amount: 500 },
     delivery: "one-time",
-    bundles: ["us-market-intelligence"],
     icon: Search,
   },
   {
@@ -1062,7 +985,6 @@ export const SERVICES: Service[] = [
     description: "Full SEO technical audit: crawl, indexation, Core Web Vitals, schema, internal linking, and on-page recommendations.",
     price: { type: "flat", amount: 250 },
     delivery: "one-time",
-    bundles: [],
     icon: BarChart3,
   },
 
@@ -1080,7 +1002,6 @@ export const SERVICES: Service[] = [
     description: "If you already hold a registered trademark in another jurisdiction, we file the US designation under the Madrid Protocol — cheaper and faster than filing fresh, and preserves your priority date.",
     price: { type: "flat", amount: 650 },
     delivery: "one-time",
-    bundles: [],
     icon: Stamp,
   },
   {
@@ -1091,7 +1012,6 @@ export const SERVICES: Service[] = [
     description: "Logo files, photography library, packaging artwork, and tone-of-voice docs reviewed for US-market fit. Outputs print-ready and web-ready versions; flags anything that needs reshoot or relicense before launch.",
     price: { type: "flat", amount: 280 },
     delivery: "one-time",
-    bundles: [],
     icon: Palette,
   },
   {
@@ -1102,7 +1022,6 @@ export const SERVICES: Service[] = [
     description: "Configures Shopify Markets for the US locale on your existing store: USD pricing, US shipping zones, US tax automation, US-routed checkout, .com domain wiring. Preserves your existing customer data and reviews.",
     price: { type: "base", amount: 380 },
     delivery: "one-time",
-    bundles: [],
     icon: Globe2,
   },
   {
@@ -1113,7 +1032,6 @@ export const SERVICES: Service[] = [
     description: "We list under the Dignitas seller-of-record so you start collecting US revenue and reviews immediately. In parallel we stand up your own Clean Hands LLC, EIN, bank, and trademark. At month 6–12 we transition the listings, reviews, and ranking to your entity. Priced as a one-time setup; revenue-share governed by the standard Dignitas terms.",
     price: { type: "flat", amount: 750 },
     delivery: "one-time",
-    bundles: [],
     icon: ArrowRightLeft,
   },
   {
@@ -1124,7 +1042,6 @@ export const SERVICES: Service[] = [
     description: "For US-based or foreign founders sourcing from Pakistan: factory shortlisting, sample coordination, pre-production sample sign-off, and per-shipment QC inspection. Monthly retainer with a per-shipment inspection allowance.",
     price: { type: "monthly", amount: 450 },
     delivery: "recurring",
-    bundles: [],
     icon: Truck,
   },
   {
@@ -1135,7 +1052,6 @@ export const SERVICES: Service[] = [
     description: "For factories or wholesale brands launching their first consumer-facing channel: SKU rationalization for DTC, MAP policy draft, Shopify build, initial paid ads spend, and a one-page playbook for keeping your wholesale buyers comfortable.",
     price: { type: "flat", amount: 950 },
     delivery: "one-time",
-    bundles: [],
     icon: Briefcase,
   },
   {
@@ -1146,7 +1062,6 @@ export const SERVICES: Service[] = [
     description: "For US-based sellers (Amazon, Shopify, Walmart) adding EU as a second market: EORI, EU authorised representative, product liability cover, DPP data scaffold, and Amazon EU marketplace approval. Re-uses your existing listings, photography, and reviews.",
     price: { type: "flat", amount: 1200 },
     delivery: "one-time",
-    bundles: [],
     icon: Globe,
   },
   {
@@ -1157,7 +1072,6 @@ export const SERVICES: Service[] = [
     description: "Compressed timeline for factories with a buyer-mandated DPP or compliance demand for a specific shipment in the next 2–4 weeks. We drop nice-to-haves, focus on what border control actually scans, and ship the on-product tags by courier.",
     price: { type: "flat", amount: 1400 },
     delivery: "one-time",
-    bundles: [],
     icon: Sparkles,
   },
   {
@@ -1168,7 +1082,6 @@ export const SERVICES: Service[] = [
     description: "For factories whose booth opens in less than two weeks: rush production of the catalog, a short factory sizzle reel cut from existing footage, NFC cards for every sales rep, and Alibaba Gold profile if the audience justifies it.",
     price: { type: "flat", amount: 1100 },
     delivery: "one-time",
-    bundles: [],
     icon: Sparkles,
   },
 ];

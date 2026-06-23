@@ -53,6 +53,15 @@ const Services = () => {
             <p className="mx-auto max-w-2xl text-muted-foreground">
               Pick line items, build a package, or jump straight to a bundle. Flat, transparent fees. 0% equity.
             </p>
+            <div className="mt-6">
+              <Link
+                to="/find-your-fit"
+                className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
+              >
+                Not sure? Open the wizard <ArrowRight className="h-4 w-4" />
+              </Link>
+              <p className="mt-2 text-[11px] text-muted-foreground">5–7 questions, ~2 min. We'll scope it for you.</p>
+            </div>
           </div>
         </section>
 
@@ -136,7 +145,7 @@ const Services = () => {
               to="/find-your-fit"
               className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Find your fit <ArrowRight className="h-4 w-4" />
+              Open the wizard <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>

@@ -147,7 +147,7 @@ const BundleLanding = () => {
               rel="noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              <MessageCircle className="h-4 w-4" /> Talk to us on WhatsApp
+              <MessageCircle className="h-4 w-4" /> Message on WhatsApp
             </a>
           </div>
         </section>
@@ -256,10 +256,10 @@ const BundleLanding = () => {
               Edit in the wizard <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to={`/inquire?services=${stack.map((s) => s.slug).join(",")}`}
+              to={`/contact?services=${stack.map((s) => s.slug).join(",")}`}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              Send as-is for a quote
+              Send proposal as-is
             </Link>
           </div>
         </section>
