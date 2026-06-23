@@ -1088,6 +1088,43 @@ export const SERVICES: Service[] = [
     delivery: "one-time",
     icon: Sparkles,
   },
+
+  // ============================================================
+  // NEW — catalog gaps surfaced by researcher audit
+  // ============================================================
+  {
+    slug: "uspto-trademark-filing",
+    phase: "market-access", subgroup: "us-clean-hands",
+    title: "USPTO trademark filing (per class)",
+    summary: "File a US trademark application (TEAS) under our admin oversight.",
+    description: "Specimen prep, identification-of-goods drafting, class selection, and the actual TEAS submission to USPTO. Section 1(a) use-in-commerce or Section 1(b) intent-to-use, your choice. Office action responses billed separately if they arise.",
+    price: { type: "admin", amount: 250 },
+    delivery: "one-time",
+    appliesTo: { situations: ["own-brand"] },
+    icon: Stamp,
+    clientPaysDirect: "USPTO base fee $350 per class billed by USPTO.",
+  },
+  {
+    slug: "pk-pre-shipment-inspection",
+    phase: "market-access", subgroup: "marketplaces",
+    title: "Pakistan pre-shipment inspection (per day)",
+    summary: "Boots-on-ground QC day at the factory before a shipment leaves Sialkot.",
+    description: "Our Sialkot inspector visits the factory floor, audits AQL on the finished lot, checks packaging and labelling against the buyer's spec, and issues a photo-documented report before the container is sealed. Priced per inspection day.",
+    price: { type: "perUnit", amount: 250, unit: "inspection day" },
+    delivery: "per-unit",
+    icon: FileSearch,
+  },
+  {
+    slug: "third-party-lab-testing-coordination",
+    phase: "market-access", subgroup: "eu-compliance",
+    title: "Third-party lab testing coordination",
+    summary: "Brief, ship, and chase the lab (CE / CPSC / OEKO-TEX / REACH / Prop 65).",
+    description: "We translate the buyer or regulator's testing demand into the right lab scope, ship samples to an accredited lab, manage the back-and-forth, and deliver clean reports the buyer or border can accept. Lab fees are pass-through at cost.",
+    price: { type: "admin", amount: 150 },
+    delivery: "one-time",
+    icon: ShieldCheck,
+    clientPaysDirect: "CE / CPSC / OEKO-TEX / REACH lab fees billed by the lab.",
+  },
 ];
 
 
