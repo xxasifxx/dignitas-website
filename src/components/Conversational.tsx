@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Check, RotateCcw, Pencil, Sparkle, Settings2 } from "lucide-react";
+import { ArrowRight, Check, RotateCcw, Pencil, Sparkle, Settings2, Receipt, ChevronUp } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
@@ -83,6 +83,17 @@ export const Conversational = () => {
   // the user is left staring at the sidebar or footer because the doc
   // doesn't reset on a state change.
   const conversationRef = useRef<HTMLElement | null>(null);
+  const proposalRef = useRef<HTMLElement | null>(null);
+
+  // Mobile sticky pill — clicking scrolls the proposal aside into view
+  // so users on small screens can actually see the live pricing form
+  // before they reach the end of the wizard.
+  const scrollToProposal = () => {
+    const el = proposalRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  };
 
   // Preset bundle context: when seeded from a /bundles/* landing, we know which
   // services the curated stack started with, so we can gate the bonus on
@@ -390,7 +401,7 @@ export const Conversational = () => {
             </section>
 
             {/* RIGHT: live proposal */}
-            <aside className="lg:sticky lg:top-28 lg:self-start">
+            <aside ref={proposalRef} className="lg:sticky lg:top-28 lg:self-start">
               <div className="rounded-xl border border-border/50 bg-card/50 p-5">
                 <div className="flex items-baseline justify-between mb-3">
                   <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">Draft proposal</p>
