@@ -149,7 +149,7 @@ export const SERVICES: Service[] = [
     description: "Verifies your WhatsApp Business profile, builds out a catalog of top SKUs with images and prices, and wires quick replies so expo and inbound leads convert in-chat.",
     price: { type: "flat", amount: 40 },
     delivery: "one-time",
-    appliesTo: { situations: ["credibility", "expo"] },
+    appliesTo: { situations: ["credibility"] },
     icon: MessageCircle,
   },
   {
@@ -1001,11 +1001,12 @@ export const SERVICES: Service[] = [
     slug: "madrid-protocol-extension",
     phase: "market-access", subgroup: "us-clean-hands",
     title: "Trademark — Madrid Protocol extension to US",
-    summary: "[STUB — confirm pricing] Extend an existing foreign trademark into the US via WIPO.",
+    summary: "Extend an existing foreign trademark into the US via WIPO. Admin fee only; WIPO/USPTO fees are pass-through.",
     description: "If you already hold a registered trademark in another jurisdiction, we file the US designation under the Madrid Protocol — cheaper and faster than filing fresh, and preserves your priority date.",
-    price: { type: "flat", amount: 650 },
+    price: { type: "admin", amount: 350 },
     delivery: "one-time",
     icon: Stamp,
+    clientPaysDirect: "WIPO basic fee (~653 CHF / ~$730 USD) and USPTO designation fees billed by WIPO.",
   },
   {
     slug: "brand-asset-migration-audit",
