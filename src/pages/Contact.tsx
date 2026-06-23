@@ -16,12 +16,19 @@ import { useAnalytics } from "@/hooks/useAnalytics";
 import { SERVICES, getService, getPlatform } from "@/data/catalog";
 import { CTA, WHATSAPP_HREF } from "@/data/ctas";
 
-const schema = z.object({
+// General-contact path requires a real message; the proposal-context path
+// (services pre-attached from the wizard) treats notes as optional.
+const baseSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
   email: z.string().trim().email("Valid email required").max(255),
   company: z.string().trim().max(150).optional().or(z.literal("")),
   phone: z.string().trim().max(30).optional().or(z.literal("")),
+});
+const generalSchema = baseSchema.extend({
   message: z.string().trim().min(10, "Tell us a bit more (10+ chars)").max(4000),
+});
+const proposalSchema = baseSchema.extend({
+  message: z.string().trim().max(4000).optional().or(z.literal("")),
 });
 
 const Contact = () => {
