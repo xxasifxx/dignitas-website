@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, RotateCcw, Pencil, Sparkle, Settings2 } from "lucide-react";
@@ -78,6 +78,12 @@ export const Conversational = () => {
   // Working set of choice ids for multi-select questions (committed on "Continue")
   const [draftMulti, setDraftMulti] = useState<string[]>([]);
 
+  // Ref to the left-column conversation section so we can scroll the active
+  // question into view after each answer / chip edit / restart. Without this
+  // the user is left staring at the sidebar or footer because the doc
+  // doesn't reset on a state change.
+  const conversationRef = useRef<HTMLElement | null>(null);
+
   // Preset bundle context: when seeded from a /bundles/* landing, we know which
   // services the curated stack started with, so we can gate the bonus on
   // "user kept most of the modules".
@@ -110,6 +116,17 @@ export const Conversational = () => {
   useEffect(() => {
     setDraftMulti([]);
   }, [current?.id]);
+
+  // Scroll the active question (or the "done" card) into view whenever the
+  // log changes — answering, editing a chip, or restarting.
+  useEffect(() => {
+    const el = conversationRef.current;
+    if (!el) return;
+    // Account for the fixed SiteHeader (~96px on mobile, ~112px desktop).
+    const headerOffset = window.innerWidth >= 768 ? 112 : 96;
+    const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }, [current?.id, log.length]);
 
   // Bundle bonus is active only when the user is still on the original preset
   // situation AND has kept at least (presetCount - 1) of the seeded modules.
@@ -185,7 +202,7 @@ export const Conversational = () => {
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_22rem] gap-8">
             {/* LEFT: conversation */}
-            <section>
+            <section ref={conversationRef}>
               {/* Answer chips (transcript) */}
               {log.length > 0 && (
                 <div className="mb-6 flex flex-wrap gap-1.5">
