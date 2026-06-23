@@ -62,10 +62,10 @@ const About = () => {
             <p className="text-sm text-muted-foreground mb-5">WhatsApp is fastest. We reply within a business day.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a href="https://wa.me/923091617191" target="_blank" rel="noreferrer" className="rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground">
-                WhatsApp +92 309 161 7191
+                Message on WhatsApp
               </a>
-              <Link to="/inquire" className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
-                Start a written inquiry
+              <Link to="/contact" className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
+                Send a written message
               </Link>
             </div>
           </section>
