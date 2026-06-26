@@ -8,6 +8,20 @@
 export const WHATSAPP_NUMBER = "+92 309 161 7191";
 export const WHATSAPP_HREF = "https://wa.me/923091617191";
 
+/**
+ * Build a WhatsApp deep link prefilled to claim a flat-rate offer.
+ * Used on every /offers/:slug landing — paid traffic closes on WhatsApp,
+ * not a cart.
+ */
+export function offerWhatsAppLink(args: {
+  offerName: string;
+  flatPrice: number;
+  offerSlug: string;
+}): string {
+  const msg = `Hi — I want to claim the "${args.offerName}" offer for $${args.flatPrice}. (ref: ${args.offerSlug})`;
+  return `https://wa.me/923091617191?text=${encodeURIComponent(msg)}`;
+}
+
 export const CTA = {
   /** Primary entry into the conversational scoping flow. */
   openWizard: "Open the wizard",
