@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PriceTag } from "@/components/PriceTag";
 import { getService, getPhase, getSubgroup } from "@/data/catalog";
-import { SITUATION_LANDINGS } from "@/data/situations";
+import { offersFeaturingService } from "@/data/offers";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const ServiceDetail = () => {
@@ -57,22 +57,20 @@ const ServiceDetail = () => {
           )}
 
           {(() => {
-            const situations = (service.appliesTo?.situations ?? [])
-              .map((id) => SITUATION_LANDINGS.find((s) => s.id === id))
-              .filter(Boolean);
-            if (situations.length === 0) return null;
+            const offers = offersFeaturingService(service.slug);
+            if (offers.length === 0) return null;
             return (
               <div className="mt-10">
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-primary/80 mb-3">Appears in these prefilled offers</h2>
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-primary/80 mb-3">Bundled into these flat-rate offers</h2>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {situations.map((s) => (
+                  {offers.map((o) => (
                     <Link
-                      key={s!.slug}
-                      to={`/bundles/${s!.slug}`}
+                      key={o.slug}
+                      to={`/offers/${o.slug}`}
                       className="rounded-lg border border-border/50 bg-card/50 p-4 hover:border-primary/40 transition-colors group"
                     >
-                      <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">{s!.eyebrow}</p>
-                      <p className="font-medium text-sm group-hover:text-primary transition-colors leading-snug">{s!.h1}</p>
+                      <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">{o.eyebrow} · ${o.flatPrice}</p>
+                      <p className="font-medium text-sm group-hover:text-primary transition-colors leading-snug">{o.heroHeadline}</p>
                     </Link>
                   ))}
                 </div>

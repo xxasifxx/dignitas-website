@@ -1,14 +1,19 @@
 import { Link } from "react-router-dom";
-import { SITUATION_LANDINGS } from "@/data/situations";
+import { OFFERS, OFFER_AUDIENCE_LABELS, type OfferAudience } from "@/data/offers";
 import { WHATSAPP_HREF, WHATSAPP_NUMBER } from "@/data/ctas";
 
 export function SiteFooter() {
-  // Pull bundle labels from the source of truth so the footer can't
-  // drift again when bundles are renamed or reordered.
-  const bundleLinks = SITUATION_LANDINGS.map((s) => ({
-    to: `/bundles/${s.slug}`,
-    label: s.h1.split(/[—–.]/)[0].trim(),
-  }));
+  // Group flat-rate offers by audience for the footer columns. Offers are
+  // primarily a paid-traffic destination, so they're discoverable from the
+  // footer rather than the header nav.
+  const audiences: OfferAudience[] = ["factory", "foreign-buyer", "pk-brand", "returning"];
+  const offersByAudience = audiences
+    .map((aud) => ({
+      aud,
+      label: OFFER_AUDIENCE_LABELS[aud],
+      items: OFFERS.filter((o) => o.audience === aud),
+    }))
+    .filter((g) => g.items.length > 0);
 
   return (
     <footer className="border-t border-border/30 bg-background/60">
@@ -36,7 +41,7 @@ export function SiteFooter() {
           <ul className="space-y-2 text-sm">
             <li><Link to="/find-your-fit" className="hover:text-primary">Open the wizard</Link></li>
             <li><Link to="/services" className="hover:text-primary">All services</Link></li>
-            <li><Link to="/bundles" className="hover:text-primary">All packages</Link></li>
+            <li><Link to="/offers" className="hover:text-primary">Flat-rate offers</Link></li>
             <li><Link to="/store" className="hover:text-primary">Dignitas showcase</Link></li>
             <li><Link to="/custom" className="hover:text-primary">Made to order</Link></li>
             <li><Link to="/pakistan" className="hover:text-primary">Sialkot storefront</Link></li>
@@ -70,6 +75,27 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
+
+      {/* Offers index — paid-traffic landing pages grouped by audience. */}
+      <div className="border-t border-border/20">
+        <div className="mx-auto max-w-7xl px-4 md:px-6 py-10 grid gap-8 md:grid-cols-4">
+          {offersByAudience.map((g) => (
+            <div key={g.aud}>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-3">{g.label}</p>
+              <ul className="space-y-1.5 text-xs">
+                {g.items.map((o) => (
+                  <li key={o.slug}>
+                    <Link to={`/offers/${o.slug}`} className="text-foreground/75 hover:text-primary">
+                      ${o.flatPrice} · {o.heroHeadline.replace(/\s—.*$/, "").replace(/\.$/, "")}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="border-t border-border/20 py-4 text-center text-xs text-muted-foreground">
         &copy; {new Date().getFullYear()} Just In Time Tech Services. All rights reserved.
       </div>
