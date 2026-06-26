@@ -1551,23 +1551,9 @@ export function buildProposal(input: ProposalInput): ProposalResult {
   const { active, next } = volumeTierFor(laborSubtotal);
   const volumeDiscountAmt = Math.round((laborSubtotal * active.pct) / 100);
 
-  // Preset bundle bonus stacks on top of the volume discount, applied to the
-  // *remaining* labor after volume comes off. Only active when the gate is met.
-  const bonusPctRequested =
-    input.bundleGateMet && input.bundleBonusPct ? input.bundleBonusPct : 0;
-  const laborAfterVolume = laborSubtotal - volumeDiscountAmt;
-  let bundleBonusAmt = Math.round((laborAfterVolume * bonusPctRequested) / 100);
-
-  // Hard cap on combined labor discount.
-  const maxCombined = Math.round((laborSubtotal * MAX_COMBINED_LABOR_DISCOUNT_PCT) / 100);
-  let combinedDiscountAmt = volumeDiscountAmt + bundleBonusAmt;
-  let capReached = false;
-  if (combinedDiscountAmt > maxCombined) {
-    bundleBonusAmt = Math.max(0, maxCombined - volumeDiscountAmt);
-    combinedDiscountAmt = volumeDiscountAmt + bundleBonusAmt;
-    capReached = true;
-  }
-  const bundleBonusPct = bonusPctRequested; // displayed pct (cap shown separately)
+  // Wizard discount is now pure volume-based. Flat-rate `/offers/*` landings
+  // are a separate paid-traffic surface and do not stack with wizard discounts.
+  const combinedDiscountAmt = volumeDiscountAmt;
   const combinedDiscountPct =
     laborSubtotal > 0 ? Math.round((combinedDiscountAmt / laborSubtotal) * 100) : 0;
 
@@ -1581,11 +1567,8 @@ export function buildProposal(input: ProposalInput): ProposalResult {
     laborSubtotal,
     volumeDiscountPct: active.pct,
     volumeDiscountAmt,
-    bundleBonusPct,
-    bundleBonusAmt,
     combinedDiscountPct,
     combinedDiscountAmt,
-    capReached,
     passThroughSubtotal,
     oneTimeTotal,
     monthlyTotal,
