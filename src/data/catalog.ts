@@ -24,6 +24,7 @@ import paidAdsImg from "@/assets/paid-ads-dashboard.jpg";
 export type Phase = "foundation" | "storefront" | "market-access" | "growth";
 export type Delivery = "one-time" | "recurring" | "per-unit" | "pass-through";
 export type SituationId =
+  | "integrity"
   | "credibility"
   | "expo"
   | "eu-customs"
@@ -123,6 +124,10 @@ export type Service = {
 
   icon: LucideIcon;
   clientPaysDirect?: string;
+  /** Recurring management retainers we only run under joint-venture
+   *  equity arrangements — surfaces the /ventures CTA on the service
+   *  page instead of the standard "send proposal" path. */
+  equityOnly?: boolean;
 };
 
 // ============================================================
