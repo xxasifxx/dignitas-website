@@ -515,6 +515,7 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 220 },
     delivery: "one-time",
     icon: Camera,
+    choiceGroup: "photo-approach", choiceTier: 2,
   },
   {
     slug: "per-sku-shot",
