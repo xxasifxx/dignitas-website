@@ -115,7 +115,7 @@ const Index = () => {
               onClick={() => trackEvent("hero_cta_click", { target: "wizard" })}
               className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Open the wizard <ArrowRight className="h-4 w-4" />
+              Build my export plan <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/offers"
@@ -273,7 +273,7 @@ const Index = () => {
               onClick={() => trackEvent("footer_cta_click", { target: "wizard" })}
               className="rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Open the wizard
+              Build my export plan
             </Link>
             <Link
               to="/contact"
