@@ -1,4 +1,5 @@
 import { SERVICES, getService } from "./catalog";
+import type { PlatformId } from "./guarantees";
 
 export type OfferAudience = "factory" | "foreign-buyer" | "pk-brand" | "returning";
 export type OfferRung = "tripwire" | "mid" | "anchor" | "upsell";
@@ -11,6 +12,9 @@ export type Offer = {
   audience: OfferAudience;
   rung: OfferRung;
   flatPrice: number;
+  /** Optional override for the title rendered on the offer page chrome
+   *  (`<title>` and visible H1 prefix). Doesn't change marketing copy. */
+  displayTitle?: string;
   /** Optional manual override; otherwise computed from items. */
   anchorPriceOverride?: number;
   includedSlugs: OfferIncludedSlug[];
@@ -32,6 +36,22 @@ export type Offer = {
   ogImage: string;
   /** Optional guarantee badge rendered under the price card. */
   guaranteeBadge?: { headline: string; detail: string };
+  /** Platforms covered by the Setup Integrity Promise on this offer.
+   *  When present, an expandable per-platform guarantee panel renders. */
+  guaranteePlatforms?: PlatformId[];
+  /** Shared-revenue alternative to flatPrice. When set, a price-mode
+   *  toggle renders on the offer page. Pakistani exporters often prefer
+   *  a low upfront + revenue share over a high upfront fee. */
+  shared?: {
+    upfront: number;
+    pct: number;
+    basis: "export" | "gmv" | "ad-revenue";
+    months: 12 | 24;
+    cap: number;
+  };
+  /** Equity-aligned alternative — routes the user to /ventures#apply
+   *  instead of a one-shot purchase decision. */
+  equity?: { pct: number; gated: true };
 };
 
 /**
