@@ -566,6 +566,7 @@ export const SERVICES: Service[] = [
     price: { type: "base", amount: 40, note: "+ $0.75 per edited image" },
     delivery: "one-time",
     icon: Camera,
+    choiceGroup: "photo-approach", choiceTier: 1,
   },
 
   // ---------- STOREFRONT · Expo & buyer-meeting kit ----------
