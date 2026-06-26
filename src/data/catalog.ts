@@ -317,6 +317,7 @@ export const SERVICES: Service[] = [
     delivery: "one-time",
     appliesTo: { situations: ["credibility", "expo", "own-brand"] },
     icon: Palette,
+    choiceGroup: "brand-depth", choiceTier: 1,
   },
   {
     slug: "brand-guidelines-doc",
@@ -327,6 +328,7 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 180 },
     delivery: "one-time",
     icon: BookText,
+    choiceGroup: "brand-depth", choiceTier: 2,
   },
   {
     slug: "packaging-label-system",
