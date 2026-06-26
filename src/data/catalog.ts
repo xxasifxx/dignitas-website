@@ -929,6 +929,7 @@ export const SERVICES: Service[] = [
     delivery: "per-unit",
     appliesTo: { situations: ["us-now"] },
     icon: ListPlus,
+    choiceGroup: "marketplace-listing", choiceTier: 2,
   },
 
   // ---------- GROWTH · Launch programs (one-time builds) ----------
