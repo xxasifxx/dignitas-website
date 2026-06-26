@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, Sparkles, Smartphone, Check } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SITUATION_LANDINGS } from "@/data/situations";
+import { RUNGS } from "@/data/rungs";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
 import rung01 from "@/assets/rung-01-credibility.jpg";
@@ -26,7 +26,7 @@ const RUNG_IMAGES: Record<string, string> = {
 
 // Ladder order — lightest engagement to full end-to-end management.
 // Each row alternates left/right on md+ to create the zig-zag rhythm.
-const LADDER_ORDER: Array<{ id: typeof SITUATION_LANDINGS[number]["id"]; rung?: string }> = [
+const LADDER_ORDER: Array<{ id: typeof RUNGS[number]["id"]; rung?: string }> = [
   { id: "credibility", rung: "Start here →" },
   { id: "expo" },
   { id: "eu-customs" },
@@ -35,7 +35,7 @@ const LADDER_ORDER: Array<{ id: typeof SITUATION_LANDINGS[number]["id"]; rung?: 
   { id: "already-selling", rung: "…all the way to here." },
 ];
 const LADDER = LADDER_ORDER
-  .map((r) => ({ ...r, s: SITUATION_LANDINGS.find((x) => x.id === r.id)! }))
+  .map((r) => ({ ...r, s: RUNGS.find((x) => x.id === r.id)! }))
   .filter((r) => r.s);
 
 const fadeUp = {
@@ -66,7 +66,7 @@ const Index = () => {
     itemListElement: LADDER.map(({ s }, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `https://dignitas.pk/bundles/${s.slug}`,
+      url: `https://dignitas.pk/find-your-fit?situation=${s.id}`,
       name: s.h1,
       description: s.sub,
     })),
@@ -116,11 +116,11 @@ const Index = () => {
               Open the wizard <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/bundles"
-              onClick={() => trackEvent("hero_cta_click", { target: "bundles" })}
+              to="/offers"
+              onClick={() => trackEvent("hero_cta_click", { target: "offers" })}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              Or browse packages
+              Or browse flat-rate offers
             </Link>
           </motion.div>
         </div>
@@ -159,7 +159,7 @@ const Index = () => {
         const num = String(i + 1).padStart(2, "0");
         return (
           <section
-            key={s.slug}
+            key={s.id}
             id={`rung-${s.id}`}
             ref={(el) => { rungRefs.current[s.id] = el; }}
             className={`relative px-4 md:px-6 py-16 md:py-24 ${altBg ? "bg-card/40 border-y border-border/30" : ""}`}
@@ -211,18 +211,18 @@ const Index = () => {
                 </ul>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                   <Link
-                    to={`/bundles/${s.slug}`}
-                    onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "bundle" })}
-                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
-                  >
-                    See the full breakdown <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
                     to={`/find-your-fit?situation=${s.id}&source=rung_${i + 1}`}
                     onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "wizard" })}
+                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
+                  >
+                    Scope this in the wizard <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    to="/offers"
+                    onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "offers" })}
                     className="inline-flex items-center gap-1 text-muted-foreground hover:text-primary underline-offset-4 hover:underline"
                   >
-                    Or start here in the wizard →
+                    Or see our flat-rate offers →
                   </Link>
                 </div>
               </div>

@@ -12,7 +12,6 @@ import {
   type ProposalInput,
   type SituationId,
 } from "@/data/catalog";
-import { getSituationLandingById } from "@/data/situations";
 import {
   nextQuestion,
   picksFromLog,
@@ -95,28 +94,16 @@ export const Conversational = () => {
     window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   };
 
-  // Preset bundle context: when seeded from a /bundles/* landing, we know which
-  // services the curated stack started with, so we can gate the bonus on
-  // "user kept most of the modules".
-  const [presetSeed, setPresetSeed] = useState<{
-    situationId: SituationId;
-    serviceSlugs: string[];
-  } | null>(null);
-
-  // ---- URL seeding: bundle landings drop the user here pre-filled.
+  // ---- URL seeding: rungs / external links can drop the user here with the
+  // situation pre-selected. The legacy `services=` param (used by the now-
+  // retired `/bundles/*` pages) is intentionally ignored — the wizard now
+  // owns its own service-picking flow.
   useEffect(() => {
     const situation = searchParams.get("situation") as SituationId | null;
     if (!situation) return;
     const sitQ = getQuestion("situation");
     if (!sitQ?.options?.find((o) => o.id === situation)) return;
     setLog([{ questionId: "situation", choiceIds: [situation] }]);
-    const seededServices = (searchParams.get("services") ?? "")
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
-    if (seededServices.length > 0) {
-      setPresetSeed({ situationId: situation, serviceSlugs: seededServices });
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -139,24 +126,6 @@ export const Conversational = () => {
     window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }, [current?.id, log.length]);
 
-  // Bundle bonus is active only when the user is still on the original preset
-  // situation AND has kept at least (presetCount - 1) of the seeded modules.
-  const { bundleBonusPct, bundleGateMet } = useMemo(() => {
-    if (!presetSeed || presetSeed.situationId !== picks.situationId) {
-      return { bundleBonusPct: 0, bundleGateMet: false };
-    }
-    const landing = getSituationLandingById(presetSeed.situationId);
-    if (!landing) return { bundleBonusPct: 0, bundleGateMet: false };
-    const kept = presetSeed.serviceSlugs.filter((s) =>
-      picks.serviceSlugs.includes(s),
-    ).length;
-    const need = Math.max(1, presetSeed.serviceSlugs.length - 1);
-    return {
-      bundleBonusPct: landing.bundleBonusPct,
-      bundleGateMet: kept >= need,
-    };
-  }, [presetSeed, picks.situationId, picks.serviceSlugs]);
-
   const proposalInput: ProposalInput = useMemo(() => ({
     situationId: picks.situationId,
     budgetId: picks.budgetId,
@@ -164,9 +133,7 @@ export const Conversational = () => {
     platformIds: picks.platformIds,
     customPlatform: picks.customPlatform,
     recurringSlugs: picks.recurringSlugs,
-    bundleBonusPct,
-    bundleGateMet,
-  }), [picks, bundleBonusPct, bundleGateMet]);
+  }), [picks]);
 
   const proposal = useMemo(() => buildProposal(proposalInput), [proposalInput]);
   const isDone = current === null && log.length > 0;
@@ -454,17 +421,6 @@ export const Conversational = () => {
                           <span className="text-muted-foreground">Volume discount</span>
                           <span className="text-amber-300/90">–{fmt(proposal.volumeDiscountAmt)} ({proposal.volumeDiscountPct}%)</span>
                         </div>
-                      )}
-                      {proposal.bundleBonusAmt > 0 && (
-                        <div className="flex items-baseline justify-between text-[11px]">
-                          <span className="text-muted-foreground">Bundle bonus</span>
-                          <span className="text-amber-300/90">–{fmt(proposal.bundleBonusAmt)} ({proposal.bundleBonusPct}% on remainder)</span>
-                        </div>
-                      )}
-                      {proposal.capReached && (
-                        <p className="text-[10px] text-muted-foreground italic">
-                          Max savings reached ({MAX_COMBINED_LABOR_DISCOUNT_PCT}% cap on labor).
-                        </p>
                       )}
                       {proposal.nextTier && proposal.amountToNextTier !== undefined && proposal.amountToNextTier > 0 && proposal.laborSubtotal > 0 && (
                         <p className="text-[10px] text-primary/80 italic">

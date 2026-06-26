@@ -1,0 +1,291 @@
+import { useEffect, useMemo } from "react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { motion } from "framer-motion";
+import { ArrowRight, Check, Clock, MessageCircle, X } from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import {
+  OFFERS,
+  OFFER_AUDIENCE_LABELS,
+  OFFER_RUNG_LABELS,
+  computeOfferAnchor,
+  getOffer,
+  getOfferLineItems,
+} from "@/data/offers";
+import { offerWhatsAppLink } from "@/data/ctas";
+import { useAnalytics } from "@/hooks/useAnalytics";
+
+const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
+
+const OfferLanding = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const offer = slug ? getOffer(slug) : undefined;
+  const { trackEvent } = useAnalytics(`/offers/${slug ?? ""}`);
+
+  // Fire a richer `offer_view` event once we know which offer this is.
+  useEffect(() => {
+    if (!offer) return;
+    trackEvent("offer_view", {
+      slug: offer.slug,
+      audience: offer.audience,
+      rung: offer.rung,
+      price: offer.flatPrice,
+    });
+  }, [offer, trackEvent]);
+
+  const lineItems = useMemo(() => (offer ? getOfferLineItems(offer) : []), [offer]);
+  const anchor = useMemo(() => (offer ? computeOfferAnchor(offer) : 0), [offer]);
+
+  if (!offer) return <Navigate to="/offers" replace />;
+
+  const savedAmount = Math.max(0, anchor - offer.flatPrice);
+  const savedPct = anchor > 0 ? Math.round((savedAmount / anchor) * 100) : 0;
+  const waHref = offerWhatsAppLink({
+    offerName: offer.heroHeadline.replace(/\s—.*$/, ""),
+    flatPrice: offer.flatPrice,
+    offerSlug: offer.slug,
+  });
+
+  const others = OFFERS.filter((o) => o.slug !== offer.slug && o.audience === offer.audience);
+
+  return (
+    <div className="dark min-h-screen bg-background text-foreground">
+      <Helmet>
+        {/* Paid-traffic landing pages stay out of organic index by default —
+            they're a sales surface, not a content surface. */}
+        <meta name="robots" content="noindex,follow" />
+        <title>{`${offer.heroHeadline.replace(/\s—.*$/, "")} — $${offer.flatPrice} | JITTS`}</title>
+        <meta name="description" content={offer.metaDescription} />
+        <link rel="canonical" href={`https://dignitas.pk/offers/${offer.slug}`} />
+        <meta property="og:title" content={`${offer.heroHeadline} — $${offer.flatPrice}`} />
+        <meta property="og:description" content={offer.metaDescription} />
+        <meta property="og:url" content={`https://dignitas.pk/offers/${offer.slug}`} />
+        <meta property="og:image" content={`https://dignitas.pk${offer.ogImage}`} />
+        <meta name="twitter:image" content={`https://dignitas.pk${offer.ogImage}`} />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Offer",
+          name: offer.heroHeadline,
+          description: offer.subhead,
+          price: offer.flatPrice,
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: `https://dignitas.pk/offers/${offer.slug}`,
+          seller: { "@type": "Organization", name: "Just In Time Tech Services" },
+        })}</script>
+      </Helmet>
+      <SiteHeader />
+      <main className="pt-24 md:pt-28 pb-20">
+        {/* HERO */}
+        <section className="mx-auto max-w-3xl px-4 md:px-6">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.2em] text-primary">
+              {OFFER_RUNG_LABELS[offer.rung]}
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              {OFFER_AUDIENCE_LABELS[offer.audience]}
+            </span>
+          </div>
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="font-serif text-4xl md:text-5xl font-bold leading-[1.05] mb-4"
+          >
+            {offer.heroHeadline}
+          </motion.h1>
+          <p className="text-base md:text-lg text-muted-foreground">{offer.subhead}</p>
+
+          {/* PRICE CARD */}
+          <div className="mt-7 rounded-xl border border-primary/30 bg-card/50 p-6 shadow-[0_0_50px_-20px_hsl(var(--primary)/0.5)]">
+            <div className="flex items-baseline gap-4 flex-wrap">
+              <span className="text-4xl md:text-5xl font-bold text-primary">{fmt(offer.flatPrice)}</span>
+              {anchor > offer.flatPrice && (
+                <span className="text-lg text-muted-foreground line-through">{fmt(anchor)}</span>
+              )}
+              {savedAmount > 0 && (
+                <span className="rounded-full border border-amber-300/40 bg-amber-300/10 px-2.5 py-0.5 text-xs uppercase tracking-[0.18em] text-amber-300/90">
+                  Save {fmt(savedAmount)} · {savedPct}% off
+                </span>
+              )}
+            </div>
+            <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+              <Clock className="h-4 w-4" />
+              Delivery in <span className="text-foreground font-medium">{offer.timelineDays}</span>
+            </div>
+            <div className="mt-5 flex flex-col sm:flex-row gap-3">
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() =>
+                  trackEvent("offer_cta_click", {
+                    slug: offer.slug,
+                    audience: offer.audience,
+                    rung: offer.rung,
+                    price: offer.flatPrice,
+                    target: "whatsapp",
+                  })
+                }
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+              >
+                <MessageCircle className="h-4 w-4" /> Claim on WhatsApp · {fmt(offer.flatPrice)}
+              </a>
+              <Link
+                to={`/contact?services=${offer.includedSlugs.map((s) => s.slug).join(",")}`}
+                onClick={() =>
+                  trackEvent("offer_cta_click", {
+                    slug: offer.slug,
+                    audience: offer.audience,
+                    rung: offer.rung,
+                    price: offer.flatPrice,
+                    target: "contact",
+                  })
+                }
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
+              >
+                Or send a written brief
+              </Link>
+            </div>
+            <p className="mt-3 text-[11px] text-muted-foreground italic">
+              Flat-rate offers cannot be combined with wizard volume discounts. One offer per buyer.
+            </p>
+          </div>
+        </section>
+
+        {/* WHAT'S INCLUDED */}
+        <section className="mx-auto max-w-3xl px-4 md:px-6 mt-14">
+          <h2 className="font-serif text-2xl md:text-3xl font-bold mb-2">What's included</h2>
+          <p className="text-sm text-muted-foreground mb-5">
+            Every line below is a real atomic service in our catalog at its full à la carte rate. You're paying
+            for the bundled outcome, not for each line — that's why the flat price is {savedPct}% under the sum.
+          </p>
+          <div className="rounded-xl border border-border/50 bg-card/40 overflow-hidden">
+            <ul>
+              {lineItems.map((it, idx) => (
+                <li
+                  key={`${it.slug ?? it.label}-${idx}`}
+                  className="flex items-start justify-between gap-4 px-5 py-3 border-t border-border/20 first:border-t-0"
+                >
+                  <div className="min-w-0">
+                    {it.slug ? (
+                      <Link to={`/services/${it.slug}`} className="text-sm font-medium hover:text-primary">
+                        {it.label}
+                      </Link>
+                    ) : (
+                      <span className="text-sm font-medium">{it.label}</span>
+                    )}
+                    {it.note && <p className="text-xs text-muted-foreground mt-0.5">{it.note}</p>}
+                  </div>
+                  <span className="text-sm whitespace-nowrap text-muted-foreground line-through">
+                    {fmt(it.anchor)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="px-5 py-4 bg-secondary/10 border-t border-border/30 space-y-1">
+              <div className="flex justify-between text-sm text-muted-foreground">
+                <span>À la carte total</span>
+                <span className="line-through">{fmt(anchor)}</span>
+              </div>
+              <div className="flex justify-between text-base font-semibold pt-1 border-t border-border/30">
+                <span>This offer, flat</span>
+                <span className="text-primary">{fmt(offer.flatPrice)}</span>
+              </div>
+              {savedAmount > 0 && (
+                <div className="flex justify-between text-xs pt-1 font-semibold text-primary">
+                  <span>You save</span>
+                  <span>{fmt(savedAmount)} ({savedPct}% off)</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* SCOPE & EXCLUSIONS */}
+        <section className="mx-auto max-w-3xl px-4 md:px-6 mt-12 grid gap-6 md:grid-cols-2">
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-primary/80 mb-3">Scope</h3>
+            <ul className="space-y-2">
+              {offer.scopeCaps.map((s) => (
+                <li key={s} className="flex items-start gap-2 text-sm text-foreground/90">
+                  <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">Not included</h3>
+            <ul className="space-y-2">
+              {offer.excludes.map((s) => (
+                <li key={s} className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <X className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* SECONDARY CTA */}
+        <section className="mx-auto max-w-3xl px-4 md:px-6 mt-14">
+          <div className="rounded-xl border border-border/50 bg-card/40 p-6 text-center">
+            <p className="font-serif text-xl md:text-2xl font-semibold mb-2">
+              Ready when you are.
+            </p>
+            <p className="text-sm text-muted-foreground mb-5">
+              One WhatsApp message — we'll confirm scope, send a contract, and start.
+            </p>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                trackEvent("offer_cta_click", {
+                  slug: offer.slug,
+                  audience: offer.audience,
+                  rung: offer.rung,
+                  price: offer.flatPrice,
+                  target: "whatsapp_footer",
+                })
+              }
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+            >
+              <MessageCircle className="h-4 w-4" /> Claim on WhatsApp · {fmt(offer.flatPrice)}
+            </a>
+          </div>
+        </section>
+
+        {/* CROSS-LINKS */}
+        {others.length > 0 && (
+          <section className="mx-auto max-w-3xl px-4 md:px-6 mt-16">
+            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground mb-4">
+              Also for {OFFER_AUDIENCE_LABELS[offer.audience]}
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {others.map((o) => (
+                <Link
+                  key={o.slug}
+                  to={`/offers/${o.slug}`}
+                  className="group rounded-lg border border-border/50 bg-card/40 p-4 hover:border-primary/40 transition-colors"
+                >
+                  <p className="text-[11px] uppercase tracking-wider text-muted-foreground/80 mb-1">
+                    {OFFER_RUNG_LABELS[o.rung]} · {fmt(o.flatPrice)}
+                  </p>
+                  <p className="text-sm font-medium group-hover:text-primary flex items-center gap-1">
+                    {o.heroHeadline} <ArrowRight className="h-3 w-3" />
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+      <SiteFooter />
+    </div>
+  );
+};
+
+export default OfferLanding;

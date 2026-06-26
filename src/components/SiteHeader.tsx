@@ -7,7 +7,7 @@ import { WHATSAPP_HREF, WHATSAPP_NUMBER } from "@/data/ctas";
 const NAV = [
   { to: "/find-your-fit", label: "Start here" },
   { to: "/services", label: "Services" },
-  { to: "/bundles", label: "Packages" },
+  { to: "/offers", label: "Offers" },
   { to: "/about", label: "About" },
 ];
 
