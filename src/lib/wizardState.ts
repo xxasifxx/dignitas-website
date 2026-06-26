@@ -5,9 +5,15 @@
  */
 import { z } from "zod";
 
-export const ORIGIN_IDS = ["pk-factory", "pk-brand", "foreign-brand", "other"] as const;
+export const ORIGIN_IDS = ["pk-factory", "pk-brand", "foreign-brand", "diaspora", "other"] as const;
 export const STAGE_IDS = ["domestic-only", "b2b-export", "dtc-active", "established-global"] as const;
-export const BOTTLENECK_IDS = ["trust", "payments", "suspension-risk", "sourcing", "other"] as const;
+export const BOTTLENECK_IDS = [
+  "first-intl-order",
+  "bypass-payment-blocks",
+  "scale-without-bans",
+  "find-pk-manufacturer",
+  "other",
+] as const;
 export const TIMELINE_IDS = ["30d", "90d", "this-year", "exploring"] as const;
 export const CHANNEL_IDS = ["amazon", "walmart", "etsy", "shopify", "faire", "tiktok-shop", "consult"] as const;
 
@@ -50,6 +56,10 @@ export type WizardState = {
     setupIntegrity?: boolean;
     edgeCaseManualScoping?: boolean;
     equityTrack?: boolean;
+    /** Slugs the recommender locked into the cart (e.g. liability insurance, diagnostic). */
+    forcedSlugs?: string[];
+    /** True when the recommender could not infer enough — only the diagnostic SKU is in cart. */
+    scopingFallback?: boolean;
   };
   /** ISO timestamp for the resume banner. */
   updatedAt?: string;
@@ -64,16 +74,45 @@ export const EMPTY_WIZARD_STATE: WizardState = {
   flags: {},
 };
 
-const STORAGE_KEY = "dignitas_wizard_v1";
+const STORAGE_KEY = "dignitas_wizard_v2";
+const LEGACY_STORAGE_KEYS = ["dignitas_wizard_v1"];
+
+/** Best-effort migration of legacy v1 bottleneck IDs to the new objective-based labels. */
+const LEGACY_BOTTLENECK_MAP: Record<string, BottleneckId> = {
+  trust: "first-intl-order",
+  payments: "bypass-payment-blocks",
+  "suspension-risk": "scale-without-bans",
+  sourcing: "find-pk-manufacturer",
+  other: "other",
+};
 
 export function loadWizardState(): WizardState | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    let raw = window.localStorage.getItem(STORAGE_KEY);
+    let isLegacy = false;
+    if (!raw) {
+      for (const k of LEGACY_STORAGE_KEYS) {
+        const legacy = window.localStorage.getItem(k);
+        if (legacy) {
+          raw = legacy;
+          isLegacy = true;
+          try { window.localStorage.removeItem(k); } catch { /* ignore */ }
+          break;
+        }
+      }
+    }
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<WizardState>;
+    const parsed = JSON.parse(raw) as Partial<WizardState> & { bottleneck?: string };
     if (!parsed || typeof parsed !== "object") return null;
-    return { ...EMPTY_WIZARD_STATE, ...parsed };
+    if (isLegacy && parsed.bottleneck && parsed.bottleneck in LEGACY_BOTTLENECK_MAP) {
+      parsed.bottleneck = LEGACY_BOTTLENECK_MAP[parsed.bottleneck];
+    }
+    // Drop any bottleneck value that doesn't match the new set.
+    if (parsed.bottleneck && !(BOTTLENECK_IDS as readonly string[]).includes(parsed.bottleneck)) {
+      delete parsed.bottleneck;
+    }
+    return { ...EMPTY_WIZARD_STATE, ...(parsed as Partial<WizardState>) };
   } catch {
     return null;
   }

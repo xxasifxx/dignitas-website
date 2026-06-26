@@ -52,11 +52,11 @@ export const PLATFORM_GUARANTEES: Record<PlatformId, PlatformGuarantee> = {
       "Doesn't cover live trademark disputes, prior rejections of the same mark, or you withdrawing the trademark mid-process.",
   },
   tiktok_shop: {
-    headline: "60-day TikTok Shop access",
+    headline: "30-day TikTok Shop setup-only guarantee",
     remedy:
-      "If TikTok Shop restricts the store in its first 60 days for a setup reason we caused, we appeal it — or credit 100% of our fee toward another offer.",
+      "If the TikTok Shop seller account isn't approved and active within 30 days of setup for a configuration reason we caused, we re-file and re-appeal — or refund the setup fee. Post-launch suspensions are filed under our compliance-defense SKU, not this guarantee.",
     exclusions:
-      "Doesn't cover late-shipment strikes, product-quality penalties, or the beneficial owner failing standard ID verification.",
+      "Does NOT cover: post-30-day suspensions, category restrictions, late-shipment or product-quality strikes, claims-policy violations, beneficial-owner ID failures, or any creative we did not write. TikTok Shop policy enforcement is unusually aggressive — buy the compliance-defense SKU to extend coverage.",
   },
   alibaba_gold: {
     headline: "45-day Gold Supplier verification",

@@ -1,7 +1,7 @@
 import { SERVICES, getService } from "./catalog";
 import type { PlatformId } from "./guarantees";
 
-export type OfferAudience = "factory" | "foreign-buyer" | "pk-brand" | "returning";
+export type OfferAudience = "factory" | "foreign-buyer" | "pk-brand" | "returning" | "eu-bound" | "diaspora";
 export type OfferRung = "tripwire" | "mid" | "anchor" | "upsell";
 
 export type OfferIncludedSlug = { slug: string; qty?: number; note?: string };
@@ -448,6 +448,302 @@ export const OFFERS: Offer[] = [
     guaranteePlatforms: ["meta_bm", "google_ads"],
     shared: { upfront: 349, pct: 5, basis: "ad-revenue", months: 12, cap: 2000 },
   },
+
+  // ============================================================
+  // E — Research round 3 additions (8 high-conversion bundles)
+  // ============================================================
+  {
+    slug: "domestic-oem-launchpad",
+    audience: "factory",
+    rung: "tripwire",
+    flatPrice: 249,
+    includedSlugs: [
+      { slug: "pk-local-b2b-matchmaking-profile" },
+      { slug: "pk-factory-to-factory-contract-template" },
+      { slug: "whatsapp-business-catalog" },
+    ],
+    scopeCaps: [
+      "One factory, one capability profile (English + Urdu)",
+      "One bilingual OEM contract template + one round of edits",
+      "Distribution to TDAP, FPCCI, and 5 tier-1 exporters",
+    ],
+    excludes: [
+      "International marketplace setup (see the factory anchor)",
+      "Trademark or LLC registration",
+      "Legal representation in a dispute",
+    ],
+    timelineDays: "10 days",
+    eyebrow: "Tripwire · Domestic OEM",
+    heroHeadline: "Get on the radar of established Pakistani exporters — $249.",
+    subhead:
+      "Most Sialkot factories spend years cold-emailing foreign buyers when the faster wedge is becoming the OEM behind a tier-1 PK exporter who already has the channel. We build the profile they scan and the contract that makes the deal close.",
+    metaDescription:
+      "$249 to land on the radar of established Pakistani exporters. Bilingual capability profile, OEM contract, WhatsApp catalog. 10 days.",
+    adHeadlines: [
+      "OEM for a top PK exporter — $249",
+      "The wedge that beats cold-emailing foreign buyers",
+      "Capability profile + OEM contract in 10 days",
+    ],
+    ogImage: "/og/rung-01-credibility.jpg",
+  },
+  {
+    slug: "etsy-stealth-pack",
+    audience: "pk-brand",
+    rung: "mid",
+    flatPrice: 749,
+    includedSlugs: [
+      { slug: "etsy-stealth-onboarding" },
+      { slug: "etsy-handmade-defense-video-prep" },
+      { slug: "etsy-seo-listing-pack", qty: 10 },
+    ],
+    scopeCaps: [
+      "One Etsy shop, US-routed footprint",
+      "10 listings fully optimized",
+      "One handmade-defense video and affidavit",
+    ],
+    excludes: [
+      "Etsy seller fees (paid to Etsy)",
+      "Custom product photography (see studio shoot day)",
+      "Suspension appeal beyond the first response",
+    ],
+    timelineDays: "21 days",
+    eyebrow: "Mid · Etsy",
+    heroHeadline: "An Etsy shop that survives Etsy's PK-IP suspension wave — $749.",
+    subhead:
+      "Etsy auto-flags PK-routed sellers within weeks. We open the shop on the clean US footprint, pre-build the handmade-defense package Etsy Trust & Safety actually accepts, and ship 10 listings tuned to Etsy SEO.",
+    metaDescription:
+      "$749 Etsy shop on a clean US-routed footprint with handmade-defense video and 10 SEO-tuned listings. Survives Etsy's PK-IP suspension wave.",
+    adHeadlines: [
+      "Etsy without the PK-IP suspension — $749",
+      "Handmade-defense video Etsy actually accepts",
+      "10 SEO-tuned listings included",
+    ],
+    ogImage: "/og/rung-03-credibility.jpg",
+    guaranteePlatforms: ["amazon_walmart_seller"],
+    shared: { upfront: 449, pct: 5, basis: "gmv", months: 12, cap: 2000 },
+  },
+  {
+    slug: "tiktok-shop-creator-flywheel",
+    audience: "pk-brand",
+    rung: "anchor",
+    flatPrice: 1499,
+    includedSlugs: [
+      { slug: "tiktok-shop-seller-setup" },
+      { slug: "tiktok-shop-compliance-defense" },
+      { slug: "tiktok-creator-affiliate-program-setup" },
+      { slug: "tiktok-live-shopping-launch" },
+    ],
+    scopeCaps: [
+      "One TikTok Shop US seller account on isolated US footprint",
+      "Creator affiliate program live with first 25 outreach messages",
+      "Three LIVE shopping events scripted and supported",
+    ],
+    excludes: [
+      "Creator commissions (paid by you)",
+      "TikTok ad spend",
+      "Suspension appeals beyond the first defense package",
+    ],
+    timelineDays: "30 days",
+    eyebrow: "Anchor · TikTok Shop",
+    heroHeadline: "TikTok Shop seller + creator flywheel — $1,499.",
+    subhead:
+      "TikTok Shop is the highest-conversion social channel in the US right now and the easiest to get suspended on. We build the seller account on the silo, ship the compliance defense, and launch the creator-affiliate program that does the actual selling.",
+    metaDescription:
+      "$1,499 — TikTok Shop seller account, suspension defense, creator-affiliate program, and three LIVE shopping launches. 30 days.",
+    adHeadlines: [
+      "TikTok Shop seller + creator flywheel — $1,499",
+      "Setup, defense, affiliates, LIVE — one fee",
+      "The TikTok Shop launch that survives policy enforcement",
+    ],
+    ogImage: "/og/rung-04-marketplace.jpg",
+    guaranteeBadge: {
+      headline: "30-day setup guarantee.",
+      detail: "If the seller account isn't live and creator-affiliate program isn't approved in 30 days, we refund the setup portion.",
+    },
+    guaranteePlatforms: ["amazon_walmart_seller"],
+    shared: { upfront: 749, pct: 5, basis: "gmv", months: 24, cap: 4000 },
+  },
+  {
+    slug: "eu-dpp-ready",
+    audience: "eu-bound",
+    rung: "anchor",
+    flatPrice: 1799,
+    includedSlugs: [
+      { slug: "eu-expansion-from-us" },
+      { slug: "third-party-lab-testing-coordination" },
+      { slug: "dpp-annual-maintenance" },
+      { slug: "eu-authorised-rep-annual" },
+    ],
+    scopeCaps: [
+      "One product family, one EU market entry",
+      "DPP data scaffold + annual refresh seat",
+      "Authorised representative on file for 12 months",
+    ],
+    excludes: [
+      "Lab fees (pass-through)",
+      "Authorised-rep seat after month 12 (renews at $600/yr)",
+      "EU VAT registration",
+    ],
+    timelineDays: "45 days",
+    eyebrow: "Anchor · EU expansion",
+    heroHeadline: "ESPR-ready EU launch — Digital Product Passport included — $1,799.",
+    subhead:
+      "EU customs is now actively scanning DPP payloads at the border. We file the EORI, name the authorised rep, coordinate lab testing, and ship the DPP data scaffold with a maintenance seat so next year's delegated-act update doesn't blindside you.",
+    metaDescription:
+      "$1,799 ESPR-ready EU launch with Digital Product Passport, authorised representative, lab coordination, and annual maintenance.",
+    adHeadlines: [
+      "ESPR-ready EU launch — $1,799",
+      "Digital Product Passport included",
+      "Authorised rep + lab coordination + maintenance",
+    ],
+    ogImage: "/og/rung-05-eu.jpg",
+  },
+  {
+    slug: "diaspora-sourcing-bridge",
+    audience: "diaspora",
+    rung: "mid",
+    flatPrice: 899,
+    includedSlugs: [
+      { slug: "sourcing-qc-retainer" },
+      { slug: "pk-pre-shipment-inspection", qty: 2 },
+      { slug: "brand-asset-migration-audit" },
+    ],
+    scopeCaps: [
+      "First month of sourcing & QC retainer included",
+      "Two pre-shipment inspection days",
+      "One brand asset audit for US/UK fit",
+    ],
+    excludes: [
+      "US LLC formation (you already have one)",
+      "Lab testing fees",
+      "Manufacturing deposits or product cost",
+    ],
+    timelineDays: "30 days",
+    eyebrow: "Mid · Diaspora",
+    heroHeadline: "PK manufacturing oversight for diaspora founders — $899.",
+    subhead:
+      "You already have the US or UK entity. What you don't have is someone on the ground in Sialkot when the factory ships the wrong colourway. The sourcing retainer + two QC days catch it before the container seals.",
+    metaDescription:
+      "$899 — PK sourcing retainer, two pre-shipment QC days, and a brand asset audit. For diaspora founders with existing US/UK entities.",
+    adHeadlines: [
+      "PK sourcing oversight for diaspora — $899",
+      "Two inspection days included",
+      "Catch the wrong colourway before the container seals",
+    ],
+    ogImage: "/og/rung-03-credibility.jpg",
+  },
+  {
+    slug: "return-customer-graduation",
+    audience: "returning",
+    rung: "anchor",
+    flatPrice: 1299,
+    includedSlugs: [
+      { slug: "dignitas-to-own-llc-graduation" },
+      { slug: "us-llc-formation" },
+      { slug: "us-ein-application" },
+      { slug: "uspto-trademark-filing" },
+    ],
+    scopeCaps: [
+      "One LLC formation + EIN + one-class trademark filing",
+      "Migration of listings, reviews, and ad accounts",
+      "30 days of dual-listing overlap to preserve rank",
+    ],
+    excludes: [
+      "USPTO government fee ($350/class)",
+      "State franchise tax (varies by state)",
+      "Office action responses if they arise",
+    ],
+    timelineDays: "60 days",
+    eyebrow: "Anchor · Graduation",
+    heroHeadline: "Graduate from the Dignitas bridge to your own LLC — $1,299.",
+    subhead:
+      "When your revenue justifies it, we move the listings, the reviews, the rank, and the ad accounts from the Dignitas seller-of-record onto your own Clean Hands LLC. Thirty days of dual-listing overlap, zero rank gap.",
+    metaDescription:
+      "$1,299 to graduate from the Dignitas seller-of-record onto your own US LLC. LLC, EIN, trademark, listing migration. 60 days.",
+    adHeadlines: [
+      "Graduate to your own LLC — $1,299",
+      "Listings, reviews, rank — preserved",
+      "Thirty days of dual-listing overlap",
+    ],
+    ogImage: "/og/rung-04-marketplace.jpg",
+    guaranteePlatforms: ["amazon_walmart_seller"],
+  },
+  {
+    slug: "compliance-keepalive",
+    audience: "returning",
+    rung: "upsell",
+    flatPrice: 599,
+    includedSlugs: [
+      { slug: "form-5472-annual-filing" },
+      { slug: "uspto-maintenance-monitoring" },
+      { slug: "product-liability-insurance" },
+    ],
+    scopeCaps: [
+      "One foreign-owned single-member LLC",
+      "One trademark class on docket",
+      "$1M/$2M aggregate product liability cover",
+    ],
+    excludes: [
+      "USPTO Section 8/9/15 government fees",
+      "Carrier premium variance (passed through at cost)",
+      "Other state or federal filings",
+    ],
+    timelineDays: "Annual",
+    eyebrow: "Upsell · Compliance",
+    heroHeadline: "Compliance keep-alive — Form 5472, USPTO docket, $1M cover — $599/yr.",
+    subhead:
+      "Missing Form 5472 is a $25,000 penalty per year per entity. Letting your trademark lapse erases your brand registry seat. This bundle keeps the three filings most foreign-owned US LLCs forget current — for one annual fee.",
+    metaDescription:
+      "$599/yr — Form 5472 filing, USPTO docket monitoring, $1M product liability cover. The compliance most foreign-owned US LLCs forget.",
+    adHeadlines: [
+      "Compliance keep-alive — $599/yr",
+      "Form 5472 penalty: $25,000 per year missed",
+      "Three filings, one annual fee",
+    ],
+    ogImage: "/og/rung-06-growth.jpg",
+  },
+  {
+    slug: "rapid-bridge-30-day",
+    audience: "pk-brand",
+    rung: "anchor",
+    flatPrice: 1899,
+    includedSlugs: [
+      { slug: "dignitas-bridge-with-parallel-llc" },
+      { slug: "dignitas-brand-licensing" },
+      { slug: "cross-border-payment-routing" },
+      { slug: "product-liability-insurance" },
+      { slug: "amazon-listing-creation", qty: 10 },
+    ],
+    scopeCaps: [
+      "One brand onto Dignitas seller-of-record in 30 days",
+      "Up to 10 SKUs listed",
+      "Routing fee tiered 3.5% → 1.5% by monthly GMV (separate from this fee)",
+    ],
+    excludes: [
+      "Your own LLC formation (intentional — that's the bridge)",
+      "Ad spend",
+      "Photography (separate shoot day)",
+    ],
+    timelineDays: "30 days",
+    eyebrow: "Anchor · Rapid bridge",
+    heroHeadline: "Revenue on Amazon in 30 days under Dignitas SOR — $1,899.",
+    subhead:
+      "When the timeline is 30 days, the Clean Hands LLC path doesn't fit. We list you under our seller-of-record with the trademark we already own, route payments, and ship the liability cover. Your own LLC bakes in parallel and you graduate later.",
+    metaDescription:
+      "$1,899 — list on Amazon under Dignitas SOR in 30 days. Includes brand licensing, payment routing, product liability, and 10 listings.",
+    adHeadlines: [
+      "Amazon revenue in 30 days — $1,899",
+      "Dignitas SOR + payment routing + liability",
+      "Your LLC bakes in parallel",
+    ],
+    ogImage: "/og/rung-04-marketplace.jpg",
+    guaranteeBadge: {
+      headline: "Live in 30 days or refund.",
+      detail: "If you're not listed and approved on Amazon under the Dignitas SOR in 30 days, we refund the bridge fee.",
+    },
+    guaranteePlatforms: ["amazon_walmart_seller"],
+    shared: { upfront: 999, pct: 5, basis: "gmv", months: 24, cap: 6000 },
+  },
 ];
 
 export const OFFER_AUDIENCE_LABELS: Record<OfferAudience, string> = {
@@ -455,6 +751,8 @@ export const OFFER_AUDIENCE_LABELS: Record<OfferAudience, string> = {
   "foreign-buyer": "Foreign brands sourcing PK",
   "pk-brand": "PK brands going US",
   returning: "Already shipping — add engines",
+  "eu-bound": "EU-bound brands (ESPR-ready)",
+  diaspora: "Diaspora operators",
 };
 
 export const OFFER_RUNG_LABELS: Record<OfferRung, string> = {

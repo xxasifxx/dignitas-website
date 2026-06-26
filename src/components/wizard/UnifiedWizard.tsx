@@ -70,13 +70,13 @@ const SITUATION_PRESEED: Record<
   string,
   { origin: OriginId; stage: StageId; bottleneck: BottleneckId }
 > = {
-  integrity: { origin: "pk-brand", stage: "dtc-active", bottleneck: "suspension-risk" },
-  credibility: { origin: "pk-factory", stage: "domestic-only", bottleneck: "trust" },
-  expo: { origin: "pk-factory", stage: "b2b-export", bottleneck: "trust" },
-  "eu-customs": { origin: "pk-factory", stage: "b2b-export", bottleneck: "trust" },
-  "us-now": { origin: "pk-factory", stage: "domestic-only", bottleneck: "trust" },
-  "own-brand": { origin: "pk-brand", stage: "domestic-only", bottleneck: "trust" },
-  "already-selling": { origin: "pk-brand", stage: "dtc-active", bottleneck: "sourcing" },
+  integrity: { origin: "pk-brand", stage: "dtc-active", bottleneck: "scale-without-bans" },
+  credibility: { origin: "pk-factory", stage: "domestic-only", bottleneck: "first-intl-order" },
+  expo: { origin: "pk-factory", stage: "b2b-export", bottleneck: "first-intl-order" },
+  "eu-customs": { origin: "pk-factory", stage: "b2b-export", bottleneck: "first-intl-order" },
+  "us-now": { origin: "pk-factory", stage: "domestic-only", bottleneck: "bypass-payment-blocks" },
+  "own-brand": { origin: "pk-brand", stage: "domestic-only", bottleneck: "first-intl-order" },
+  "already-selling": { origin: "pk-brand", stage: "dtc-active", bottleneck: "scale-without-bans" },
 };
 
 /* ─────────────────────────────────────────────────────────────
@@ -90,6 +90,7 @@ const ORIGIN_CHIPS: Chip<OriginId>[] = [
   { id: "pk-factory", label: "Pakistan-based factory", sub: "We manufacture here — looking to sell internationally direct, or through B2B." },
   { id: "pk-brand", label: "Established Pakistani brand", sub: "We already sell domestically; we want to launch on global marketplaces and DTC." },
   { id: "foreign-brand", label: "International brand or buyer", sub: "We source from (or want to source from) Pakistan and sell elsewhere." },
+  { id: "diaspora", label: "Diaspora — already have US/UK entity", sub: "Non-resident Pakistani with a registered foreign entity; need sourcing and oversight in PK." },
   { id: "other", label: "Specialized / unlisted setup", sub: "Multi-region, joint venture, or something the boxes above don't capture." },
 ];
 
@@ -101,10 +102,10 @@ const STAGE_CHIPS: Chip<StageId>[] = [
 ];
 
 const BOTTLENECK_CHIPS: Chip<BottleneckId>[] = [
-  { id: "trust", label: "Trust & verification", sub: "International buyers hesitate — we need US LLC, trademark, and verifiable presence." },
-  { id: "payments", label: "Cross-border payments", sub: "Hard to receive USD/foreign currency and reconcile cleanly inside Pakistan." },
-  { id: "suspension-risk", label: "Suspension & account risk", sub: "Facing or fearing account blocks on Amazon, Walmart, Stripe, or Mercury." },
-  { id: "sourcing", label: "Sourcing & local logistics", sub: "Contract manufacturing, QC, photography, fulfillment — the physical-side gap." },
+  { id: "first-intl-order", label: "Land my first international order", sub: "I need the credibility, catalog, and channels to close the first foreign buyer." },
+  { id: "bypass-payment-blocks", label: "Get paid in USD without payment blocks", sub: "Stripe/Mercury keep rejecting me; I need a clean US-routed payment rail." },
+  { id: "scale-without-bans", label: "Scale without getting suspended", sub: "Amazon, Walmart, Stripe, or Etsy will torch a PK-IP account — I need the silo." },
+  { id: "find-pk-manufacturer", label: "Source reliably from Pakistan", sub: "I'm a foreign brand or diaspora operator who needs vetted PK manufacturing + QC." },
   { id: "other", label: "Something else", sub: "Tell us in your own words on the next screen." },
 ];
 
@@ -721,7 +722,7 @@ function ScreenBottleneck({ value, onPick }: { value?: BottleneckId; onPick: (id
           <CardChip key={c.id} chip={c} active={value === c.id} onClick={() => onPick(c.id)} />
         ))}
       </div>
-      {value === "suspension-risk" && (
+      {value === "scale-without-bans" && (
         <TrustBadge>
           <strong className="font-medium text-foreground">Setup Integrity track activated.</strong>{" "}
           Every account we touch — Amazon, Walmart, Stripe, Mercury — is built with isolated IP,
@@ -937,6 +938,7 @@ function ScreenProposal({
   const totalBefore = proposal.oneTimeTotal;
 
   const removeSlug = (slug: string) => {
+    if (rec.forcedSlugs.includes(slug)) return;
     setState((s) => ({
       ...s,
       serviceSlugs: s.serviceSlugs.filter((x) => x !== slug),
@@ -985,6 +987,24 @@ function ScreenProposal({
         blurb={rec.rationale}
       />
 
+      {/* Scoping fallback callout — only when we couldn't infer enough */}
+      {rec.scopingFallback && (
+        <div className="rounded-lg border border-primary/40 bg-primary/5 p-4">
+          <div className="flex items-start gap-3">
+            <HelpCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
+            <div>
+              <p className="text-sm font-medium">Let's scope this in a call</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Your answers don't map cleanly to a standard track — that's fine, it usually means
+                the engagement is more interesting than the average. We've seeded a paid 90-minute
+                scoping consultation. The full $199 is credited toward any engagement you book
+                within 30 days.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Setup Integrity callout */}
       {state.flags.setupIntegrity && (
         <div className="rounded-lg border border-primary/40 bg-primary/5 p-4">
@@ -1024,10 +1044,18 @@ function ScreenProposal({
                     const isPerUnit = svc.price.type === "perUnit";
                     const qty = isPerUnit ? state.quantities[item.slug] ?? 1 : 1;
                     const lineTotal = svc.price.amount * qty;
+                    const locked = rec.forcedSlugs.includes(item.slug);
                     return (
                       <li key={item.slug} className="flex items-start gap-3 p-4">
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-medium">{svc.title}</p>
+                          <p className="text-sm font-medium">
+                            {svc.title}
+                            {locked && (
+                              <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/5 px-2 py-0.5 text-[10px] uppercase tracking-wider text-primary">
+                                <Lock className="h-2.5 w-2.5" /> Required
+                              </span>
+                            )}
+                          </p>
                           <p className="mt-0.5 text-xs text-muted-foreground">{svc.summary}</p>
                           {isPerUnit && (
                             <div className="mt-2 inline-flex items-center gap-2 rounded-md border border-border/60 bg-background px-1">
@@ -1058,14 +1086,16 @@ function ScreenProposal({
                           <span className="text-sm font-semibold tabular-nums">
                             ${lineTotal.toLocaleString()}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => removeSlug(item.slug)}
-                            className="text-xs text-muted-foreground hover:text-destructive"
-                            aria-label={`Remove ${svc.title}`}
-                          >
-                            <X className="h-3 w-3" />
-                          </button>
+                          {!locked && (
+                            <button
+                              type="button"
+                              onClick={() => removeSlug(item.slug)}
+                              className="text-xs text-muted-foreground hover:text-destructive"
+                              aria-label={`Remove ${svc.title}`}
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          )}
                         </div>
                       </li>
                     );

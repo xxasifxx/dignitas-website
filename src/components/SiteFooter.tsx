@@ -6,7 +6,7 @@ export function SiteFooter() {
   // Group flat-rate offers by audience for the footer columns. Offers are
   // primarily a paid-traffic destination, so they're discoverable from the
   // footer rather than the header nav.
-  const audiences: OfferAudience[] = ["factory", "foreign-buyer", "pk-brand", "returning"];
+  const audiences: OfferAudience[] = ["factory", "foreign-buyer", "pk-brand", "eu-bound", "diaspora", "returning"];
   const offersByAudience = audiences
     .map((aud) => ({
       aud,
