@@ -1241,6 +1241,7 @@ export const SERVICES: Service[] = [
     appliesTo: { situations: ["own-brand"] },
     icon: Stamp,
     clientPaysDirect: "USPTO base fee $350 per class billed by USPTO.",
+    choiceGroup: "trademark-path", choiceTier: 1,
   },
   {
     slug: "pk-pre-shipment-inspection",
