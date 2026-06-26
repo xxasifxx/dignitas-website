@@ -15,6 +15,9 @@ import {
   getCoreServiceSlugs,
   getCoreReasons,
   formatPrice,
+  enforceChoiceGroups,
+  CHOICE_GROUPS,
+  type ChoiceGroupId,
   type Phase,
   type ProposalInput,
   type SituationId,
@@ -224,10 +227,33 @@ const AdvancedEditor = () => {
   const toggleService = (slug: string) =>
     setPicks((p) => ({
       ...p,
-      pickedServiceSlugs: p.pickedServiceSlugs.includes(slug)
-        ? p.pickedServiceSlugs.filter((s) => s !== slug)
-        : [...p.pickedServiceSlugs, slug],
+      pickedServiceSlugs: (() => {
+        const next = p.pickedServiceSlugs.includes(slug)
+          ? p.pickedServiceSlugs.filter((s) => s !== slug)
+          : [...p.pickedServiceSlugs, slug];
+        // Drop competing members of any one-of group, and any orphaned
+        // upgrade whose base just got removed.
+        return enforceChoiceGroups(next);
+      })(),
     }));
+
+  // Set the active member of a one-of group (or clear it with null).
+  // Auto-removes any other member of the same group from picks/cores.
+  const setOneOf = (groupId: ChoiceGroupId, slug: string | null) =>
+    setPicks((p) => {
+      const groupMembers = SERVICES.filter((s) => s.choiceGroup === groupId).map((s) => s.slug);
+      const picked = p.pickedServiceSlugs.filter((s) => !groupMembers.includes(s));
+      const excluded = p.excludedCoreSlugs.filter((s) => !groupMembers.includes(s));
+      // If user cleared the group entirely, opt-out any core members of it
+      const nextExcluded = slug === null
+        ? [...excluded, ...groupMembers.filter((m) => coreSlugs.includes(m))]
+        : excluded;
+      return {
+        ...p,
+        pickedServiceSlugs: slug ? [...picked, slug] : picked,
+        excludedCoreSlugs: nextExcluded,
+      };
+    });
 
   const toggleRecurring = (slug: string) =>
     setPicks((p) => ({
