@@ -420,6 +420,7 @@ export const SERVICES: Service[] = [
     delivery: "one-time",
     appliesTo: { situations: ["expo", "credibility"] },
     icon: Contact,
+    choiceGroup: "nfc-cards", choiceTier: 1,
   },
   {
     slug: "nfc-card-sales-rep",
@@ -430,6 +431,7 @@ export const SERVICES: Service[] = [
     price: { type: "perUnit", amount: 35, unit: "card" },
     delivery: "per-unit",
     icon: Contact,
+    choiceGroup: "nfc-cards", choiceTier: 2,
   },
 
   // ---------- STOREFRONT · Owned web ----------
