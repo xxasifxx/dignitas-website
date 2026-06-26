@@ -1145,6 +1145,7 @@ export const SERVICES: Service[] = [
     delivery: "one-time",
     icon: Stamp,
     clientPaysDirect: "WIPO basic fee (~653 CHF / ~$730 USD) and USPTO designation fees billed by WIPO.",
+    choiceGroup: "trademark-path", choiceTier: 2,
   },
   {
     slug: "brand-asset-migration-audit",
