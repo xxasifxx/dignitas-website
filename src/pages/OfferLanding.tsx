@@ -9,6 +9,7 @@ import {
   OFFERS,
   OFFER_AUDIENCE_LABELS,
   OFFER_RUNG_LABELS,
+  TRUST_MOAT_BULLETS,
   computeOfferAnchor,
   getOffer,
   getOfferLineItems,
@@ -151,6 +152,16 @@ const OfferLanding = () => {
             <p className="mt-3 text-[11px] text-muted-foreground italic">
               Flat-rate offers cannot be combined with wizard volume discounts. One offer per buyer.
             </p>
+            {offer.guaranteeBadge && (
+              <div className="mt-5 rounded-lg border border-amber-300/30 bg-amber-300/5 p-4">
+                <p className="text-sm font-semibold text-amber-200/90">
+                  {offer.guaranteeBadge.headline}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {offer.guaranteeBadge.detail}
+                </p>
+              </div>
+            )}
           </div>
         </section>
 
@@ -256,6 +267,24 @@ const OfferLanding = () => {
               <MessageCircle className="h-4 w-4" /> Claim on WhatsApp · {fmt(offer.flatPrice)}
             </a>
           </div>
+        </section>
+
+        {/* WHY NOT A LOCAL AGENCY */}
+        <section className="mx-auto max-w-3xl px-4 md:px-6 mt-16">
+          <h2 className="font-serif text-2xl md:text-3xl font-bold mb-2">
+            Why not a local agency?
+          </h2>
+          <p className="text-sm text-muted-foreground mb-5">
+            A Sialkot shop can clone the deliverables. They cannot clone what sits underneath them.
+          </p>
+          <ul className="space-y-3">
+            {TRUST_MOAT_BULLETS.map((b) => (
+              <li key={b} className="flex items-start gap-3 text-sm text-foreground/90">
+                <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* CROSS-LINKS */}
