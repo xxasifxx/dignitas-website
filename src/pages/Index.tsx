@@ -188,7 +188,7 @@ const Index = () => {
                   {/* readability scrim for the rung pill */}
                   <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background/70 to-transparent pointer-events-none" />
                   <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/60 backdrop-blur px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-primary">
-                    Rung {num} / 06
+                    Rung {num} / {String(LADDER.length).padStart(2, "0")}
                   </div>
                 </div>
               </div>
