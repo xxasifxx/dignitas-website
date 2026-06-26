@@ -18,6 +18,17 @@ export type Rung = {
 
 export const RUNGS: Rung[] = [
   {
+    id: "integrity",
+    eyebrow: "For exporters who've watched a peer's account get torched",
+    h1: "Get set up without getting suspended.",
+    sub: "One client, one IP, one bank rail, one phone number — every account isolated by design, with the Setup Integrity Promise written into the contract.",
+    outcomes: [
+      "Address-clustering bans on Stripe, Mercury, and Walmart designed out from day one.",
+      "Per-brand antidetect browser silos — no shared fingerprints with another client.",
+      "Written contractual guarantee against suspensions traceable to our setup.",
+    ],
+  },
+  {
     id: "credibility",
     eyebrow: "For Sialkot factories with no foreign sales yet",
     h1: "Look like a real company online — before the buyer Googles you.",
