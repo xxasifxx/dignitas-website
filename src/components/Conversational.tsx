@@ -455,17 +455,6 @@ export const Conversational = () => {
                           <span className="text-amber-300/90">–{fmt(proposal.volumeDiscountAmt)} ({proposal.volumeDiscountPct}%)</span>
                         </div>
                       )}
-                      {proposal.bundleBonusAmt > 0 && (
-                        <div className="flex items-baseline justify-between text-[11px]">
-                          <span className="text-muted-foreground">Bundle bonus</span>
-                          <span className="text-amber-300/90">–{fmt(proposal.bundleBonusAmt)} ({proposal.bundleBonusPct}% on remainder)</span>
-                        </div>
-                      )}
-                      {proposal.capReached && (
-                        <p className="text-[10px] text-muted-foreground italic">
-                          Max savings reached ({MAX_COMBINED_LABOR_DISCOUNT_PCT}% cap on labor).
-                        </p>
-                      )}
                       {proposal.nextTier && proposal.amountToNextTier !== undefined && proposal.amountToNextTier > 0 && proposal.laborSubtotal > 0 && (
                         <p className="text-[10px] text-primary/80 italic">
                           Add {fmt(proposal.amountToNextTier)} more → jump to {proposal.nextTier.pct}% volume off.
