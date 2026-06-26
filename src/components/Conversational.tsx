@@ -43,6 +43,10 @@ function chipPrefixFor(qid: string): string {
   switch (qid) {
     case "situation": return "Situation";
     case "budget": return "Budget";
+    case "int-past": return "Past pain";
+    case "int-address": return "US address";
+    case "int-volume": return "Volume";
+    case "int-recommendation": return "Preferred structure";
     case "ob-origin": return "Origin";
     case "ob-foreign-bridge": return "Dignitas bridge";
     case "ob-mfg-locked": return "Manufacturing";
