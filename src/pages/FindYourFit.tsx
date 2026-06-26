@@ -15,6 +15,9 @@ import {
   getCoreServiceSlugs,
   getCoreReasons,
   formatPrice,
+  enforceChoiceGroups,
+  CHOICE_GROUPS,
+  type ChoiceGroupId,
   type Phase,
   type ProposalInput,
   type SituationId,
@@ -224,10 +227,33 @@ const AdvancedEditor = () => {
   const toggleService = (slug: string) =>
     setPicks((p) => ({
       ...p,
-      pickedServiceSlugs: p.pickedServiceSlugs.includes(slug)
-        ? p.pickedServiceSlugs.filter((s) => s !== slug)
-        : [...p.pickedServiceSlugs, slug],
+      pickedServiceSlugs: (() => {
+        const next = p.pickedServiceSlugs.includes(slug)
+          ? p.pickedServiceSlugs.filter((s) => s !== slug)
+          : [...p.pickedServiceSlugs, slug];
+        // Drop competing members of any one-of group, and any orphaned
+        // upgrade whose base just got removed.
+        return enforceChoiceGroups(next);
+      })(),
     }));
+
+  // Set the active member of a one-of group (or clear it with null).
+  // Auto-removes any other member of the same group from picks/cores.
+  const setOneOf = (groupId: ChoiceGroupId, slug: string | null) =>
+    setPicks((p) => {
+      const groupMembers = SERVICES.filter((s) => s.choiceGroup === groupId).map((s) => s.slug);
+      const picked = p.pickedServiceSlugs.filter((s) => !groupMembers.includes(s));
+      const excluded = p.excludedCoreSlugs.filter((s) => !groupMembers.includes(s));
+      // If user cleared the group entirely, opt-out any core members of it
+      const nextExcluded = slug === null
+        ? [...excluded, ...groupMembers.filter((m) => coreSlugs.includes(m))]
+        : excluded;
+      return {
+        ...p,
+        pickedServiceSlugs: slug ? [...picked, slug] : picked,
+        excludedCoreSlugs: nextExcluded,
+      };
+    });
 
   const toggleRecurring = (slug: string) =>
     setPicks((p) => ({
@@ -620,12 +646,185 @@ const AdvancedEditor = () => {
                               {phase.subgroups.map((sg) => {
                                 const subServices = phaseServices.filter((s) => s.subgroup === sg.id);
                                 if (subServices.length === 0) return null;
+                                // Partition subgroup services by choiceGroup.
+                                // Standalone (no group) render as before; grouped services
+                                // collapse into a single picker block per group.
+                                const groupedIds = Array.from(
+                                  new Set(
+                                    subServices
+                                      .map((s) => s.choiceGroup)
+                                      .filter((g): g is ChoiceGroupId => !!g)
+                                  )
+                                );
+                                const standalone = subServices.filter((s) => !s.choiceGroup);
                                 return (
                                   <div key={sg.id}>
                                     <p className="text-[11px] uppercase tracking-wider font-semibold text-primary/80 mb-1">{sg.label}</p>
                                     <p className="text-[11px] text-muted-foreground mb-2 leading-snug">{sg.blurb}</p>
+                                    {/* Choice-group pickers first */}
+                                    {groupedIds.map((gid) => {
+                                      const def = CHOICE_GROUPS[gid];
+                                      const members = subServices
+                                        .filter((s) => s.choiceGroup === gid)
+                                        .slice()
+                                        .sort((a, b) => (a.choiceTier ?? 0) - (b.choiceTier ?? 0));
+                                      const activeMember = members.find((m) =>
+                                        finalServiceSlugs.includes(m.slug)
+                                      );
+                                      const recommendedMember = members.find((m) =>
+                                        coreSlugs.includes(m.slug)
+                                      );
+                                      return (
+                                        <div
+                                          key={gid}
+                                          className="mb-3 rounded-md border border-border/40 bg-background/30 p-3"
+                                        >
+                                          <div className="flex items-baseline justify-between gap-2 mb-1">
+                                            <p className="text-xs font-semibold text-foreground">
+                                              {def.label}
+                                            </p>
+                                            <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                                              {def.kind === "one-of" ? "pick one" : def.kind === "upgrade" ? "optional deepen" : "set quantity"}
+                                            </span>
+                                          </div>
+                                          <p className="text-[11px] text-muted-foreground mb-2 leading-snug">{def.blurb}</p>
+
+                                          {def.kind === "one-of" && (
+                                            <div className="space-y-1.5">
+                                              <button
+                                                type="button"
+                                                onClick={() => setOneOf(gid, null)}
+                                                className={`w-full text-left rounded-md border px-2.5 py-2 text-xs transition-colors ${
+                                                  !activeMember
+                                                    ? "border-primary/50 bg-primary/5 text-foreground"
+                                                    : "border-border/40 bg-background/30 text-muted-foreground hover:border-primary/30"
+                                                }`}
+                                              >
+                                                <span className="font-medium">None — I'll handle this myself</span>
+                                              </button>
+                                              {members.map((m) => {
+                                                const isActive = activeMember?.slug === m.slug;
+                                                const isRecommended = recommendedMember?.slug === m.slug;
+                                                return (
+                                                  <button
+                                                    key={m.slug}
+                                                    type="button"
+                                                    onClick={() => setOneOf(gid, m.slug)}
+                                                    className={`w-full text-left rounded-md border px-2.5 py-2 transition-colors ${
+                                                      isActive
+                                                        ? "border-primary bg-primary/10"
+                                                        : "border-border/40 hover:border-primary/30"
+                                                    }`}
+                                                  >
+                                                    <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                                                      <p className="text-xs font-medium leading-snug">
+                                                        {m.title}
+                                                        {isRecommended && !isActive && (
+                                                          <span className="inline-flex items-center ml-1.5 rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-amber-300/90 align-middle">
+                                                            Recommended
+                                                          </span>
+                                                        )}
+                                                      </p>
+                                                      <p className="text-[11px] font-semibold text-primary whitespace-nowrap">
+                                                        {formatPrice(m.price)}
+                                                      </p>
+                                                    </div>
+                                                    <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">{m.summary}</p>
+                                                  </button>
+                                                );
+                                              })}
+                                            </div>
+                                          )}
+
+                                          {def.kind === "upgrade" && (
+                                            <div className="space-y-1.5">
+                                              {members.map((m) => {
+                                                const isBase = def.requires === m.slug;
+                                                const isCore = coreSlugs.includes(m.slug);
+                                                const isIn = finalServiceSlugs.includes(m.slug);
+                                                const baseIn = def.requires
+                                                  ? finalServiceSlugs.includes(def.requires)
+                                                  : true;
+                                                const disabled = !isBase && !baseIn;
+                                                return (
+                                                  <label
+                                                    key={m.slug}
+                                                    className={`flex items-start gap-2 rounded-md border px-2.5 py-2 transition-colors ${
+                                                      isIn
+                                                        ? "border-primary/40 bg-primary/5"
+                                                        : "border-border/40 hover:border-primary/30"
+                                                    } ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"} ${
+                                                      !isBase ? "ml-4" : ""
+                                                    }`}
+                                                  >
+                                                    <input
+                                                      type="checkbox"
+                                                      disabled={disabled}
+                                                      checked={isIn}
+                                                      onChange={() => (isCore ? toggleCore(m.slug) : toggleService(m.slug))}
+                                                      className="mt-1 h-3.5 w-3.5 rounded border-border/70 accent-primary"
+                                                    />
+                                                    <div className="flex-1 min-w-0">
+                                                      <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                                                        <p className="text-xs font-medium leading-snug">
+                                                          {m.title}
+                                                          {!isBase && (
+                                                            <span className="ml-1.5 text-[10px] text-muted-foreground">— add-on</span>
+                                                          )}
+                                                        </p>
+                                                        <p className="text-[11px] font-semibold text-primary whitespace-nowrap">
+                                                          {formatPrice(m.price)}
+                                                        </p>
+                                                      </div>
+                                                      <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">{m.summary}</p>
+                                                      {disabled && (
+                                                        <p className="text-[10px] text-muted-foreground/70 mt-0.5 italic">
+                                                          Needs the base option above.
+                                                        </p>
+                                                      )}
+                                                    </div>
+                                                  </label>
+                                                );
+                                              })}
+                                            </div>
+                                          )}
+
+                                          {def.kind === "quantity" && (
+                                            <div className="space-y-1.5">
+                                              {members.map((m) => {
+                                                const isCore = coreSlugs.includes(m.slug);
+                                                const isIn = finalServiceSlugs.includes(m.slug);
+                                                return (
+                                                  <label
+                                                    key={m.slug}
+                                                    className={`flex items-start gap-2 rounded-md border px-2.5 py-2 cursor-pointer transition-colors ${
+                                                      isIn ? "border-primary/40 bg-primary/5" : "border-border/40 hover:border-primary/30"
+                                                    }`}
+                                                  >
+                                                    <input
+                                                      type="checkbox"
+                                                      checked={isIn}
+                                                      onChange={() => (isCore ? toggleCore(m.slug) : toggleService(m.slug))}
+                                                      className="mt-1 h-3.5 w-3.5 rounded border-border/70 accent-primary"
+                                                    />
+                                                    <div className="flex-1 min-w-0">
+                                                      <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                                                        <p className="text-xs font-medium leading-snug">{m.title}</p>
+                                                        <p className="text-[11px] font-semibold text-primary whitespace-nowrap">{formatPrice(m.price)}</p>
+                                                      </div>
+                                                      <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">{m.summary}</p>
+                                                    </div>
+                                                  </label>
+                                                );
+                                              })}
+                                            </div>
+                                          )}
+                                        </div>
+                                      );
+                                    })}
+
                                     <div className="space-y-1.5">
-                                      {subServices.map((svc) => {
+                                      {standalone.map((svc) => {
                                         const isCore = coreSlugs.includes(svc.slug);
                                         const isPicked = picks.pickedServiceSlugs.includes(svc.slug);
                                         const isIn = finalServiceSlugs.includes(svc.slug);
