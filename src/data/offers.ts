@@ -1,7 +1,7 @@
 import { SERVICES, getService } from "./catalog";
 import type { PlatformId } from "./guarantees";
 
-export type OfferAudience = "factory" | "foreign-buyer" | "pk-brand" | "returning";
+export type OfferAudience = "factory" | "foreign-buyer" | "pk-brand" | "returning" | "eu-bound" | "diaspora";
 export type OfferRung = "tripwire" | "mid" | "anchor" | "upsell";
 
 export type OfferIncludedSlug = { slug: string; qty?: number; note?: string };
@@ -455,6 +455,8 @@ export const OFFER_AUDIENCE_LABELS: Record<OfferAudience, string> = {
   "foreign-buyer": "Foreign brands sourcing PK",
   "pk-brand": "PK brands going US",
   returning: "Already shipping — add engines",
+  "eu-bound": "EU-bound brands (ESPR-ready)",
+  diaspora: "Diaspora operators",
 };
 
 export const OFFER_RUNG_LABELS: Record<OfferRung, string> = {
