@@ -1297,7 +1297,10 @@ export function getCoreServiceSlugs(input: {
       (input.platformIds ?? []).some((p) => (s.appliesTo!.platforms ?? []).includes(p));
     if (sitMatch || platMatch) out.add(s.slug);
   }
-  return Array.from(out);
+  // Collapse one-of conflicts before returning — e.g. if the situation
+  // pulls in the 5-page showcase AND the platform pulls in shopify-base,
+  // pick the higher tier so the wizard never recommends two websites.
+  return enforceChoiceGroups(Array.from(out));
 }
 
 /**
