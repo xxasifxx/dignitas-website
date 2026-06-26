@@ -706,6 +706,7 @@ export const SERVICES: Service[] = [
     appliesTo: { situations: ["own-brand"] },
     icon: Landmark,
     clientPaysDirect: "State filing fees and virtual lease subscription billed directly to you.",
+    choiceGroup: "entity-formation", choiceTier: 1,
   },
   {
     slug: "us-ccorp-formation",
@@ -717,6 +718,7 @@ export const SERVICES: Service[] = [
     delivery: "one-time",
     icon: Landmark,
     clientPaysDirect: "Delaware filing and franchise tax billed directly to you.",
+    choiceGroup: "entity-formation", choiceTier: 2,
   },
   {
     slug: "us-ein-application",
