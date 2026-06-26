@@ -30,7 +30,20 @@ export type Offer = {
   adHeadlines: string[];
   /** OG image path relative to /public. */
   ogImage: string;
+  /** Optional guarantee badge rendered under the price card. */
+  guaranteeBadge?: { headline: string; detail: string };
 };
+
+/**
+ * Rendered on every offer page above the FAQ. The pitch: a Sialkot/Lahore
+ * agency can clone deliverables but cannot clone the US infrastructure
+ * underneath them.
+ */
+export const TRUST_MOAT_BULLETS: string[] = [
+  "We're the only PK-based team running a US seller-of-record (Dignitas™ LLC) — your listings, bank routing, and trademarks sit under US infrastructure we already own.",
+  "Every deliverable is built to the spec a foreign procurement team will audit — not the spec a local shop will accept.",
+  "Flat-fee, written scope, refundable tripwires. Local agencies bill hourly and disappear at revision 3.",
+];
 
 export const OFFERS: Offer[] = [
   // ============================================================
