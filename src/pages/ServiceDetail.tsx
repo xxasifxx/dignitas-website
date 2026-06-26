@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2, Info } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Handshake, Info } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PriceTag } from "@/components/PriceTag";
@@ -77,6 +77,26 @@ const ServiceDetail = () => {
               </div>
             );
           })()}
+
+          {service.equityOnly && (
+            <div className="mt-10 rounded-xl border border-primary/40 bg-primary/5 p-5">
+              <div className="flex items-start gap-3">
+                <Handshake className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold mb-1">We only run this as part of a venture agreement.</p>
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Recurring ads and marketplace retainers expose us to performance liability we
+                    won't underwrite for a flat monthly fee. Qualifying brands engage us under a
+                    minority equity stake instead — the monthly rate above is the reference price
+                    used inside the venture agreement, not a standalone retainer.
+                  </p>
+                  <Link to="/ventures#apply" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+                    Apply to engage under venture terms <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="mt-12 flex flex-col sm:flex-row gap-3">
             <Link
