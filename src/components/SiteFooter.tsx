@@ -22,7 +22,7 @@ export function SiteFooter() {
         <div className="md:col-span-4">
           <p className="font-serif text-lg font-semibold">Just In Time Tech Services</p>
           <p className="mt-2 text-sm text-muted-foreground max-w-md">
-            Infrastructure-as-a-Service for Sialkot's export manufacturers. 0% equity, flat fees, 100% brand sovereignty.
+            Infrastructure-as-a-Service for Sialkot's export manufacturers. Flat fees by default, optional equity ventures, 100% brand sovereignty.
           </p>
           <div className="mt-5 space-y-1.5 text-xs text-muted-foreground">
             <p>
