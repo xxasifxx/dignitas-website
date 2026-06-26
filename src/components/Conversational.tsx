@@ -318,6 +318,48 @@ export const Conversational = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.2 }}
                   >
+                    {picks.flags["int-rec"] === "anchor" && (
+                      <div className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/5 p-5">
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-amber-400/90 font-semibold mb-2">
+                          Based on your answers
+                        </p>
+                        <h3 className="font-serif text-lg font-bold mb-1">
+                          The US Compliant Identity Anchor is the cleanest fit.
+                        </h3>
+                        <p className="text-sm text-muted-foreground mb-3">
+                          Flat $2,499 — entity, EIN, USPTO filing, US bank, Shopify Payments, and the
+                          Setup Integrity Promise written into the contract. Every login is in your name on day one.
+                        </p>
+                        <Link
+                          to="/offers/clean-hands-us-anchor"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/90 px-4 py-2 text-sm font-medium text-background hover:bg-amber-400"
+                        >
+                          Open the offer
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    )}
+                    {picks.flags["int-rec"] === "ventures" && (
+                      <div className="mb-4 rounded-xl border border-primary/40 bg-primary/5 p-5">
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-primary font-semibold mb-2">
+                          Based on your answers
+                        </p>
+                        <h3 className="font-serif text-lg font-bold mb-1">
+                          Apply to build this under a venture agreement.
+                        </h3>
+                        <p className="text-sm text-muted-foreground mb-3">
+                          We take on the setup risk and a minority equity stake instead of an upfront fee.
+                          We only run a handful of these per year — there's a short qualification intake.
+                        </p>
+                        <Link
+                          to="/ventures#apply"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                        >
+                          Start the application
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    )}
                     <div className="rounded-xl border border-primary/40 bg-primary/5 p-6">
                       <div className="flex items-start gap-3 mb-3">
                         <Sparkle className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
