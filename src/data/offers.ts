@@ -519,7 +519,7 @@ export const OFFERS: Offer[] = [
       "10 SEO-tuned listings included",
     ],
     ogImage: "/og/rung-03-credibility.jpg",
-    guaranteePlatforms: ["amazon_seller"],
+    guaranteePlatforms: ["amazon_walmart_seller"],
     shared: { upfront: 449, pct: 5, basis: "gmv", months: 12, cap: 2000 },
   },
   {
@@ -560,7 +560,7 @@ export const OFFERS: Offer[] = [
       headline: "30-day setup guarantee.",
       detail: "If the seller account isn't live and creator-affiliate program isn't approved in 30 days, we refund the setup portion.",
     },
-    guaranteePlatforms: ["amazon_seller"],
+    guaranteePlatforms: ["amazon_walmart_seller"],
     shared: { upfront: 749, pct: 5, basis: "gmv", months: 24, cap: 4000 },
   },
   {
@@ -666,7 +666,7 @@ export const OFFERS: Offer[] = [
       "Thirty days of dual-listing overlap",
     ],
     ogImage: "/og/rung-04-marketplace.jpg",
-    guaranteePlatforms: ["amazon_seller", "walmart_seller"],
+    guaranteePlatforms: ["amazon_walmart_seller"],
   },
   {
     slug: "compliance-keepalive",
@@ -741,7 +741,7 @@ export const OFFERS: Offer[] = [
       headline: "Live in 30 days or refund.",
       detail: "If you're not listed and approved on Amazon under the Dignitas SOR in 30 days, we refund the bridge fee.",
     },
-    guaranteePlatforms: ["amazon_seller"],
+    guaranteePlatforms: ["amazon_walmart_seller"],
     shared: { upfront: 999, pct: 5, basis: "gmv", months: 24, cap: 6000 },
   },
 ];
