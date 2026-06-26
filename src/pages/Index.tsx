@@ -16,6 +16,7 @@ import rung05 from "@/assets/rung-05-own-brand.jpg";
 import rung06 from "@/assets/rung-06-growth.jpg";
 
 const RUNG_IMAGES: Record<string, string> = {
+  integrity: rung05,
   credibility: rung01,
   expo: rung02,
   "eu-customs": rung03,
@@ -27,7 +28,8 @@ const RUNG_IMAGES: Record<string, string> = {
 // Ladder order — lightest engagement to full end-to-end management.
 // Each row alternates left/right on md+ to create the zig-zag rhythm.
 const LADDER_ORDER: Array<{ id: typeof RUNGS[number]["id"]; rung?: string }> = [
-  { id: "credibility", rung: "Start here →" },
+  { id: "integrity", rung: "Start here →" },
+  { id: "credibility" },
   { id: "expo" },
   { id: "eu-customs" },
   { id: "us-now" },
