@@ -61,6 +61,24 @@ import {
 } from "@/lib/wizardState";
 import { recommendFromAnswers } from "@/lib/wizardRecommender";
 
+/**
+ * Maps a homepage rung id (`?situation=`) to a coarse pre-fill of the
+ * guided answers. The user lands at Screen 4 (Channels) with everything
+ * above filled in but still editable via the Back button.
+ */
+const SITUATION_PRESEED: Record<
+  string,
+  { origin: OriginId; stage: StageId; bottleneck: BottleneckId }
+> = {
+  integrity: { origin: "pk-brand", stage: "dtc-active", bottleneck: "suspension-risk" },
+  credibility: { origin: "pk-factory", stage: "domestic-only", bottleneck: "trust" },
+  expo: { origin: "pk-factory", stage: "b2b-export", bottleneck: "trust" },
+  "eu-customs": { origin: "pk-factory", stage: "b2b-export", bottleneck: "trust" },
+  "us-now": { origin: "pk-factory", stage: "domestic-only", bottleneck: "trust" },
+  "own-brand": { origin: "pk-brand", stage: "domestic-only", bottleneck: "trust" },
+  "already-selling": { origin: "pk-brand", stage: "dtc-active", bottleneck: "sourcing" },
+};
+
 /* ─────────────────────────────────────────────────────────────
  * Static copy — kept in this file because none of it is shared
  * with another surface. Co-location beats indirection here.
@@ -159,6 +177,7 @@ export const UnifiedWizard = () => {
     const offerSlug = searchParams.get("offer") ?? undefined;
     const servicesCsv = searchParams.get("services") ?? "";
     const platformsCsv = searchParams.get("platforms") ?? "";
+    const situation = searchParams.get("situation") ?? "";
     const seededServices = servicesCsv.split(",").filter(Boolean);
     const seededPlatforms = platformsCsv.split(",").filter(Boolean);
     const source = searchParams.get("source") ?? "direct";
@@ -194,6 +213,20 @@ export const UnifiedWizard = () => {
       }));
       // Note: we ignore seededPlatforms for now — they're handled in the
       // proposal workspace's platform picker as add-on chips.
+      return;
+    }
+
+    // Situation-driven entry (homepage rungs): pre-fill the first three
+    // guided answers and drop the user at Screen 4 (Channels) to confirm.
+    const preseed = SITUATION_PRESEED[situation];
+    if (preseed) {
+      setState((s) => ({
+        ...s,
+        step: 4,
+        origin: preseed.origin,
+        stage: preseed.stage,
+        bottleneck: preseed.bottleneck,
+      }));
       return;
     }
 
