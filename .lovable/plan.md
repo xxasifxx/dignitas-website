@@ -1,68 +1,93 @@
 
-# Replace `/bundles` with `/offers` — flat-rate ad funnel
+# Match prices, win on trust
 
-You're right: the six `/bundles/*` situation landings were trying to be both a soft-sell catalog AND a paid-traffic destination, and they convert as neither. We rip them out and replace them with the 9 flat-rate ad offers from the previous plan, mounted at `/offers/*`.
+You're right that a Lahore/Sialkot agency will quote half of most of these. The fix isn't a price war on every SKU — it's:
 
-## What gets cut
+1. Reprice the offers that are genuinely commodity work down to within ~20% of local market rates.
+2. Rewrite every offer page so the *first thing a buyer reads* is something a Pakistani competitor structurally cannot deliver (US seller-of-record, US LLC + bank, USPTO filing, ESPR/DPP, NFC unit passports, written guarantees backed by Dignitas).
+3. Add a refund/results guarantee to the two most-commoditized offers — local shops won't match this because they don't have the US infrastructure to honor it.
 
-- `src/pages/Bundles.tsx` (index) and `src/pages/BundleLanding.tsx` — delete.
-- `src/data/situations.ts` `SITUATION_LANDINGS[]` array, `LEGACY_BUNDLE_REDIRECTS`, and the `legacySlugs` field — delete. Keep the `SituationId` type and the `pickSituation` service-prefill logic, because the **wizard** still uses them to seed answers from a `?situation=` URL param.
-- `src/data/situations.ts` `bundleBonusPct` field — delete, plus the matching "preset bonus" stack in `catalog.ts` discount engine. Wizard discounts revert to pure volume tiers (cleaner story: wizard = volume discount, offers = flat promo).
-- All `/bundles` and `/pathways` routes in `src/App.tsx` (incl. the `LegacyBundleRedirect`).
-- Footer "bundle links" block in `SiteFooter.tsx` — replaced with offer links.
-- Homepage "rung" CTAs in `Index.tsx` currently pointing at `/bundles/*` — re-pointed at the wizard (`/find-your-fit?situation=...`), since rungs are an organic-traffic narrative, not a paid-funnel one.
+Tripwire stays at $99 (your floor). Anchor drops. Mid stays.
 
-## What gets built
+## Pricing changes (`src/data/offers.ts`)
 
-(Same shape as the prior plan, condensed.)
+| Slug | Was | New | Why |
+|---|---|---|---|
+| `look-legit-starter` | $99 | **$99** | Already at floor. Add "or your $99 back" guarantee. |
+| `expo-ready-kit` | $649 | **$649** | Defensible — Alibaba Gold onboarding + NFC + factory walkthrough is not a freelancer combo. |
+| `factory-online-anchor` | $1,499 | **$999** | This is the exposed one. Drop $500. Strip the 15-SKU shoot down to 8 SKUs (still anchor-grade, kills the obvious "we'll do it for $700" pitch). Add a separately-priced "shoot expansion" upsell. |
+| `sourcing-audit-49` | $49 | **$49** | Already a moat (foreign buyers can't get this from a PK shop). |
+| `verified-supplier-pack` | $499 | **$499** | Inspection + entity vetting is moat work. Hold. |
+| `us-test-listing-299` | $299 | **$299** | Pure moat (Dignitas SoR). Hold. |
+| `dignitas-launch-pad` | $1,299 | **$1,299** | Pure moat. Hold. |
+| `clean-hands-us-anchor` | $2,499 | **$2,499** | Pure moat. Hold. |
+| `growth-engine-starter` | $899 | **$699** | Exposed — every PK agency runs Meta ads + Klaviyo. Drop $200, tighten scope to one ad account (not two). |
 
-1. **`src/data/offers.ts`** — 9 typed `Offer` records. Each references `catalog.ts` service slugs (no price duplication). Fields: `slug`, `audience` (`factory` | `foreign-buyer` | `pk-brand` | `returning`), `rung` (`tripwire` | `mid` | `anchor`), `flatPrice`, `anchorPrice` (computed from included slugs), `includedSlugs`, `scopeCaps`, `timelineDays`, `heroHeadline`, `subhead`, `whatsappPrefill`, `ogImage`, `adHeadlines[]` (for ad ops reference).
-2. **`src/pages/OfferLanding.tsx`** at `/offers/:slug` — single-promise template: hero with flat price + strikethrough anchor, "What's included" pulled live from `SERVICES`, "What's not", timeline pill, FAQ accordion, single WhatsApp CTA. Per-page Helmet (title/desc/og + `noindex` by default).
-3. **`src/pages/Offers.tsx`** at `/offers` — grid segmented by audience. Footer-linked only, not in header nav.
-4. **301 redirects** in `src/App.tsx` from each old `/bundles/<slug>` to the closest new `/offers/<slug>` (mapping table below). `/bundles` and `/bundles/:slug` themselves stop existing.
-5. **`offerWhatsAppLink(offer)`** added to `src/data/ctas.ts` — prefills "Hi — I want to claim the [Offer Name] for $[price]."
-6. **Analytics** via existing `useAnalytics`: `offer_view`, `offer_cta_click` with `{ slug, audience, rung, price }`.
-7. **`SiteFooter.tsx`** — swap bundle links for offer links grouped by audience.
-8. **`Index.tsx` rungs** — repoint CTAs to `/find-your-fit?situation=<id>` (the wizard already handles that param).
+Net effect: the **3 offers a Sialkot shop could clone** get repriced or tightened; the **6 offers tied to US/EU infrastructure** keep premium pricing because no local competitor can deliver them.
 
-## The 9 offers (recap)
+## Copy rewrites (`src/data/offers.ts` → `heroHeadline`, `subhead`, `metaDescription`, `adHeadlines`)
 
-| Slug | Audience | Rung | Flat | Anchor |
-|---|---|---|---|---|
-| `look-legit-starter` | Factory | Tripwire | $99 | ~$235 |
-| `expo-ready-kit` | Factory | Mid | $599 | ~$1,140 |
-| `factory-online-anchor` | Factory | Anchor | $1,499 | ~$2,600 |
-| `sourcing-audit-49` | Foreign buyer | Tripwire | $49 | — (new SKU) |
-| `verified-supplier-pack` | Foreign buyer | Mid | $499 | ~$950 |
-| `us-test-listing-299` | PK brand | Tripwire | $299 | ~$680 |
-| `dignitas-launch-pad` | PK brand | Mid | $1,299 | ~$2,400 |
-| `clean-hands-us-anchor` | PK brand | Anchor | $2,499 | ~$4,200 |
-| `growth-engine-starter` | Returning | Upsell | $899 | ~$1,500 |
+Every offer page reframed so the moat is the first sentence, not buried.
 
-All ~35–50% below à la carte. Cannot stack with wizard discounts. Hard scope caps shown on each page.
+- **`look-legit-starter`**
+  - Hero: "Looks real to a foreign buyer — not just a Pakistani one. $99."
+  - Subhead opens with: "Built by the same team that runs Dignitas™ US seller-of-record for 30+ PK brands — so the profile reads the way American and EU buyers expect, not the way local agencies build it."
+  - Add guarantee line: *"If a foreign buyer who Googles you in week 2 doesn't land on a verified GBP + WhatsApp catalog, we refund the $99."*
 
-## Old → new redirect map
+- **`expo-ready-kit`**
+  - Hero opens with Alibaba Gold + NFC: "The only expo kit that includes Alibaba Gold onboarding and NFC cards your buyer keeps in their wallet."
+  - Add line: "Local studios shoot video. We ship a buyer-conversion system."
 
-```text
-/bundles/look-legitimate-online      → /offers/look-legit-starter
-/bundles/factory-expo-ready          → /offers/expo-ready-kit
-/bundles/eu-customs-compliant        → /offers/verified-supplier-pack
-/bundles/sell-into-us-this-quarter   → /offers/us-test-listing-299
-/bundles/launch-your-own-brand       → /offers/clean-hands-us-anchor
-/bundles/grow-what-already-sells     → /offers/growth-engine-starter
-/bundles                              → /offers
-```
+- **`factory-online-anchor`** (the exposed one)
+  - Hero: "A factory site that survives a Western buyer's procurement review — $999."
+  - Subhead leads with: "Domain on .com (not .com.pk), inbox that lands in Gmail's primary tab (deliverability tuned, not just configured), and identity built to the spec our Dignitas™ US brands have to meet."
+  - Add line: "Sialkot agencies build sites. We build sites that pass a foreign buyer's vendor-onboarding checklist."
+  - Drop shoot from 15 → 8 SKUs in `includedSlugs` (`per-sku-shot` qty 8, `hero-retouch` qty 8). Update `scopeCaps` accordingly.
 
-(Adjust slugs in the final patch if any differ — I'll verify against `situations.ts` before writing redirects.)
+- **`sourcing-audit-49`** / **`verified-supplier-pack`**
+  - Lead with: "Written by an operator who lives in Sialkot and answers to your jurisdiction, not theirs."
 
-## Out of scope this round
+- **`us-test-listing-299`** / **`dignitas-launch-pad`** / **`clean-hands-us-anchor`**
+  - Already moat-led. Tighten one line each to name what a PK competitor cannot do: "No PK agency can list you under a US seller-of-record. We can, because Dignitas is our LLC."
 
-- Stripe checkout (WhatsApp lead capture, per your earlier call).
-- Ad creative, pixel install, audience building.
-- Per-offer OG image generation — flag the 3 offers that need a unique one; reuse existing audience hero images for the other 6.
+- **`growth-engine-starter`**
+  - Reframe from "we run ads" to "we run ads against a US-routed checkout your PK agency can't touch."
+  - Tighten scope to one ad account (Meta *or* Google) in `scopeCaps`.
 
-## Open questions
+## New shared component on every offer page (`src/pages/OfferLanding.tsx`)
 
-1. **Wizder narrative**: drop "preset bonus" entirely (wizard = pure volume discount) or keep it as a "complete the recommended stack" bonus for organic visitors?
-2. **`sourcing-audit-49` price**: $49 or $99? Lower = more leads, higher = filters tire-kickers.
-3. **OG images**: OK to reuse existing rung photos for 6 of 9, and only generate 3 new ones (factory tripwire, US test listing, growth engine)?
+Add a small "Why not a local agency?" block above the FAQ, rendered for every offer. Three bullets pulled from a new constant `TRUST_MOAT_BULLETS` in `src/data/offers.ts`:
+
+- "We're the only PK-based team running a US seller-of-record (Dignitas™ LLC) — your listings, bank routing, and trademarks sit under US infrastructure we already own."
+- "Every deliverable is built to the spec a foreign procurement team will audit — not the spec a local shop will accept."
+- "Flat-fee, written scope, refundable tripwire. Local agencies bill hourly and disappear at revision 3."
+
+## Guarantee block (`src/pages/OfferLanding.tsx`)
+
+For `look-legit-starter` and `growth-engine-starter` only (the two repriced/exposed offers), render a short guarantee badge below the price:
+
+- Tripwire: "$99 back if your GBP isn't verified in 14 days."
+- Growth: "Ads live in 14 days or the build is free."
+
+Drive these from new optional fields on the `Offer` type: `guaranteeBadge?: { headline: string; detail: string }`.
+
+## Out of scope
+
+- No changes to `catalog.ts` à-la-carte prices (anchors stay realistic).
+- No changes to the wizard (`Conversational.tsx`) — wizard is for organic, this plan is about paid-traffic offers.
+- No new offer SKUs. No new pages. No analytics changes.
+- Footer/header nav unchanged.
+
+## Technical detail
+
+- Edit `src/data/offers.ts`:
+  - Update `flatPrice` on `factory-online-anchor` (1499 → 999) and `growth-engine-starter` (899 → 699).
+  - Update `includedSlugs` on `factory-online-anchor`: `per-sku-shot` qty 15 → 8, `hero-retouch` qty 15 → 8.
+  - Update `scopeCaps` on `factory-online-anchor` ("15-SKU shoot" → "8-SKU shoot") and `growth-engine-starter` ("one ad account each" → "Meta *or* Google, one ad account").
+  - Rewrite `heroHeadline`, `subhead`, `metaDescription`, `adHeadlines` on all 9 offers per the copy section above.
+  - Add `guaranteeBadge?: { headline: string; detail: string }` to the `Offer` type and populate for `look-legit-starter` and `growth-engine-starter`.
+  - Export new `TRUST_MOAT_BULLETS: string[]`.
+- Edit `src/pages/OfferLanding.tsx`:
+  - Render guarantee badge under price when `offer.guaranteeBadge` is set.
+  - Render "Why not a local agency?" three-bullet block above the FAQ section.
+- No new files. No route changes. No data-layer schema beyond the optional `guaranteeBadge`.
