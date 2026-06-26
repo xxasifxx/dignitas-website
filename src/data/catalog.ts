@@ -840,6 +840,7 @@ export const SERVICES: Service[] = [
     delivery: "per-unit",
     appliesTo: { platforms: ["amazon", "walmart", "ebay"] },
     icon: ListPlus,
+    choiceGroup: "marketplace-listing", choiceTier: 1,
   },
   {
     slug: "amazon-aplus-content",
