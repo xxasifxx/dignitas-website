@@ -888,6 +888,7 @@ export const SERVICES: Service[] = [
     delivery: "recurring",
     icon: Target,
     clientPaysDirect: "Ad spend paid directly to Google.",
+    equityOnly: true,
   },
   {
     slug: "meta-ads-management",
@@ -899,6 +900,7 @@ export const SERVICES: Service[] = [
     delivery: "recurring",
     icon: Users,
     clientPaysDirect: "Ad spend paid directly to Meta.",
+    equityOnly: true,
   },
   {
     slug: "amazon-ppc-management",
@@ -910,6 +912,7 @@ export const SERVICES: Service[] = [
     delivery: "recurring",
     icon: ShoppingBag,
     clientPaysDirect: "Ad spend paid directly to Amazon.",
+    equityOnly: true,
   },
   {
     slug: "marketplace-listing-optimization",
