@@ -128,7 +128,123 @@ export type Service = {
    *  equity arrangements — surfaces the /ventures CTA on the service
    *  page instead of the standard "send proposal" path. */
   equityOnly?: boolean;
+  /** Marks this service as one option within a mutually-exclusive or
+   *  hierarchical family. The wizard uses this to render the family
+   *  as a single picker (radio / upgrade / quantity) rather than as
+   *  parallel checkboxes — so a user can't accidentally select the
+   *  1-page site AND the 5-page site, or pay for "Shopify base" twice. */
+  choiceGroup?: ChoiceGroupId;
+  /** Position within the group. Higher tier = more comprehensive.
+   *  When two members of a one-of group are both pulled in (e.g. via
+   *  situation+platform cores) the higher tier wins. */
+  choiceTier?: number;
 };
+
+// ============================================================
+// Choice groups — declare which services are alternatives, not additions
+// ============================================================
+export type ChoiceGroupId =
+  | "owned-web"
+  | "brand-depth"
+  | "entity-formation"
+  | "trademark-path"
+  | "nfc-cards"
+  | "photo-approach"
+  | "marketplace-listing";
+
+export type ChoiceGroupKind = "one-of" | "upgrade" | "quantity";
+
+export type ChoiceGroupDef = {
+  id: ChoiceGroupId;
+  label: string;
+  kind: ChoiceGroupKind;
+  blurb: string;
+  /** For "upgrade" groups, the slug of the base requirement. */
+  requires?: string;
+};
+
+export const CHOICE_GROUPS: Record<ChoiceGroupId, ChoiceGroupDef> = {
+  "owned-web": {
+    id: "owned-web", label: "Your website", kind: "one-of",
+    blurb: "Pick one — they replace each other, not stack.",
+  },
+  "brand-depth": {
+    id: "brand-depth", label: "Brand depth", kind: "upgrade",
+    requires: "brand-identity-kit",
+    blurb: "Start with the working kit. Add the full guidelines doc only if multiple teams will be applying the brand without you.",
+  },
+  "entity-formation": {
+    id: "entity-formation", label: "US entity", kind: "one-of",
+    blurb: "LLC for most. C-Corp only if you're planning to raise from US investors.",
+  },
+  "trademark-path": {
+    id: "trademark-path", label: "Trademark route", kind: "one-of",
+    blurb: "Fresh USPTO filing, or extend an existing foreign mark via Madrid.",
+  },
+  "nfc-cards": {
+    id: "nfc-cards", label: "NFC cards", kind: "quantity",
+    requires: "nfc-card-founder",
+    blurb: "Founder card is one unit. Add cards for additional reps separately.",
+  },
+  "photo-approach": {
+    id: "photo-approach", label: "Photo production approach", kind: "one-of",
+    blurb: "Studio day with our crew, or remote direction over your in-house shooter. Per-SKU shots, retouch, and lifestyle are quantities added separately.",
+  },
+  "marketplace-listing": {
+    id: "marketplace-listing", label: "Marketplace listing route", kind: "one-of",
+    blurb: "Generic listings under your own seller account, or Dignitas-branded under ours. You can't run both for the same SKUs.",
+  },
+};
+
+export function getChoiceGroup(id: ChoiceGroupId) { return CHOICE_GROUPS[id]; }
+export function groupForSlug(slug: string): ChoiceGroupDef | undefined {
+  const svc = SERVICES.find((s) => s.slug === slug);
+  return svc?.choiceGroup ? CHOICE_GROUPS[svc.choiceGroup] : undefined;
+}
+export function membersOfGroup(id: ChoiceGroupId) {
+  return SERVICES.filter((s) => s.choiceGroup === id);
+}
+
+/**
+ * Defensive sanitiser — given a list of service slugs, collapse any
+ * conflicts inside a one-of group (keep the highest tier; ties keep
+ * the last-mentioned slug, which mirrors the user's most recent pick)
+ * and drop "upgrade" members whose base requirement is absent.
+ */
+export function enforceChoiceGroups(slugs: string[]): string[] {
+  const set = new Set(slugs);
+  // 1. one-of conflicts
+  const byGroup: Record<string, string[]> = {};
+  for (const slug of slugs) {
+    const svc = SERVICES.find((s) => s.slug === slug);
+    if (!svc?.choiceGroup) continue;
+    const def = CHOICE_GROUPS[svc.choiceGroup];
+    if (def.kind !== "one-of") continue;
+    (byGroup[def.id] ||= []).push(slug);
+  }
+  for (const [gid, members] of Object.entries(byGroup)) {
+    if (members.length <= 1) continue;
+    // Keep highest tier (last wins on ties — reflects most-recent toggle)
+    let keep = members[0];
+    let keepTier = SERVICES.find((s) => s.slug === keep)?.choiceTier ?? 0;
+    for (let i = 1; i < members.length; i++) {
+      const t = SERVICES.find((s) => s.slug === members[i])?.choiceTier ?? 0;
+      if (t >= keepTier) { keep = members[i]; keepTier = t; }
+    }
+    for (const m of members) if (m !== keep) set.delete(m);
+  }
+  // 2. upgrade requirements
+  for (const slug of Array.from(set)) {
+    const svc = SERVICES.find((s) => s.slug === slug);
+    if (!svc?.choiceGroup) continue;
+    const def = CHOICE_GROUPS[svc.choiceGroup];
+    if (def.kind === "upgrade" && def.requires && !set.has(def.requires)) {
+      set.delete(slug);
+    }
+  }
+  // 3. preserve input order
+  return slugs.filter((s) => set.has(s));
+}
 
 // ============================================================
 // SERVICES — atomic deliverables, one entry per discrete unit
