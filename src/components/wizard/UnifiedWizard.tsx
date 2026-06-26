@@ -938,6 +938,7 @@ function ScreenProposal({
   const totalBefore = proposal.oneTimeTotal;
 
   const removeSlug = (slug: string) => {
+    if (rec.forcedSlugs.includes(slug)) return;
     setState((s) => ({
       ...s,
       serviceSlugs: s.serviceSlugs.filter((x) => x !== slug),
@@ -985,6 +986,24 @@ function ScreenProposal({
         title="Here's the plan — edit anything before you submit."
         blurb={rec.rationale}
       />
+
+      {/* Scoping fallback callout — only when we couldn't infer enough */}
+      {rec.scopingFallback && (
+        <div className="rounded-lg border border-primary/40 bg-primary/5 p-4">
+          <div className="flex items-start gap-3">
+            <HelpCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
+            <div>
+              <p className="text-sm font-medium">Let's scope this in a call</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Your answers don't map cleanly to a standard track — that's fine, it usually means
+                the engagement is more interesting than the average. We've seeded a paid 90-minute
+                scoping consultation. The full $199 is credited toward any engagement you book
+                within 30 days.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Setup Integrity callout */}
       {state.flags.setupIntegrity && (
