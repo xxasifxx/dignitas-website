@@ -199,15 +199,15 @@ export const OFFERS: Offer[] = [
     ],
     timelineDays: "5 business days",
     eyebrow: "Tripwire · Foreign brands sourcing PK",
-    heroHeadline: "A $49 audit of whether Sialkot can actually make it.",
+    heroHeadline: "A $49 sourcing audit — written by an operator who lives in Sialkot and answers to your jurisdiction, not theirs.",
     subhead:
-      "30-minute call with a sourcing operator who lives in Sialkot, plus a written 2-page shortlist of three factories that match your spec and your moral compass.",
+      "30 minutes with a sourcing lead based in Sialkot, plus a written 2-page shortlist of three vetted factories that match your spec and your moral compass. You can't get this from a local agent — their incentive is the kickback. Ours is your retention.",
     metaDescription:
-      "Thinking of sourcing from Pakistan? $49 gets you a real-operator 30-min call and a written 3-factory shortlist tailored to your spec. 5 business days.",
+      "$49 sourcing audit: 30-min call + written 3-factory shortlist. From an operator in Sialkot who answers to you, not the factories. 5 business days.",
     adHeadlines: [
-      "$49 — find out if Sialkot can make it",
-      "Don't gamble on Alibaba — get a vetted shortlist",
-      "Operator-led sourcing audit. $49.",
+      "$49 sourcing audit — no factory kickbacks",
+      "Don't gamble on Alibaba. Get a vetted shortlist.",
+      "An operator in Sialkot who works for you, not them.",
     ],
     ogImage: "/og/rung-01-credibility.jpg",
   },
@@ -236,15 +236,15 @@ export const OFFERS: Offer[] = [
     ],
     timelineDays: "2 weeks",
     eyebrow: "Mid · Foreign brands sourcing PK",
-    heroHeadline: "Verify the supplier before you wire the deposit — $499.",
+    heroHeadline: "Verify the supplier before you wire the deposit — $499. Written by an operator who answers to your jurisdiction, not theirs.",
     subhead:
-      "Asset rescue (their photos & spec sheets), an on-site inspection day, a vetting report on the legal entity, and coordination of the lab test your buyer demands.",
+      "On-site inspection day, a vetting report on the legal entity (corporate registry, beneficial owner, compliance flags), asset rescue of their existing photos and spec sheets, and coordination of the lab test your buyer demands. A local agent will broker the deal. We verify it.",
     metaDescription:
-      "Before you wire a Sialkot supplier: $499 buys an on-site inspection day, an entity vetting report, asset rescue, and lab-test coordination.",
+      "$499 to verify a Sialkot supplier before you wire: on-site inspection, entity vetting report, asset rescue, lab coordination. Operator-led, not broker-led.",
     adHeadlines: [
-      "$499 to verify your PK supplier",
-      "Inspection + vetting + lab — flat fee",
-      "Don't wire blind. Verify for $499.",
+      "$499 to verify before you wire",
+      "Inspection + entity vetting + lab — flat fee",
+      "Local agents broker. We verify.",
     ],
     ogImage: "/og/rung-03-eu-customs.jpg",
   },
@@ -277,15 +277,15 @@ export const OFFERS: Offer[] = [
     ],
     timelineDays: "10 business days to live",
     eyebrow: "Tripwire · PK brands going US",
-    heroHeadline: "Test one SKU on a US marketplace — $299, no LLC needed.",
+    heroHeadline: "Test one SKU on a US marketplace — $299, no LLC needed. No PK agency can do this.",
     subhead:
-      "We list one SKU under our Dignitas™ seller-of-record, allocate a real GS1 GTIN, set up cross-border payment, and run it for 30 days. You see whether it sells. No US entity required.",
+      "We list one SKU under Dignitas™ — our own US LLC and seller-of-record. Real GS1 GTIN, cross-border payment routing, 30 days live on the marketplace of your choice. No PK competitor can offer this because they don't own a US entity. You see whether it sells before you incorporate anything.",
     metaDescription:
       "Test one SKU on Amazon, Walmart, or eBay under our US seller-of-record. GTIN, listing, payment routing. $299. 10 business days.",
     adHeadlines: [
-      "$299 to test your product in the US",
-      "Sell on Amazon without a US LLC — for 30 days",
-      "One SKU, one marketplace, $299",
+      "$299 — sell on Amazon without a US LLC",
+      "The only PK team with its own US seller-of-record",
+      "Test one SKU on Amazon. No entity needed.",
     ],
     ogImage: "/og/rung-04-us-now.jpg",
   },
@@ -314,15 +314,15 @@ export const OFFERS: Offer[] = [
     ],
     timelineDays: "3 weeks to live",
     eyebrow: "Mid · PK brands going US",
-    heroHeadline: "Launch 5 SKUs in the US — $1,299 flat.",
+    heroHeadline: "Launch 5 SKUs in the US under our seller-of-record — $1,299 flat. No PK agency can do this.",
     subhead:
-      "Dignitas™ brand licensing, 5 listings, marketplace approval, brand registry, reverse-logistics intake, and GTINs. Live on a US marketplace in three weeks, under our seller-of-record.",
+      "Dignitas™ brand licensing, 5 listings, marketplace approval, brand registry, reverse-logistics intake at a real US 3PL, and GTINs. Every transaction routes through our US LLC — the part a local agency structurally cannot replicate. Live in three weeks.",
     metaDescription:
       "Brand licensing + 5 US marketplace listings + brand registry + reverse logistics + GTINs. $1,299 flat. Live in 3 weeks. No US LLC needed.",
     adHeadlines: [
       "Launch 5 SKUs in the US for $1,299",
-      "Skip the US LLC — we're your seller of record",
-      "3 weeks to live on Amazon",
+      "Skip the US LLC — we are your seller of record",
+      "The Dignitas™ route. No local team can match.",
     ],
     ogImage: "/og/rung-04-us-now.jpg",
   },
@@ -357,14 +357,14 @@ export const OFFERS: Offer[] = [
     ],
     timelineDays: "5–6 weeks",
     eyebrow: "Anchor · PK brands going US",
-    heroHeadline: "Own your own US brand the clean way — $2,499.",
+    heroHeadline: "Own your own US brand the clean way — $2,499. The work no Pakistani agency is licensed to do.",
     subhead:
-      "US LLC, EIN, registered agent, virtual address, digital silo, US bank, business phone, USPTO trademark filing, Shopify storefront, custom domain + deliverable inbox. Every login is yours.",
+      "US LLC, EIN, registered agent, virtual US address, digital silo, US business bank account, US business phone, USPTO trademark filing, Shopify storefront, custom domain and deliverable inbox. Every login is yours. We've stood up 30+ of these and we know which corner each US filing agent cuts.",
     metaDescription:
       "Set up a US brand from Pakistan the clean way: LLC, EIN, bank, trademark, Shopify, US phone & address. $2,499 flat. 5–6 weeks. You own every login.",
     adHeadlines: [
-      "$2,499 to launch your own US brand",
-      "LLC + EIN + trademark + Shopify — flat fee",
+      "$2,499 — your own US brand, every login in your name",
+      "LLC + EIN + USPTO + bank + Shopify, flat fee",
       "Skip the lawyer. We've done this 30+ times.",
     ],
     ogImage: "/og/rung-05-own-brand.jpg",
@@ -377,14 +377,14 @@ export const OFFERS: Offer[] = [
     slug: "growth-engine-starter",
     audience: "returning",
     rung: "upsell",
-    flatPrice: 899,
+    flatPrice: 699,
     includedSlugs: [
       { slug: "paid-ads-launch-build" },
       { slug: "klaviyo-flows-build" },
       { slug: "social-content-calendar-build" },
     ],
     scopeCaps: [
-      "Google + Meta paid ads build (one ad account each)",
+      "Paid ads build on Meta or Google (one ad account, your pick)",
       "Klaviyo: welcome, abandoned-cart, browse-abandon, post-purchase",
       "30-day social content calendar across 2 platforms",
     ],
@@ -395,17 +395,21 @@ export const OFFERS: Offer[] = [
     ],
     timelineDays: "2 weeks to launch",
     eyebrow: "Upsell · Already shipping",
-    heroHeadline: "Turn on the growth engines — $899.",
+    heroHeadline: "Turn on the growth engines against a US-routed checkout your PK agency can't touch — $699.",
     subhead:
-      "Paid ads built and launched, four Klaviyo flows live, and a 30-day social calendar ready to publish. Month-to-month retainer optional from week three.",
+      "Paid ads built and launched on Meta or Google, four Klaviyo flows live, and a 30-day social content calendar ready to publish. Ads point at a US-routed checkout under Dignitas™ — the part a local PK ads team can't run for you. Ads live in 14 days or the build is free.",
     metaDescription:
-      "Already shipping? $899 to launch paid ads (Google + Meta), four Klaviyo flows, and a 30-day social calendar. Two weeks. Retainers optional.",
+      "$699 to launch paid ads + Klaviyo + 30-day social calendar, pointed at a US-routed checkout local agencies can't touch. 14 days or it's free.",
     adHeadlines: [
-      "$899 to turn on paid ads + Klaviyo",
-      "Already selling? Add three growth engines.",
-      "Ads + email + social — launched in 2 weeks",
+      "$699 — ads + Klaviyo + social, live in 14 days",
+      "Already shipping? Add the engines local agencies can't.",
+      "14 days to launch or the build is free",
     ],
     ogImage: "/og/rung-06-growth.jpg",
+    guaranteeBadge: {
+      headline: "Ads live in 14 days or the build is free.",
+      detail: "If the first ad set isn't approved and serving by day 14, we refund the build fee.",
+    },
   },
 ];
 
