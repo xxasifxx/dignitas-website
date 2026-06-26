@@ -1,93 +1,217 @@
+# Reformed site update — adapted, not transplanted
 
-# Match prices, win on trust
+The researcher handed us a full code drop. We **extract the new ideas** and rebuild them in our voice:
 
-You're right that a Lahore/Sialkot agency will quote half of most of these. The fix isn't a price war on every SKU — it's:
+- semantic tokens (`bg-card`, `text-primary`, `border-border`, `bg-gold-gradient`) — never `bg-neutral-950 / text-amber-500`
+- serif display + sans body, not the spec's flat sans-only
+- our existing `Offer` schema stays (audience: `factory`/`foreign-buyer`/`pk-brand`/`returning`, `heroHeadline`, `subhead`, `includedSlugs`, `scopeCaps`, `metaDescription`, `adHeadlines`, `guaranteeBadge`, `ogImage`, `timelineDays`) — we *extend* it, we do not rewrite it
+- copy stays plain-spoken and benefit-led, not the spec's legalese ("Sandbox sandbox path", "Configure static residential proxy digital silo")
+- existing `OfferLanding.tsx` and `Offers.tsx` keep their structure — we *add* the new modules into them
 
-1. Reprice the offers that are genuinely commodity work down to within ~20% of local market rates.
-2. Rewrite every offer page so the *first thing a buyer reads* is something a Pakistani competitor structurally cannot deliver (US seller-of-record, US LLC + bank, USPTO filing, ESPR/DPP, NFC unit passports, written guarantees backed by Dignitas).
-3. Add a refund/results guarantee to the two most-commoditized offers — local shops won't match this because they don't have the US infrastructure to honor it.
+## Ideas worth keeping from the spec
 
-Tripwire stays at $99 (your floor). Anchor drops. Mid stays.
+1. **Setup Integrity Promise** — umbrella promise + per-platform guarantee dictionary with `headline / remedy / exclusions`. Stronger than our current single `guaranteeBadge`.
+2. **Operational floor SOP** — the 6 "what we do that local agencies don't" bullets (IP silos, GBP agency dashboard, address gating, isolated phone, on-site Sialkot media). Belongs on About + as the moat block on offer pages.
+3. **Equity-tolerant pricing toggle** — "flat upfront" vs "shared revenue: $X upfront + Y% of {gmv|export|ad-revenue} for N months, capped at $Z". Real answer to the "Pakistani exporters prefer % of profit over big upfront" insight you raised.
+4. **Equity-gated retainer** — recurring services (PPC, Meta ads, Amazon PPC) priced via JV equity, not flat fees. Card routes to `/ventures#apply`.
+5. **Integrity rung at top of homepage ladder** — leads with the suspension-fear hook before credibility.
+6. **Address Incubation Program branch** — new diagnostic branch in the wizard for "I'm worried about suspensions" path.
+7. **`/ventures` page** — equity-application surface with 12-week playbook, kill switches, and cap-table isolation copy. New route.
+8. **GBP guarantee one-liner** — short form for use as a sticker on every GBP-related deliverable.
 
-## Pricing changes (`src/data/offers.ts`)
+Ideas we explicitly **drop** (the user already vetoed earlier):
+- The "Clean Hands US Anchor" naming — use **US Compliant Identity Anchor** (the user's option 1).
+- The "Sandbox sandbox path" copy, the legalese, and the per-platform paragraph length — we compress.
 
-| Slug | Was | New | Why |
+---
+
+## Step 1 — new file `src/data/guarantees.ts`
+
+Pure data module, no JSX, no design tokens. Export:
+
+```ts
+export type PlatformId =
+  | "amazon_walmart_seller" | "brand_registry" | "tiktok_shop"
+  | "alibaba_gold" | "meta_bm" | "google_ads"
+  | "stripe_mercury_wise" | "deliverability"
+  | "shopify_payments" | "uspto_trademark";
+
+export interface PlatformGuarantee {
+  headline: string;     // ~6 words
+  remedy: string;       // 1 sentence, plain-spoken
+  exclusions: string;   // 1 sentence
+}
+
+export const UMBRELLA_PROMISE = "Setup Integrity Promise: if any account we set up gets restricted in its first 90 days because of how we set it up, we appeal and restore it on our dime — or refund the setup fee.";
+
+export const GBP_GUARANTEE = "If Google suspends the profile in its first 90 days for any reason traceable to our setup, we restore it free or refund the setup fee — written into the contract.";
+
+export const PLATFORM_GUARANTEES: Record<PlatformId, PlatformGuarantee> = { /* 10 entries, each rewritten in our voice — shorter, plainer, no "administrative setup fee" jargon */ };
+
+export const OPERATIONAL_FLOOR: { title: string; detail: string }[] = [
+  { title: "One client, one IP", detail: "Static residential proxies per brand — we never share fingerprints between clients." },
+  { title: "GBP Agency Dashboard", detail: "Your Google Business Profile is created from our agency account, not a shared personal login that can drag down half a portfolio." },
+  { title: "Character-by-character verification", detail: "Every state, IRS, and bank filing is cross-audited for spelling and punctuation before submission." },
+  { title: "No shared addresses", detail: "Active e-commerce brands move to dedicated premium addresses on day one — no incubator clustering risk." },
+  { title: "Dedicated US phone numbers", detail: "Every setup gets a fresh, never-recycled US virtual number." },
+  { title: "Sialkot-shot media", detail: "Real photography from our base proves the business is real to platform reviewers." },
+];
+```
+
+## Step 2 — extend `src/data/offers.ts` (additive, not a rewrite)
+
+Add to the existing `Offer` interface:
+
+```ts
+guaranteePlatforms?: PlatformId[];   // drives the per-platform guarantee accordion
+shared?: {                            // shared-revenue alternative to flatPrice
+  upfront: number;
+  pct: number;
+  basis: "export" | "gmv" | "ad-revenue";
+  months: 12 | 24;
+  cap: number;
+};
+equity?: { pct: number; gated: true }; // surfaces "Apply for venture setup" CTA
+displayTitle?: string;                 // override heroHeadline in page chrome only
+```
+
+Keep all 9 existing offers and their current copy. **Add** new fields to the relevant ones:
+
+| Offer slug | guaranteePlatforms | shared | equity |
 |---|---|---|---|
-| `look-legit-starter` | $99 | **$99** | Already at floor. Add "or your $99 back" guarantee. |
-| `expo-ready-kit` | $649 | **$649** | Defensible — Alibaba Gold onboarding + NFC + factory walkthrough is not a freelancer combo. |
-| `factory-online-anchor` | $1,499 | **$999** | This is the exposed one. Drop $500. Strip the 15-SKU shoot down to 8 SKUs (still anchor-grade, kills the obvious "we'll do it for $700" pitch). Add a separately-priced "shoot expansion" upsell. |
-| `sourcing-audit-49` | $49 | **$49** | Already a moat (foreign buyers can't get this from a PK shop). |
-| `verified-supplier-pack` | $499 | **$499** | Inspection + entity vetting is moat work. Hold. |
-| `us-test-listing-299` | $299 | **$299** | Pure moat (Dignitas SoR). Hold. |
-| `dignitas-launch-pad` | $1,299 | **$1,299** | Pure moat. Hold. |
-| `clean-hands-us-anchor` | $2,499 | **$2,499** | Pure moat. Hold. |
-| `growth-engine-starter` | $899 | **$699** | Exposed — every PK agency runs Meta ads + Klaviyo. Drop $200, tighten scope to one ad account (not two). |
+| `look-legit-starter` | `deliverability` | — | — |
+| `expo-ready-kit` | `alibaba_gold` | 399 + 2% export / 12mo, cap 1200 | — |
+| `factory-online-anchor` | `deliverability` | 499 + 3% export / 12mo, cap 2500 | 10% gated |
+| `sourcing-audit-49` | — | — | — |
+| `verified-supplier-pack` | — | — | — |
+| `us-test-listing-299` | `amazon_walmart_seller` | 149 + 5% gmv / 12mo, cap 800 | — |
+| `dignitas-launch-pad` | `amazon_walmart_seller`, `brand_registry` | 649 + 3% gmv / 24mo, cap 4000 | 10% gated |
+| `clean-hands-us-anchor` | `stripe_mercury_wise`, `shopify_payments`, `uspto_trademark` | 1249 + 4% gmv / 24mo, cap 6000 | 15% gated |
+| `growth-engine-starter` | `meta_bm`, `google_ads` | 349 + 5% ad-revenue / 12mo, cap 2000 | — |
 
-Net effect: the **3 offers a Sialkot shop could clone** get repriced or tightened; the **6 offers tied to US/EU infrastructure** keep premium pricing because no local competitor can deliver them.
+Rename `clean-hands-us-anchor` heroHeadline to use **"US Compliant Identity Anchor"** (slug stays for redirect stability; add `displayTitle: "US Compliant Identity Anchor"`).
 
-## Copy rewrites (`src/data/offers.ts` → `heroHeadline`, `subhead`, `metaDescription`, `adHeadlines`)
+`TRUST_MOAT_BULLETS` already exists — leave it; the new `OPERATIONAL_FLOOR` from `guarantees.ts` is more detailed and goes on About + as an optional moat panel.
 
-Every offer page reframed so the moat is the first sentence, not buried.
+## Step 3 — `src/pages/OfferLanding.tsx` (additive blocks, same shell)
 
-- **`look-legit-starter`**
-  - Hero: "Looks real to a foreign buyer — not just a Pakistani one. $99."
-  - Subhead opens with: "Built by the same team that runs Dignitas™ US seller-of-record for 30+ PK brands — so the profile reads the way American and EU buyers expect, not the way local agencies build it."
-  - Add guarantee line: *"If a foreign buyer who Googles you in week 2 doesn't land on a verified GBP + WhatsApp catalog, we refund the $99."*
+Keep the entire current page. Insert three new sections, all using our existing tokens:
 
-- **`expo-ready-kit`**
-  - Hero opens with Alibaba Gold + NFC: "The only expo kit that includes Alibaba Gold onboarding and NFC cards your buyer keeps in their wallet."
-  - Add line: "Local studios shoot video. We ship a buyer-conversion system."
+**A. Pricing toggle (only when `offer.shared` exists).** Tabs styled like our nav (`border border-border/50`, active = `bg-gold-gradient text-primary-foreground`). Two modes:
+- `flat` → current price block, unchanged
+- `shared` → "${upfront} upfront + {pct}% of {basis} for {months} months, capped at ${cap}"
 
-- **`factory-online-anchor`** (the exposed one)
-  - Hero: "A factory site that survives a Western buyer's procurement review — $999."
-  - Subhead leads with: "Domain on .com (not .com.pk), inbox that lands in Gmail's primary tab (deliverability tuned, not just configured), and identity built to the spec our Dignitas™ US brands have to meet."
-  - Add line: "Sialkot agencies build sites. We build sites that pass a foreign buyer's vendor-onboarding checklist."
-  - Drop shoot from 15 → 8 SKUs in `includedSlugs` (`per-sku-shot` qty 8, `hero-retouch` qty 8). Update `scopeCaps` accordingly.
+The toggle replaces the body of the existing price card. The "Save $X · Y% off" badge only renders in flat mode.
 
-- **`sourcing-audit-49`** / **`verified-supplier-pack`**
-  - Lead with: "Written by an operator who lives in Sialkot and answers to your jurisdiction, not theirs."
+**B. Setup Integrity panel (when `offer.guaranteePlatforms?.length`).** A `rounded-xl border border-primary/30 bg-card/40 p-6` block titled "Setup Integrity Promise". Subtitle = `UMBRELLA_PROMISE`. Then a per-platform list using shadcn `<Accordion type="multiple">` (already in `ui/accordion.tsx`) — trigger shows `headline`, content shows `remedy` + small-print `exclusions`. Replaces today's single `guaranteeBadge` card; `guaranteeBadge` falls through unchanged when `guaranteePlatforms` is absent.
 
-- **`us-test-listing-299`** / **`dignitas-launch-pad`** / **`clean-hands-us-anchor`**
-  - Already moat-led. Tighten one line each to name what a PK competitor cannot do: "No PK agency can list you under a US seller-of-record. We can, because Dignitas is our LLC."
+**C. Equity ladder card (when `offer.equity?.gated`).** Below the secondary CTA. Card prompts "Prefer equity to upfront fees?" with a button to `/ventures#apply`. Uses `border-primary/40 bg-card/40`, serif heading, gold link arrow. Same visual language as our other cards.
 
-- **`growth-engine-starter`**
-  - Reframe from "we run ads" to "we run ads against a US-routed checkout your PK agency can't touch."
-  - Tighten scope to one ad account (Meta *or* Google) in `scopeCaps`.
+No color hardcoding. No layout rewrite. `useState<"flat"|"shared">` lives at component top.
 
-## New shared component on every offer page (`src/pages/OfferLanding.tsx`)
+## Step 4 — `src/data/rungs.ts` — prepend an integrity rung
 
-Add a small "Why not a local agency?" block above the FAQ, rendered for every offer. Three bullets pulled from a new constant `TRUST_MOAT_BULLETS` in `src/data/offers.ts`:
+Insert as `RUNGS[0]`:
 
-- "We're the only PK-based team running a US seller-of-record (Dignitas™ LLC) — your listings, bank routing, and trademarks sit under US infrastructure we already own."
-- "Every deliverable is built to the spec a foreign procurement team will audit — not the spec a local shop will accept."
-- "Flat-fee, written scope, refundable tripwire. Local agencies bill hourly and disappear at revision 3."
+```ts
+{
+  id: "integrity",
+  eyebrow: "For exporters who've watched a peer's account get torched.",
+  h1: "Get set up without getting suspended.",
+  sub: "One client, one IP, one bank rail, one phone number — every account isolated by design, with the Setup Integrity Promise written into the contract.",
+  outcomes: [
+    "Address-clustering bans on Stripe, Mercury, and Walmart designed out from day one",
+    "Per-brand antidetect browser silos — no shared fingerprints",
+    "Written contractual guarantee against suspensions traceable to our setup",
+  ],
+}
+```
 
-## Guarantee block (`src/pages/OfferLanding.tsx`)
+`Index.tsx` consumes `RUNGS` already; the new rung renders in the existing zig-zag with no component change. The CTA on this rung routes to `/find-your-fit?seed=integrity` so the wizard can pick up the branch.
 
-For `look-legit-starter` and `growth-engine-starter` only (the two repriced/exposed offers), render a short guarantee badge below the price:
+## Step 5 — extend `src/data/conversation-scripts.ts` + `Conversational.tsx`
 
-- Tripwire: "$99 back if your GBP isn't verified in 14 days."
-- Growth: "Ads live in 14 days or the build is free."
+Read both files first. We're **adding** an integrity branch, not replacing the existing tree. The opener gets one more choice ("I'm worried our accounts will get suspended") that leads into a 3-question diagnostic (past suspensions → planned address → expected first-6mo volume) and outputs a recommendation between **US Compliant Identity Anchor** (`/offers/clean-hands-us-anchor`) and **Ventures application** (`/ventures#apply`).
 
-Drive these from new optional fields on the `Offer` type: `guaranteeBadge?: { headline: string; detail: string }`.
+If `Conversational.tsx` doesn't natively support `actionValue` routing, add it as a small extension to its choice handler — `actionValue` strings map to navigate paths.
 
-## Out of scope
+`?seed=integrity` URL param (set by the homepage rung) jumps the wizard straight into the integrity branch instead of the opener.
 
-- No changes to `catalog.ts` à-la-carte prices (anchors stay realistic).
-- No changes to the wizard (`Conversational.tsx`) — wizard is for organic, this plan is about paid-traffic offers.
-- No new offer SKUs. No new pages. No analytics changes.
-- Footer/header nav unchanged.
+## Step 6 — new page `src/pages/Ventures.tsx`
 
-## Technical detail
+Built in our existing template (SiteHeader + main + SiteFooter + Helmet), not the spec's raw `bg-neutral-950` shell.
 
-- Edit `src/data/offers.ts`:
-  - Update `flatPrice` on `factory-online-anchor` (1499 → 999) and `growth-engine-starter` (899 → 699).
-  - Update `includedSlugs` on `factory-online-anchor`: `per-sku-shot` qty 15 → 8, `hero-retouch` qty 15 → 8.
-  - Update `scopeCaps` on `factory-online-anchor` ("15-SKU shoot" → "8-SKU shoot") and `growth-engine-starter` ("one ad account each" → "Meta *or* Google, one ad account").
-  - Rewrite `heroHeadline`, `subhead`, `metaDescription`, `adHeadlines` on all 9 offers per the copy section above.
-  - Add `guaranteeBadge?: { headline: string; detail: string }` to the `Offer` type and populate for `look-legit-starter` and `growth-engine-starter`.
-  - Export new `TRUST_MOAT_BULLETS: string[]`.
-- Edit `src/pages/OfferLanding.tsx`:
-  - Render guarantee badge under price when `offer.guaranteeBadge` is set.
-  - Render "Why not a local agency?" three-bullet block above the FAQ section.
-- No new files. No route changes. No data-layer schema beyond the optional `guaranteeBadge`.
+Sections, top to bottom:
+1. **Hero** — serif headline "Build the brand with us. We take equity, not invoices." + sub explaining the solo-shop honesty + referral disclosure principle.
+2. **The first 90 days** — 6 milestone cards (weeks 1–2 through 11–12), each with Dignitas actions / partner actions / quality gate / kill switch. Cards use `border border-border/50 bg-card/40`, monospaced week labels in `text-primary`, kill switches in `text-destructive/80`.
+3. **Cap-table isolation note** — short paragraph: every JV is its own LLC, no shared banking, no shared cap tables, written NDAs.
+4. **Apply form** at `#apply`. shadcn `<Form>` + react-hook-form + zod. Fields: company name, export category, annual export volume, daily production yield, certifications free-text, has-existing-US-footprint switch, corporate email (blocks gmail/yahoo/hotmail/outlook/aol/proton/icloud), WhatsApp. On `annualSales === "under_100k"`, suppress submit and show "Flat-fee path recommended → Browse offers" panel. Otherwise insert into `venture_applications`.
+
+Route added in `src/App.tsx`. Footer gets a "Ventures" link under a new "Partnerships" column.
+
+`@hookform/resolvers` already present (used elsewhere if `ui/form.tsx` is wired; confirm during build).
+
+## Step 7 — `src/pages/About.tsx` — append the Operational Floor block
+
+Read current About first, then add a new section after the existing intro:
+- Heading: "How we keep your accounts alive"
+- Subhead: "Why local agencies trigger suspensions and we don't."
+- 6-item grid rendering `OPERATIONAL_FLOOR` from `guarantees.ts`. Two-column on md+, single column on mobile. Uses `border border-border/50 bg-card/40 p-5`, gold numbered prefixes (`01` through `06`) in `font-mono text-primary`.
+
+Also append the referral-disclosure paragraph ("We don't pretend to be every agency you need…") as a final small-print note.
+
+No other About content removed.
+
+## Step 8 — `src/pages/ServiceDetail.tsx` + `catalog.ts` — equity-only flag
+
+Add optional `equityOnly?: boolean` to the catalog Service type. Flag the three recurring management services: `google-ads-management`, `meta-ads-management`, `amazon-ppc-management` (verify exact slugs in `catalog.ts`).
+
+In `ServiceDetail.tsx`, when `service.equityOnly` is true, replace the "Add to cart / Get quote" CTA block with a card: "This is a venture-scale retainer. We run these only under joint-venture or equity arrangements." + button to `/ventures#apply`.
+
+## Step 9 — Supabase migration
+
+```sql
+CREATE TABLE public.venture_applications (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  company_name text NOT NULL,
+  export_category text NOT NULL,
+  annual_sales text NOT NULL,
+  has_footprint boolean NOT NULL DEFAULT false,
+  production_capacity integer NOT NULL,
+  certifications text,
+  spec_assets text NOT NULL,
+  email text NOT NULL,
+  whatsapp text NOT NULL
+);
+GRANT INSERT ON public.venture_applications TO anon;
+GRANT SELECT, INSERT ON public.venture_applications TO authenticated;
+GRANT ALL ON public.venture_applications TO service_role;
+ALTER TABLE public.venture_applications ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "anyone can submit a venture application"
+  ON public.venture_applications FOR INSERT TO anon, authenticated WITH CHECK (true);
+-- no SELECT policy for anon → reads return zero rows even with grant; admins query via service_role
+```
+
+Admin read access is via `supabase/functions/admin-data/index.ts` (existing pattern).
+
+## Step 10 — Verification
+
+After implementation, drive Playwright at 1280×1800 to verify:
+1. `/` — integrity rung is rung #1 and clicks through to `/find-your-fit?seed=integrity`
+2. `/offers/clean-hands-us-anchor` — displays "US Compliant Identity Anchor", pricing toggle renders, shared-mode math correct, integrity panel accordion expands, equity card present and routes to `/ventures#apply`
+3. `/offers/expo-ready-kit` — pricing toggle works, no equity card (no `equity` field)
+4. `/offers/sourcing-audit-49` — no toggle, no integrity panel (offer has neither)
+5. `/ventures` — hero, 6 timeline cards, form. Submit with `annual_sales = "under_100k"` shows reroute panel; submit with `100k_500k` inserts a row.
+6. `/about` — Operational Floor block renders
+7. `tsgo` clean
+
+## File touch list
+
+- **new**: `src/data/guarantees.ts`, `src/pages/Ventures.tsx`, Supabase migration
+- **extend (additive)**: `src/data/offers.ts`, `src/data/rungs.ts`, `src/data/conversation-scripts.ts`, `src/data/catalog.ts`, `src/components/Conversational.tsx`, `src/pages/OfferLanding.tsx`, `src/pages/About.tsx`, `src/pages/ServiceDetail.tsx`, `src/App.tsx`, `src/components/SiteFooter.tsx`
+- **untouched**: `src/pages/Offers.tsx`, `src/pages/Index.tsx` (consume the data layer, no edits needed)
+
+## Open questions before build
+
+None blocking — the spec answered the naming question (option 1: "US Compliant Identity Anchor") and the GBP guarantee phrasing. Ready to implement on approval.
