@@ -1441,10 +1441,6 @@ export type ProposalInput = {
   platformIds: string[];
   customPlatform?: string;
   recurringSlugs: string[];
-  /** Extra % off labor when the user is on a curated preset bundle stack. */
-  bundleBonusPct?: number;
-  /** Whether the preset bundle gate is satisfied (kept enough modules). */
-  bundleGateMet?: boolean;
 };
 
 export type ProposalResult = {
@@ -1454,11 +1450,8 @@ export type ProposalResult = {
   laborSubtotal: number;
   volumeDiscountPct: number;
   volumeDiscountAmt: number;
-  bundleBonusPct: number;
-  bundleBonusAmt: number;
   combinedDiscountPct: number;
   combinedDiscountAmt: number;
-  capReached: boolean;
   passThroughSubtotal: number;
   oneTimeTotal: number;
   monthlyTotal: number;
