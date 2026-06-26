@@ -1250,6 +1250,13 @@ export type Situation = {
 
 export const SITUATIONS: Situation[] = [
   {
+    id: "integrity",
+    label: "I'm worried our accounts will get suspended",
+    description:
+      "You've seen a peer's Stripe / Mercury / Walmart get torched. You want the setup done so you don't end up in the same queue.",
+    suggestedPlatforms: [],
+  },
+  {
     id: "credibility",
     label: "I look unprofessional to international buyers",
     description: "Your factory has no real online presence — buyers can't find or verify you.",
