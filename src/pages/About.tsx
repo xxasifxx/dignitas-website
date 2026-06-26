@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ShieldCheck, Building2, Globe2, Sparkles } from "lucide-react";
+import { ShieldCheck, Building2, Globe2, Handshake, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { OPERATIONAL_FLOOR } from "@/data/guarantees";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const About = () => {
@@ -36,14 +37,35 @@ const About = () => {
 
           <section className="mb-12">
             <h2 className="font-serif text-2xl md:text-3xl font-bold mb-4 flex items-center gap-3">
-              <ShieldCheck className="h-7 w-7 text-primary" /> Our 0% equity promise
+              <ShieldCheck className="h-7 w-7 text-primary" /> 0% equity by default
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Local incumbent e-commerce agencies routinely demand massive upfront fees while extorting a permanent equity stake in your brand.
-              Just In Time operates on a strictly <span className="text-foreground font-medium">0% Equity policy</span>. We are an Infrastructure-as-a-Service
-              provider. You pay a flat, transparent fee for our administrative and technical setup. You retain 100% of your factory's brand equity
-              and enterprise value.
+              Local incumbent agencies routinely demand massive upfront fees <em>and</em> a permanent equity stake. Our default
+              is the opposite: <span className="text-foreground font-medium">a flat, transparent fee — and 0% of your brand</span>.
+              You keep 100% of your factory's brand equity and enterprise value.
             </p>
+            <p className="mt-3 text-muted-foreground leading-relaxed">
+              For exporters who'd rather pay in revenue than in cash, we run a <Link to="/ventures" className="text-primary hover:underline">limited equity-aligned venture program</Link> —
+              minority stake, written kill-switches, your call.
+            </p>
+          </section>
+
+          <section className="mb-12">
+            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-1 flex items-center gap-3">
+              <Handshake className="h-7 w-7 text-primary" /> The operational floor
+            </h2>
+            <p className="text-sm text-muted-foreground mb-5">
+              The things we do on every single setup. This is what separates us from a $200 Lahore shop — and the reason our
+              accounts don't end up in suspension queues.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {OPERATIONAL_FLOOR.map((o) => (
+                <div key={o.title} className="rounded-lg border border-border/50 bg-card/40 p-4">
+                  <p className="text-sm font-semibold mb-1">{o.title}</p>
+                  <p className="text-xs text-muted-foreground">{o.detail}</p>
+                </div>
+              ))}
+            </div>
           </section>
 
           <section className="mb-12">

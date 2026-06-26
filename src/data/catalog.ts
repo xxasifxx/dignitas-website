@@ -24,6 +24,7 @@ import paidAdsImg from "@/assets/paid-ads-dashboard.jpg";
 export type Phase = "foundation" | "storefront" | "market-access" | "growth";
 export type Delivery = "one-time" | "recurring" | "per-unit" | "pass-through";
 export type SituationId =
+  | "integrity"
   | "credibility"
   | "expo"
   | "eu-customs"
@@ -123,6 +124,10 @@ export type Service = {
 
   icon: LucideIcon;
   clientPaysDirect?: string;
+  /** Recurring management retainers we only run under joint-venture
+   *  equity arrangements — surfaces the /ventures CTA on the service
+   *  page instead of the standard "send proposal" path. */
+  equityOnly?: boolean;
 };
 
 // ============================================================
@@ -883,6 +888,7 @@ export const SERVICES: Service[] = [
     delivery: "recurring",
     icon: Target,
     clientPaysDirect: "Ad spend paid directly to Google.",
+    equityOnly: true,
   },
   {
     slug: "meta-ads-management",
@@ -894,6 +900,7 @@ export const SERVICES: Service[] = [
     delivery: "recurring",
     icon: Users,
     clientPaysDirect: "Ad spend paid directly to Meta.",
+    equityOnly: true,
   },
   {
     slug: "amazon-ppc-management",
@@ -905,6 +912,7 @@ export const SERVICES: Service[] = [
     delivery: "recurring",
     icon: ShoppingBag,
     clientPaysDirect: "Ad spend paid directly to Amazon.",
+    equityOnly: true,
   },
   {
     slug: "marketplace-listing-optimization",
@@ -1241,6 +1249,13 @@ export type Situation = {
 };
 
 export const SITUATIONS: Situation[] = [
+  {
+    id: "integrity",
+    label: "I'm worried our accounts will get suspended",
+    description:
+      "You've seen a peer's Stripe / Mercury / Walmart get torched. You want the setup done so you don't end up in the same queue.",
+    suggestedPlatforms: [],
+  },
   {
     id: "credibility",
     label: "I look unprofessional to international buyers",

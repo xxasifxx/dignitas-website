@@ -1,4 +1,5 @@
 import { SERVICES, getService } from "./catalog";
+import type { PlatformId } from "./guarantees";
 
 export type OfferAudience = "factory" | "foreign-buyer" | "pk-brand" | "returning";
 export type OfferRung = "tripwire" | "mid" | "anchor" | "upsell";
@@ -11,6 +12,9 @@ export type Offer = {
   audience: OfferAudience;
   rung: OfferRung;
   flatPrice: number;
+  /** Optional override for the title rendered on the offer page chrome
+   *  (`<title>` and visible H1 prefix). Doesn't change marketing copy. */
+  displayTitle?: string;
   /** Optional manual override; otherwise computed from items. */
   anchorPriceOverride?: number;
   includedSlugs: OfferIncludedSlug[];
@@ -32,6 +36,22 @@ export type Offer = {
   ogImage: string;
   /** Optional guarantee badge rendered under the price card. */
   guaranteeBadge?: { headline: string; detail: string };
+  /** Platforms covered by the Setup Integrity Promise on this offer.
+   *  When present, an expandable per-platform guarantee panel renders. */
+  guaranteePlatforms?: PlatformId[];
+  /** Shared-revenue alternative to flatPrice. When set, a price-mode
+   *  toggle renders on the offer page. Pakistani exporters often prefer
+   *  a low upfront + revenue share over a high upfront fee. */
+  shared?: {
+    upfront: number;
+    pct: number;
+    basis: "export" | "gmv" | "ad-revenue";
+    months: 12 | 24;
+    cap: number;
+  };
+  /** Equity-aligned alternative — routes the user to /ventures#apply
+   *  instead of a one-shot purchase decision. */
+  equity?: { pct: number; gated: true };
 };
 
 /**
@@ -88,6 +108,7 @@ export const OFFERS: Offer[] = [
       headline: "$99 back if your GBP isn't verified in 14 days.",
       detail: "Written into the contract. One refund request, no questions.",
     },
+    guaranteePlatforms: ["deliverability"],
   },
   {
     slug: "expo-ready-kit",
@@ -126,6 +147,8 @@ export const OFFERS: Offer[] = [
       "The expo kit local studios don't ship",
     ],
     ogImage: "/og/rung-02-expo.jpg",
+    guaranteePlatforms: ["alibaba_gold"],
+    shared: { upfront: 399, pct: 2, basis: "export", months: 12, cap: 1200 },
   },
   {
     slug: "factory-online-anchor",
@@ -171,6 +194,9 @@ export const OFFERS: Offer[] = [
       "Identity + .com + deliverable inbox + film + shoot",
     ],
     ogImage: "/og/rung-01-credibility.jpg",
+    guaranteePlatforms: ["deliverability"],
+    shared: { upfront: 499, pct: 3, basis: "export", months: 12, cap: 2500 },
+    equity: { pct: 10, gated: true },
   },
 
   // ============================================================
@@ -288,6 +314,8 @@ export const OFFERS: Offer[] = [
       "Test one SKU on Amazon. No entity needed.",
     ],
     ogImage: "/og/rung-04-us-now.jpg",
+    guaranteePlatforms: ["amazon_walmart_seller"],
+    shared: { upfront: 149, pct: 5, basis: "gmv", months: 12, cap: 800 },
   },
   {
     slug: "dignitas-launch-pad",
@@ -325,9 +353,13 @@ export const OFFERS: Offer[] = [
       "The Dignitas™ route. No local team can match.",
     ],
     ogImage: "/og/rung-04-us-now.jpg",
+    guaranteePlatforms: ["amazon_walmart_seller", "brand_registry"],
+    shared: { upfront: 649, pct: 3, basis: "gmv", months: 24, cap: 4000 },
+    equity: { pct: 10, gated: true },
   },
   {
     slug: "clean-hands-us-anchor",
+    displayTitle: "US Compliant Identity Anchor",
     audience: "pk-brand",
     rung: "anchor",
     flatPrice: 2499,
@@ -368,6 +400,9 @@ export const OFFERS: Offer[] = [
       "Skip the lawyer. We've done this 30+ times.",
     ],
     ogImage: "/og/rung-05-own-brand.jpg",
+    guaranteePlatforms: ["stripe_mercury_wise", "shopify_payments", "uspto_trademark"],
+    shared: { upfront: 1249, pct: 4, basis: "gmv", months: 24, cap: 6000 },
+    equity: { pct: 15, gated: true },
   },
 
   // ============================================================
@@ -410,6 +445,8 @@ export const OFFERS: Offer[] = [
       headline: "Ads live in 14 days or the build is free.",
       detail: "If the first ad set isn't approved and serving by day 14, we refund the build fee.",
     },
+    guaranteePlatforms: ["meta_bm", "google_ads"],
+    shared: { upfront: 349, pct: 5, basis: "ad-revenue", months: 12, cap: 2000 },
   },
 ];
 

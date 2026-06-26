@@ -16,6 +16,7 @@ import rung05 from "@/assets/rung-05-own-brand.jpg";
 import rung06 from "@/assets/rung-06-growth.jpg";
 
 const RUNG_IMAGES: Record<string, string> = {
+  integrity: rung05,
   credibility: rung01,
   expo: rung02,
   "eu-customs": rung03,
@@ -27,7 +28,8 @@ const RUNG_IMAGES: Record<string, string> = {
 // Ladder order — lightest engagement to full end-to-end management.
 // Each row alternates left/right on md+ to create the zig-zag rhythm.
 const LADDER_ORDER: Array<{ id: typeof RUNGS[number]["id"]; rung?: string }> = [
-  { id: "credibility", rung: "Start here →" },
+  { id: "integrity", rung: "Start here →" },
+  { id: "credibility" },
   { id: "expo" },
   { id: "eu-customs" },
   { id: "us-now" },
@@ -186,7 +188,7 @@ const Index = () => {
                   {/* readability scrim for the rung pill */}
                   <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background/70 to-transparent pointer-events-none" />
                   <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/60 backdrop-blur px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-primary">
-                    Rung {num} / 06
+                    Rung {num} / {String(LADDER.length).padStart(2, "0")}
                   </div>
                 </div>
               </div>

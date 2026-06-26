@@ -77,6 +77,7 @@ const isCredibility = (p: ConvoPicks) => p.situationId === "credibility";
 const isExpo = (p: ConvoPicks) => p.situationId === "expo";
 const isEuCustoms = (p: ConvoPicks) => p.situationId === "eu-customs";
 const isUsNow = (p: ConvoPicks) => p.situationId === "us-now";
+const isIntegrity = (p: ConvoPicks) => p.situationId === "integrity";
 
 // ============================================================
 // The master script
@@ -102,12 +103,77 @@ export const SCRIPT: Question[] = [
     prompt: "What's a comfortable one-time budget for the setup?",
     helper: "Ongoing retainers are opt-in at the end and start after launch month.",
     kind: "single",
+    // The integrity diagnostic ends in a recommendation; budget gets
+    // answered implicitly by picking the upfront vs. equity recommendation.
+    skipIf: (p) => isIntegrity(p),
     options: BUDGET_TIERS.map((b) => ({
       id: b.id,
       label: b.label,
       hint: b.blurb,
       apply: (p) => add(p, { budgetId: b.id }),
     })),
+  },
+
+  // ============================================================
+  // INTEGRITY branch — diagnostic for suspension-anxious users.
+  // Outputs a flag the done card reads to surface a recommendation
+  // between the US Compliant Identity Anchor and a Ventures application.
+  // ============================================================
+  {
+    id: "int-past",
+    prompt: "Which platforms have already given you trouble — yours or someone you know?",
+    helper: "Pick whichever you've seen burn — we'll harden the setup against it.",
+    kind: "multi",
+    skipIf: (p) => !isIntegrity(p),
+    options: [
+      { id: "payments", label: "US payment rails (Stripe / Shopify Payments / PayPal)", apply: (p) => add(p, { flags: { "int-past-payments": "yes" }, notes: ["Past pain on US payment rails — flagged."] }) },
+      { id: "banking", label: "Business banking (Mercury / Wise / Relay)", apply: (p) => add(p, { flags: { "int-past-banking": "yes" }, notes: ["Past pain on business banking — flagged."] }) },
+      { id: "marketplaces", label: "Marketplaces (Amazon / Walmart seller)", apply: (p) => add(p, { flags: { "int-past-marketplaces": "yes" }, notes: ["Past pain on marketplaces — flagged."] }) },
+      { id: "none", label: "None yet — I just want to build it right the first time", apply: (p) => add(p, { flags: { "int-past-none": "yes" } }) },
+    ],
+  },
+  {
+    id: "int-address",
+    prompt: "How is your US business address set up — or how do you plan to set it up?",
+    kind: "single",
+    skipIf: (p) => !isIntegrity(p),
+    options: [
+      { id: "registered-agent", label: "Standard registered-agent address on public filings", hint: "Shared with hundreds of other sellers — the #1 clustering risk.", apply: (p) => add(p, { flags: { "int-address": "registered-agent" } }) },
+      { id: "dedicated", label: "Dedicated premium virtual address from day one", hint: "What we recommend for any active e-commerce brand.", apply: (p) => add(p, { flags: { "int-address": "dedicated" } }) },
+      { id: "lease", label: "We already lease a real US commercial address", apply: (p) => add(p, { flags: { "int-address": "lease" } }) },
+    ],
+  },
+  {
+    id: "int-volume",
+    prompt: "What monthly volume do you expect through the new setup in the first 6 months?",
+    kind: "single",
+    skipIf: (p) => !isIntegrity(p),
+    options: [
+      { id: "under-5k", label: "Under $5k / month — validation phase", apply: (p) => add(p, { flags: { "int-volume": "under-5k" } }) },
+      { id: "5k-25k", label: "$5k – $25k / month — scaling", apply: (p) => add(p, { flags: { "int-volume": "5k-25k" } }) },
+      { id: "over-25k", label: "Over $25k / month — high-volume from day one", apply: (p) => add(p, { flags: { "int-volume": "over-25k" } }) },
+    ],
+  },
+  {
+    id: "int-recommendation",
+    prompt: "Two ways to pay for a setup that's actually built to survive.",
+    helper: "Pick the structure that matches how you'd rather absorb the risk.",
+    kind: "single",
+    skipIf: (p) => !isIntegrity(p),
+    options: [
+      {
+        id: "anchor",
+        label: "Flat fee — US Compliant Identity Anchor ($2,499)",
+        hint: "Own every login the day it's done. Five to six weeks. Setup Integrity Promise written into the contract.",
+        apply: (p) => add(p, { flags: { "int-rec": "anchor" }, notes: ["Recommended: US Compliant Identity Anchor ($2,499 flat)."] }),
+      },
+      {
+        id: "ventures",
+        label: "Equity-aligned — apply to build under a venture agreement ($0 upfront)",
+        hint: "We take a small percentage in exchange for taking on the setup risk. Only available if you can show real production capacity.",
+        apply: (p) => add(p, { flags: { "int-rec": "ventures" }, notes: ["Recommended: Ventures application — equity-aligned setup."] }),
+      },
+    ],
   },
 
   // ============================================================

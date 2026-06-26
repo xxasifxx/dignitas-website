@@ -1,10 +1,17 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Clock, MessageCircle, X } from "lucide-react";
+import { ArrowRight, Check, Clock, MessageCircle, ShieldCheck, Handshake, X } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { PLATFORM_GUARANTEES, UMBRELLA_PROMISE } from "@/data/guarantees";
 import {
   OFFERS,
   OFFER_AUDIENCE_LABELS,
@@ -23,6 +30,9 @@ const OfferLanding = () => {
   const { slug } = useParams<{ slug: string }>();
   const offer = slug ? getOffer(slug) : undefined;
   const { trackEvent } = useAnalytics(`/offers/${slug ?? ""}`);
+  // Pricing-mode toggle: flat fee vs. shared revenue. Only renders when
+  // `offer.shared` is present. Default is flat — the toggle is opt-in.
+  const [priceMode, setPriceMode] = useState<"flat" | "shared">("flat");
 
   // Fire a richer `offer_view` event once we know which offer this is.
   useEffect(() => {
@@ -49,6 +59,9 @@ const OfferLanding = () => {
   });
 
   const others = OFFERS.filter((o) => o.slug !== offer.slug && o.audience === offer.audience);
+  const titleForChrome = offer.displayTitle ?? offer.heroHeadline.replace(/\s—.*$/, "");
+  const showSharedToggle = Boolean(offer.shared);
+  const showEquityCta = Boolean(offer.equity);
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
@@ -56,7 +69,7 @@ const OfferLanding = () => {
         {/* Paid-traffic landing pages stay out of organic index by default —
             they're a sales surface, not a content surface. */}
         <meta name="robots" content="noindex,follow" />
-        <title>{`${offer.heroHeadline.replace(/\s—.*$/, "")} — $${offer.flatPrice} | JITTS`}</title>
+        <title>{`${titleForChrome} — $${offer.flatPrice} | JITTS`}</title>
         <meta name="description" content={offer.metaDescription} />
         <link rel="canonical" href={`https://dignitas.pk/offers/${offer.slug}`} />
         <meta property="og:title" content={`${offer.heroHeadline} — $${offer.flatPrice}`} />
@@ -100,15 +113,67 @@ const OfferLanding = () => {
 
           {/* PRICE CARD */}
           <div className="mt-7 rounded-xl border border-primary/30 bg-card/50 p-6 shadow-[0_0_50px_-20px_hsl(var(--primary)/0.5)]">
+            {showSharedToggle && (
+              <div
+                role="tablist"
+                aria-label="Pricing structure"
+                className="mb-4 inline-flex rounded-md border border-border/50 bg-background/40 p-0.5 text-xs"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={priceMode === "flat"}
+                  onClick={() => setPriceMode("flat")}
+                  className={`px-3 py-1.5 rounded-[5px] transition ${
+                    priceMode === "flat" ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Flat fee
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={priceMode === "shared"}
+                  onClick={() => {
+                    setPriceMode("shared");
+                    trackEvent("offer_pricing_toggle", { slug: offer.slug, mode: "shared" });
+                  }}
+                  className={`px-3 py-1.5 rounded-[5px] transition ${
+                    priceMode === "shared" ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Shared revenue
+                </button>
+              </div>
+            )}
             <div className="flex items-baseline gap-4 flex-wrap">
-              <span className="text-4xl md:text-5xl font-bold text-primary">{fmt(offer.flatPrice)}</span>
-              {anchor > offer.flatPrice && (
-                <span className="text-lg text-muted-foreground line-through">{fmt(anchor)}</span>
+              {priceMode === "flat" ? (
+                <>
+                  <span className="text-4xl md:text-5xl font-bold text-primary">{fmt(offer.flatPrice)}</span>
+                  {anchor > offer.flatPrice && (
+                    <span className="text-lg text-muted-foreground line-through">{fmt(anchor)}</span>
+                  )}
+                  {savedAmount > 0 && (
+                    <span className="rounded-full border border-amber-300/40 bg-amber-300/10 px-2.5 py-0.5 text-xs uppercase tracking-[0.18em] text-amber-300/90">
+                      Save {fmt(savedAmount)} · {savedPct}% off
+                    </span>
+                  )}
+                </>
+              ) : (
+                offer.shared && (
+                  <>
+                    <span className="text-4xl md:text-5xl font-bold text-primary">{fmt(offer.shared.upfront)}</span>
+                    <span className="text-sm text-muted-foreground">
+                      upfront <span className="mx-1">+</span>
+                      <span className="text-foreground font-medium">{offer.shared.pct}% of {offer.shared.basis === "ad-revenue" ? "ad-attributable revenue" : offer.shared.basis === "gmv" ? "GMV" : "export revenue"}</span>
+                      , {offer.shared.months} months, capped at {fmt(offer.shared.cap)}.
+                    </span>
+                  </>
+                )
               )}
-              {savedAmount > 0 && (
-                <span className="rounded-full border border-amber-300/40 bg-amber-300/10 px-2.5 py-0.5 text-xs uppercase tracking-[0.18em] text-amber-300/90">
-                  Save {fmt(savedAmount)} · {savedPct}% off
-                </span>
+              {/* keep accessibility of the unused branch silent */}
+              {priceMode === "flat" && false && anchor > offer.flatPrice && (
+                <span className="text-lg text-muted-foreground line-through">{fmt(anchor)}</span>
               )}
             </div>
             <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
@@ -162,8 +227,71 @@ const OfferLanding = () => {
                 </p>
               </div>
             )}
+            {showEquityCta && offer.equity && (
+              <div className="mt-5 rounded-lg border border-primary/30 bg-primary/5 p-4">
+                <div className="flex items-start gap-3">
+                  <Handshake className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold">
+                      Want it built with no upfront fee?
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Qualifying brands can have us build this under a venture agreement —
+                      we take on the setup risk and a {offer.equity.pct}% minority equity stake instead.
+                      Short application; we run a handful per year.
+                    </p>
+                    <Link
+                      to="/ventures#apply"
+                      onClick={() =>
+                        trackEvent("offer_cta_click", {
+                          slug: offer.slug,
+                          target: "ventures",
+                        })
+                      }
+                      className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                    >
+                      Apply to build under venture terms
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </section>
+
+        {/* SETUP INTEGRITY PROMISE — only renders if the offer touches
+            platforms we contractually guarantee. */}
+        {offer.guaranteePlatforms && offer.guaranteePlatforms.length > 0 && (
+          <section className="mx-auto max-w-3xl px-4 md:px-6 mt-14">
+            <div className="flex items-start gap-3 mb-3">
+              <ShieldCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+              <div>
+                <h2 className="font-serif text-2xl md:text-3xl font-bold">Setup Integrity Promise</h2>
+                <p className="text-sm text-muted-foreground mt-1">{UMBRELLA_PROMISE}</p>
+              </div>
+            </div>
+            <div className="rounded-xl border border-border/50 bg-card/40 px-2">
+              <Accordion type="single" collapsible>
+                {offer.guaranteePlatforms.map((p) => {
+                  const g = PLATFORM_GUARANTEES[p];
+                  return (
+                    <AccordionItem key={p} value={p} className="border-border/30">
+                      <AccordionTrigger className="text-sm font-medium">
+                        {g.headline}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-sm space-y-2 text-foreground/90">
+                        <p><span className="text-primary font-semibold">Remedy. </span>{g.remedy}</p>
+                        <p className="text-muted-foreground"><span className="font-semibold">Exclusions. </span>{g.exclusions}</p>
+                      </AccordionContent>
+                    </AccordionItem>
+                  );
+                })}
+              </Accordion>
+            </div>
+          </section>
+        )}
+
 
         {/* WHAT'S INCLUDED */}
         <section className="mx-auto max-w-3xl px-4 md:px-6 mt-14">

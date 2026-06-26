@@ -21,6 +21,7 @@ import OfferLanding from "./pages/OfferLanding";
 import FindYourFit from "./pages/FindYourFit";
 import Contact from "./pages/Contact";
 import InquireRedirect from "./pages/InquireRedirect";
+import Ventures from "./pages/Ventures";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +45,7 @@ const App = () => (
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/offers" element={<Offers />} />
             <Route path="/offers/:slug" element={<OfferLanding />} />
+            <Route path="/ventures" element={<Ventures />} />
             <Route path="/find-your-fit" element={<FindYourFit />} />
             {/* Legacy taxonomies — kept as redirects for external/inbound
                 links from ads, emails, and indexed pages. */}

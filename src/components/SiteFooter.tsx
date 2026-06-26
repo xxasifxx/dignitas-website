@@ -22,7 +22,7 @@ export function SiteFooter() {
         <div className="md:col-span-4">
           <p className="font-serif text-lg font-semibold">Just In Time Tech Services</p>
           <p className="mt-2 text-sm text-muted-foreground max-w-md">
-            Infrastructure-as-a-Service for Sialkot's export manufacturers. 0% equity, flat fees, 100% brand sovereignty.
+            Infrastructure-as-a-Service for Sialkot's export manufacturers. Flat fees by default, optional equity ventures, 100% brand sovereignty.
           </p>
           <div className="mt-5 space-y-1.5 text-xs text-muted-foreground">
             <p>
@@ -42,6 +42,7 @@ export function SiteFooter() {
             <li><Link to="/find-your-fit" className="hover:text-primary">Open the wizard</Link></li>
             <li><Link to="/services" className="hover:text-primary">All services</Link></li>
             <li><Link to="/offers" className="hover:text-primary">Flat-rate offers</Link></li>
+            <li><Link to="/ventures" className="hover:text-primary">Equity ventures</Link></li>
             <li><Link to="/store" className="hover:text-primary">Dignitas showcase</Link></li>
             <li><Link to="/custom" className="hover:text-primary">Made to order</Link></li>
             <li><Link to="/pakistan" className="hover:text-primary">Sialkot storefront</Link></li>

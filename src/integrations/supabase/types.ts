@@ -229,6 +229,42 @@ export type Database = {
           },
         ]
       }
+      venture_applications: {
+        Row: {
+          company: string
+          created_at: string
+          current_export_channels: string | null
+          email: string
+          id: string
+          monthly_capacity_usd: number | null
+          name: string
+          product_category: string | null
+          why: string | null
+        }
+        Insert: {
+          company: string
+          created_at?: string
+          current_export_channels?: string | null
+          email: string
+          id?: string
+          monthly_capacity_usd?: number | null
+          name: string
+          product_category?: string | null
+          why?: string | null
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          current_export_channels?: string | null
+          email?: string
+          id?: string
+          monthly_capacity_usd?: number | null
+          name?: string
+          product_category?: string | null
+          why?: string | null
+        }
+        Relationships: []
+      }
       waitlist_signups: {
         Row: {
           contact_type: string
