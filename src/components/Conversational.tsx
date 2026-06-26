@@ -12,7 +12,6 @@ import {
   type ProposalInput,
   type SituationId,
 } from "@/data/catalog";
-import { getSituationLandingById } from "@/data/situations";
 import {
   nextQuestion,
   picksFromLog,
