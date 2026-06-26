@@ -58,7 +58,7 @@ const Services = () => {
                 to="/find-your-fit"
                 className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
               >
-                Not sure? Open the wizard <ArrowRight className="h-4 w-4" />
+                Not sure? Build my export plan <ArrowRight className="h-4 w-4" />
               </Link>
               <p className="mt-2 text-[11px] text-muted-foreground">5–7 questions, ~2 min. We'll scope it for you.</p>
             </div>
@@ -145,7 +145,7 @@ const Services = () => {
               to="/find-your-fit"
               className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Open the wizard <ArrowRight className="h-4 w-4" />
+              Build my export plan <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>
