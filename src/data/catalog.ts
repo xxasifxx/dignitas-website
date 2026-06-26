@@ -1617,7 +1617,11 @@ export function buildProposal(input: ProposalInput): ProposalResult {
 
   // Atomic services (skip recurring; those go in recurringSlugs)
   const seen = new Set<string>();
-  for (const slug of input.serviceSlugs) {
+  // Defensive: never quote two members of a one-of group, and never
+  // quote an upgrade without its base — regardless of what the caller
+  // passed in.
+  const cleanedSlugs = enforceChoiceGroups(input.serviceSlugs);
+  for (const slug of cleanedSlugs) {
     if (seen.has(slug)) continue;
     seen.add(slug);
     const svc = getService(slug);
