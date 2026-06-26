@@ -1044,10 +1044,18 @@ function ScreenProposal({
                     const isPerUnit = svc.price.type === "perUnit";
                     const qty = isPerUnit ? state.quantities[item.slug] ?? 1 : 1;
                     const lineTotal = svc.price.amount * qty;
+                    const locked = rec.forcedSlugs.includes(item.slug);
                     return (
                       <li key={item.slug} className="flex items-start gap-3 p-4">
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-medium">{svc.title}</p>
+                          <p className="text-sm font-medium">
+                            {svc.title}
+                            {locked && (
+                              <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/5 px-2 py-0.5 text-[10px] uppercase tracking-wider text-primary">
+                                <Lock className="h-2.5 w-2.5" /> Required
+                              </span>
+                            )}
+                          </p>
                           <p className="mt-0.5 text-xs text-muted-foreground">{svc.summary}</p>
                           {isPerUnit && (
                             <div className="mt-2 inline-flex items-center gap-2 rounded-md border border-border/60 bg-background px-1">
@@ -1078,14 +1086,16 @@ function ScreenProposal({
                           <span className="text-sm font-semibold tabular-nums">
                             ${lineTotal.toLocaleString()}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => removeSlug(item.slug)}
-                            className="text-xs text-muted-foreground hover:text-destructive"
-                            aria-label={`Remove ${svc.title}`}
-                          >
-                            <X className="h-3 w-3" />
-                          </button>
+                          {!locked && (
+                            <button
+                              type="button"
+                              onClick={() => removeSlug(item.slug)}
+                              className="text-xs text-muted-foreground hover:text-destructive"
+                              aria-label={`Remove ${svc.title}`}
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          )}
                         </div>
                       </li>
                     );
