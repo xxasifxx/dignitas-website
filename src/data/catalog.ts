@@ -444,6 +444,7 @@ export const SERVICES: Service[] = [
     price: { type: "base", amount: 200 },
     delivery: "one-time",
     icon: FileText,
+    choiceGroup: "owned-web", choiceTier: 1,
   },
   {
     slug: "factory-showcase-site",
@@ -455,6 +456,7 @@ export const SERVICES: Service[] = [
     delivery: "one-time",
     appliesTo: { situations: ["expo"] },
     icon: Building2,
+    choiceGroup: "owned-web", choiceTier: 2,
   },
   {
     slug: "legacy-website-modernization",
@@ -465,6 +467,7 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 400 },
     delivery: "one-time",
     icon: RefreshCw,
+    choiceGroup: "owned-web", choiceTier: 2,
   },
   {
     slug: "shopify-base-build",
@@ -477,6 +480,7 @@ export const SERVICES: Service[] = [
     appliesTo: { platforms: ["shopify"] },
     icon: StoreIcon,
     clientPaysDirect: "Shopify subscription billed by Shopify.",
+    choiceGroup: "owned-web", choiceTier: 3,
   },
   {
     slug: "shopify-use-in-commerce-evidence",
