@@ -1437,7 +1437,7 @@ export const SERVICES: Service[] = [
     clientPaysDirect: "USPTO Section 8/9/15 government fees billed by USPTO.",
   },
   {
-    slug: "product-liability-insurance",
+    slug: "us-product-liability-insurance",
     phase: "market-access", subgroup: "us-clean-hands",
     title: "US product liability insurance (annual)",
     summary: "$1M aggregate product liability cover — required by Amazon, Walmart, and any Dignitas SOR engagement.",
