@@ -332,3 +332,10 @@ export function resolveMetadata(service: Service): CatalogServiceMetadata {
     flags: { ...DEFAULT_FLAGS, ...(override.flags ?? {}) },
   };
 }
+
+/** True if a SKU has explicit (curated) metadata, not just subgroup defaults.
+ *  The solver uses this to gate objective-driven seeding so default-tagged
+ *  growth/retainer SKUs don't auto-seed every cart. */
+export function hasExplicitMetadata(slug: string): boolean {
+  return Object.prototype.hasOwnProperty.call(METADATA_OVERRIDES, slug);
+}
