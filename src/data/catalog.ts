@@ -480,7 +480,7 @@ export const SERVICES: Service[] = [
     appliesTo: { platforms: ["shopify"] },
     icon: StoreIcon,
     clientPaysDirect: "Shopify subscription billed by Shopify.",
-    choiceGroup: "owned-web", choiceTier: 3,
+    choiceGroup: "owned-web", choiceTier: 4,
   },
   {
     slug: "shopify-use-in-commerce-evidence",
