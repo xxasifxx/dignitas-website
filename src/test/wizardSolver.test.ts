@@ -122,4 +122,21 @@ describe("wizardSolver — declarative constraint engine", () => {
     });
     expect(p.cycleErrors).toEqual([]);
   });
+
+  it("diaspora with no objectives hits the diaspora wedge, not the generic diagnostic", () => {
+    const p = run({ personas: ["diaspora"] });
+    expect(p.wedgeFallback).toBe(true);
+    expect(p.items[0].slug).toBe("diaspora-launch-diagnostic");
+  });
+
+  it("foreign-brand with no objectives hits the sourcing wedge", () => {
+    const p = run({ personas: ["foreign-brand"] });
+    expect(p.wedgeFallback).toBe(true);
+    expect(p.items[0].slug).toBe("foreign-buyer-sourcing-diagnostic");
+  });
+
+  it("pk-brand + payment-rails seeds the digital-brand rails diagnostic", () => {
+    const p = run({ personas: ["pk-brand"], objectives: ["payment-rails"], regions: ["US"] });
+    expect(p.items.map((i) => i.slug)).toContain("digital-brand-rails-diagnostic");
+  });
 });
