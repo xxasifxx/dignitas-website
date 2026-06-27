@@ -244,10 +244,12 @@ function ScreenFootprint({ state, toggleIn }: ScreenProps) {
 }
 
 function ScreenMarkets({ state, toggleIn, set }: ScreenProps) {
+  const hasOfframp = state.regions.includes("UK") || state.regions.includes("GCC");
+  const hasMain = state.regions.includes("US") || state.regions.includes("EU");
   return (
     <div>
       <h2 className="font-serif text-2xl md:text-3xl font-bold">Where do you want to sell?</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Multi-select. Each region pulls in its own compliance and rails.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Multi-select within US / EU / PK. UK and GCC are non-standard — picking one resets the rest into a scoping deposit path.</p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {REGION_OPTIONS.map((o) => (
           <Chip key={o.id} active={state.regions.includes(o.id)} onClick={() => toggleIn?.("regions", o.id)}>
@@ -255,6 +257,11 @@ function ScreenMarkets({ state, toggleIn, set }: ScreenProps) {
           </Chip>
         ))}
       </div>
+      {hasOfframp && (
+        <p className="mt-3 text-xs text-amber-600">
+          UK/GCC selected — we'll ship a $199 scoping deposit instead of the full plan. Other regions deselected automatically.
+        </p>
+      )}
       <div className="mt-6 flex items-center justify-between rounded-xl border border-border/40 px-4 py-3">
         <div>
           <p className="text-sm font-medium">I already have a foreign entity</p>
@@ -264,6 +271,37 @@ function ScreenMarkets({ state, toggleIn, set }: ScreenProps) {
           checked={state.hasForeignEntity}
           onCheckedChange={(v) => set?.("hasForeignEntity", !!v)}
         />
+      </div>
+    </div>
+  );
+}
+
+function ScreenAssets({ state, toggleIn }: ScreenProps) {
+  const groups: Array<"US" | "EU/UK" | "PK" | "Digital"> = ["US", "EU/UK", "PK", "Digital"];
+  return (
+    <div>
+      <h2 className="font-serif text-2xl md:text-3xl font-bold">What's already in place?</h2>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Pick everything you already own. We'll skip the SKUs that would just duplicate it. Skip the screen if you're starting from zero.
+      </p>
+      <div className="mt-6 space-y-5">
+        {groups.map((g) => (
+          <div key={g}>
+            <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">{g}</p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {ASSET_OPTIONS.filter((a) => a.group === g).map((a) => (
+                <Chip
+                  key={a.id}
+                  active={state.assets.includes(a.id)}
+                  onClick={() => toggleIn?.("assets", a.id)}
+                  sub={a.tooltip}
+                >
+                  {a.label}
+                </Chip>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -322,6 +360,7 @@ function ScreenChannels({ state, toggleIn }: ScreenProps) {
 }
 
 function ScreenLogistics({ state, set }: ScreenProps) {
+  const euSelected = state.objectives.includes("eu-market");
   return (
     <div>
       <h2 className="font-serif text-2xl md:text-3xl font-bold">Timeline & capital</h2>
@@ -333,9 +372,24 @@ function ScreenLogistics({ state, set }: ScreenProps) {
           <Chip active={state.timeline === "standard"} onClick={() => set?.("timeline", "standard")} sub="60–120 days, your own LLC, your own brand.">
             Standard
           </Chip>
-          <Chip active={state.timeline === "rush-30d"} onClick={() => set?.("timeline", "rush-30d")} sub="Live in 30 days — usually via Dignitas seller-of-record while your own LLC bakes.">
-            30-day rush
-          </Chip>
+          <button
+            type="button"
+            disabled={euSelected}
+            onClick={() => !euSelected && set?.("timeline", "rush-30d")}
+            className={cn(
+              "text-left rounded-xl border px-4 py-3 transition w-full",
+              state.timeline === "rush-30d" && !euSelected ? "border-primary bg-primary/10" : "border-border/40 hover:border-primary/40",
+              euSelected && "opacity-40 cursor-not-allowed",
+            )}
+          >
+            <div className="flex items-center gap-2 font-medium">
+              {state.timeline === "rush-30d" && !euSelected && <Check className="h-4 w-4 text-primary" />}
+              30-day rush
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {euSelected ? "EU launches require 60+ days — rush unavailable." : "Live in 30 days — usually via Dignitas seller-of-record while your own LLC bakes."}
+            </p>
+          </button>
         </div>
       </div>
 
@@ -348,6 +402,24 @@ function ScreenLogistics({ state, set }: ScreenProps) {
           <Chip active={state.capital === "revenue-share"} onClick={() => set?.("capital", "revenue-share")} sub="Lower upfront, Dignitas seller-of-record, % of revenue.">
             Revenue-share
           </Chip>
+        </div>
+      </div>
+
+      <div className="mt-6">
+        <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Projected monthly GMV</p>
+        <p className="text-xs text-muted-foreground mb-3">
+          Required. Forecast only — sets the MoR tier and right-sizes the plan.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {GMV_BUCKETS.map((b) => (
+            <Chip
+              key={b.value}
+              active={state.projectedMonthlyGmv === b.value}
+              onClick={() => set?.("projectedMonthlyGmv", b.value)}
+            >
+              {b.label}
+            </Chip>
+          ))}
         </div>
       </div>
     </div>
