@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import { useWizardUrlState } from "@/hooks/useWizardUrlState";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { buildProposal, getService, PLATFORMS, SERVICES } from "@/data/catalog";
-import type { Objective, Persona, Region } from "@/lib/catalogSchema";
+import { ALL_ASSETS, type Asset, type Objective, type Persona, type Region } from "@/lib/catalogSchema";
 import type { ProposalItem } from "@/lib/wizardSolver";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +31,8 @@ const OBJECTIVE_OPTIONS: { id: Objective; label: string; blurb: string }[] = [
   { id: "first-intl-order",     label: "Win our first international order",      blurb: "Buyers need to find and trust us." },
   { id: "us-market",            label: "Sell in the US",                          blurb: "Marketplaces, D2C, or both." },
   { id: "eu-market",            label: "Sell in the EU",                          blurb: "Clear ESPR / DPP customs cleanly." },
+  { id: "uk-market",            label: "Sell in the UK",                          blurb: "Non-standard track — scoping deposit required." },
+  { id: "gcc-market",           label: "Sell in the GCC",                         blurb: "Non-standard track — scoping deposit required." },
   { id: "payment-rails",        label: "Get paid in USD/EUR cleanly",             blurb: "Stripe, Mercury, Wise — without bounces." },
   { id: "suspension-defense",   label: "Avoid getting suspended",                 blurb: "Stripe / Walmart / Amazon clean-hands setup." },
   { id: "find-pk-manufacturer", label: "Source from a Pakistani factory",         blurb: "Shortlist, QC, inspections." },
@@ -45,6 +47,35 @@ const REGION_OPTIONS: { id: Region; label: string }[] = [
   { id: "PK",  label: "Pakistan (domestic)" },
 ];
 
+const ASSET_OPTIONS: { id: Asset; group: "US" | "EU/UK" | "PK" | "Digital"; label: string; tooltip: string }[] = [
+  { id: "us-llc",                group: "US",      label: "Active US LLC",          tooltip: "You maintain a registered US LLC in good standing." },
+  { id: "us-c-corp",             group: "US",      label: "Active US C-Corp",       tooltip: "You operate a registered US C-Corporation." },
+  { id: "us-ein",                group: "US",      label: "US EIN (Tax ID)",        tooltip: "You possess an active Employer Identification Number from the IRS." },
+  { id: "us-bank",               group: "US",      label: "US Business Bank",       tooltip: "You have a US-domiciled corporate bank account." },
+  { id: "eu-oss-vat",            group: "EU/UK",   label: "EU OSS VAT Reg.",        tooltip: "You are registered for the EU One-Stop Shop VAT scheme." },
+  { id: "eu-rp",                 group: "EU/UK",   label: "EU Responsible Person",  tooltip: "You have a contracted local representative for EU CE/EPR compliance." },
+  { id: "uk-ltd",                group: "EU/UK",   label: "UK Ltd Company",         tooltip: "You operate an active UK Private Limited Company." },
+  { id: "offshore-jurisdiction", group: "EU/UK",   label: "Offshore Jurisdiction",  tooltip: "You maintain an entity in a zero-tax or offshore financial center." },
+  { id: "pk-ntn",                group: "PK",      label: "Active PK NTN",          tooltip: "You are actively registered with the Federal Board of Revenue in Pakistan." },
+  { id: "alibaba-gold",          group: "PK",      label: "Alibaba Gold Supplier",  tooltip: "You are a verified Gold-tier supplier on Alibaba.com." },
+  { id: "amazon-sc-us",          group: "Digital", label: "Amazon Seller Central",  tooltip: "You have an active Amazon US Seller Central account." },
+  { id: "shopify-live",          group: "Digital", label: "Active Shopify Store",   tooltip: "You operate an independent Shopify storefront currently processing sales." },
+];
+
+const GMV_BUCKETS: { value: number; label: string }[] = [
+  { value: 5000,   label: "Under $10k/month" },
+  { value: 25000,  label: "$10k – $50k/month" },
+  { value: 75000,  label: "$50k – $100k/month" },
+  { value: 150000, label: "$100k+/month" },
+];
+
+const MOR_TIERS = [
+  { gmvCap: 25000,  pct: 18, label: "Under $25k/mo" },
+  { gmvCap: 100000, pct: 12, label: "$25k – $100k/mo" },
+  { gmvCap: 400000, pct: 8,  label: "$100k – $400k/mo" },
+  { gmvCap: Infinity, pct: 5, label: "$400k+/mo" },
+];
+
 // Channels: derived directly from PLATFORMS so we never drift.
 const CHANNEL_OPTIONS = PLATFORMS.map((p) => ({ id: p.id, label: p.label }));
 
@@ -52,12 +83,13 @@ const CHANNEL_OPTIONS = PLATFORMS.map((p) => ({ id: p.id, label: p.label }));
 
 const SCREENS = [
   { n: 1, label: "Footprint" },
-  { n: 2, label: "Markets" },
-  { n: 3, label: "Objectives" },
-  { n: 4, label: "Channels" },
-  { n: 5, label: "Logistics" },
-  { n: 6, label: "Contact" },
-  { n: 7, label: "Plan" },
+  { n: 2, label: "Assets" },
+  { n: 3, label: "Markets" },
+  { n: 4, label: "Objectives" },
+  { n: 5, label: "Channels" },
+  { n: 6, label: "Logistics" },
+  { n: 7, label: "Contact" },
+  { n: 8, label: "Plan" },
 ] as const;
 
 type LeadForm = { company: string; name: string; email: string; whatsapp: string };
@@ -71,11 +103,12 @@ export function Wizard() {
   const canAdvance = useMemo(() => {
     switch (screen) {
       case 1: return state.personas.length > 0;
-      case 2: return state.regions.length > 0;
-      case 3: return state.objectives.length > 0;
-      case 4: return true;  // channels optional
-      case 5: return true;
-      case 6: return lead.company.trim() && lead.name.trim() && /.+@.+\..+/.test(lead.email);
+      case 2: return true;  // assets optional
+      case 3: return state.regions.length > 0;
+      case 4: return state.objectives.length > 0;
+      case 5: return true;  // channels optional
+      case 6: return !!state.projectedMonthlyGmv;
+      case 7: return Boolean(lead.company.trim() && lead.name.trim() && /.+@.+\..+/.test(lead.email));
       default: return true;
     }
   }, [screen, state, lead]);
@@ -83,7 +116,7 @@ export function Wizard() {
   function advance() {
     if (!canAdvance) return;
     trackEvent("wizard_screen_advance", { from: screen, state });
-    setScreen((s) => Math.min(7, s + 1));
+    setScreen((s) => Math.min(8, s + 1));
   }
 
   function back() {
@@ -98,31 +131,34 @@ export function Wizard() {
           <ScreenFootprint state={state} toggleIn={toggleIn} />
         )}
         {screen === 2 && (
-          <ScreenMarkets state={state} toggleIn={toggleIn} set={set} />
+          <ScreenAssets state={state} toggleIn={toggleIn} />
         )}
         {screen === 3 && (
-          <ScreenObjectives state={state} toggleIn={toggleIn} />
+          <ScreenMarkets state={state} toggleIn={toggleIn} set={set} />
         )}
         {screen === 4 && (
-          <ScreenChannels state={state} toggleIn={toggleIn} />
+          <ScreenObjectives state={state} toggleIn={toggleIn} />
         )}
         {screen === 5 && (
-          <ScreenLogistics state={state} set={set} />
+          <ScreenChannels state={state} toggleIn={toggleIn} />
         )}
         {screen === 6 && (
-          <ScreenCapture lead={lead} setLead={setLead} proposal={proposal} />
+          <ScreenLogistics state={state} set={set} />
         )}
         {screen === 7 && (
+          <ScreenCapture lead={lead} setLead={setLead} proposal={proposal} />
+        )}
+        {screen === 8 && (
           <ScreenWorkspace proposal={proposal} state={state} lead={lead} onReset={() => { reset(); setScreen(1); }} />
         )}
       </div>
-      {screen < 7 && (
+      {screen < 8 && (
         <div className="mt-6 flex items-center justify-between">
           <Button variant="ghost" onClick={back} disabled={screen === 1}>
             <ArrowLeft className="h-4 w-4 mr-1" /> Back
           </Button>
           <Button onClick={advance} disabled={!canAdvance}>
-            {screen === 6 ? "See my plan" : "Continue"} <ArrowRight className="h-4 w-4 ml-1" />
+            {screen === 7 ? "See my plan" : "Continue"} <ArrowRight className="h-4 w-4 ml-1" />
           </Button>
         </div>
       )}

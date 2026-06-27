@@ -2167,9 +2167,28 @@ export function buildProposal(input: ProposalInput): ProposalResult {
     });
   }
 
+  // Split labor by volume-discount eligibility. SOR, scoping deposits,
+  // pass-through 3PL setup, and similar carve-outs participate in the
+  // total but never reduce against the volume discount.
+  const EXCLUDED = new Set<string>([
+    "sor-core-listing-flat-fee",
+    "sor-omnichannel-listing",
+    "uk-scoping-deposit",
+    "gcc-scoping-deposit",
+    "diagnostic-scoping-consultation",
+    "diaspora-launch-diagnostic",
+    "foreign-buyer-sourcing-diagnostic",
+    "digital-brand-rails-diagnostic",
+    "eu-compliant-logistics-framework",
+    "local-banking-setup",
+    "freight-forwarding-intro",
+    "us-product-liability-insurance",
+    "eu-product-liability-insurance",
+  ]);
+  const discountableLabor = labor.reduce((s, i) => s + (EXCLUDED.has(i.slug) ? 0 : i.amount), 0);
   const laborSubtotal = labor.reduce((s, i) => s + i.amount, 0);
-  const { active, next } = volumeTierFor(laborSubtotal);
-  const volumeDiscountAmt = Math.round((laborSubtotal * active.pct) / 100);
+  const { active, next } = volumeTierFor(discountableLabor);
+  const volumeDiscountAmt = Math.round((discountableLabor * active.pct) / 100);
 
   // Wizard discount is now pure volume-based. Flat-rate `/offers/*` landings
   // are a separate paid-traffic surface and do not stack with wizard discounts.
