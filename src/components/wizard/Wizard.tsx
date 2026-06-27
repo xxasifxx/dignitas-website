@@ -533,6 +533,25 @@ function ScreenWorkspace({ proposal, state, lead, onReset }: {
         ))}
       </ul>
 
+      {proposal.items.some((i) => i.slug.startsWith("sor-")) && (
+        <div className="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-4">
+          <p className="text-sm font-medium">Merchant-of-Record revenue model</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Your plan includes Dignitas as seller of record. We take a tiered % of monthly GMV — blended per brand, not per channel.
+          </p>
+          <table className="mt-3 w-full text-xs">
+            <tbody>
+              {MOR_TIERS.map((t) => (
+                <tr key={t.label} className="border-t border-border/20">
+                  <td className="py-2 text-muted-foreground">{t.label}</td>
+                  <td className="py-2 text-right font-mono">{t.pct}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
       {proposal.removedByChoiceGroup.length > 0 && (
         <p className="mt-4 text-xs text-muted-foreground">
           We kept the higher tier in {proposal.removedByChoiceGroup.length} bundled choice
