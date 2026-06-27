@@ -16,7 +16,7 @@
  * Unknown tokens are dropped silently — we never throw on bad URL input.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ALL_PERSONAS, type Objective, type Persona, type Region } from "@/lib/catalogSchema";
+import { ALL_ASSETS, ALL_PERSONAS, type Asset, type Objective, type Persona, type Region } from "@/lib/catalogSchema";
 import { solve, type Proposal, type SolverInput } from "@/lib/wizardSolver";
 
 const VALID_PERSONAS = new Set<string>(ALL_PERSONAS);
@@ -29,7 +29,10 @@ const VALID_REGIONS = new Set<Region>(["US", "EU", "UK", "GCC", "PK"]);
 const VALID_CHANNELS = new Set<string>([
   "amazon", "walmart", "shopify", "etsy", "ebay",
   "tiktok-shop", "faire", "alibaba-gold", "alibaba-verified",
+  "owned-web", "domestic-b2b",
 ]);
+const VALID_ASSETS = new Set<string>(ALL_ASSETS);
+const VALID_GMV_BUCKETS = new Set<number>([5000, 25000, 75000, 150000]);
 const VALID_TIMELINE = new Set<SolverInput["timeline"]>(["standard", "rush-30d"]);
 const VALID_CAPITAL = new Set<SolverInput["capital"]>(["upfront", "revenue-share"]);
 
@@ -52,6 +55,7 @@ const EMPTY: SolverInput = {
   channels: [],
   timeline: "standard",
   capital: "upfront",
+  assets: [],
 };
 
 function parseList<T>(raw: string | null, valid: Set<string>): T[] {
@@ -66,6 +70,9 @@ function readFromUrl(): SolverInput {
   const objectives = parseList<Objective>(p.get("objectives"), VALID_OBJECTIVES as Set<string>);
   const regions = parseList<Region>(p.get("regions"), VALID_REGIONS as Set<string>);
   const channels = parseList<string>(p.get("channels"), VALID_CHANNELS);
+  const assets = parseList<Asset>(p.get("assets"), VALID_ASSETS);
+  const gmvRaw = parseInt(p.get("gmv") ?? "", 10);
+  const projectedMonthlyGmv = VALID_GMV_BUCKETS.has(gmvRaw) ? gmvRaw : undefined;
   const timeline = (p.get("timeline") && VALID_TIMELINE.has(p.get("timeline") as SolverInput["timeline"]))
     ? (p.get("timeline") as SolverInput["timeline"]) : "standard";
   const capital = (p.get("capital") && VALID_CAPITAL.has(p.get("capital") as SolverInput["capital"]))
@@ -73,7 +80,10 @@ function readFromUrl(): SolverInput {
   const partner = p.get("partner")?.trim() || undefined;
   const hasForeignEntity = personas.includes("diaspora") || personas.includes("foreign-brand");
 
-  let base: SolverInput = { personas, objectives, regions, channels, timeline, capital, hasForeignEntity, partnerId: partner };
+  let base: SolverInput = {
+    personas, objectives, regions, channels, timeline, capital,
+    hasForeignEntity, partnerId: partner, assets, projectedMonthlyGmv,
+  };
 
   // One-shot situation preset: only applied when the wizard is otherwise empty.
   const sit = p.get("situation");
@@ -95,6 +105,8 @@ function writeToUrl(state: SolverInput) {
   setOrDel("objectives", state.objectives.join(","));
   setOrDel("regions", state.regions.join(","));
   setOrDel("channels", state.channels.join(","));
+  setOrDel("assets", state.assets.join(","));
+  setOrDel("gmv", state.projectedMonthlyGmv ? String(state.projectedMonthlyGmv) : "");
   setOrDel("timeline", state.timeline === "standard" ? "" : state.timeline);
   setOrDel("capital", state.capital === "upfront" ? "" : state.capital);
   setOrDel("partner", state.partnerId ?? "");
@@ -123,7 +135,7 @@ export function useWizardUrlState() {
     };
   }, [state]);
 
-  const toggleIn = useCallback(<K extends "personas" | "objectives" | "regions" | "channels">(
+  const toggleIn = useCallback(<K extends "personas" | "objectives" | "regions" | "channels" | "assets">(
     field: K, value: SolverInput[K][number],
   ) => {
     setState((prev) => {
@@ -135,12 +147,40 @@ export function useWizardUrlState() {
       if (field === "personas") {
         out.hasForeignEntity = out.personas.includes("diaspora") || out.personas.includes("foreign-brand");
       }
+      if (field === "objectives") {
+        // Region mutex: UK/GCC objectives can't coexist with US/EU.
+        const objs = out.objectives;
+        const hasOfframp = objs.includes("uk-market") || objs.includes("gcc-market");
+        const hasMain = objs.includes("us-market") || objs.includes("eu-market");
+        if (hasOfframp && hasMain) {
+          out.objectives = objs.filter((o) => o === value) as typeof out.objectives;
+        }
+        // EU + rush is Phase 2 — silently demote rush.
+        if (out.objectives.includes("eu-market") && out.timeline === "rush-30d") {
+          out.timeline = "standard";
+        }
+      }
+      if (field === "regions") {
+        const r = out.regions;
+        const hasOfframp = r.includes("UK") || r.includes("GCC");
+        const hasMain = r.includes("US") || r.includes("EU");
+        if (hasOfframp && hasMain) {
+          out.regions = r.filter((x) => x === value) as typeof out.regions;
+        }
+      }
       return out;
     });
   }, []);
 
   const set = useCallback(<K extends keyof SolverInput>(field: K, value: SolverInput[K]) => {
-    setState((prev) => ({ ...prev, [field]: value }));
+    setState((prev) => {
+      const next = { ...prev, [field]: value };
+      // Guard: prevent rush on EU.
+      if (field === "timeline" && value === "rush-30d" && next.objectives.includes("eu-market")) {
+        next.timeline = "standard";
+      }
+      return next;
+    });
   }, []);
 
   const reset = useCallback(() => setState(EMPTY), []);
