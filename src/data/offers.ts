@@ -675,7 +675,7 @@ export const OFFERS: Offer[] = [
     includedSlugs: [
       { slug: "form-5472-annual-filing" },
       { slug: "uspto-maintenance-monitoring" },
-      { slug: "product-liability-insurance" },
+      { slug: "us-product-liability-insurance" },
     ],
     scopeCaps: [
       "One foreign-owned single-member LLC",
@@ -710,7 +710,7 @@ export const OFFERS: Offer[] = [
       { slug: "dignitas-bridge-with-parallel-llc" },
       { slug: "dignitas-brand-licensing" },
       { slug: "cross-border-payment-routing" },
-      { slug: "product-liability-insurance" },
+      { slug: "us-product-liability-insurance" },
       { slug: "amazon-listing-creation", qty: 10 },
     ],
     scopeCaps: [
