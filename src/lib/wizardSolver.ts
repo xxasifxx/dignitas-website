@@ -256,7 +256,7 @@ function step5_liabilityLocks(state: SolverInput, items: ProposalItem[]): Propos
 
   // SOR cart → force US product liability insurance.
   const anySor = items.some((it) => metaFor(it.slug)?.meta.liability_category === "SOR");
-  if (anySor && !cart.has("us-product-liability-insurance") && metaFor("us-product-liability-insurance")) {
+  if (anySor && metaFor("us-product-liability-insurance")) {
     cart.set("us-product-liability-insurance", {
       slug: "us-product-liability-insurance",
       locked: true,
@@ -271,7 +271,7 @@ function step5_liabilityLocks(state: SolverInput, items: ProposalItem[]): Propos
     const m = metaFor(it.slug);
     return m && (m.meta.regions_served?.includes("EU") ?? false);
   });
-  if (anyEu && !cart.has("eu-product-liability-insurance") && metaFor("eu-product-liability-insurance")) {
+  if (anyEu && metaFor("eu-product-liability-insurance")) {
     cart.set("eu-product-liability-insurance", {
       slug: "eu-product-liability-insurance",
       locked: true,
