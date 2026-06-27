@@ -30,6 +30,32 @@ export type Region = "US" | "EU" | "UK" | "GCC" | "PK";
 
 export type LiabilityCategory = "SOR" | "REGULATORY" | "FINANCIAL" | "NONE";
 
+/**
+ * Asset chip vocabulary (Screen 2 of the wizard). Leaf chips the user can
+ * select to declare existing infrastructure. Umbrella aliases (e.g.
+ * `us-entity`, `eu-entity`) are resolved in `assetAliases.ts` at suppression
+ * time so metadata can target a family rather than every leaf.
+ */
+export type Asset =
+  | "us-llc"
+  | "us-c-corp"
+  | "us-ein"
+  | "us-bank"
+  | "eu-oss-vat"
+  | "eu-rp"
+  | "uk-ltd"
+  | "offshore-jurisdiction"
+  | "pk-ntn"
+  | "alibaba-gold"
+  | "amazon-sc-us"
+  | "shopify-live";
+
+export const ALL_ASSETS: Asset[] = [
+  "us-llc", "us-c-corp", "us-ein", "us-bank",
+  "eu-oss-vat", "eu-rp", "uk-ltd", "offshore-jurisdiction",
+  "pk-ntn", "alibaba-gold", "amazon-sc-us", "shopify-live",
+];
+
 export type Prerequisite = {
   slug: string;
   /** hard = solver injects automatically; soft = solver suggests, UI shows. */
@@ -76,6 +102,28 @@ export type CatalogServiceMetadata = {
   choice_group?: string;
   /** Higher tier wins inside the same choice_group. */
   choice_tier?: number;
+  /**
+   * Suppression: if user-declared `assets[]` intersects any token here
+   * (after umbrella alias expansion), the SKU is dropped during baseFilter.
+   * Evaluated as OR.
+   */
+  suppress_when_user_owns?: string[];
+  /**
+   * Hard channel filter. If non-empty, SKU is dropped unless wizard
+   * `channels[]` intersects this list.
+   */
+  requires_channel?: string[];
+  /**
+   * DSL string (same grammar as substitutes[].condition) evaluated at the
+   * liability-locks step. If present and false, the maintenance attachment
+   * is skipped. If absent, maintenance_slug attaches unconditionally
+   * (legacy behaviour).
+   */
+  maintenance_applies_when?: string;
+  /** Excluded from the volume-discount engine in buildProposal. */
+  exclude_from_volume_discount?: boolean;
+  /** Optional guarantee tag (e.g. "poa-best-effort"). */
+  guarantee_slug?: string;
   flags: {
     is_rush_eligible: boolean;
     is_sor_only: boolean;
