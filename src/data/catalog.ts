@@ -1120,7 +1120,7 @@ export const SERVICES: Service[] = [
   },
 
   // ============================================================
-  // STUBS — [STUB — confirm pricing] — added by the conversational
+  // STUBS — — added by the conversational
   // wizard to cover real client shapes not in the original catalog.
   // These are functional line items with placeholder prices; review
   // before any client-facing send.
@@ -1141,7 +1141,7 @@ export const SERVICES: Service[] = [
     slug: "brand-asset-migration-audit",
     phase: "foundation", subgroup: "brand-identity",
     title: "Brand asset migration & audit",
-    summary: "[STUB — confirm pricing] Audit existing brand assets and prepare them for a new market.",
+    summary: "Audit existing brand assets and prepare them for a new market.",
     description: "Logo files, photography library, packaging artwork, and tone-of-voice docs reviewed for US-market fit. Outputs print-ready and web-ready versions; flags anything that needs reshoot or relicense before launch.",
     price: { type: "flat", amount: 280 },
     delivery: "one-time",
@@ -1151,7 +1151,7 @@ export const SERVICES: Service[] = [
     slug: "shopify-locale-expansion",
     phase: "storefront", subgroup: "owned-web",
     title: "Shopify locale expansion (.com from existing store)",
-    summary: "[STUB — confirm pricing] Add a US storefront to an existing Shopify (.ca/.co.uk/etc).",
+    summary: "Add a US storefront to an existing Shopify (.ca/.co.uk/etc).",
     description: "Configures Shopify Markets for the US locale on your existing store: USD pricing, US shipping zones, US tax automation, US-routed checkout, .com domain wiring. Preserves your existing customer data and reviews.",
     price: { type: "base", amount: 380 },
     delivery: "one-time",
@@ -1161,7 +1161,7 @@ export const SERVICES: Service[] = [
     slug: "dignitas-bridge-with-parallel-llc",
     phase: "market-access", subgroup: "marketplaces",
     title: "Dignitas bridge — sell now, transition to your LLC",
-    summary: "[STUB — confirm pricing] Revenue in weeks via Dignitas seller-of-record while your US entity bakes in parallel.",
+    summary: "Revenue in weeks via Dignitas seller-of-record while your US entity bakes in parallel.",
     description: "We list under the Dignitas seller-of-record so you start collecting US revenue and reviews immediately. In parallel we stand up your own Clean Hands LLC, EIN, bank, and trademark. At month 6–12 we transition the listings, reviews, and ranking to your entity. Priced as a one-time setup; revenue-share governed by the standard Dignitas terms.",
     price: { type: "flat", amount: 750 },
     delivery: "one-time",
@@ -1171,7 +1171,7 @@ export const SERVICES: Service[] = [
     slug: "sourcing-qc-retainer",
     phase: "market-access", subgroup: "marketplaces",
     title: "Sourcing & QC retainer (Pakistan-side)",
-    summary: "[STUB — confirm pricing] Boots-on-ground sourcing and quality control from our Sialkot team.",
+    summary: "Boots-on-ground sourcing and quality control from our Sialkot team.",
     description: "For US-based or foreign founders sourcing from Pakistan: factory shortlisting, sample coordination, pre-production sample sign-off, and per-shipment QC inspection. Monthly retainer with a per-shipment inspection allowance.",
     price: { type: "monthly", amount: 450 },
     delivery: "recurring",
@@ -1181,7 +1181,7 @@ export const SERVICES: Service[] = [
     slug: "b2b-to-dtc-sprint",
     phase: "storefront", subgroup: "owned-web",
     title: "B2B → DTC launch sprint",
-    summary: "[STUB — confirm pricing] Add your first DTC channel without abandoning your wholesale business.",
+    summary: "Add your first DTC channel without abandoning your wholesale business.",
     description: "For factories or wholesale brands launching their first consumer-facing channel: SKU rationalization for DTC, MAP policy draft, Shopify build, initial paid ads spend, and a one-page playbook for keeping your wholesale buyers comfortable.",
     price: { type: "flat", amount: 950 },
     delivery: "one-time",
@@ -1191,7 +1191,7 @@ export const SERVICES: Service[] = [
     slug: "eu-expansion-from-us",
     phase: "market-access", subgroup: "eu-compliance",
     title: "EU expansion from an established US listing",
-    summary: "[STUB — confirm pricing] Add EU as a second market for an existing US seller — paperwork bundle.",
+    summary: "Add EU as a second market for an existing US seller — paperwork bundle.",
     description: "For US-based sellers (Amazon, Shopify, Walmart) adding EU as a second market: EORI, EU authorised representative, product liability cover, DPP data scaffold, and Amazon EU marketplace approval. Re-uses your existing listings, photography, and reviews.",
     price: { type: "flat", amount: 1200 },
     delivery: "one-time",
@@ -1201,7 +1201,7 @@ export const SERVICES: Service[] = [
     slug: "rush-compliance-sprint",
     phase: "market-access", subgroup: "eu-compliance",
     title: "Rush EU compliance — single shipment",
-    summary: "[STUB — confirm pricing] DPP + paperwork in time for a shipment already booked.",
+    summary: "DPP + paperwork in time for a shipment already booked.",
     description: "Compressed timeline for factories with a buyer-mandated DPP or compliance demand for a specific shipment in the next 2–4 weeks. We drop nice-to-haves, focus on what border control actually scans, and ship the on-product tags by courier.",
     price: { type: "flat", amount: 1400 },
     delivery: "one-time",
@@ -1211,7 +1211,7 @@ export const SERVICES: Service[] = [
     slug: "rush-expo-sprint",
     phase: "storefront", subgroup: "expo-kit",
     title: "Rush expo kit — booth in <2 weeks",
-    summary: "[STUB — confirm pricing] Compressed catalog + sizzle reel + NFC cards for a booked expo.",
+    summary: "Compressed catalog + sizzle reel + NFC cards for a booked expo.",
     description: "For factories whose booth opens in less than two weeks: rush production of the catalog, a short factory sizzle reel cut from existing footage, NFC cards for every sales rep, and Alibaba Gold profile if the audience justifies it.",
     price: { type: "flat", amount: 1100 },
     delivery: "one-time",
