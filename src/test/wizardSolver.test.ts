@@ -11,6 +11,7 @@ const baseInput: SolverInput = {
   channels: [],
   timeline: "standard",
   capital: "upfront",
+  assets: [],
 };
 
 function run(overrides: Partial<SolverInput>) {

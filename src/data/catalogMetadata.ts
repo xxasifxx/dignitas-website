@@ -79,6 +79,7 @@ export const METADATA_OVERRIDES: Record<string, Override> = {
     liability_category: "FINANCIAL",
     choice_group: "us-entity",
     choice_tier: 1,
+    suppress_when_user_owns: ["us-entity"],
     substitutes: [
       {
         target_slug: "dignitas-bridge-with-parallel-llc",
@@ -97,6 +98,14 @@ export const METADATA_OVERRIDES: Record<string, Override> = {
       },
     ],
     flags: { is_rush_eligible: false, is_sor_only: false, is_partner_only: false, maintenance_slug: "form-5472-annual-filing" },
+  },
+  "bring-your-own-entity-audit": {
+    personas_served: ALL,
+    objectives_served: ["us-market", "payment-rails", "suspension-defense"],
+    regions_served: ["US"],
+    liability_category: "REGULATORY",
+    choice_group: "us-entity",
+    choice_tier: 2,
   },
   "us-ccorp-formation": {
     personas_served: NO_DIASPORA,
@@ -223,6 +232,7 @@ export const METADATA_OVERRIDES: Record<string, Override> = {
   "tiktok-shop-seller-setup": {
     objectives_served: ["us-market"],
     regions_served: ["US"],
+    requires_channel: ["tiktok-shop"],
     substitutes: [
       {
         target_slug: "tiktok-shop-us-business-representative",
@@ -295,6 +305,112 @@ export const METADATA_OVERRIDES: Record<string, Override> = {
     liability_category: "NONE",
     flags: { is_rush_eligible: true, is_sor_only: false, is_partner_only: false, is_wedge_fallback: true },
   },
+
+  // ====== Round 7 net-new SKUs ======
+  "uk-scoping-deposit": {
+    personas_served: ALL, objectives_served: ["uk-market"], regions_served: ["UK"],
+    liability_category: "NONE",
+    exclude_from_volume_discount: true,
+    flags: { is_rush_eligible: false, is_sor_only: false, is_partner_only: false, is_wedge_fallback: true },
+  },
+  "gcc-scoping-deposit": {
+    personas_served: ALL, objectives_served: ["gcc-market"], regions_served: ["GCC"],
+    liability_category: "NONE",
+    exclude_from_volume_discount: true,
+    flags: { is_rush_eligible: false, is_sor_only: false, is_partner_only: false, is_wedge_fallback: true },
+  },
+  "sor-core-listing-flat-fee": {
+    personas_served: ALL, objectives_served: ["us-market"], regions_served: ["US"],
+    liability_category: "SOR",
+    choice_group: "sor-tier", choice_tier: 2,
+    exclude_from_volume_discount: true,
+    substitutes: [
+      { target_slug: "sor-omnichannel-listing", condition: "capital:revenue-share", reason: "Rev-share path consolidates to omnichannel MoR." },
+      { target_slug: "sor-omnichannel-listing", condition: "channel:tiktok-shop && channel:amazon", reason: "Multi-marketplace MoR ships as omnichannel." },
+    ],
+    flags: { is_rush_eligible: true, is_sor_only: true, is_partner_only: false },
+  },
+  "sor-omnichannel-listing": {
+    personas_served: ALL, objectives_served: ["us-market"], regions_served: ["US"],
+    liability_category: "SOR",
+    choice_group: "sor-tier", choice_tier: 3,
+    exclude_from_volume_discount: true,
+    flags: { is_rush_eligible: true, is_sor_only: true, is_partner_only: false },
+  },
+  "amazon-poa-development": {
+    personas_served: ALL, objectives_served: ["suspension-defense"], regions_served: ["US"],
+    requires_channel: ["amazon"],
+    liability_category: "NONE",
+    guarantee_slug: "poa-best-effort",
+    prerequisites: [{ slug: "emergency-legal-consultation", type: "soft", reason: "Triage with marketplace counsel sharpens the POA narrative." }],
+  },
+  "emergency-legal-consultation": {
+    personas_served: ALL, objectives_served: ["suspension-defense"], regions_served: ["US"],
+    liability_category: "NONE",
+  },
+  "eu-company-formation": {
+    personas_served: ALL, objectives_served: ["eu-market"], regions_served: ["EU"],
+    liability_category: "REGULATORY",
+    suppress_when_user_owns: ["eu-entity"],
+    choice_group: "eu-entity", choice_tier: 1,
+  },
+  "eu-vat-registration": {
+    personas_served: ALL, objectives_served: ["eu-market"], regions_served: ["EU"],
+    liability_category: "REGULATORY",
+    suppress_when_user_owns: ["eu-oss-vat"],
+  },
+  "epr-compliance-audit": {
+    personas_served: ALL, objectives_served: ["eu-market"], regions_served: ["EU"],
+    liability_category: "REGULATORY",
+    maintenance_applies_when: "channel:shopify || channel:owned-web",
+  },
+  "eu-compliant-logistics-framework": {
+    personas_served: ALL, objectives_served: ["eu-market"], regions_served: ["EU"],
+    liability_category: "NONE",
+    exclude_from_volume_discount: true,
+  },
+  "eu-customs-brokerage-setup": {
+    personas_served: ALL, objectives_served: ["eu-market"], regions_served: ["EU"],
+    liability_category: "REGULATORY",
+  },
+  "pk-corporate-registration": {
+    personas_served: PK_ONLY, objectives_served: ["domestic-b2b", "first-intl-order"], regions_served: ["PK"],
+    liability_category: "REGULATORY",
+    suppress_when_user_owns: ["pk-tax"],
+  },
+  "gst-ntn-enrollment": {
+    personas_served: PK_ONLY, objectives_served: ["domestic-b2b", "first-intl-order"], regions_served: ["PK"],
+    liability_category: "REGULATORY",
+    suppress_when_user_owns: ["pk-ntn"],
+  },
+  "local-banking-setup": {
+    personas_served: PK_ONLY, objectives_served: ["domestic-b2b", "first-intl-order"], regions_served: ["PK"],
+    liability_category: "NONE",
+    exclude_from_volume_discount: true,
+  },
+  "pk-factory-matchmaking": {
+    personas_served: ["foreign-brand", "diaspora"], objectives_served: ["find-pk-manufacturer"], regions_served: ["PK"],
+    liability_category: "NONE",
+  },
+  "export-readiness-audit": {
+    personas_served: ["pk-factory", "pk-brand"], objectives_served: ["first-intl-order"], regions_served: ["PK"],
+    liability_category: "NONE",
+  },
+  "multi-state-nexus-reconciliation": {
+    personas_served: ALL, objectives_served: ["us-market", "payment-rails"], regions_served: ["US"],
+    liability_category: "FINANCIAL",
+  },
+  "walmart-marketplace-setup": {
+    personas_served: ALL, objectives_served: ["us-market"], regions_served: ["US"],
+    requires_channel: ["walmart"],
+    liability_category: "NONE",
+  },
+  "tiktok-shop-management": {
+    personas_served: ALL, objectives_served: ["us-market"], regions_served: ["US"],
+    requires_channel: ["tiktok-shop"],
+    liability_category: "NONE",
+    prerequisites: [{ slug: "tiktok-shop-seller-setup", type: "hard", reason: "Retainer attaches to an active TikTok Shop seller account." }],
+  },
   "alibaba-gold-onboarding": {
     personas_served: ["pk-factory", "pk-brand"],
     objectives_served: ["first-intl-order"],
@@ -349,6 +465,11 @@ export function resolveMetadata(service: Service): CatalogServiceMetadata {
     liability_category: override.liability_category ?? base.liability_category,
     choice_group: override.choice_group ?? service.choiceGroup,
     choice_tier: override.choice_tier ?? service.choiceTier,
+    suppress_when_user_owns: override.suppress_when_user_owns,
+    requires_channel: override.requires_channel,
+    maintenance_applies_when: override.maintenance_applies_when,
+    exclude_from_volume_discount: override.exclude_from_volume_discount,
+    guarantee_slug: override.guarantee_slug,
     flags: { ...DEFAULT_FLAGS, ...(override.flags ?? {}) },
   };
 }

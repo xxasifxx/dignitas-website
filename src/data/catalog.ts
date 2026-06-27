@@ -1511,6 +1511,226 @@ export const SERVICES: Service[] = [
     delivery: "one-time",
     icon: CreditCard,
   },
+
+  // ============================================================
+  // Round 7 net-new SKUs — researcher-spec, deterministic rules
+  // ============================================================
+
+  // ---- Scoping / off-ramp deposits ----
+  {
+    slug: "uk-scoping-deposit",
+    phase: "foundation", subgroup: "discoverability",
+    title: "UK market scoping deposit",
+    summary: "Paid scoping session for UK expansion — credited toward any engagement we propose.",
+    description: "A dedicated $199 deposit for scoping UK market entry. UK is not yet a standard track at Dignitas; this session maps your specific path (Companies House, VAT, IOSS, marketplace approvals) and is fully credited toward whatever engagement we ultimately propose.",
+    price: { type: "flat", amount: 199 },
+    delivery: "one-time",
+    icon: FileSearch,
+  },
+  {
+    slug: "gcc-scoping-deposit",
+    phase: "foundation", subgroup: "discoverability",
+    title: "GCC market scoping deposit",
+    summary: "Paid scoping session for UAE / Saudi / wider GCC expansion — fully credited.",
+    description: "A dedicated $199 deposit for scoping GCC entry. GCC is not yet a standard track; this session covers free-zone vs onshore, GCC trademark, Noon/Amazon.ae onboarding, and Halal cert routing. Credited 1:1 toward the engagement we propose.",
+    price: { type: "flat", amount: 199 },
+    delivery: "one-time",
+    icon: FileSearch,
+  },
+
+  // ---- Asset-aware entity audits ----
+  {
+    slug: "bring-your-own-entity-audit",
+    phase: "foundation", subgroup: "us-clean-hands",
+    title: "Bring-your-own-entity audit",
+    summary: "Compliance review of your existing US LLC/C-Corp before we plug it into the rest of the stack.",
+    description: "If you already have a US entity, we audit its standing, registered agent, EIN status, banking, and digital footprint to make sure it's actually 'clean hands' before we file trademarks, open Amazon, or run Stripe through it. Replaces the formation SKU; everything downstream still ships.",
+    price: { type: "flat", amount: 150 },
+    delivery: "one-time",
+    icon: ShieldCheck,
+  },
+
+  // ---- SOR tier ----
+  {
+    slug: "sor-core-listing-flat-fee",
+    phase: "market-access", subgroup: "marketplaces",
+    title: "Dignitas SOR — core listing (upfront)",
+    summary: "Upfront flat-fee Merchant-of-Record placement under Dignitas. We become the seller of record for your SKUs.",
+    description: "Flat-fee path to Dignitas seller-of-record placement on a single marketplace. We carry the seller account, the product liability, and the buyer relationship; you ship to our 3PL and get paid net of MoR take-rate. Upfront fee replaces the rev-share tier.",
+    price: { type: "flat", amount: 2400 },
+    delivery: "one-time",
+    icon: ShieldCheck,
+  },
+  {
+    slug: "sor-omnichannel-listing",
+    phase: "market-access", subgroup: "marketplaces",
+    title: "Dignitas SOR — omnichannel (rev-share)",
+    summary: "Rev-share Merchant-of-Record placement across Amazon, Shopify, TikTok Shop, and Walmart.",
+    description: "Zero-upfront MoR placement across multiple channels. Dignitas is the seller of record everywhere. You pay only the tiered GMV take-rate (18 / 12 / 8 / 5% by monthly bracket); we cover setup, liability, and ongoing seller-side ops.",
+    price: { type: "flat", amount: 0, note: "Tiered GMV take-rate: 18% (<$25k), 12% (<$100k), 8% (<$400k), 5% (≥$400k)" },
+    delivery: "one-time",
+    icon: ShieldCheck,
+  },
+
+  // ---- Amazon POA ----
+  {
+    slug: "amazon-poa-development",
+    phase: "market-access", subgroup: "marketplaces",
+    title: "Amazon Plan-of-Action drafting",
+    summary: "Best-effort POA drafting for suspended Amazon accounts. 50% credit on final rejection.",
+    description: "Forensic teardown of your suspension notice, root-cause mapping, and a Plan of Action drafted against Amazon's current reviewer criteria. Best-effort guarantee: if Amazon issues a final POA rejection within 30 days of submission, you receive 50% of this SKU's list price as wallet credit (post-volume-discount, non-stackable, 180-day expiry).",
+    price: { type: "flat", amount: 800 },
+    delivery: "one-time",
+    icon: Stamp,
+  },
+  {
+    slug: "emergency-legal-consultation",
+    phase: "market-access", subgroup: "marketplaces",
+    title: "Emergency marketplace legal consultation",
+    summary: "Priority triage with marketplace counsel — usually within 24h.",
+    description: "A 60-min triage session with marketplace-experienced counsel for accounts under suspension or IP attack. We formulate the defensive strategy and hand the next steps back to your account team.",
+    price: { type: "flat", amount: 150 },
+    delivery: "one-time",
+    icon: Scale,
+  },
+
+  // ---- EU stack ----
+  {
+    slug: "eu-company-formation",
+    phase: "market-access", subgroup: "eu-compliance",
+    title: "EU company formation",
+    summary: "Incorporation in an EU member state (typically NL or IE) with localized banking intro.",
+    description: "End-to-end EU incorporation via our partner network: choice of jurisdiction (typically NL/IE), registered office, local director nominee where required, OSS-eligible structure, and a curated intro to a local banking partner. Replaces the parallel-LLC path for true EU operations.",
+    price: { type: "flat", amount: 1200 },
+    delivery: "one-time",
+    icon: Building2,
+  },
+  {
+    slug: "eu-vat-registration",
+    phase: "market-access", subgroup: "eu-compliance",
+    title: "EU VAT / OSS registration",
+    summary: "Registration in the EU One-Stop-Shop VAT scheme.",
+    description: "Registers your EU entity (or Pakistani exporter via IOSS) into the EU OSS VAT framework so you can sell B2C across the bloc without registering in every member state.",
+    price: { type: "flat", amount: 400 },
+    delivery: "one-time",
+    icon: Receipt,
+  },
+  {
+    slug: "epr-compliance-audit",
+    phase: "market-access", subgroup: "eu-compliance",
+    title: "EU EPR compliance audit",
+    summary: "Audit of packaging, batteries, and WEEE under EU Extended Producer Responsibility.",
+    description: "Reviews your packaging, batteries, electronics, and textile inputs against EU EPR registers (Germany Verpackungsregister, France Triman, etc.) and produces the country-by-country registration plan.",
+    price: { type: "flat", amount: 600 },
+    delivery: "one-time",
+    icon: ClipboardList,
+  },
+  {
+    slug: "eu-compliant-logistics-framework",
+    phase: "market-access", subgroup: "eu-compliance",
+    title: "EU 3PL pass-through setup",
+    summary: "Setup of EU 3PL receiving via Bring / Rhenus / similar. Ongoing storage billed direct.",
+    description: "Sets up your inbound EU 3PL relationship with one of our network partners (Bring, Rhenus, or similar) including the IOR / customs broker handshake. The $850 is a one-time setup; ongoing storage, pick & pack, and freight are billed by the 3PL direct to you.",
+    price: { type: "flat", amount: 850, note: "Setup only. Ongoing 3PL fees billed direct." },
+    delivery: "one-time",
+    icon: Truck,
+  },
+  {
+    slug: "eu-customs-brokerage-setup",
+    phase: "market-access", subgroup: "eu-compliance",
+    title: "EU customs brokerage setup",
+    summary: "Establishes a dedicated EU customs brokerage account for high-volume importers.",
+    description: "Sets up a recurring EU customs brokerage relationship for brands moving multiple containers a year — bypasses the per-shipment broker fee structure and unlocks faster clearance.",
+    price: { type: "flat", amount: 500 },
+    delivery: "one-time",
+    icon: Truck,
+  },
+
+  // ---- PK domestic stack ----
+  {
+    slug: "pk-corporate-registration",
+    phase: "foundation", subgroup: "discoverability",
+    title: "PK SECP corporate registration",
+    summary: "Local SECP corporate entity registration in Pakistan.",
+    description: "Files your local Pakistani corporate entity with the SECP (PLC, SMC, or partnership), including memorandum/articles, NTN linkage, and bank account introductions for domestic B2B work.",
+    price: { type: "flat", amount: 200 },
+    delivery: "one-time",
+    icon: Building2,
+  },
+  {
+    slug: "gst-ntn-enrollment",
+    phase: "foundation", subgroup: "discoverability",
+    title: "FBR NTN + GST enrollment",
+    summary: "Federal Board of Revenue (FBR) registration for NTN and GST compliance.",
+    description: "Registers your entity with the Federal Board of Revenue for an active National Tax Number and GST file — required for any clean domestic B2B invoicing and for export tax refunds.",
+    price: { type: "flat", amount: 100 },
+    delivery: "one-time",
+    icon: Receipt,
+  },
+  {
+    slug: "local-banking-setup",
+    phase: "foundation", subgroup: "discoverability",
+    title: "PK corporate banking intro",
+    summary: "Curated introductions to PK corporate / supply-chain financing banking partners.",
+    description: "Free curated introductions to our PK banking partners for a corporate account or supply-chain financing line. We don't charge for the intro; the bank's account fees are theirs.",
+    price: { type: "flat", amount: 0 },
+    delivery: "one-time",
+    icon: Landmark,
+  },
+  {
+    slug: "pk-factory-matchmaking",
+    phase: "foundation", subgroup: "discoverability",
+    title: "PK factory matchmaking",
+    summary: "Targeted introductions to vetted PK manufacturers for foreign buyers.",
+    description: "Curated 1:1 introductions to vetted, audited PK manufacturers in your target category. Includes brief due-diligence dossiers on each factory.",
+    price: { type: "flat", amount: 500 },
+    delivery: "one-time",
+    icon: Users,
+  },
+  {
+    slug: "export-readiness-audit",
+    phase: "foundation", subgroup: "discoverability",
+    title: "Factory export-readiness audit",
+    summary: "Physical + paper audit of factory export capability and QC standards.",
+    description: "On-site (or remote-led) audit of factory conditions, documentation, QC procedures, and export capability. Produces a readiness scorecard and a gap-closure plan before we connect you to foreign buyers.",
+    price: { type: "flat", amount: 300 },
+    delivery: "one-time",
+    icon: ClipboardList,
+  },
+
+  // ---- US ongoing ops ----
+  {
+    slug: "multi-state-nexus-reconciliation",
+    phase: "market-access", subgroup: "us-clean-hands",
+    title: "Multi-state sales tax nexus reconciliation",
+    summary: "Quarterly economic nexus monitoring across all 50 US states.",
+    description: "Monitors your Amazon, Shopify, and TikTok GMV against each state's economic nexus threshold, registers where triggered, and reconciles filings quarterly. Sized for D2C brands clearing $25k/mo+.",
+    price: { type: "flat", amount: 600 },
+    delivery: "one-time",
+    icon: Calculator,
+  },
+  {
+    slug: "walmart-marketplace-setup",
+    phase: "market-access", subgroup: "marketplaces",
+    title: "Walmart Marketplace setup",
+    summary: "End-to-end Walmart Marketplace seller approval and listing optimization.",
+    description: "Walmart-specific approval shepherding (category gating is stricter than Amazon), seller central setup, and the first round of listing optimization. Pairs naturally with our Amazon engine.",
+    price: { type: "flat", amount: 800 },
+    delivery: "one-time",
+    icon: StoreIcon,
+  },
+
+  // ---- TikTok Shop management retainer ----
+  {
+    slug: "tiktok-shop-management",
+    phase: "growth", subgroup: "retainers",
+    title: "TikTok Shop management",
+    summary: "Monthly retainer for TikTok Shop affiliate outreach, content, and fulfillment ops.",
+    description: "Retained monthly management of your TikTok Shop: affiliate outreach, creator briefing, live shopping cadence, listing optimization, and fulfillment ops. Sized for active US sellers.",
+    price: { type: "monthly", amount: 750 },
+    delivery: "recurring",
+    icon: Video,
+  },
 ];
 
 
@@ -1947,9 +2167,28 @@ export function buildProposal(input: ProposalInput): ProposalResult {
     });
   }
 
+  // Split labor by volume-discount eligibility. SOR, scoping deposits,
+  // pass-through 3PL setup, and similar carve-outs participate in the
+  // total but never reduce against the volume discount.
+  const EXCLUDED = new Set<string>([
+    "sor-core-listing-flat-fee",
+    "sor-omnichannel-listing",
+    "uk-scoping-deposit",
+    "gcc-scoping-deposit",
+    "diagnostic-scoping-consultation",
+    "diaspora-launch-diagnostic",
+    "foreign-buyer-sourcing-diagnostic",
+    "digital-brand-rails-diagnostic",
+    "eu-compliant-logistics-framework",
+    "local-banking-setup",
+    "freight-forwarding-intro",
+    "us-product-liability-insurance",
+    "eu-product-liability-insurance",
+  ]);
+  const discountableLabor = labor.reduce((s, i) => s + (EXCLUDED.has(i.slug) ? 0 : i.amount), 0);
   const laborSubtotal = labor.reduce((s, i) => s + i.amount, 0);
-  const { active, next } = volumeTierFor(laborSubtotal);
-  const volumeDiscountAmt = Math.round((laborSubtotal * active.pct) / 100);
+  const { active, next } = volumeTierFor(discountableLabor);
+  const volumeDiscountAmt = Math.round((discountableLabor * active.pct) / 100);
 
   // Wizard discount is now pure volume-based. Flat-rate `/offers/*` landings
   // are a separate paid-traffic surface and do not stack with wizard discounts.

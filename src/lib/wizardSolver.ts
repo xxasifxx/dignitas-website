@@ -21,7 +21,11 @@
  */
 import { SERVICES, type Service } from "@/data/catalog";
 import { hasExplicitMetadata, resolveMetadata } from "@/data/catalogMetadata";
+import { canonical } from "@/data/slugAliases";
+import { userOwnsAny } from "@/data/assetAliases";
+import { WIZARD_RULES } from "@/data/wizardRules";
 import type {
+  Asset,
   CatalogServiceMetadata,
   Objective,
   Persona,
@@ -37,6 +41,8 @@ export type SolverInput = {
   timeline: "standard" | "rush-30d";
   capital: "upfront" | "revenue-share";
   partnerId?: string;
+  assets: Asset[];               // declared existing infrastructure
+  projectedMonthlyGmv?: number;  // bucketed forecast (5000 / 25000 / 75000 / 150000)
 };
 
 export type ProposalItem = {
@@ -45,7 +51,8 @@ export type ProposalItem = {
   lockReason?: string;
   substitutedFrom?: string;
   substitutionReason?: string;
-  source: "seed" | "prerequisite" | "substitute" | "liability" | "maintenance" | "wedge";
+  source: "seed" | "rule" | "prerequisite" | "substitute" | "liability" | "maintenance" | "wedge";
+  ruleId?: string;
 };
 
 export type Proposal = {
@@ -53,6 +60,8 @@ export type Proposal = {
   removedByChoiceGroup: { group: string; kept: string; dropped: string[] }[];
   wedgeFallback: boolean;
   cycleErrors: string[];
+  appliedRules: string[];
+  shortCircuited?: boolean;
 };
 
 // ---------- Helpers ----------
@@ -63,7 +72,8 @@ function intersects<T>(a: readonly T[] = [], b: readonly T[] = []): boolean {
 }
 
 function metaFor(slug: string): { svc: Service; meta: CatalogServiceMetadata } | null {
-  const svc = SERVICES.find((s) => s.slug === slug);
+  const resolved = canonical(slug);
+  const svc = SERVICES.find((s) => s.slug === resolved);
   if (!svc) return null;
   return { svc, meta: resolveMetadata(svc) };
 }
@@ -93,6 +103,29 @@ export function evalCondition(condition: string, state: SolverInput): boolean {
     if (!rawKey || rawVal === undefined) {
       throw new Error(`Bad condition token: "${tok}"`);
     }
+    // Numeric comparison: gmv:>=N, channelCount:>=N etc.
+    const cmpMatch = rawVal.match(/^(>=|<=|>|<)(\d+)$/);
+    if (cmpMatch) {
+      const [, op, nStr] = cmpMatch;
+      const n = parseInt(nStr, 10);
+      let lhs = 0;
+      switch (rawKey) {
+        case "gmv":           lhs = state.projectedMonthlyGmv ?? 0; break;
+        case "channelCount":  lhs = state.channels.length; break;
+        case "personaCount":  lhs = state.personas.length; break;
+        case "objectiveCount":lhs = state.objectives.length; break;
+        default: throw new Error(`Unknown numeric key: "${rawKey}"`);
+      }
+      let hit = false;
+      switch (op) {
+        case ">=": hit = lhs >= n; break;
+        case "<=": hit = lhs <= n; break;
+        case ">":  hit = lhs > n; break;
+        case "<":  hit = lhs < n; break;
+      }
+      results.push(hit);
+      continue;
+    }
     const negate = rawVal.startsWith("!");
     const val = negate ? rawVal.slice(1) : rawVal;
     let hit = false;
@@ -104,6 +137,7 @@ export function evalCondition(condition: string, state: SolverInput): boolean {
       case "objective": hit = state.objectives.includes(val as Objective); break;
       case "region":    hit = state.regions.includes(val as Region); break;
       case "partner":   hit = !!state.partnerId && state.partnerId === val; break;
+      case "asset":     hit = state.assets.includes(val as Asset); break;
       default:          throw new Error(`Unknown condition key: "${rawKey}"`);
     }
     results.push(negate ? !hit : hit);
@@ -122,9 +156,48 @@ function step1_baseFilter(state: SolverInput): Set<string> {
     if (state.personas.length && !intersects(meta.personas_served, state.personas)) continue;
     if (state.objectives.length && !intersects(meta.objectives_served, state.objectives)) continue;
     if (meta.regions_served && state.regions.length && !intersects(meta.regions_served, state.regions)) continue;
+    // requires_channel hard filter
+    if (meta.requires_channel && meta.requires_channel.length) {
+      if (!intersects(meta.requires_channel, state.channels)) continue;
+    }
+    // suppress_when_user_owns
+    if (meta.suppress_when_user_owns && userOwnsAny(meta.suppress_when_user_owns, state.assets)) continue;
     allowed.add(svc.slug);
   }
   return allowed;
+}
+
+// ---------- Rule evaluation ----------
+
+type RuleResult = { appliedIds: string[]; seeds: ProposalItem[]; shortCircuit: boolean };
+
+function step1b_evaluateRules(state: SolverInput, allowed: Set<string>): RuleResult {
+  const seeds = new Map<string, ProposalItem>();
+  const appliedIds: string[] = [];
+  let shortCircuit = false;
+  for (const rule of WIZARD_RULES) {
+    let matches = false;
+    try {
+      matches = evalCondition(rule.when, state);
+    } catch (err) {
+      if (import.meta.env?.DEV) console.warn(`[solver] bad rule condition ${rule.id}: ${(err as Error).message}`);
+      continue;
+    }
+    if (!matches) continue;
+    appliedIds.push(rule.id);
+    if (rule.shortCircuit) shortCircuit = true;
+    for (const rawSlug of rule.seed) {
+      const slug = canonical(rawSlug);
+      const got = metaFor(slug);
+      if (!got) continue;
+      // Short-circuit rules bypass the base filter entirely so the
+      // off-ramp deposit ships even when persona/region mismatch.
+      if (!rule.shortCircuit && !allowed.has(slug)) continue;
+      if (seeds.has(slug)) continue;
+      seeds.set(slug, { slug, locked: false, source: "rule", ruleId: rule.id });
+    }
+  }
+  return { appliedIds, seeds: Array.from(seeds.values()), shortCircuit };
 }
 
 /**
@@ -180,6 +253,8 @@ function step2_seedFromState(state: SolverInput, allowed: Set<string>): Proposal
       if (state.personas.length && !intersects(meta.personas_served, state.personas)) continue;
       // Skip SOR-only SKUs unless the user opted into revenue-share.
       if (meta.flags.is_sor_only && state.capital !== "revenue-share" && state.timeline !== "rush-30d") continue;
+      // Skip wedge fallbacks during normal seeding — they're step 7 only.
+      if (meta.flags.is_wedge_fallback) continue;
       seeded.set(svc.slug, { slug: svc.slug, locked: false, source: "seed" });
     }
   }
@@ -287,6 +362,16 @@ function step5_liabilityLocks(state: SolverInput, items: ProposalItem[]): Propos
     if (!m) continue;
     if (cart.has(m)) continue;
     if (!metaFor(m)) continue;
+    // maintenance_applies_when DSL gate
+    const gate = got?.meta.maintenance_applies_when;
+    if (gate) {
+      try {
+        if (!evalCondition(gate, state)) continue;
+      } catch (err) {
+        if (import.meta.env?.DEV) console.warn(`[solver] bad maintenance gate on ${it.slug}: ${(err as Error).message}`);
+        continue;
+      }
+    }
     cart.set(m, {
       slug: m,
       locked: true,
@@ -353,7 +438,27 @@ function step7_wedgeFallback(state: SolverInput, items: ProposalItem[]): { items
 export function solve(state: SolverInput): Proposal {
   const cycleErrors: string[] = [];
   const allowed = step1_baseFilter(state);
+
+  // Rule evaluation runs before generic seeding.
+  const ruled = step1b_evaluateRules(state, allowed);
+
+  if (ruled.shortCircuit) {
+    // UK/GCC off-ramp: emit only the rule seeds, no graph traversal.
+    return {
+      items: ruled.seeds,
+      removedByChoiceGroup: [],
+      wedgeFallback: false,
+      cycleErrors,
+      appliedRules: ruled.appliedIds,
+      shortCircuited: true,
+    };
+  }
+
   let items = step2_seedFromState(state, allowed);
+  // Merge rule seeds (rule wins on collision via source label).
+  for (const r of ruled.seeds) {
+    if (!items.some((i) => i.slug === r.slug)) items.push(r);
+  }
   items = step3_prerequisiteGraph(items, cycleErrors);
   items = step4_substitutionPass(state, items);
   items = step5_liabilityLocks(state, items);
@@ -365,5 +470,6 @@ export function solve(state: SolverInput): Proposal {
     removedByChoiceGroup: grouped.removed,
     wedgeFallback: wedged.wedge,
     cycleErrors,
+    appliedRules: ruled.appliedIds,
   };
 }
