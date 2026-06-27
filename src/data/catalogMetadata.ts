@@ -301,6 +301,26 @@ export const METADATA_OVERRIDES: Record<string, Override> = {
     liability_category: "NONE",
   },
 
+  // ====== Per-persona wedge fallbacks ======
+  "diaspora-launch-diagnostic": {
+    personas_served: ["diaspora"],
+    objectives_served: ["us-market", "eu-market", "first-intl-order", "find-pk-manufacturer"],
+    liability_category: "NONE",
+    flags: { is_rush_eligible: true, is_sor_only: false, is_partner_only: false, is_wedge_fallback: true, wedge_for_persona: "diaspora" },
+  },
+  "foreign-buyer-sourcing-diagnostic": {
+    personas_served: ["foreign-brand"],
+    objectives_served: ["find-pk-manufacturer", "first-intl-order"],
+    liability_category: "NONE",
+    flags: { is_rush_eligible: true, is_sor_only: false, is_partner_only: false, is_wedge_fallback: true, wedge_for_persona: "foreign-brand" },
+  },
+  "digital-brand-rails-diagnostic": {
+    personas_served: ["pk-brand"],
+    objectives_served: ["us-market", "payment-rails", "suspension-defense"],
+    liability_category: "NONE",
+    flags: { is_rush_eligible: true, is_sor_only: false, is_partner_only: false, is_wedge_fallback: true, wedge_for_persona: "pk-brand" },
+  },
+
   // ====== Choice groups already declared in catalog.ts get mirrored here ======
   "brand-identity-kit":          { choice_group: "brand-depth", choice_tier: 1 },
   "brand-guidelines-doc":        { choice_group: "brand-depth", choice_tier: 2 },

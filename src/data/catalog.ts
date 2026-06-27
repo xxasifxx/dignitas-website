@@ -456,7 +456,7 @@ export const SERVICES: Service[] = [
     delivery: "one-time",
     appliesTo: { situations: ["expo"] },
     icon: Building2,
-    choiceGroup: "owned-web", choiceTier: 2,
+    choiceGroup: "owned-web", choiceTier: 3,
   },
   {
     slug: "legacy-website-modernization",
@@ -1479,6 +1479,37 @@ export const SERVICES: Service[] = [
     price: { type: "flat", amount: 450 },
     delivery: "one-time",
     icon: FileSearch,
+  },
+  // ---------- Wedge fallbacks (per-persona diagnostic floors) ----------
+  {
+    slug: "diaspora-launch-diagnostic",
+    phase: "foundation", subgroup: "discoverability",
+    title: "Diaspora launch diagnostic",
+    summary: "60-min strategy session for diaspora founders relocating a brand into PK manufacturing or US/EU markets.",
+    description: "A paid scoping session for diaspora founders: we map your home-country entity, target market, and PK manufacturing partner — and you walk away with a written plan. Fully credited toward any engagement you book within 30 days.",
+    price: { type: "flat", amount: 199 },
+    delivery: "one-time",
+    icon: ClipboardList,
+  },
+  {
+    slug: "foreign-buyer-sourcing-diagnostic",
+    phase: "foundation", subgroup: "discoverability",
+    title: "Foreign buyer sourcing diagnostic",
+    summary: "60-min sourcing scope for foreign brands evaluating Pakistan as a manufacturing base.",
+    description: "A paid scoping session for foreign-brand buyers: we audit your spec, shortlist candidate Sialkot factories, and map the QC + compliance lift. Fully credited toward any sourcing or QC retainer you book within 30 days.",
+    price: { type: "flat", amount: 199 },
+    delivery: "one-time",
+    icon: FileSearch,
+  },
+  {
+    slug: "digital-brand-rails-diagnostic",
+    phase: "foundation", subgroup: "discoverability",
+    title: "Digital brand rails diagnostic",
+    summary: "60-min payments + platform diagnostic for PK brands hitting bank, Stripe, or marketplace blocks.",
+    description: "A paid scoping session for PK brands: we audit what's been bouncing — Stripe, Mercury, Walmart, Amazon — and map the Clean Hands or SOR path that unblocks revenue. Fully credited toward any engagement you book within 30 days.",
+    price: { type: "flat", amount: 199 },
+    delivery: "one-time",
+    icon: CreditCard,
   },
 ];
 
