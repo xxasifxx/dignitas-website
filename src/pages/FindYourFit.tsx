@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { UnifiedWizard } from "@/components/wizard/UnifiedWizard";
+import { Wizard } from "@/components/wizard/Wizard";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 /**
@@ -32,7 +32,7 @@ const FindYourFit = () => {
       </Helmet>
       <SiteHeader />
       <main className="flex-1 py-10 md:py-16">
-        <UnifiedWizard />
+        <Wizard />
       </main>
       <SiteFooter />
     </div>
