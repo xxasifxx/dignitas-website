@@ -20,7 +20,7 @@
  *   7. wedgeFallback      — empty cart? inject the persona-matched wedge SKU.
  */
 import { SERVICES, type Service } from "@/data/catalog";
-import { resolveMetadata } from "@/data/catalogMetadata";
+import { hasExplicitMetadata, resolveMetadata } from "@/data/catalogMetadata";
 import type {
   CatalogServiceMetadata,
   Objective,
@@ -149,42 +149,37 @@ function step2_seedFromState(state: SolverInput, allowed: Set<string>): Proposal
     }
   }
 
-  // Persona foundation seeds: SKUs flagged as foundation via subgroup +
-  // persona match. For now we seed every "foundation" phase SKU that
-  // matches the persona AND is in the foundational subgroups
-  // (discoverability, brand-identity, email-domain).
+  // Persona foundation seeds: foundation-phase SKUs in the core trust
+  // subgroups, matched by persona. Foreign-brand / diaspora skip these —
+  // they aren't building local PK trust signals.
   const FOUNDATIONAL_SUBGROUPS = new Set(["discoverability", "brand-identity", "email-domain"]);
-  for (const svc of SERVICES) {
-    if (!allowed.has(svc.slug)) continue;
-    if (svc.phase !== "foundation") continue;
-    if (!FOUNDATIONAL_SUBGROUPS.has(svc.subgroup)) continue;
-    const meta = resolveMetadata(svc);
-    if (!intersects(meta.personas_served, state.personas)) continue;
-    seeded.set(svc.slug, { slug: svc.slug, locked: false, source: "seed" });
+  const wantsFoundation = state.personas.some((p) => p === "pk-factory" || p === "pk-brand");
+  if (wantsFoundation) {
+    for (const svc of SERVICES) {
+      if (!allowed.has(svc.slug)) continue;
+      if (svc.phase !== "foundation") continue;
+      if (!FOUNDATIONAL_SUBGROUPS.has(svc.subgroup)) continue;
+      const meta = resolveMetadata(svc);
+      if (!intersects(meta.personas_served, state.personas)) continue;
+      seeded.set(svc.slug, { slug: svc.slug, locked: false, source: "seed" });
+    }
   }
 
   // Objective seeds: SKUs whose metadata `objectives_served` matches AND
   // whose subgroup is one of the "first-class" delivery subgroups per
   // objective. This keeps us from pulling every retainer into every cart.
-  const OBJECTIVE_DELIVERY_SUBGROUPS: Record<Objective, string[]> = {
-    "us-market":          ["us-clean-hands", "marketplaces", "owned-web"],
-    "eu-market":          ["eu-compliance"],
-    "uk-market":          ["eu-compliance"],
-    "gcc-market":         ["marketplaces"],
-    "payment-rails":      ["us-clean-hands"],
-    "suspension-defense": ["us-clean-hands"],
-    "first-intl-order":   ["discoverability", "expo-kit"],
-    "find-pk-manufacturer": ["expo-kit"],
-    "domestic-b2b":       ["discoverability", "domestic-b2b"],
-  };
+  // Objective seeds: only SKUs with EXPLICIT curated metadata seed from an
+  // objective. Default-tagged SKUs (retainers, growth programs) don't
+  // auto-seed — the user picks those in the workspace.
   for (const obj of state.objectives) {
-    const subs = OBJECTIVE_DELIVERY_SUBGROUPS[obj] ?? [];
     for (const svc of SERVICES) {
       if (!allowed.has(svc.slug)) continue;
-      if (!subs.includes(svc.subgroup)) continue;
+      if (!hasExplicitMetadata(svc.slug)) continue;
       const meta = resolveMetadata(svc);
       if (!meta.objectives_served.includes(obj)) continue;
       if (state.personas.length && !intersects(meta.personas_served, state.personas)) continue;
+      // Skip SOR-only SKUs unless the user opted into revenue-share.
+      if (meta.flags.is_sor_only && state.capital !== "revenue-share" && state.timeline !== "rush-30d") continue;
       seeded.set(svc.slug, { slug: svc.slug, locked: false, source: "seed" });
     }
   }
