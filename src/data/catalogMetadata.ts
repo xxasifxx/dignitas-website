@@ -251,9 +251,9 @@ export const METADATA_OVERRIDES: Record<string, Override> = {
   },
 
   // ====== Sourcing / PK ops (foreign-brand only) ======
-  "sourcing-qc-retainer":              { personas_served: ["foreign-brand", "diaspora", "pk-brand"], objectives_served: ["find-pk-manufacturer"], liability_category: "NONE" },
-  "pk-pre-shipment-inspection":        { personas_served: ["foreign-brand", "diaspora", "pk-brand"], objectives_served: ["find-pk-manufacturer"], liability_category: "NONE" },
-  "third-party-lab-testing-coordination": { personas_served: ["foreign-brand", "diaspora", "pk-brand"], objectives_served: ["find-pk-manufacturer", "eu-market"], liability_category: "REGULATORY" },
+  "sourcing-qc-retainer":              { personas_served: ["foreign-brand", "diaspora", "pk-brand"], objectives_served: ["find-pk-manufacturer"], regions_served: ["PK", "US", "EU", "UK", "GCC"], liability_category: "NONE" },
+  "pk-pre-shipment-inspection":        { personas_served: ["foreign-brand", "diaspora", "pk-brand"], objectives_served: ["find-pk-manufacturer"], regions_served: ["PK", "US", "EU", "UK", "GCC"], liability_category: "NONE" },
+  "third-party-lab-testing-coordination": { personas_served: ["foreign-brand", "diaspora", "pk-brand"], objectives_served: ["find-pk-manufacturer", "eu-market"], regions_served: ["PK", "US", "EU", "UK", "GCC"], liability_category: "REGULATORY" },
   "factory-walkthrough-video":         { personas_served: ["pk-factory", "pk-brand"], objectives_served: ["first-intl-order", "find-pk-manufacturer"], liability_category: "NONE" },
   "brand-asset-migration-audit":       { personas_served: ["foreign-brand", "diaspora"], objectives_served: ["us-market", "eu-market"], liability_category: "NONE" },
 
