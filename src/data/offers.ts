@@ -366,8 +366,7 @@ export const OFFERS: Offer[] = [
     includedSlugs: [
       { slug: "us-llc-formation" },
       { slug: "us-ein-application" },
-      { slug: "us-registered-agent" },
-      { slug: "us-virtual-mailing-address" },
+      { slug: "us-address-lifecycle" },
       { slug: "us-digital-silo" },
       { slug: "us-siloed-banking" },
       { slug: "us-trust-telecom" },
