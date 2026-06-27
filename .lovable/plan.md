@@ -1,94 +1,37 @@
-## Greenfield wizard — demolition + rebuild
+## Round-5 researcher follow-up brief
 
-Zero-compromise rip-out of the legacy adapter and UI, followed by a clean build directly on top of `wizardSolver.ts`. No strangler-fig, no back-compat shims.
+Create a single new file at `/mnt/documents/researcher-round-5-followups.md` capturing the 12 close-out items from the prior chat reply. No code changes, no catalog edits — this round is pure spec disambiguation so the next reply is buildable as-is.
 
----
+### File structure
 
-### Phase 1 — Demolition
+1. **Preamble** — one paragraph: round-4 answered the business-decision gaps, but the resulting spec still can't be implemented deterministically. This round is close-out only; no new scope is being introduced.
 
-Delete outright:
-- `src/lib/wizardRecommender.ts` (the adapter)
-- `src/components/wizard/UnifiedWizard.tsx` (the 8-screen single-select UI)
-- `src/lib/wizardState.ts` (legacy `OriginId` / `StageId` / `BottleneckId` / single-select shape)
-- `src/data/situations.ts` if still imported only by the above (verify during exec)
+2. **§1 Slug reconciliation table (mandatory deliverable)** — request a single table with three columns: `slug referenced in rules` / `resolution (existing catalog slug | net-new in §E | phantom – define or delete)` / `notes`. Enumerate the specific unresolved slugs: `amazon-seller-central-setup`, `ein-registration`, `us-bank-account`, `us-subsidiary-integration-audit`, `3pl-inventory-receiving`, `us-llc-formation-deferred`, `sor-core-listing` (vs `sor-core-listing-flat-fee`). State that any slug appearing in a rule but not in this table is treated as a phantom and dropped at build time.
 
-Repair fallout in:
-- `src/pages/FindYourFit.tsx` — render new `<Wizard />` instead of `<UnifiedWizard />`
-- `src/pages/Index.tsx`, `src/pages/OfferLanding.tsx`, `src/pages/Offers.tsx`, `src/components/SiteHeader.tsx`, `src/components/SiteFooter.tsx`, `src/data/rungs.ts`, `src/data/ctas.ts`, `src/data/offers.ts` — any link to `/find-your-fit?origin=…&stage=…&bottleneck=…` gets rewritten to the new param shape (`?personas=…&objectives=…&regions=…&channels=…`)
-- `src/hooks/useCartSync.ts`, `src/stores/cartStore.ts` — drop any reference to legacy `WizardState.flags` shape; consume `Proposal` directly
-- Tests: delete nothing in `wizardSolver.test.ts` / `catalogIntegrity.test.ts`. No new tests for deleted files.
+3. **§2 Asset chip inventory expansion** — list the asset tokens referenced by §G persona leaves and §H umbrella aliases that don't appear on Screen 2 (`pk-ntn`, `alibaba-gold`, `us-bank`, `eu-oss-vat`, `eu-rp`, `uk-ltd`, `offshore-flag`). Demand either (a) Screen 2 expands to include them with exact chip labels and grouping, or (b) the affected persona leaves are removed. No middle ground.
 
----
+4. **§3 Formal BNF** — request the literal production rules with operator precedence and tokenization for `:`, `⊇`, `⊉`, `!`, `&&`, `||`, `>=`, `<=`, `=`. Worked examples are not a grammar.
 
-### Phase 2 — Catalog hardening (≈30 min of data work)
+5. **§4 Rule-set expansion** — demand minimum 10 rules covering the gaps named in the reply: `pk-factory × domestic-b2b`, `foreign-brand × find-pk-manufacturer`, every `eu-market` path, every `payment-rails` path, and at minimum one rule per persona leaf.
 
-In `src/data/catalog.ts` and `src/data/catalogMetadata.ts`:
+6. **§5 Leaf → rule mapping table** — for each of the 12 leaves in §G, name which rules fire and in what order.
 
-1. **Assign `choice_tier` integers** to every SKU that belongs to a `choice_group`. Convention: higher = more comprehensive. Example groups to audit: website tiers, Shopify setup tiers, address tiers, listing-pack tiers, photography packs.
-2. **Add three targeted wedge SKUs** (so the solver stops falling back to the generic $199 diagnostic):
-   - `diaspora-launch-diagnostic` — `wedge_for_persona: "diaspora"`
-   - `foreign-buyer-sourcing-diagnostic` — `wedge_for_persona: "foreign-brand"`
-   - `digital-brand-rails-diagnostic` — for PK brands with no physical product (gated by objective, not persona)
-   Each priced as a paid diagnostic, fully credited.
-3. **Sweep `METADATA_OVERRIDES`** for any remaining references to deleted slugs from the old adapter's `DEFAULT_QUANTITIES` and `CHANNEL_TO_REGIONS` maps — none should remain authoritative; the catalog `appliesTo.platforms` is the source of truth now.
+7. **§6 Mutex contradiction with round-4 business decisions** — flag the §M block on `pk-factory + revenue-share`. Ask the researcher to either reconcile with the round-4 approval or justify the override in writing.
 
----
+8. **§7 Rule 2 vs §K truth-table contradiction** — ask which is authoritative when channel:amazon is selected with upfront + standard + no entity.
 
-### Phase 3 — `useWizardUrlState` hook
+9. **§8 Volume-discount order of operations** — for `amazon-poa-development`, specify whether the 50% credit guarantee applies pre- or post-volume-discount. Request a worked numeric example.
 
-New file `src/hooks/useWizardUrlState.ts`. Owns the entire `SolverInput` shape as URL-bound state.
+10. **§9 MoR GMV display in workspace** — how is the tiered take-rate surfaced pre-checkout: line item, footnote, projected monthly bill, nothing? Provide exact UI copy.
 
-- Reads/writes `?personas=`, `?objectives=`, `?regions=`, `?channels=`, `?timeline=`, `?capital=`, `?partner=` as comma-separated arrays (scalars for the last three).
-- Validates against the union types in `catalogSchema.ts` — unknown tokens are dropped silently.
-- Exposes `{ state, set<Field>, toggle<Field>, reset, shareableUrl }`.
-- Debounced `history.replaceState` so typing-fast multi-selects don't spam history.
-- Returns a memoised `Proposal` by calling `solve(state)` whenever state changes.
+11. **§10 UK/GCC split-cart completeness** — three sub-questions: (a) what does the locked UK module visibly contain, (b) does Screen 6 lead capture still apply when UK is the only output, (c) is GCC identical to UK or a separate flow.
 
----
+12. **§11 Screen 2 zero-asset default** — specify whether a non-partner user with no assets must explicitly tick "none of the above" or can advance with all chips unchecked.
 
-### Phase 4 — 7-Screen multi-select UI
+13. **§12 `is_scoping_consult=true` semantics** — define exactly what the solver does when this flag is true: bypass all seeding, inject only `custom-scoping-consult`, or coexist with other seeds.
 
-New directory `src/components/wizard/`:
+14. **Close-out clause** — state that once §1–§12 land, implementation begins immediately; any further ambiguity will be resolved by Dignitas in-house without another round.
 
-```text
-wizard/
-  Wizard.tsx                # screen router + progress rail
-  screens/
-    1-Footprint.tsx         # persona multi-select (PK factory, PK brand, foreign brand, diaspora)
-    2-Markets.tsx           # regions multi-select (US/EU/UK/GCC/PK) + hasForeignEntity toggle
-    3-Objectives.tsx        # objectives multi-select, max 3
-    4-Channels.tsx          # channel chips, filtered by regions
-    5-Logistics.tsx         # timeline + capital + (optional) partnerId
-    6-Capture.tsx           # email/WhatsApp gate before price reveal
-    7-Workspace.tsx         # live Proposal: locked items, swaps shown w/ reason, edit/remove non-locked
-  components/
-    ChipMultiSelect.tsx
-    LockedRow.tsx
-    SwapBadge.tsx
-    ProgressRail.tsx
-```
+### Deliverable
 
-Workspace renders directly from `Proposal`:
-- `item.locked` → grey lock chip + `lockReason` tooltip, no remove button
-- `item.substitutedFrom` → "Swapped from X" badge with `substitutionReason`
-- `wedgeFallback === true` → full-card empty state with the wedge SKU and "refine answers" CTA
-- `removedByChoiceGroup` → small "We kept the higher tier" note under the relevant section
-- `cycleErrors` → dev-only red banner
-
-Cart sync: workspace dispatches the final slug list straight into `cartStore` — no `WizardRecommendation` intermediate type.
-
----
-
-### Phase 5 — Verification
-
-- `tsgo` clean (no dangling imports from deleted files)
-- `vitest run` — existing `wizardSolver` + `catalogIntegrity` tests still green; add tests for `useWizardUrlState` round-trip parsing and for the three new wedge SKUs being reachable
-- Manual smoke per persona via the new shareable URL: PK factory / PK brand / foreign brand / diaspora — each must produce a non-empty, non-wedge proposal
-
----
-
-### Out of scope this round
-
-- Analytics events on the new screens (separate pass once the UI settles)
-- Lead-capture backend wiring on screen 6 — UI only; backend persistence is a follow-up
-- Visual polish beyond shadcn defaults
+A single markdown file under `/mnt/documents/`. No code, catalog, or wizard changes.
