@@ -1447,6 +1447,39 @@ export const SERVICES: Service[] = [
     icon: ShieldCheck,
     clientPaysDirect: "Carrier premium pass-through; admin fee included in price.",
   },
+
+  // ---------- New SKUs from researcher (Round 2) ----------
+  {
+    slug: "tiktok-shop-us-business-representative",
+    phase: "market-access", subgroup: "marketplaces",
+    title: "TikTok Shop US Business Representative — annual retainer",
+    summary: "Verified US Business Representative for TikTok Shop INFORM Act compliance (foreign-owned shops).",
+    description: "TikTok's INFORM Consumers Act enforcement requires foreign-owned shops to designate a verified US Business Representative who can provide a US passport or driver's license plus a US utility bill. Without one, your shop is suspended within days of going live. We provide the verified representative under retainer and handle the annual re-verification.",
+    price: { type: "monthly", amount: 95 },
+    delivery: "recurring",
+    appliesTo: { platforms: ["tiktok-shop"] },
+    icon: BadgeCheck,
+  },
+  {
+    slug: "platform-reinstatement-appeal",
+    phase: "market-access", subgroup: "marketplaces",
+    title: "Marketplace reinstatement appeal (Amazon / Walmart / TikTok)",
+    summary: "Drafting and submission of a Plan of Action appeal for a suspended marketplace account. Effort-based; no reinstatement guarantee.",
+    description: "We draft your Plan of Action, gather the supporting documents, and submit through the relevant marketplace channel. Includes one re-submission if the first POA is rejected. Effort-based pricing — reinstatement depends on the underlying violation, your history, and the marketplace's discretion. We do not guarantee an outcome.",
+    price: { type: "flat", amount: 600 },
+    delivery: "one-time",
+    icon: RotateCcw,
+  },
+  {
+    slug: "export-readiness-dpp-gap-analysis",
+    phase: "market-access", subgroup: "eu-compliance",
+    title: "Export readiness & DPP gap analysis (EU)",
+    summary: "Audit of your product line against ESPR Digital Product Passport requirements before you commit to schema build.",
+    description: "A scoped audit of your top SKUs against current ESPR DPP enforcement: data-points required, supply-chain documentation gaps, substance declarations, and conformity assessment route. Output is a prioritized remediation plan you can hand to your factory or use to scope the full DPP schema build.",
+    price: { type: "flat", amount: 450 },
+    delivery: "one-time",
+    icon: FileSearch,
+  },
 ];
 
 
