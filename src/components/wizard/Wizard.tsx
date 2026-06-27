@@ -187,7 +187,7 @@ function Chip({ active, onClick, children, sub }: {
 
 type ScreenProps = {
   state: ReturnType<typeof useWizardUrlState>["state"];
-  toggleIn: ReturnType<typeof useWizardUrlState>["toggleIn"];
+  toggleIn?: ReturnType<typeof useWizardUrlState>["toggleIn"];
   set?: ReturnType<typeof useWizardUrlState>["set"];
 };
 
@@ -198,7 +198,7 @@ function ScreenFootprint({ state, toggleIn }: ScreenProps) {
       <p className="mt-2 text-sm text-muted-foreground">Pick one or more — many engagements span two (e.g. PK factory + diaspora founder).</p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {PERSONA_OPTIONS.map((o) => (
-          <Chip key={o.id} active={state.personas.includes(o.id)} onClick={() => toggleIn("personas", o.id)} sub={o.blurb}>
+          <Chip key={o.id} active={state.personas.includes(o.id)} onClick={() => toggleIn?.("personas", o.id)} sub={o.blurb}>
             {o.label}
           </Chip>
         ))}
@@ -214,7 +214,7 @@ function ScreenMarkets({ state, toggleIn, set }: ScreenProps) {
       <p className="mt-2 text-sm text-muted-foreground">Multi-select. Each region pulls in its own compliance and rails.</p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {REGION_OPTIONS.map((o) => (
-          <Chip key={o.id} active={state.regions.includes(o.id)} onClick={() => toggleIn("regions", o.id)}>
+          <Chip key={o.id} active={state.regions.includes(o.id)} onClick={() => toggleIn?.("regions", o.id)}>
             {o.label}
           </Chip>
         ))}
@@ -248,7 +248,7 @@ function ScreenObjectives({ state, toggleIn }: ScreenProps) {
               key={o.id}
               type="button"
               disabled={disabled}
-              onClick={() => toggleIn("objectives", o.id)}
+              onClick={() => toggleIn?.("objectives", o.id)}
               className={cn(
                 "text-left rounded-xl border px-4 py-3 transition",
                 active ? "border-primary bg-primary/10" : "border-border/40 hover:border-primary/40",
@@ -276,7 +276,7 @@ function ScreenChannels({ state, toggleIn }: ScreenProps) {
       <p className="mt-2 text-sm text-muted-foreground">Optional. Skip if you want us to recommend the right channel for your bottleneck.</p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {CHANNEL_OPTIONS.map((o) => (
-          <Chip key={o.id} active={state.channels.includes(o.id)} onClick={() => toggleIn("channels", o.id)}>
+          <Chip key={o.id} active={state.channels.includes(o.id)} onClick={() => toggleIn?.("channels", o.id)}>
             {o.label}
           </Chip>
         ))}
