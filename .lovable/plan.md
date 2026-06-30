@@ -1,37 +1,110 @@
-## Round-5 researcher follow-up brief
 
-Create a single new file at `/mnt/documents/researcher-round-5-followups.md` capturing the 12 close-out items from the prior chat reply. No code changes, no catalog edits — this round is pure spec disambiguation so the next reply is buildable as-is.
+## The pivot
 
-### File structure
+Throw out the persona-first solver, the 12-rule engine, the 111-SKU additive cart, and the 8-screen configurator. New GTM: **search-intent → landing page → shared pruner → consultation**. Software only sets honest expectations; the human call closes scope.
 
-1. **Preamble** — one paragraph: round-4 answered the business-decision gaps, but the resulting spec still can't be implemented deterministically. This round is close-out only; no new scope is being introduced.
+## The productized solution catalogue (16, grouped into 4 families)
 
-2. **§1 Slug reconciliation table (mandatory deliverable)** — request a single table with three columns: `slug referenced in rules` / `resolution (existing catalog slug | net-new in §E | phantom – define or delete)` / `notes`. Enumerate the specific unresolved slugs: `amazon-seller-central-setup`, `ein-registration`, `us-bank-account`, `us-subsidiary-integration-audit`, `3pl-inventory-receiving`, `us-llc-formation-deferred`, `sor-core-listing` (vs `sor-core-listing-flat-fee`). State that any slug appearing in a rule but not in this table is treated as a phantom and dropped at build time.
+Each solution = its own SEO landing page. All landings funnel into one shared pruner at `/scope/:slug` that adapts via the slug.
 
-3. **§2 Asset chip inventory expansion** — list the asset tokens referenced by §G persona leaves and §H umbrella aliases that don't appear on Screen 2 (`pk-ntn`, `alibaba-gold`, `us-bank`, `eu-oss-vat`, `eu-rp`, `uk-ltd`, `offshore-flag`). Demand either (a) Screen 2 expands to include them with exact chip labels and grouping, or (b) the affected persona leaves are removed. No middle ground.
+### Family A — Legal, Payments & Compliance
+1. **B2B Direct-Export Foundation** — factory escaping middlemen, opens Faire/Joor.
+2. **Enterprise Vendor Stack** — agencies/SaaS needing W-9, ACH, Mercury, clean Stripe.
+3. **Clean-Hands Amazon Shield** — Section 3 suspension survivors, clean identity rebuild.
+4. **Sales-Tax Nexus & Bookkeeping** — Form 5472, BOI, state nexus, monthly books.
+5. **USPTO Trademark + Brand Registry** — TM filing → Amazon Brand Registry unlock.
 
-4. **§3 Formal BNF** — request the literal production rules with operator precedence and tokenization for `:`, `⊇`, `⊉`, `!`, `&&`, `||`, `>=`, `<=`, `=`. Worked examples are not a grammar.
+### Family B — Owned-Web & Brand
+6. **Premium D2C Ecosystem** — Shopify + LLC + Stripe + theme, the flagship.
+7. **Headless / Hydrogen Rebuild** — sub-second Shopify for brands at scale.
+8. **Klaviyo Retention Build** — flows, segments, SMS, post-purchase.
+9. **Meta CAPI + Tracking Stack** — server-side events, GA4, Triple Whale-grade attribution.
+10. **Subscription / Recurring Revenue Stack** — Recharge/Skio + churn ops.
 
-5. **§4 Rule-set expansion** — demand minimum 10 rules covering the gaps named in the reply: `pk-factory × domestic-b2b`, `foreign-brand × find-pk-manufacturer`, every `eu-market` path, every `payment-rails` path, and at minimum one rule per persona leaf.
+### Family C — Marketplaces
+11. **Walmart Marketplace Onboarding** — approval, listings, WFS.
+12. **TikTok Shop US Onboarding** — entity, catalog, creator ops.
+13. **Wholesale Shopify B2B Portal** — gated catalog, net terms, reps.
 
-6. **§5 Leaf → rule mapping table** — for each of the 12 leaves in §G, name which rules fire and in what order.
+### Family D — Logistics & Cross-Border
+14. **US 3PL / WMS Integration** — ShipBob/Flexport, 2-day delivery, WeBOC export liaison.
+15. **EU / UK Market Entry** — VAT, IOSS, EPR, RP, OSS registrations.
+16. **M&A-Ready Clean-Books Package** — diligence pack for founders prepping to sell.
 
-7. **§6 Mutex contradiction with round-4 business decisions** — flag the §M block on `pk-factory + revenue-share`. Ask the researcher to either reconcile with the round-4 approval or justify the override in writing.
+Roster lives in `src/data/solutions.ts` and is trivially extensible — add an entry, get a landing page automatically.
 
-8. **§7 Rule 2 vs §K truth-table contradiction** — ask which is authoritative when channel:amazon is selected with upfront + standard + no entity.
+## What gets built
 
-9. **§8 Volume-discount order of operations** — for `amazon-poa-development`, specify whether the 50% credit guarantee applies pre- or post-volume-discount. Request a worked numeric example.
+### 1. Homepage — keep the ladder, drop the upsell
 
-10. **§9 MoR GMV display in workspace** — how is the tiered take-rate surfaced pre-checkout: line item, footnote, projected monthly bill, nothing? Provide exact UI copy.
+- Keep the existing zig-zag rung layout and visual rhythm.
+- Hero rewritten around the 2026 macro hook (de minimis dead, 19% tariff, Stripe bans).
+- Each rung's CTA becomes **"See the solution →"** routing to a `/solutions/:slug` page.
+- Remove the "Proof of pipeline" cards and trailing CTA-soup section. End on the last rung + a single quiet contact line.
+- Add a compact **"Explore all 16 solutions"** link below the rungs → `/solutions` index page (grouped by the 4 families) so the breadth is visible without bloating the homepage.
 
-11. **§10 UK/GCC split-cart completeness** — three sub-questions: (a) what does the locked UK module visibly contain, (b) does Screen 6 lead capture still apply when UK is the only output, (c) is GCC identical to UK or a separate flow.
+### 2. Sixteen SEO landing pages — one template, sixteen configs
 
-12. **§11 Screen 2 zero-asset default** — specify whether a non-partner user with no assets must explicitly tick "none of the above" or can advance with all chips unchecked.
+Routes: `/solutions/:slug` for every entry in `solutions.ts`.
 
-13. **§12 `is_scoping_consult=true` semantics** — define exactly what the solver does when this flag is true: bypass all seeding, inject only `custom-scoping-consult`, or coexist with other seeds.
+Single component (`SolutionLanding.tsx`) renders:
+- Hero validating the symptom from that intent group.
+- Agitation block naming specific failure modes.
+- "End-to-End Solution" pitch + generalized outcomes.
+- Upsell tantalizer (named, not priced).
+- FAQ targeting long-tail queries.
+- Single CTA: **"Scope your build →"** → `/scope/:slug`.
 
-14. **Close-out clause** — state that once §1–§12 land, implementation begins immediately; any further ambiguity will be resolved by Dignitas in-house without another round.
+Per-page SEO via `react-helmet-async`: title, meta description, canonical, OG, `Service` JSON-LD. Sitemap auto-generated from `solutions.ts`.
 
-### Deliverable
+Plus `/solutions` — index page listing all 16 grouped by family for browsability + internal linking juice.
 
-A single markdown file under `/mnt/documents/`. No code, catalog, or wizard changes.
+### 3. The shared Scope Pruner
+
+Route: `/scope/:slug`. One component, slug-driven. Three screens:
+
+- **Screen 1 — Confirm outcomes.** That solution's outcomes as checkboxes, all pre-checked. User unchecks what they already own.
+- **Screen 2 — Asset declaration.** Checkboxes + free text for existing domain, EIN, bank, Amazon SC, logo, etc. Pure signal capture.
+- **Screen 3 — Transparent estimate + book.**
+  - ✓ Confirmed outcomes (still-checked only).
+  - **3rd-Party Operational Costs** — itemized (WY filing ~$100, registered agent $50/yr, Shopify $39/mo, Stripe 2.9%+30¢, USPTO ~$350…). Pulled from `hardCosts.ts` by ID references on the solution.
+  - **Dignitas Execution: Starts at $X,XXX** — flat anchor per solution. Copy: "we apply manual discounts on the consult by pruning anything you don't need."
+  - Booking embed + lead form (name, email, WhatsApp, notes prefilled with the unchecked-outcome list).
+
+State in URL params so the link is shareable into the consult.
+
+### 4. Code to delete
+
+- `src/components/wizard/Wizard.tsx`
+- `src/lib/wizardSolver.ts`
+- `src/hooks/useWizardUrlState.ts`
+- `src/data/wizardRules.ts`, `catalogMetadata.ts`, `slugAliases.ts`, `assetAliases.ts`
+- `src/lib/catalogSchema.ts`
+- `src/test/wizardSolver.test.ts`, `src/test/catalogIntegrity.test.ts`
+- `src/pages/FindYourFit.tsx` (redirect `/find-your-fit` → `/`)
+- `src/data/catalog.ts` shrinks dramatically; if `/services` and `/offers` still depend on it, kept and trimmed — otherwise deleted with those pages (confirm in build).
+
+### 5. Code to add
+
+- `src/data/solutions.ts` — 16 entries: slug, family, hero/agitation/outcomes/upsell/FAQ copy, starting-at price, hard-cost IDs, SEO meta.
+- `src/data/hardCosts.ts` — flat list (label, amount, cadence, source link).
+- `src/pages/SolutionLanding.tsx` — template, reads `solutions.ts` by `:slug`.
+- `src/pages/SolutionsIndex.tsx` — `/solutions`, grouped by family.
+- `src/pages/ScopePruner.tsx` — shared 3-screen flow, slug-driven.
+- `src/components/scope/OutcomeChecklist.tsx`, `AssetDeclaration.tsx`, `EstimateReceipt.tsx`, `ConsultBooking.tsx`.
+- Routes in `src/App.tsx`; legacy `/find-your-fit*` redirects; `public/sitemap.xml` regenerated from `solutions.ts`.
+
+## Open items I confirm during build
+
+- Exact "Starting at" anchors per solution (I draft 16 numbers, you sign off).
+- Whether `/services` and `/offers` survive or get scrapped.
+- Booking provider (Calendly vs Cal.com vs plain form → WhatsApp).
+
+## Technical notes
+
+- No solver, no rules, no DSL. Pruner is pure UI state in URL params.
+- `hardCosts.ts` flat; solutions reference cost IDs by key.
+- Tests: drop wizard suites. Add one smoke test that iterates `solutions.ts` and asserts every slug renders `/solutions/:slug` and `/scope/:slug` without crashing.
+- Helmet per-page; canonical and `og:url` self-reference each solution page.
+
+Reply **go** and I bulldoze.
