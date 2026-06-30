@@ -139,7 +139,7 @@ const Services = () => {
           <div className="mt-16 rounded-xl border border-primary/30 bg-primary/5 px-6 py-10 text-center">
             <h2 className="font-serif text-2xl font-bold mb-2">Not sure what you need?</h2>
             <p className="text-sm text-muted-foreground mb-5 max-w-md mx-auto">
-              Take the 4-step wizard. We'll assemble the right atomic services for what you're trying to ship.
+              Sixteen productized solutions, four families. Find the one that matches today.
             </p>
             <Link
               to="/solutions"
