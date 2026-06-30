@@ -2,10 +2,11 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck, Sparkles, Smartphone, Check } from "lucide-react";
+import { ArrowRight, ShieldCheck, Check } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RUNGS } from "@/data/rungs";
+import { getSolutionByRungId } from "@/data/solutions";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
 import rung01 from "@/assets/rung-01-credibility.jpg";
@@ -64,14 +65,17 @@ const Index = () => {
     "@context": "https://schema.org",
     "@type": "ItemList",
     itemListOrder: "https://schema.org/ItemListOrderAscending",
-    name: "Six rungs — from Google listing to fully managed global brand",
-    itemListElement: LADDER.map(({ s }, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      url: `https://dignitas.pk/find-your-fit?situation=${s.id}`,
-      name: s.h1,
-      description: s.sub,
-    })),
+    name: "Seven rungs — from Google listing to fully managed global brand",
+    itemListElement: LADDER.map(({ s }, i) => {
+      const sol = getSolutionByRungId(s.id);
+      return {
+        "@type": "ListItem",
+        position: i + 1,
+        url: sol ? `https://dignitas.pk/solutions/${sol.slug}` : "https://dignitas.pk/solutions",
+        name: s.h1,
+        description: s.sub,
+      };
+    }),
   };
 
   return (
@@ -107,22 +111,23 @@ const Index = () => {
             We engineer the e-commerce pipeline for <span className="text-gold-gradient">Sialkot's manufacturers</span>.
           </motion.h1>
           <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="mx-auto max-w-2xl text-base md:text-lg text-muted-foreground mb-8">
-            Infrastructure-as-a-Service for export-oriented factories. <span className="text-foreground font-medium">0% equity. Flat fees. 100% brand sovereignty.</span>
+            De minimis is dead, the new tariff floor is 19%, and Stripe is suspending accounts on address-cluster signals.
+            <span className="text-foreground font-medium"> Sixteen productized solutions for the 2026 cross-border reality.</span>
           </motion.p>
           <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
-              to="/find-your-fit?source=hero"
-              onClick={() => trackEvent("hero_cta_click", { target: "wizard" })}
+              to="/solutions"
+              onClick={() => trackEvent("hero_cta_click", { target: "solutions" })}
               className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Build my export plan <ArrowRight className="h-4 w-4" />
+              See the 16 solutions <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/offers"
-              onClick={() => trackEvent("hero_cta_click", { target: "offers" })}
+              to="/contact"
+              onClick={() => trackEvent("hero_cta_click", { target: "contact" })}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              Or browse flat-rate offers
+              Or just talk to us
             </Link>
           </motion.div>
         </div>
@@ -156,6 +161,8 @@ const Index = () => {
 
       {/* Zig-zag ladder */}
       {LADDER.map(({ s, rung }, i) => {
+        const sol = getSolutionByRungId(s.id);
+        const solutionHref = sol ? `/solutions/${sol.slug}` : "/solutions";
         const imageLeft = i % 2 === 0; // row 1 image-left, row 2 image-right, ...
         const altBg = i % 2 === 1;
         const num = String(i + 1).padStart(2, "0");
@@ -213,18 +220,11 @@ const Index = () => {
                 </ul>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                   <Link
-                    to={`/find-your-fit?situation=${s.id}&source=rung_${i + 1}`}
-                    onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "wizard" })}
+                    to={solutionHref}
+                    onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "solution" })}
                     className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
                   >
-                    Scope this in the wizard <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    to="/offers"
-                    onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "offers" })}
-                    className="inline-flex items-center gap-1 text-muted-foreground hover:text-primary underline-offset-4 hover:underline"
-                  >
-                    Or see our flat-rate offers →
+                    See the solution <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
@@ -233,59 +233,19 @@ const Index = () => {
         );
       })}
 
-      {/* Proof: Dignitas + DPP */}
-      <section className="py-20 md:py-24 px-4 md:px-6">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center mb-12">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-2">Proof of pipeline</p>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-3">See what we actually produce.</h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            <Link to="/store" className="group rounded-xl border border-border/50 bg-card/50 p-6 hover:border-primary/40 transition-colors">
-              <Sparkles className="h-6 w-6 text-primary mb-3" />
-              <h3 className="font-serif text-lg font-semibold mb-1">Dignitas showcase</h3>
-              <p className="text-sm text-muted-foreground">Our curated catalog of NFC-authenticated, EU-DPP-ready products.</p>
-            </Link>
-            <Link to="/template/chair-959-r" className="group rounded-xl border border-border/50 bg-card/50 p-6 hover:border-primary/40 transition-colors">
-              <Smartphone className="h-6 w-6 text-primary mb-3" />
-              <h3 className="font-serif text-lg font-semibold mb-1">Example DPP</h3>
-              <p className="text-sm text-muted-foreground">A live Digital Product Passport &mdash; the page a buyer sees when they tap.</p>
-            </Link>
-            <Link to="/custom" className="group rounded-xl border border-border/50 bg-card/50 p-6 hover:border-primary/40 transition-colors">
-              <ShieldCheck className="h-6 w-6 text-primary mb-3" />
-              <h3 className="font-serif text-lg font-semibold mb-1">Made to Order</h3>
-              <p className="text-sm text-muted-foreground">Brief &rarr; design &rarr; produce. Custom textiles and sport goods with NFC + DPP.</p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 md:py-28 px-4 md:px-6 border-t border-border/30">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Ready to ship globally?</h2>
-          <p className="text-muted-foreground mb-8">
-            Take the wizard — it scopes the work for you and pre-fills a proposal. Or just say hi.
+      {/* Quiet outro — explore everything, then talk. No upsell stack. */}
+      <section className="py-16 md:py-20 px-4 md:px-6 border-t border-border/30 text-center">
+        <div className="mx-auto max-w-2xl">
+          <Link
+            to="/solutions"
+            onClick={() => trackEvent("footer_cta_click", { target: "solutions" })}
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4"
+          >
+            Explore all 16 solutions <ArrowRight className="h-4 w-4" />
+          </Link>
+          <p className="mt-6 text-sm text-muted-foreground">
+            Or just <Link to="/contact" className="text-foreground/90 hover:text-primary underline underline-offset-4">say hi</Link>.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              to="/find-your-fit?source=footer_cta"
-              onClick={() => trackEvent("footer_cta_click", { target: "wizard" })}
-              className="rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
-            >
-              Build my export plan
-            </Link>
-            <Link
-              to="/contact"
-              onClick={() => trackEvent("footer_cta_click", { target: "contact" })}
-              className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
-            >
-              Contact
-            </Link>
-            <a href="https://wa.me/923091617191" target="_blank" rel="noreferrer" className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
-              Message on WhatsApp
-            </a>
-          </div>
         </div>
       </section>
 
