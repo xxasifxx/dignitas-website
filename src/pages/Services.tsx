@@ -55,10 +55,10 @@ const Services = () => {
             </p>
             <div className="mt-6">
               <Link
-                to="/find-your-fit"
+                to="/solutions"
                 className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
               >
-                Not sure? Build my export plan <ArrowRight className="h-4 w-4" />
+                Not sure? Browse the 16 solutions <ArrowRight className="h-4 w-4" />
               </Link>
               <p className="mt-2 text-[11px] text-muted-foreground">5–7 questions, ~2 min. We'll scope it for you.</p>
             </div>
@@ -142,10 +142,10 @@ const Services = () => {
               Take the 4-step wizard. We'll assemble the right atomic services for what you're trying to ship.
             </p>
             <Link
-              to="/find-your-fit"
+              to="/solutions"
               className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Build my export plan <ArrowRight className="h-4 w-4" />
+              Browse all solutions <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>

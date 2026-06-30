@@ -185,7 +185,7 @@ const Contact = () => {
                   : (
                     <>
                       General questions, partnerships, press. If you're trying to <em>scope work</em> for your factory, the{" "}
-                      <Link to="/find-your-fit" className="text-primary font-medium hover:underline">wizard</Link> will get you there faster.
+                      <Link to="/solutions" className="text-primary font-medium hover:underline">solutions index</Link> will get you there faster.
                     </>
                   )}
               </p>

@@ -59,10 +59,10 @@ const Offers = () => {
               <MessageCircle className="h-4 w-4" /> Message on WhatsApp
             </a>
             <Link
-              to="/find-your-fit"
+              to="/solutions"
               className="inline-flex items-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              <Compass className="h-4 w-4" /> Or scope something custom in the wizard
+              <Compass className="h-4 w-4" /> Or browse all 16 solutions
             </Link>
           </div>
         </section>
