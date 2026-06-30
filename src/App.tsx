@@ -18,10 +18,12 @@ import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Offers from "./pages/Offers";
 import OfferLanding from "./pages/OfferLanding";
-import FindYourFit from "./pages/FindYourFit";
 import Contact from "./pages/Contact";
 import InquireRedirect from "./pages/InquireRedirect";
 import Ventures from "./pages/Ventures";
+import SolutionsIndex from "./pages/SolutionsIndex";
+import SolutionLanding from "./pages/SolutionLanding";
+import ScopePruner from "./pages/ScopePruner";
 
 const queryClient = new QueryClient();
 
@@ -46,7 +48,12 @@ const App = () => (
             <Route path="/offers" element={<Offers />} />
             <Route path="/offers/:slug" element={<OfferLanding />} />
             <Route path="/ventures" element={<Ventures />} />
-            <Route path="/find-your-fit" element={<FindYourFit />} />
+            <Route path="/solutions" element={<SolutionsIndex />} />
+            <Route path="/solutions/:slug" element={<SolutionLanding />} />
+            <Route path="/scope/:slug" element={<ScopePruner />} />
+            {/* Legacy wizard route — bulldozed. Send inbound links to the
+                solutions index where they can pick a productized engagement. */}
+            <Route path="/find-your-fit" element={<Navigate to="/solutions" replace />} />
             {/* Legacy taxonomies — kept as redirects for external/inbound
                 links from ads, emails, and indexed pages. */}
             <Route path="/bundles" element={<Navigate to="/offers" replace />} />
