@@ -22,7 +22,8 @@ import Contact from "./pages/Contact";
 import InquireRedirect from "./pages/InquireRedirect";
 import Ventures from "./pages/Ventures";
 import SolutionsIndex from "./pages/SolutionsIndex";
-import SolutionLanding from "./pages/SolutionLanding";
+import PracticeLanding from "./pages/PracticeLanding";
+import BundleLanding from "./pages/BundleLanding";
 import ScopePruner from "./pages/ScopePruner";
 
 const queryClient = new QueryClient();
@@ -49,21 +50,15 @@ const App = () => (
             <Route path="/offers/:slug" element={<OfferLanding />} />
             <Route path="/ventures" element={<Ventures />} />
             <Route path="/solutions" element={<SolutionsIndex />} />
-            <Route path="/solutions/:slug" element={<SolutionLanding />} />
+            <Route path="/solutions/:slug" element={<PracticeLanding />} />
+            <Route path="/bundles/:slug" element={<BundleLanding />} />
             <Route path="/scope/:slug" element={<ScopePruner />} />
             {/* Legacy wizard route — bulldozed. Send inbound links to the
                 solutions index where they can pick a productized engagement. */}
             <Route path="/find-your-fit" element={<Navigate to="/solutions" replace />} />
-            {/* Legacy taxonomies — kept as redirects for external/inbound
-                links from ads, emails, and indexed pages. */}
-            <Route path="/bundles" element={<Navigate to="/offers" replace />} />
-            <Route path="/bundles/look-legitimate-online" element={<Navigate to="/offers/look-legit-starter" replace />} />
-            <Route path="/bundles/win-the-next-buyer-meeting" element={<Navigate to="/offers/expo-ready-kit" replace />} />
-            <Route path="/bundles/clear-eu-customs" element={<Navigate to="/offers/verified-supplier-pack" replace />} />
-            <Route path="/bundles/sell-into-us-this-quarter" element={<Navigate to="/offers/us-test-listing-299" replace />} />
-            <Route path="/bundles/launch-your-own-brand" element={<Navigate to="/offers/clean-hands-us-anchor" replace />} />
-            <Route path="/bundles/grow-whats-selling" element={<Navigate to="/offers/growth-engine-starter" replace />} />
-            <Route path="/bundles/:slug" element={<Navigate to="/offers" replace />} />
+            {/* Legacy /bundles/* → old offers redirects removed; /bundles/*
+                is now a real route for cross-practice bundle landings. Old
+                pathway slugs still redirect for external inbound. */}
             <Route path="/pathways/foundation" element={<Navigate to="/offers/look-legit-starter" replace />} />
             <Route path="/pathways/sovereign" element={<Navigate to="/offers/clean-hands-us-anchor" replace />} />
             <Route path="/pathways/dignitas" element={<Navigate to="/offers/us-test-listing-299" replace />} />
