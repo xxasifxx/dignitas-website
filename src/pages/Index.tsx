@@ -6,7 +6,7 @@ import { ArrowRight, ShieldCheck, Check } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RUNGS } from "@/data/rungs";
-import { getSolutionByRungId } from "@/data/solutions";
+import { rungHref } from "@/data/practices";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
 import rung01 from "@/assets/rung-01-credibility.jpg";
@@ -67,11 +67,10 @@ const Index = () => {
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     name: "Seven rungs — from Google listing to fully managed global brand",
     itemListElement: LADDER.map(({ s }, i) => {
-      const sol = getSolutionByRungId(s.id);
       return {
         "@type": "ListItem",
         position: i + 1,
-        url: sol ? `https://dignitas.pk/solutions/${sol.slug}` : "https://dignitas.pk/solutions",
+        url: `https://dignitas.pk${rungHref(s.id)}`,
         name: s.h1,
         description: s.sub,
       };
@@ -112,7 +111,7 @@ const Index = () => {
           </motion.h1>
           <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="mx-auto max-w-2xl text-base md:text-lg text-muted-foreground mb-8">
             De minimis is dead, the new tariff floor is 19%, and Stripe is suspending accounts on address-cluster signals.
-            <span className="text-foreground font-medium"> Sixteen productized solutions for the 2026 cross-border reality.</span>
+            <span className="text-foreground font-medium"> Six practices — law, tax, customs, growth, brand, systems — under one roof.</span>
           </motion.p>
           <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
@@ -120,7 +119,7 @@ const Index = () => {
               onClick={() => trackEvent("hero_cta_click", { target: "solutions" })}
               className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              See the 16 solutions <ArrowRight className="h-4 w-4" />
+              Meet the practices <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/contact"
@@ -161,8 +160,7 @@ const Index = () => {
 
       {/* Zig-zag ladder */}
       {LADDER.map(({ s, rung }, i) => {
-        const sol = getSolutionByRungId(s.id);
-        const solutionHref = sol ? `/solutions/${sol.slug}` : "/solutions";
+        const solutionHref = rungHref(s.id);
         const imageLeft = i % 2 === 0; // row 1 image-left, row 2 image-right, ...
         const altBg = i % 2 === 1;
         const num = String(i + 1).padStart(2, "0");
@@ -224,7 +222,7 @@ const Index = () => {
                     onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "solution" })}
                     className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
                   >
-                    See the solution <ArrowRight className="h-4 w-4" />
+                    See the practice <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
@@ -241,7 +239,7 @@ const Index = () => {
             onClick={() => trackEvent("footer_cta_click", { target: "solutions" })}
             className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4"
           >
-            Explore all 16 solutions <ArrowRight className="h-4 w-4" />
+            Meet all six practices <ArrowRight className="h-4 w-4" />
           </Link>
           <p className="mt-6 text-sm text-muted-foreground">
             Or just <Link to="/contact" className="text-foreground/90 hover:text-primary underline underline-offset-4">say hi</Link>.

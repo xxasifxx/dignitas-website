@@ -55,6 +55,12 @@ export const HARD_COSTS: Record<string, HardCost> = {
   "antidetect-browser": { id: "antidetect-browser", label: "Multilogin / antidetect browser silo", amount: "$30–$100", cadence: "monthly" },
   "alibaba-gold": { id: "alibaba-gold", label: "Alibaba Gold Supplier", amount: "$2,500+", cadence: "yearly" },
   "faire-onboarding": { id: "faire-onboarding", label: "Faire / Joor onboarding", amount: "$0", cadence: "one-time", note: "Free to list; Faire takes 15–25% on first orders." },
+  "fda-registration": { id: "fda-registration", label: "FDA facility registration + Prior Notice", amount: "$0–$200 / shipment", cadence: "variable", note: "FDA doesn't charge for registration; broker filing fees apply." },
+  "dpp-platform": { id: "dpp-platform", label: "DPP platform (SKU-level records)", amount: "$50–$400", cadence: "monthly", note: "Scales with SKU count and update cadence." },
+  "uk-opss-rp": { id: "uk-opss-rp", label: "UK Responsible Person + OPSS filing", amount: "$150–$400", cadence: "monthly" },
+  "hts-ruling": { id: "hts-ruling", label: "USCBP HTS binding ruling request", amount: "$0", cadence: "one-time", note: "Free to file; response 30–90 days." },
+  "linkedin-sales-nav": { id: "linkedin-sales-nav", label: "LinkedIn Sales Navigator", amount: "$99", cadence: "monthly" },
+  "cold-email-infra": { id: "cold-email-infra", label: "Cold-email infra (Instantly / Smartlead + inboxes)", amount: "$150–$400", cadence: "monthly" },
 };
 
 export function getHardCosts(ids: string[]) {

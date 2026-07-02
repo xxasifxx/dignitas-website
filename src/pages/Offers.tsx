@@ -62,7 +62,7 @@ const Offers = () => {
               to="/solutions"
               className="inline-flex items-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              <Compass className="h-4 w-4" /> Or browse all 16 solutions
+              <Compass className="h-4 w-4" /> Or meet the practices
             </Link>
           </div>
         </section>

@@ -58,7 +58,7 @@ const Services = () => {
                 to="/solutions"
                 className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
               >
-                Not sure? Browse the 16 solutions <ArrowRight className="h-4 w-4" />
+                Not sure? Meet the practices <ArrowRight className="h-4 w-4" />
               </Link>
               <p className="mt-2 text-[11px] text-muted-foreground">5–7 questions, ~2 min. We'll scope it for you.</p>
             </div>
@@ -139,13 +139,13 @@ const Services = () => {
           <div className="mt-16 rounded-xl border border-primary/30 bg-primary/5 px-6 py-10 text-center">
             <h2 className="font-serif text-2xl font-bold mb-2">Not sure what you need?</h2>
             <p className="text-sm text-muted-foreground mb-5 max-w-md mx-auto">
-              Sixteen productized solutions, four families. Find the one that matches today.
+              Six practices — law, tax, customs, growth, brand, systems — under one roof.
             </p>
             <Link
               to="/solutions"
               className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Browse all solutions <ArrowRight className="h-4 w-4" />
+              Meet the practices <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>
