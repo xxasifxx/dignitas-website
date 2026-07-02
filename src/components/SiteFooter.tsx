@@ -39,7 +39,7 @@ export function SiteFooter() {
         <div className="md:col-span-3">
           <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">Explore</p>
           <ul className="space-y-2 text-sm">
-            <li><Link to="/solutions" className="hover:text-primary">All solutions</Link></li>
+            <li><Link to="/solutions" className="hover:text-primary">Practices</Link></li>
             <li><Link to="/services" className="hover:text-primary">Services catalog</Link></li>
             <li><Link to="/offers" className="hover:text-primary">Flat-rate offers</Link></li>
             <li><Link to="/ventures" className="hover:text-primary">Equity ventures</Link></li>
