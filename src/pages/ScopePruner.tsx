@@ -4,9 +4,58 @@ import { Helmet } from "react-helmet-async";
 import { ArrowRight, ArrowLeft, Check, MessageCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getSolution } from "@/data/solutions";
+import { getDeliverable } from "@/data/deliverables";
+import { getBundle, getBundleDeliverables } from "@/data/bundles";
+import { getPractice } from "@/data/practices";
 import { getHardCosts } from "@/data/hardCosts";
 import { WHATSAPP_NUMBER } from "@/data/ctas";
+
+/** Unified shape the pruner UI works from — either a deliverable or a bundle. */
+type ScopeTarget = {
+  slug: string;
+  name: string;
+  outcomes: string[];
+  startingAt: number;
+  hardCostIds: string[];
+  scopeBlurb: string;
+  backHref: string;
+  backLabel: string;
+};
+
+function resolveTarget(slug: string): ScopeTarget | null {
+  const d = getDeliverable(slug);
+  if (d) {
+    const practice = getPractice(d.practiceSlug);
+    return {
+      slug: d.slug,
+      name: d.name,
+      outcomes: d.outcomes,
+      startingAt: d.startingAt,
+      hardCostIds: d.hardCostIds,
+      scopeBlurb: d.scopeBlurb,
+      backHref: `/solutions/${d.practiceSlug}#${d.slug}`,
+      backLabel: practice ? `Back to ${practice.name}` : "Back",
+    };
+  }
+  const b = getBundle(slug);
+  if (b) {
+    // Bundle hard costs = union across included deliverables
+    const hardCostIds = Array.from(
+      new Set(getBundleDeliverables(b).flatMap((x) => x.hardCostIds)),
+    );
+    return {
+      slug: b.slug,
+      name: b.name,
+      outcomes: b.outcomes,
+      startingAt: b.startingAt,
+      hardCostIds,
+      scopeBlurb: b.scopeBlurb,
+      backHref: `/bundles/${b.slug}`,
+      backLabel: "Back to the bundle",
+    };
+  }
+  return null;
+}
 
 /**
  * Shared 3-screen scope pruner. Slug picks the solution.
@@ -40,7 +89,7 @@ function parseList(s: string | null): string[] {
 
 const ScopePruner = () => {
   const { slug = "" } = useParams();
-  const sol = getSolution(slug);
+  const target = resolveTarget(slug);
   const [params, setParams] = useSearchParams();
 
   // step persisted in URL too so the back button works the way users expect.
@@ -54,7 +103,7 @@ const ScopePruner = () => {
   const [assets, setAssets] = useState<Set<string>>(initialAssets);
   const [contact, setContact] = useState({ name: "", email: "", whatsapp: "", note: "" });
 
-  if (!sol) return <Navigate to="/solutions" replace />;
+  if (!target) return <Navigate to="/solutions" replace />;
 
   const writeUrl = (next: { step?: number; dropped?: Set<string>; assets?: Set<string> }) => {
     const p = new URLSearchParams(params);
@@ -76,14 +125,14 @@ const ScopePruner = () => {
     return n;
   };
 
-  const confirmedOutcomes = sol.outcomes.filter((o) => !dropped.has(o));
-  const hardCosts = getHardCosts(sol.hardCostIds);
+  const confirmedOutcomes = target.outcomes.filter((o) => !dropped.has(o));
+  const hardCosts = getHardCosts(target.hardCostIds);
 
   const goTo = (s: number) => writeUrl({ step: s });
 
   const waMessage = encodeURIComponent(
     [
-      `Hi — I'm scoping the "${sol.shortLabel}" solution.`,
+      `Hi — I'm scoping "${target.name}".`,
       ``,
       `Confirmed outcomes:`,
       ...confirmedOutcomes.map((o) => `• ${o}`),
@@ -91,7 +140,7 @@ const ScopePruner = () => {
       assets.size ? `\nAssets I already have:\n${[...assets].map((a) => `• ${COMMON_ASSETS.find((c) => c.id === a)?.label ?? a}`).join("\n")}` : "",
       contact.note ? `\nNotes:\n${contact.note}` : "",
       ``,
-      `Ref: /scope/${sol.slug}`,
+      `Ref: /scope/${target.slug}`,
     ]
       .filter(Boolean)
       .join("\n"),
@@ -106,20 +155,20 @@ const ScopePruner = () => {
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>Scope: {sol.shortLabel} — Dignitas</title>
+        <title>Scope: {target.name} — Dignitas</title>
         <meta name="robots" content="noindex" />
-        <link rel="canonical" href={`https://dignitas.pk/scope/${sol.slug}`} />
+        <link rel="canonical" href={`https://dignitas.pk/scope/${target.slug}`} />
       </Helmet>
       <SiteHeader />
 
       <main className="pt-24 md:pt-28 pb-20">
         <section className="px-4 md:px-6 py-10 border-b border-border/30">
           <div className="mx-auto max-w-3xl">
-            <Link to={`/solutions/${sol.slug}`} className="text-xs uppercase tracking-[0.18em] text-muted-foreground hover:text-primary inline-flex items-center gap-1">
-              <ArrowLeft className="h-3 w-3" /> Back to the solution
+            <Link to={target.backHref} className="text-xs uppercase tracking-[0.18em] text-muted-foreground hover:text-primary inline-flex items-center gap-1">
+              <ArrowLeft className="h-3 w-3" /> {target.backLabel}
             </Link>
-            <h1 className="font-serif text-3xl md:text-4xl font-bold mt-3">{sol.shortLabel}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">{sol.scopeBlurb}</p>
+            <h1 className="font-serif text-3xl md:text-4xl font-bold mt-3">{target.name}</h1>
+            <p className="mt-2 text-sm text-muted-foreground">{target.scopeBlurb}</p>
 
             {/* progress */}
             <div className="mt-6 flex items-center gap-2 text-xs">
@@ -140,7 +189,7 @@ const ScopePruner = () => {
                   Uncheck anything you already have. The consultation drops scope (and cost) for everything you uncheck.
                 </p>
                 <ul className="space-y-3">
-                  {sol.outcomes.map((o) => {
+                  {target.outcomes.map((o) => {
                     const checked = !dropped.has(o);
                     return (
                       <li key={o}>
@@ -257,7 +306,7 @@ const ScopePruner = () => {
                 {/* Dignitas anchor */}
                 <div className="rounded-xl border border-primary/40 bg-gradient-to-br from-primary/10 to-transparent p-5 mb-8">
                   <p className="text-xs uppercase tracking-[0.2em] text-primary mb-1">Dignitas execution</p>
-                  <p className="font-serif text-3xl md:text-4xl font-bold">Starts at ${sol.startingAt.toLocaleString()}</p>
+                  <p className="font-serif text-3xl md:text-4xl font-bold">Starts at ${target.startingAt.toLocaleString()}</p>
                   <p className="text-xs text-muted-foreground mt-2">
                     Flat anchor. We apply manual discounts on the call by pruning anything you don't need from the scope above.
                   </p>
@@ -276,7 +325,7 @@ const ScopePruner = () => {
                     <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90">
                       <MessageCircle className="h-4 w-4" /> Send via WhatsApp
                     </button>
-                    <a href={`mailto:hello@dignitas.pk?subject=${encodeURIComponent(`Scope: ${sol.shortLabel}`)}&body=${waMessage}`} className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-2.5 text-sm hover:border-primary/40">
+                    <a href={`mailto:hello@dignitas.pk?subject=${encodeURIComponent(`Scope: ${target.name}`)}&body=${waMessage}`} className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-2.5 text-sm hover:border-primary/40">
                       Or email instead
                     </a>
                   </div>
