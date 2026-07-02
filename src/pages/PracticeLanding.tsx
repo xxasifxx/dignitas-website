@@ -1,0 +1,242 @@
+import { Link, useParams, Navigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { motion } from "framer-motion";
+import { ArrowRight, AlertTriangle, Check, Sparkles } from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { getPractice } from "@/data/practices";
+import { getDeliverablesForPractice } from "@/data/deliverables";
+import { getBundle } from "@/data/bundles";
+import { LEGACY_SOLUTION_REDIRECTS } from "@/data/legacyRedirects";
+
+/**
+ * Long-form practice landing page. Structured the way canonical firms
+ * (Harbor Compliance, Flexport SME, CTC) present a service line:
+ * hero → symptoms → menu (grouped by sub-practice) → bundles that route
+ * here → differentiators → reference firms → FAQ → CTA.
+ */
+const PracticeLanding = () => {
+  const { slug = "" } = useParams();
+
+  // If someone hits an old solution slug, forward them.
+  const legacy = LEGACY_SOLUTION_REDIRECTS[slug];
+  if (legacy) return <Navigate to={legacy} replace />;
+
+  const practice = getPractice(slug);
+  if (!practice) return <Navigate to="/solutions" replace />;
+
+  const deliverables = getDeliverablesForPractice(practice.slug);
+  const bundles = (practice.bundleSlugs ?? []).map(getBundle).filter((b): b is NonNullable<typeof b> => !!b);
+
+  const canonical = `https://dignitas.pk/solutions/${practice.slug}`;
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: `Dignitas — ${practice.name}`,
+    description: practice.metaDescription,
+    url: canonical,
+    areaServed: "Worldwide",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: practice.name,
+      itemListElement: deliverables.map((d) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: d.name, description: d.blurb },
+        priceCurrency: "USD",
+        price: d.startingAt,
+      })),
+    },
+  };
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: practice.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+
+  const subGroups = practice.subPractices ?? [{ id: "", label: "" }];
+
+  return (
+    <div className="dark min-h-screen bg-background text-foreground">
+      <Helmet>
+        <title>{practice.metaTitle}</title>
+        <meta name="description" content={practice.metaDescription} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content={practice.metaTitle} />
+        <meta property="og:description" content={practice.metaDescription} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify(serviceLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
+      </Helmet>
+      <SiteHeader />
+
+      <main className="pt-24 md:pt-28">
+        {/* Hero */}
+        <section className="px-4 md:px-6 py-14 md:py-20 border-b border-border/30">
+          <div className="mx-auto max-w-4xl">
+            <Link to="/solutions" className="text-xs uppercase tracking-[0.18em] text-muted-foreground hover:text-primary">
+              ← All practices
+            </Link>
+            <p className="mt-4 text-xs font-medium uppercase tracking-[0.25em] text-primary">{practice.hero.eyebrow}</p>
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="font-serif text-4xl md:text-6xl font-bold leading-[1.05] mt-3"
+            >
+              {practice.hero.h1}
+            </motion.h1>
+            <p className="mt-5 text-base md:text-lg text-muted-foreground max-w-2xl">{practice.hero.sub}</p>
+          </div>
+        </section>
+
+        {/* Symptoms */}
+        <section className="px-4 md:px-6 py-14 md:py-16 bg-card/40 border-b border-border/30">
+          <div className="mx-auto max-w-4xl">
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-4">When you need {practice.firmArchetype}</p>
+            <ul className="space-y-3">
+              {practice.symptoms.map((s) => (
+                <li key={s} className="flex items-start gap-3 text-sm md:text-base text-foreground/90">
+                  <AlertTriangle className="h-5 w-5 text-amber-300/90 flex-shrink-0 mt-0.5" />
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Service menu */}
+        <section className="px-4 md:px-6 py-16 md:py-20">
+          <div className="mx-auto max-w-4xl">
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">Service menu</p>
+            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-8">Every deliverable in this practice.</h2>
+
+            {subGroups.map((group) => {
+              const rows = group.id
+                ? deliverables.filter((d) => d.subPractice === group.label)
+                : deliverables;
+              if (rows.length === 0) return null;
+              return (
+                <div key={group.id || "all"} className="mb-10">
+                  {group.label && (
+                    <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-3">{group.label}</p>
+                  )}
+                  <ul className="divide-y divide-border/30 border-y border-border/30">
+                    {rows.map((d) => (
+                      <li key={d.slug} id={d.slug} className="py-5 scroll-mt-24">
+                        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                          <div className="flex-1 min-w-0">
+                            <h3 className="font-serif text-lg font-semibold">{d.name}</h3>
+                            <p className="mt-1 text-sm text-muted-foreground">{d.blurb}</p>
+                          </div>
+                          <div className="flex items-center gap-4 md:flex-col md:items-end md:text-right">
+                            <span className="text-xs text-muted-foreground whitespace-nowrap">from ${d.startingAt.toLocaleString()}</span>
+                            <Link
+                              to={`/scope/${d.slug}`}
+                              className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4"
+                            >
+                              Scope this <ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Bundles routing here */}
+        {bundles.length > 0 && (
+          <section className="px-4 md:px-6 py-12 border-y border-border/30 bg-card/30">
+            <div className="mx-auto max-w-4xl">
+              <div className="flex items-center gap-3 mb-5">
+                <Sparkles className="h-5 w-5 text-primary" />
+                <p className="text-xs uppercase tracking-[0.22em] text-primary">Often bundled with other practices</p>
+              </div>
+              <div className="grid gap-3 md:grid-cols-2">
+                {bundles.map((b) => (
+                  <Link
+                    key={b.slug}
+                    to={`/bundles/${b.slug}`}
+                    className="group rounded-lg border border-border/50 bg-card/40 p-4 hover:border-primary/40 transition-colors"
+                  >
+                    <p className="font-serif text-base font-semibold group-hover:text-primary transition-colors">{b.name}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{b.tagline}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Differentiators + reference firms */}
+        <section className="px-4 md:px-6 py-16 md:py-20">
+          <div className="mx-auto max-w-4xl grid md:grid-cols-2 gap-10 md:gap-14">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">Why us vs {practice.firmArchetype}</p>
+              <h2 className="font-serif text-2xl md:text-3xl font-bold mb-5">Same discipline. Different economics.</h2>
+              <ul className="space-y-3">
+                {practice.differentiators.map((d) => (
+                  <li key={d} className="flex items-start gap-3 text-sm text-foreground/90">
+                    <Check className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">If you're evaluating us against…</p>
+              <h2 className="font-serif text-2xl md:text-3xl font-bold mb-5">The competitive set.</h2>
+              <ul className="space-y-2 text-sm text-foreground/85">
+                {practice.referenceFirms.map((r) => (
+                  <li key={r} className="border-l-2 border-primary/40 pl-4 py-0.5">{r}</li>
+                ))}
+              </ul>
+              <p className="mt-4 text-xs text-muted-foreground">
+                We're in the same category. If you're already spending with one of these firms, you'll recognize what we hand back.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="px-4 md:px-6 py-14 md:py-16 border-t border-border/30 bg-card/30">
+          <div className="mx-auto max-w-3xl">
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">Questions we get</p>
+            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-8">FAQ</h2>
+            <dl className="space-y-6">
+              {practice.faqs.map((f) => (
+                <div key={f.q} className="border-l-2 border-primary/40 pl-5">
+                  <dt className="font-medium text-foreground">{f.q}</dt>
+                  <dd className="mt-2 text-sm text-muted-foreground">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="px-4 md:px-6 py-16 md:py-24 text-center">
+          <div className="mx-auto max-w-2xl">
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Book a scoping call.</h2>
+            <p className="text-muted-foreground mb-8">
+              Pick the deliverable that matches today and we'll price the specific work on a 30-minute call.
+            </p>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-7 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+            >
+              Talk to us <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+};
+
+export default PracticeLanding;
