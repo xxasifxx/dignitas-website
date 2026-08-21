@@ -82,11 +82,12 @@ const Index = () => {
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>Just In Time Tech Services — Sialkot to Global E-Commerce</title>
-        <meta name="description" content="Infrastructure-as-a-Service for Sialkot exporters. From a Google listing to a global brand we run for you. 0% equity, flat fees, EU DPP, US marketplaces." />
+        <title>Dignitas — Export infrastructure & buyer pipeline for Pakistani makers</title>
+        <meta name="description" content="Dignitas installs the legal, storefront and logistics infrastructure Pakistani manufacturers need to sell in the West — and puts real Western buyers in front of them. Flat fees, you keep the brand." />
         <link rel="canonical" href="https://dignitas.pk/" />
-        <meta property="og:title" content="Just In Time Tech Services — Sialkot to Global E-Commerce" />
-        <meta property="og:description" content="From a Google listing to a global brand we run for you. Six rungs. One ladder." />
+        <meta property="og:site_name" content="Dignitas" />
+        <meta property="og:title" content="Dignitas — Export infrastructure & buyer pipeline for Pakistani makers" />
+        <meta property="og:description" content="Six practices under one roof — law, tax, customs, growth, brand, systems — plus a written guarantee on buyer conversations." />
         <meta property="og:url" content="https://dignitas.pk/" />
         <meta property="og:image" content="https://dignitas.pk/og/rung-01-credibility.jpg" />
         <script type="application/ld+json">{JSON.stringify(itemListLd)}</script>
@@ -106,14 +107,15 @@ const Index = () => {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.18),transparent_60%)] pointer-events-none" />
         <div className="relative mx-auto max-w-4xl">
           <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={0} className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-primary">
-            Just In Time Tech Services &middot; Sialkot to Global
+            Dignitas &middot; Sialkot to the West
           </motion.p>
           <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={1} className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
-            We engineer the e-commerce pipeline for <span className="text-gold-gradient">Sialkot's manufacturers</span>.
+            You make it. We make the West <span className="text-gold-gradient">buy it directly from you</span>.
           </motion.h1>
           <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="mx-auto max-w-2xl text-base md:text-lg text-muted-foreground mb-8">
-            De minimis is dead, the new tariff floor is 19%, and Stripe is suspending accounts on address-cluster signals.
-            <span className="text-foreground font-medium"> Six practices — law, tax, customs, growth, brand, systems — under one roof.</span>
+            Selling into America and Europe now means duties on every parcel, paperwork buyers demand up front, and payment
+            processors that quietly close accounts from this region.
+            <span className="text-foreground font-medium"> We install all of it for you — and put real buyers in front of you.</span>
           </motion.p>
           <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
@@ -124,11 +126,11 @@ const Index = () => {
               Meet the practices <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/contact"
-              onClick={() => trackEvent("hero_cta_click", { target: "contact" })}
+              to="/get-customers"
+              onClick={() => trackEvent("hero_cta_click", { target: "get-customers" })}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              Or just talk to us
+              I just want customers
             </Link>
           </motion.div>
         </div>

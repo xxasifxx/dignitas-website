@@ -20,19 +20,14 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-4 md:px-6 py-12 grid gap-10 md:grid-cols-12">
         {/* Brand + blurb */}
         <div className="md:col-span-4">
-          <p className="font-serif text-lg font-semibold">Just In Time Tech Services</p>
+          <p className="font-serif text-lg font-semibold">Dignitas&trade;</p>
           <p className="mt-2 text-sm text-muted-foreground max-w-md">
-            Infrastructure-as-a-Service for Sialkot's export manufacturers. Flat fees by default, optional equity ventures, 100% brand sovereignty.
+            We install the infrastructure Pakistani manufacturers need to sell in the West — and put real Western buyers in
+            front of them. Flat fees by default, 100% brand ownership stays with you.
           </p>
-          <div className="mt-5 space-y-1.5 text-xs text-muted-foreground">
-            <p>
-              <span className="text-foreground/70">Just In Time Tech Services</span> &middot; Sialkot, Pakistan
-            </p>
-            <p>
-              <span className="text-foreground/70">Just In Time Trading Company LLC</span> &middot; Wyoming, USA
-            </p>
-            <p className="pt-1">Operator of the Dignitas&trade; trademark.</p>
-          </div>
+          <p className="mt-5 text-xs text-muted-foreground max-w-md">
+            Dignitas operates from Sialkot, Pakistan and Wyoming, USA.
+          </p>
         </div>
 
         {/* Explore */}
@@ -40,6 +35,7 @@ export function SiteFooter() {
           <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">Explore</p>
           <ul className="space-y-2 text-sm">
             <li><Link to="/solutions" className="hover:text-primary">Practices</Link></li>
+            <li><Link to="/get-customers" className="hover:text-primary">Get customers</Link></li>
             <li><Link to="/services" className="hover:text-primary">Services catalog</Link></li>
             <li><Link to="/offers" className="hover:text-primary">Flat-rate offers</Link></li>
             <li><Link to="/ventures" className="hover:text-primary">Equity ventures</Link></li>
@@ -72,10 +68,12 @@ export function SiteFooter() {
             <li className="text-foreground/80">{WHATSAPP_NUMBER}</li>
             <li><a href="mailto:hello@dignitas.pk" className="hover:text-primary">hello@dignitas.pk</a></li>
           </ul>
-          <p className="mt-4 text-xs uppercase tracking-[0.18em] text-muted-foreground mb-2">Legal</p>
-          <ul className="space-y-2 text-xs text-muted-foreground">
-            <li>Dignitas&trade; is a registered trademark of Just In Time Trading Company LLC.</li>
-          </ul>
+          <p className="mt-4 text-xs uppercase tracking-[0.18em] text-muted-foreground mb-2">No pipeline yet?</p>
+          <p className="text-xs text-muted-foreground">
+            <Link to="/get-customers" className="text-primary hover:underline underline-offset-4">
+              Qualified buyer conversations, guaranteed in writing
+            </Link>
+          </p>
         </div>
       </div>
 
@@ -100,7 +98,8 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-border/20 py-4 text-center text-xs text-muted-foreground">
-        &copy; {new Date().getFullYear()} Just In Time Tech Services. All rights reserved.
+        &copy; {new Date().getFullYear()} Dignitas. All rights reserved. Dignitas&trade; is a trademark of Just In Time
+        Trading Company LLC (Wyoming, USA), operating with Just In Time Tech Services (Sialkot, Pakistan).
       </div>
     </footer>
   );

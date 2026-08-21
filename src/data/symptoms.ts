@@ -21,6 +21,12 @@ export type Symptom = {
   practiceSlug: PracticeSlug;
   deliverableSlugs: string[];
   bundleSlug?: string;
+  /**
+   * Optional escape hatch to an outcome-risk offer, for symptoms where the
+   * buyer wants the result and not the deliverable list.
+   */
+  altHref?: string;
+  altLabel?: string;
 };
 
 export const SYMPTOMS: Symptom[] = [
@@ -91,6 +97,8 @@ export const SYMPTOMS: Symptom[] = [
     practiceSlug: "brand-creative-studio",
     deliverableSlugs: ["brand-identity", "wholesale-linesheet-faire", "linkedin-outbound"],
     bundleSlug: "factory-to-faire-launch",
+    altHref: "/get-customers",
+    altLabel: "Or have us guarantee the buyer conversations",
   },
   {
     id: "3pl-landed-cost",
