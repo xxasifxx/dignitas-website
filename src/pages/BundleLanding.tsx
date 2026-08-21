@@ -6,6 +6,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getBundle, getBundleDeliverables } from "@/data/bundles";
 import { getPractice } from "@/data/practices";
+import { breadcrumbLd } from "@/lib/seo";
+
 
 /**
  * Thin landing page for a cross-practice bundle. Explains what's inside,
