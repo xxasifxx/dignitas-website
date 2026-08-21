@@ -117,6 +117,11 @@ const ManufacturerApply = () => {
     setSubmitting(true);
     try {
       const v = parsed.data;
+      // Portal credential. Generated client-side, stored with the application,
+      // shown once on the confirmation screen and repeated in the email.
+      const token = Array.from(crypto.getRandomValues(new Uint8Array(16)))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
       const { error } = await supabase.from("brand_applications").insert({
         brand_slug: v.brandSlug,
         brand_name: v.brandName,
@@ -128,8 +133,10 @@ const ManufacturerApply = () => {
         product_count: v.productCount ? Number(v.productCount) : null,
         markets: v.markets || null,
         notes: v.notes || null,
+        portal_token: token,
       });
       if (error) throw error;
+      setPortalToken(token);
 
       // Best-effort confirmation email. The application is already stored, so a
       // mail failure must not block the confirmation screen.
@@ -139,6 +146,7 @@ const ManufacturerApply = () => {
           brandName: v.brandName,
           contactName: v.contactName,
           brandSlug: v.brandSlug,
+          portalToken: token,
         },
       });
 
