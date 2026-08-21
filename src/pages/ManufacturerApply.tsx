@@ -52,6 +52,7 @@ const ManufacturerApply = () => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [submitting, setSubmitting] = useState(false);
   const [slugState, setSlugState] = useState<SlugState>("idle");
+  const [portalToken, setPortalToken] = useState("");
   const [form, setForm] = useState({
     brandName: "",
     brandSlug: "",
