@@ -267,6 +267,34 @@ const AdminDashboard = () => {
 
   const refresh = () => { fetchData(password); fetchShopifyProducts(); };
 
+  /** CRM stage / owner note update for a pipeline lead. */
+  const updateLead = async (id: string, patch: { stage?: string; owner_note?: string }) => {
+    setSavingLeadId(id);
+    try {
+      const res = await fetch(
+        `https://${projectId}.supabase.co/functions/v1/admin-data?table=pipeline_leads`,
+        {
+          method: "PATCH",
+          headers: { "x-admin-password": password, "Content-Type": "application/json" },
+          body: JSON.stringify({ id, ...patch }),
+        },
+      );
+      if (!res.ok) throw new Error("Update failed");
+      setPipelineLeads((prev) => prev.map((l) => (l.id === id ? { ...l, ...patch } : l)));
+    } catch {
+      // Surface nothing destructive — a failed patch simply leaves the row alone.
+    } finally {
+      setSavingLeadId(null);
+    }
+  };
+
+  const funnel = useMemo(() => wizardFunnel(intakeSteps), [intakeSteps]);
+  const stages = useMemo(() => stageCounts(pipelineLeads), [pipelineLeads]);
+  const period = useMemo(() => periodSummary(pipelineLeads, reportDays), [pipelineLeads, reportDays]);
+  const catQuality = useMemo(() => qualityByCategory(period.rows), [period.rows]);
+  const marketQuality = useMemo(() => qualityByMarket(period.rows), [period.rows]);
+  const gaps = useMemo(() => gapAnalysis(period.rows), [period.rows]);
+
   const deleteTemplate = async (templateId: string) => {
     if (!confirm("Delete this template and ALL its units?")) return;
     try {
