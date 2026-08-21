@@ -126,11 +126,11 @@ const Index = () => {
               Meet the practices <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/contact"
-              onClick={() => trackEvent("hero_cta_click", { target: "contact" })}
+              to="/get-customers"
+              onClick={() => trackEvent("hero_cta_click", { target: "get-customers" })}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
             >
-              Or just talk to us
+              I just want customers
             </Link>
           </motion.div>
         </div>
