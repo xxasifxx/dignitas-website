@@ -20,19 +20,14 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-4 md:px-6 py-12 grid gap-10 md:grid-cols-12">
         {/* Brand + blurb */}
         <div className="md:col-span-4">
-          <p className="font-serif text-lg font-semibold">Just In Time Tech Services</p>
+          <p className="font-serif text-lg font-semibold">Dignitas&trade;</p>
           <p className="mt-2 text-sm text-muted-foreground max-w-md">
-            Infrastructure-as-a-Service for Sialkot's export manufacturers. Flat fees by default, optional equity ventures, 100% brand sovereignty.
+            We install the infrastructure Pakistani manufacturers need to sell in the West — and put real Western buyers in
+            front of them. Flat fees by default, 100% brand ownership stays with you.
           </p>
-          <div className="mt-5 space-y-1.5 text-xs text-muted-foreground">
-            <p>
-              <span className="text-foreground/70">Just In Time Tech Services</span> &middot; Sialkot, Pakistan
-            </p>
-            <p>
-              <span className="text-foreground/70">Just In Time Trading Company LLC</span> &middot; Wyoming, USA
-            </p>
-            <p className="pt-1">Operator of the Dignitas&trade; trademark.</p>
-          </div>
+          <p className="mt-5 text-xs text-muted-foreground max-w-md">
+            Dignitas operates from Sialkot, Pakistan and Wyoming, USA.
+          </p>
         </div>
 
         {/* Explore */}
