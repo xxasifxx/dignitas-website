@@ -9,11 +9,13 @@ import { getBundle, getBundleDeliverables } from "@/data/bundles";
 import { getPractice } from "@/data/practices";
 import { getHardCosts } from "@/data/hardCosts";
 import { WHATSAPP_NUMBER } from "@/data/ctas";
+import { breadcrumbLd, clampDescription } from "@/lib/seo";
 
 /** Unified shape the pruner UI works from — either a deliverable or a bundle. */
 type ScopeTarget = {
   slug: string;
   name: string;
+  blurb: string;
   outcomes: string[];
   startingAt: number;
   hardCostIds: string[];
@@ -22,6 +24,7 @@ type ScopeTarget = {
   backLabel: string;
 };
 
+
 function resolveTarget(slug: string): ScopeTarget | null {
   const d = getDeliverable(slug);
   if (d) {
@@ -29,6 +32,7 @@ function resolveTarget(slug: string): ScopeTarget | null {
     return {
       slug: d.slug,
       name: d.name,
+      blurb: d.blurb,
       outcomes: d.outcomes,
       startingAt: d.startingAt,
       hardCostIds: d.hardCostIds,
@@ -46,6 +50,7 @@ function resolveTarget(slug: string): ScopeTarget | null {
     return {
       slug: b.slug,
       name: b.name,
+      blurb: b.tagline,
       outcomes: b.outcomes,
       startingAt: b.startingAt,
       hardCostIds,
@@ -152,13 +157,50 @@ const ScopePruner = () => {
     window.location.href = waHref;
   };
 
+  const scopeUrl = `https://dignitas.pk/scope/${target.slug}`;
+  const metaTitle = `${target.name} — pricing & scope — Dignitas`;
+  const metaDescription = clampDescription(
+    `${target.blurb} Starting at $${target.startingAt.toLocaleString()} plus itemised third-party costs. Uncheck what you already have and get an honest estimate.`,
+  );
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: target.name,
+    description: target.blurb,
+    url: scopeUrl,
+    provider: { "@type": "Organization", name: "Dignitas", url: "https://dignitas.pk" },
+    areaServed: "Worldwide",
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "USD",
+      price: target.startingAt,
+      url: scopeUrl,
+    },
+  };
+  const crumbsLd = breadcrumbLd([
+    { name: "Home", path: "/" },
+    { name: "Practices", path: "/solutions" },
+    { name: target.name, path: `/scope/${target.slug}` },
+  ]);
+
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>Scope: {target.name} — Dignitas</title>
-        <meta name="robots" content="noindex" />
-        <link rel="canonical" href={`https://dignitas.pk/scope/${target.slug}`} />
+        <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
+        <link rel="canonical" href={scopeUrl} />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={scopeUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dignitas" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
+        <script type="application/ld+json">{JSON.stringify(serviceLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(crumbsLd)}</script>
       </Helmet>
+
       <SiteHeader />
 
       <main className="pt-24 md:pt-28 pb-20">

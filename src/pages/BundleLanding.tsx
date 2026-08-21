@@ -6,6 +6,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getBundle, getBundleDeliverables } from "@/data/bundles";
 import { getPractice } from "@/data/practices";
+import { breadcrumbLd } from "@/lib/seo";
+
 
 /**
  * Thin landing page for a cross-practice bundle. Explains what's inside,
@@ -21,13 +23,34 @@ const BundleLanding = () => {
   const canonical = `https://dignitas.pk/bundles/${bundle.slug}`;
   const offerLd = {
     "@context": "https://schema.org",
-    "@type": "Offer",
+    "@type": "Service",
     name: bundle.name,
     description: bundle.metaDescription,
     url: canonical,
-    priceCurrency: "USD",
-    price: bundle.startingAt,
+    provider: { "@type": "Organization", name: "Dignitas", url: "https://dignitas.pk" },
+    areaServed: "Worldwide",
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "USD",
+      price: bundle.startingAt,
+      url: `https://dignitas.pk/scope/${bundle.slug}`,
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: bundle.name,
+      itemListElement: deliverables.map((d) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: d.name, description: d.blurb },
+        priceCurrency: "USD",
+        price: d.startingAt,
+      })),
+    },
   };
+  const crumbsLd = breadcrumbLd([
+    { name: "Home", path: "/" },
+    { name: "Practices", path: "/solutions" },
+    { name: bundle.name, path: `/bundles/${bundle.slug}` },
+  ]);
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
@@ -38,8 +61,15 @@ const BundleLanding = () => {
         <meta property="og:title" content={bundle.metaTitle} />
         <meta property="og:description" content={bundle.metaDescription} />
         <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dignitas" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={bundle.metaTitle} />
+        <meta name="twitter:description" content={bundle.metaDescription} />
         <script type="application/ld+json">{JSON.stringify(offerLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(crumbsLd)}</script>
       </Helmet>
+
       <SiteHeader />
 
       <main className="pt-24 md:pt-28">
@@ -118,7 +148,7 @@ const BundleLanding = () => {
           </div>
         </section>
 
-        <section className="px-4 md:px-6 py-16 md:py-24 text-center">
+        <section className="px-4 md:px-6 py-16 md:py-24 pb-28 md:pb-24 text-center">
           <div className="mx-auto max-w-2xl">
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Ready to scope it?</h2>
             <p className="text-muted-foreground mb-8">
@@ -128,12 +158,31 @@ const BundleLanding = () => {
               to={`/scope/${bundle.slug}`}
               className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-7 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Scope this bundle <ArrowRight className="h-4 w-4" />
+              Get a price <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>
       </main>
+
+      {/* Sticky mobile CTA */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/50 bg-background/95 backdrop-blur px-4 py-3 md:hidden">
+        <div className="flex items-center gap-3">
+          <Link
+            to="/contact"
+            className="flex-1 inline-flex items-center justify-center rounded-md border border-border/60 px-3 py-2.5 text-xs font-medium"
+          >
+            Book a call
+          </Link>
+          <Link
+            to={`/scope/${bundle.slug}`}
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md bg-gold-gradient px-3 py-2.5 text-xs font-medium text-primary-foreground"
+          >
+            Get a price <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
       <SiteFooter />
+
     </div>
   );
 };

@@ -14,6 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
+      brand_applications: {
+        Row: {
+          brand_name: string
+          brand_slug: string
+          category: string | null
+          contact_name: string
+          country: string | null
+          created_at: string
+          email: string
+          id: string
+          markets: string | null
+          notes: string | null
+          phone: string | null
+          product_count: number | null
+          status: string
+        }
+        Insert: {
+          brand_name: string
+          brand_slug: string
+          category?: string | null
+          contact_name: string
+          country?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          markets?: string | null
+          notes?: string | null
+          phone?: string | null
+          product_count?: number | null
+          status?: string
+        }
+        Update: {
+          brand_name?: string
+          brand_slug?: string
+          category?: string | null
+          contact_name?: string
+          country?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          markets?: string | null
+          notes?: string | null
+          phone?: string | null
+          product_count?: number | null
+          status?: string
+        }
+        Relationships: []
+      }
+      brand_slugs: {
+        Row: {
+          created_at: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          slug?: string
+        }
+        Relationships: []
+      }
       custom_order_requests: {
         Row: {
           category: string

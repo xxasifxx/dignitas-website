@@ -5,9 +5,11 @@ import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, Check } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SymptomTriage } from "@/components/SymptomTriage";
 import { RUNGS } from "@/data/rungs";
 import { rungHref } from "@/data/practices";
 import { useAnalytics } from "@/hooks/useAnalytics";
+
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
 import rung01 from "@/assets/rung-01-credibility.jpg";
 import rung02 from "@/assets/rung-02-expo.jpg";
@@ -144,6 +146,11 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Guided practice selector — symptom chips */}
+      <SymptomTriage onSelect={(id) => trackEvent("symptom_select", { symptom: id })} />
+
+
 
       {/* Ladder intro */}
       <section className="pt-20 md:pt-28 pb-6 md:pb-10 px-4 md:px-6">

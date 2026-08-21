@@ -2,3 +2,6 @@ project_id = "rrxrcyrvoktbtnvyqtmo"
 
 [functions.admin-data]
 verify_jwt = false
+
+[functions.brand-application-confirm]
+verify_jwt = false

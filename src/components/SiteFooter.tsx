@@ -45,6 +45,8 @@ export function SiteFooter() {
             <li><Link to="/ventures" className="hover:text-primary">Equity ventures</Link></li>
             <li><Link to="/store" className="hover:text-primary">Dignitas showcase</Link></li>
             <li><Link to="/custom" className="hover:text-primary">Made to order</Link></li>
+            <li><Link to="/manufacturers/apply" className="hover:text-primary">NFC product passports</Link></li>
+
             <li><Link to="/pakistan" className="hover:text-primary">Sialkot storefront</Link></li>
           </ul>
         </div>

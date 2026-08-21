@@ -1,0 +1,81 @@
+// Runs before `vite dev` and `vite build` (predev/prebuild hooks); writes public/sitemap.xml.
+//
+// Routes are derived from the real data registries so adding a practice,
+// bundle, or deliverable automatically adds its URLs. No fabricated
+// <lastmod> — we have no per-page authoritative timestamp.
+
+import { writeFileSync } from "fs";
+import { resolve } from "path";
+import { PRACTICES } from "../src/data/practices";
+import { BUNDLES } from "../src/data/bundles";
+import { DELIVERABLES } from "../src/data/deliverables";
+
+const BASE_URL = "https://dignitas.pk";
+
+interface SitemapEntry {
+  path: string;
+  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  priority?: string;
+}
+
+const STATIC_ROUTES: SitemapEntry[] = [
+  { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/solutions", changefreq: "weekly", priority: "0.9" },
+  { path: "/about", changefreq: "monthly", priority: "0.6" },
+  { path: "/services", changefreq: "monthly", priority: "0.6" },
+  { path: "/offers", changefreq: "monthly", priority: "0.6" },
+  { path: "/ventures", changefreq: "monthly", priority: "0.5" },
+  { path: "/contact", changefreq: "monthly", priority: "0.6" },
+  { path: "/store", changefreq: "weekly", priority: "0.6" },
+  { path: "/pakistan", changefreq: "monthly", priority: "0.5" },
+  { path: "/custom", changefreq: "monthly", priority: "0.5" },
+  { path: "/manufacturers/apply", changefreq: "monthly", priority: "0.7" },
+];
+
+const entries: SitemapEntry[] = [
+  ...STATIC_ROUTES,
+  ...PRACTICES.map((p) => ({
+    path: `/solutions/${p.slug}`,
+    changefreq: "weekly" as const,
+    priority: "0.9",
+  })),
+  ...BUNDLES.map((b) => ({
+    path: `/bundles/${b.slug}`,
+    changefreq: "monthly" as const,
+    priority: "0.8",
+  })),
+  ...DELIVERABLES.map((d) => ({
+    path: `/scope/${d.slug}`,
+    changefreq: "monthly" as const,
+    priority: "0.7",
+  })),
+  ...BUNDLES.map((b) => ({
+    path: `/scope/${b.slug}`,
+    changefreq: "monthly" as const,
+    priority: "0.7",
+  })),
+];
+
+function generateSitemap(list: SitemapEntry[]) {
+  const urls = list.map((e) =>
+    [
+      `  <url>`,
+      `    <loc>${BASE_URL}${e.path}</loc>`,
+      e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
+      e.priority ? `    <priority>${e.priority}</priority>` : null,
+      `  </url>`,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  );
+
+  return [
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    ...urls,
+    `</urlset>`,
+  ].join("\n");
+}
+
+writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries));
+console.log(`sitemap.xml written (${entries.length} entries)`);

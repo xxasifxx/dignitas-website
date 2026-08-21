@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PRACTICES } from "@/data/practices";
 import { getDeliverablesForPractice } from "@/data/deliverables";
 import { BUNDLES } from "@/data/bundles";
+import { breadcrumbLd } from "@/lib/seo";
+
 
 /**
  * The "meet the practices" directory. Six tiles, each a traditional firm
@@ -15,20 +17,42 @@ import { BUNDLES } from "@/data/bundles";
  */
 const SolutionsIndex = () => {
   const canonical = "https://dignitas.pk/solutions";
+  const description =
+    "Six practices — corporate law, CPA, customs brokerage, growth agency, brand studio, and Shopify + 3PL systems shop — for Pakistani factories and brands selling in the US, EU, and UK.";
+  const itemListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Dignitas practices",
+    itemListElement: PRACTICES.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.name,
+      url: `https://dignitas.pk/solutions/${p.slug}`,
+    })),
+  };
+  const crumbsLd = breadcrumbLd([
+    { name: "Home", path: "/" },
+    { name: "Practices", path: "/solutions" },
+  ]);
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <Helmet>
         <title>Practices — Six Firms Under One Roof — Dignitas</title>
-        <meta
-          name="description"
-          content="Six practices — corporate law, CPA, customs brokerage, growth agency, brand studio, and Shopify + 3PL systems shop — for Pakistani factories and brands selling in the US, EU, and UK."
-        />
+        <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content="Practices — Dignitas" />
         <meta property="og:description" content="Six practices under one roof. Hire the discipline you need." />
         <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dignitas" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Practices — Dignitas" />
+        <meta name="twitter:description" content="Six practices under one roof. Hire the discipline you need." />
+        <script type="application/ld+json">{JSON.stringify(itemListLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(crumbsLd)}</script>
       </Helmet>
+
       <SiteHeader />
 
       <main className="pt-24 md:pt-28 pb-20">

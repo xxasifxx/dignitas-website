@@ -8,6 +8,9 @@ import { getPractice } from "@/data/practices";
 import { getDeliverablesForPractice } from "@/data/deliverables";
 import { getBundle } from "@/data/bundles";
 import { LEGACY_SOLUTION_REDIRECTS } from "@/data/legacyRedirects";
+import { PRACTICE_WALKAWAY, SUBPRACTICE_INTRO } from "@/data/practiceOutcomes";
+import { breadcrumbLd } from "@/lib/seo";
+
 
 /**
  * Long-form practice landing page. Structured the way canonical firms
@@ -52,7 +55,13 @@ const PracticeLanding = () => {
     "@type": "FAQPage",
     mainEntity: practice.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
+  const crumbsLd = breadcrumbLd([
+    { name: "Home", path: "/" },
+    { name: "Practices", path: "/solutions" },
+    { name: practice.name, path: `/solutions/${practice.slug}` },
+  ]);
 
+  const walkAway = PRACTICE_WALKAWAY[practice.slug] ?? [];
   const subGroups = practice.subPractices ?? [{ id: "", label: "" }];
 
   return (
@@ -65,9 +74,15 @@ const PracticeLanding = () => {
         <meta property="og:description" content={practice.metaDescription} />
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dignitas" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={practice.metaTitle} />
+        <meta name="twitter:description" content={practice.metaDescription} />
         <script type="application/ld+json">{JSON.stringify(serviceLd)}</script>
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(crumbsLd)}</script>
       </Helmet>
+
       <SiteHeader />
 
       <main className="pt-24 md:pt-28">
@@ -87,6 +102,20 @@ const PracticeLanding = () => {
               {practice.hero.h1}
             </motion.h1>
             <p className="mt-5 text-base md:text-lg text-muted-foreground max-w-2xl">{practice.hero.sub}</p>
+            <div className="mt-7 flex flex-col sm:flex-row gap-3">
+              <a
+                href="#menu"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+              >
+                See what you get <ArrowRight className="h-4 w-4" />
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border/60 px-6 py-3 text-sm font-medium hover:border-primary/40"
+              >
+                Book a scoping call
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -105,37 +134,90 @@ const PracticeLanding = () => {
           </div>
         </section>
 
+        {/* What you walk away with — outcomes in the client's language */}
+        {walkAway.length > 0 && (
+          <section className="px-4 md:px-6 py-16 md:py-20 border-b border-border/30">
+            <div className="mx-auto max-w-5xl">
+              <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">End to end</p>
+              <h2 className="font-serif text-2xl md:text-3xl font-bold mb-3">What you walk away with.</h2>
+              <p className="text-sm text-muted-foreground max-w-2xl mb-8">
+                Not a list of filings — the things you can do once this practice has finished its work.
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {walkAway.map((w) => (
+                  <div key={w.title} className="rounded-xl border border-border/50 bg-card/40 p-5">
+                    <div className="flex items-start gap-3">
+                      <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
+                      <div>
+                        <p className="font-serif text-base font-semibold">{w.title}</p>
+                        <p className="mt-1.5 text-sm text-muted-foreground">{w.detail}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Service menu */}
-        <section className="px-4 md:px-6 py-16 md:py-20">
+        <section id="menu" className="px-4 md:px-6 py-16 md:py-20 scroll-mt-20">
           <div className="mx-auto max-w-4xl">
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">Service menu</p>
-            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-8">Every deliverable in this practice.</h2>
+            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-3">Pick the piece you need today.</h2>
+            <p className="text-sm text-muted-foreground max-w-2xl mb-10">
+              Every line is priced and can be bought on its own. Prices are our fee — third-party filing
+              costs are itemised separately when you scope it.
+            </p>
 
             {subGroups.map((group) => {
               const rows = group.id
                 ? deliverables.filter((d) => d.subPractice === group.label)
                 : deliverables;
               if (rows.length === 0) return null;
+              const intro = SUBPRACTICE_INTRO[`${practice.slug}:${group.label}`];
               return (
-                <div key={group.id || "all"} className="mb-10">
+                <div key={group.id || "all"} className="mb-12">
                   {group.label && (
-                    <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-3">{group.label}</p>
+                    <div className="mb-4">
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-primary">{group.label}</p>
+                      {intro && <p className="mt-1 text-sm text-muted-foreground">{intro}</p>}
+                    </div>
                   )}
-                  <ul className="divide-y divide-border/30 border-y border-border/30">
+                  <ul className="space-y-3">
                     {rows.map((d) => (
-                      <li key={d.slug} id={d.slug} className="py-5 scroll-mt-24">
-                        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                      <li
+                        key={d.slug}
+                        id={d.slug}
+                        className="scroll-mt-24 rounded-xl border border-border/50 bg-card/30 p-5 hover:border-primary/40 transition-colors"
+                      >
+                        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                           <div className="flex-1 min-w-0">
                             <h3 className="font-serif text-lg font-semibold">{d.name}</h3>
                             <p className="mt-1 text-sm text-muted-foreground">{d.blurb}</p>
+                            <details className="group mt-3">
+                              <summary className="cursor-pointer list-none text-xs font-medium text-muted-foreground hover:text-primary">
+                                What's included
+                              </summary>
+                              <ul className="mt-3 space-y-1.5">
+                                {d.outcomes.map((o) => (
+                                  <li key={o} className="flex items-start gap-2 text-sm text-foreground/85">
+                                    <Check className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" />
+                                    <span>{o}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </details>
                           </div>
-                          <div className="flex items-center gap-4 md:flex-col md:items-end md:text-right">
-                            <span className="text-xs text-muted-foreground whitespace-nowrap">from ${d.startingAt.toLocaleString()}</span>
+                          <div className="flex items-center justify-between gap-4 md:flex-col md:items-end md:justify-start md:text-right">
+                            <span className="text-sm text-foreground/80 whitespace-nowrap">
+                              from <span className="font-medium">${d.startingAt.toLocaleString()}</span>
+                            </span>
                             <Link
                               to={`/scope/${d.slug}`}
-                              className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4"
+                              className="inline-flex items-center gap-1.5 rounded-md bg-gold-gradient px-4 py-2 text-xs font-medium text-primary-foreground hover:opacity-90 whitespace-nowrap"
                             >
-                              Scope this <ArrowRight className="h-3.5 w-3.5" />
+                              Get a price <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
                           </div>
                         </div>
@@ -147,6 +229,7 @@ const PracticeLanding = () => {
             })}
           </div>
         </section>
+
 
         {/* Bundles routing here */}
         {bundles.length > 0 && (
@@ -219,7 +302,7 @@ const PracticeLanding = () => {
         </section>
 
         {/* CTA */}
-        <section className="px-4 md:px-6 py-16 md:py-24 text-center">
+        <section className="px-4 md:px-6 py-16 md:py-24 pb-28 md:pb-24 text-center">
           <div className="mx-auto max-w-2xl">
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Book a scoping call.</h2>
             <p className="text-muted-foreground mb-8">
@@ -234,7 +317,26 @@ const PracticeLanding = () => {
           </div>
         </section>
       </main>
+
+      {/* Sticky mobile CTA — the ask stays reachable while they read the menu */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/50 bg-background/95 backdrop-blur px-4 py-3 md:hidden">
+        <div className="flex items-center gap-3">
+          <a
+            href="#menu"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md border border-border/60 px-3 py-2.5 text-xs font-medium"
+          >
+            Service menu
+          </a>
+          <Link
+            to="/contact"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md bg-gold-gradient px-3 py-2.5 text-xs font-medium text-primary-foreground"
+          >
+            Book a call <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
       <SiteFooter />
+
     </div>
   );
 };
