@@ -367,10 +367,23 @@ export default function GetCustomers() {
                 </div>
               ))}
             </div>
-            <p className="mt-6 rounded-xl border border-primary/25 bg-background/50 p-5 text-sm text-muted-foreground">
-              <span className="text-foreground/90 font-medium">A US entity is not a prerequisite for conversations.</span>{" "}
-              It only matters at PO stage — and our seller-of-record route exists precisely so it never blocks a first
-              order.
+            <p className="mt-6 text-sm text-muted-foreground">
+              Only two of those are ours to install if they're missing:{" "}
+              <Link to="/scope/packaging-photography" className="text-primary underline underline-offset-4 hover:opacity-80">
+                product &amp; packaging photography
+              </Link>{" "}
+              and a{" "}
+              <Link to="/scope/wholesale-linesheet-faire" className="text-primary underline underline-offset-4 hover:opacity-80">
+                wholesale linesheet
+              </Link>
+              . Both are priced flat, and neither requires a brand-identity package first.
+            </p>
+            <p className="mt-4 rounded-xl border border-primary/25 bg-background/50 p-5 text-sm text-muted-foreground">
+              <span className="text-foreground/90 font-medium">
+                A brand identity and a US entity are not prerequisites for conversations.
+              </span>{" "}
+              The entity only matters at PO stage — and our seller-of-record route exists precisely so it never blocks a
+              first order.
             </p>
           </div>
         </section>

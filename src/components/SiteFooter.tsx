@@ -98,8 +98,11 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-border/20 py-4 text-center text-xs text-muted-foreground">
-        &copy; {new Date().getFullYear()} Dignitas. All rights reserved. Dignitas&trade; is a trademark of Just In Time
-        Trading Company LLC (Wyoming, USA), operating with Just In Time Tech Services (Sialkot, Pakistan).
+        <span className="text-foreground/70">&copy; {new Date().getFullYear()} Dignitas&trade;. All rights reserved.</span>
+        <span className="block mt-1 text-[10px] text-muted-foreground/70">
+          Legal entities: Just In Time Trading Company LLC (Wyoming, USA) and Just In Time Tech Services (Sialkot,
+          Pakistan). Contracts and invoices are issued in those names.
+        </span>
       </div>
     </footer>
   );

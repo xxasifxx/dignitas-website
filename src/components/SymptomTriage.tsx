@@ -106,16 +106,17 @@ export function SymptomTriage({
 
               <div className="mt-7 flex flex-col sm:flex-row gap-3">
                 <Link
-                  to={`/solutions/${practice.slug}`}
+                  to={active.href ?? `/solutions/${practice.slug}`}
                   className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
                 >
-                  Enter the practice <ArrowRight className="h-4 w-4" />
+                  {active.href ? active.hrefLabel ?? "See the offer" : "Enter the practice"}{" "}
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  to={`/scope/${bundle ? bundle.slug : items[0]?.slug ?? ""}`}
+                  to={active.href ? `/solutions/${practice.slug}` : `/scope/${bundle ? bundle.slug : items[0]?.slug ?? ""}`}
                   className="inline-flex items-center justify-center gap-2 rounded-md border border-border/60 px-5 py-2.5 text-sm font-medium hover:border-primary/40"
                 >
-                  Get a price
+                  {active.href ? "Or browse the practice" : "Get a price"}
                 </Link>
               </div>
               {active.altHref && (
@@ -125,8 +126,7 @@ export function SymptomTriage({
                     className="text-primary underline underline-offset-4 hover:opacity-80"
                   >
                     {active.altLabel ?? "See the guaranteed-outcome option"}
-                  </Link>{" "}
-                  — a written minimum of qualified buyer conversations per 90-day cycle.
+                  </Link>
                 </p>
               )}
               {bundle && (

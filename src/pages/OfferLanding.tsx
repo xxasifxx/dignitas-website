@@ -22,6 +22,7 @@ import {
   getOfferLineItems,
 } from "@/data/offers";
 import { offerWhatsAppLink } from "@/data/ctas";
+import { LEGACY_OFFER_REDIRECTS } from "@/data/legacyRedirects";
 import { useAnalytics } from "@/hooks/useAnalytics";
 
 const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
@@ -48,7 +49,10 @@ const OfferLanding = () => {
   const lineItems = useMemo(() => (offer ? getOfferLineItems(offer) : []), [offer]);
   const anchor = useMemo(() => (offer ? computeOfferAnchor(offer) : 0), [offer]);
 
-  if (!offer) return <Navigate to="/offers" replace />;
+  if (!offer) {
+    const renamed = slug ? LEGACY_OFFER_REDIRECTS[slug] : undefined;
+    return <Navigate to={renamed ? `/offers/${renamed}` : "/offers"} replace />;
+  }
 
   const savedAmount = Math.max(0, anchor - offer.flatPrice);
   const savedPct = anchor > 0 ? Math.round((savedAmount / anchor) * 100) : 0;
@@ -86,7 +90,7 @@ const OfferLanding = () => {
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
           url: `https://dignitas.pk/offers/${offer.slug}`,
-          seller: { "@type": "Organization", name: "Just In Time Tech Services" },
+          seller: { "@type": "Organization", name: "Dignitas" },
         })}</script>
       </Helmet>
       <SiteHeader />

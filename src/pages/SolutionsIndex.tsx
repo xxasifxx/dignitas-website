@@ -127,6 +127,25 @@ const SolutionsIndex = () => {
             </div>
           </div>
         </section>
+
+        {/* The atomic SKU catalog lives here now, not in the header nav. */}
+        <section className="px-4 md:px-6 mt-16">
+          <div className="mx-auto max-w-6xl rounded-xl border border-border/50 bg-card/30 p-6 md:flex md:items-center md:justify-between gap-6">
+            <div>
+              <h2 className="font-serif text-lg font-semibold">Looking for one specific line item?</h2>
+              <p className="mt-1 text-sm text-muted-foreground max-w-2xl">
+                Every practice is assembled from atomic services with published prices. Browse the full catalog if you
+                already know the deliverable you need.
+              </p>
+            </div>
+            <Link
+              to="/services"
+              className="mt-4 md:mt-0 inline-flex flex-shrink-0 items-center justify-center rounded-md border border-border/60 px-5 py-2.5 text-sm font-medium hover:border-primary/40"
+            >
+              Services catalog
+            </Link>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>

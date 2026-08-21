@@ -7,7 +7,7 @@ import { OPERATIONAL_FLOOR } from "@/data/guarantees";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const About = () => {
-  useDocumentTitle("About — Just In Time Tech Services");
+  useDocumentTitle("About Dignitas — Export infrastructure for Pakistani makers");
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -18,20 +18,20 @@ const About = () => {
             We engineer the e-commerce pipeline for Sialkot's manufacturers.
           </h1>
           <p className="text-lg text-muted-foreground mb-10">
-            Just In Time is two companies and one consultative wizard that assembles the right atomic services
-            &mdash; built so that the factory keeps its brand, its margin, and its enterprise value.
+            Dignitas is one firm with six practices &mdash; corporate, tax, customs, growth, brand, and systems &mdash;
+            built so that the factory keeps its brand, its margin, and its enterprise value.
           </p>
 
           <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid gap-5 sm:grid-cols-2 mb-12">
             <div className="rounded-xl border border-border/50 bg-card/50 p-6">
               <Building2 className="h-6 w-6 text-primary mb-3" />
-              <h2 className="font-serif text-xl font-semibold mb-2">Just In Time Tech Services</h2>
-              <p className="text-sm text-muted-foreground">Pakistan. The infrastructure company. We build, configure, administer, and ship the technical stack that gets your factory exporting.</p>
+              <h2 className="font-serif text-xl font-semibold mb-2">Built in Sialkot</h2>
+              <p className="text-sm text-muted-foreground">Our engineering, design, and documentation teams sit in Pakistan. We build, configure, administer, and ship the stack that gets your factory exporting.</p>
             </div>
             <div className="rounded-xl border border-border/50 bg-card/50 p-6">
               <Globe2 className="h-6 w-6 text-primary mb-3" />
-              <h2 className="font-serif text-xl font-semibold mb-2">Just In Time Trading Company</h2>
-              <p className="text-sm text-muted-foreground">USA. The trading and brand-licensing arm. Operator of the Dignitas&trade; trademark and the entity behind US-side compliance and listings (branded and generic).</p>
+              <h2 className="font-serif text-xl font-semibold mb-2">Anchored in the US</h2>
+              <p className="text-sm text-muted-foreground">Our US side carries the compliance, seller-of-record and listing work &mdash; branded or generic &mdash; so a first order never waits on your entity being ready.</p>
             </div>
           </motion.section>
 
@@ -78,6 +78,11 @@ const About = () => {
               digital passport. When you engage us, your factory's products run on the same infrastructure.
             </p>
           </section>
+
+          <p className="mb-10 text-xs text-muted-foreground/80 leading-relaxed">
+            Dignitas&trade; is the firm you hire. Contracts and invoices are issued by Just In Time Trading Company LLC
+            (Wyoming, USA) and Just In Time Tech Services (Sialkot, Pakistan).
+          </p>
 
           <section className="rounded-xl border border-primary/30 bg-primary/5 p-8 text-center">
             <h3 className="font-serif text-2xl font-bold mb-3">Talk to us</h3>

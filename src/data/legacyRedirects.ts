@@ -25,3 +25,12 @@ export const LEGACY_SOLUTION_REDIRECTS: Record<string, string> = {
   "eu-uk-market-entry": "/bundles/european-green-light-passport",
   "ma-ready-clean-books-package": "/solutions/tax-accounting-bookkeeping#ma-clean-books",
 };
+
+/**
+ * Offer slugs we renamed. The $649 ad offer used to be `expo-ready-kit`,
+ * which collided with the $2,400 `expo-ready-kit` deliverable. Inbound ad
+ * links still hit the old slug — map them forward.
+ */
+export const LEGACY_OFFER_REDIRECTS: Record<string, string> = {
+  "expo-ready-kit": "expo-starter-kit",
+};
