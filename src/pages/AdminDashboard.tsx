@@ -232,6 +232,8 @@ const AdminDashboard = () => {
       setEvents(data.events || []);
       setTemplates(data.templates || []);
       setUnits(data.units || []);
+      setPipelineLeads(data.pipelineLeads || []);
+      setIntakeSteps(data.intakeSteps || []);
       setAuthenticated(true);
       setAuthError(false);
       fetchShopifyProducts();
