@@ -210,10 +210,44 @@ export default function PipelineApply() {
     setSubmitting(false);
     if (error) {
       toast.error("Could not submit — please message us on WhatsApp instead.");
+      track("abandon", step, STEPS[step - 1]?.label, { reason: "insert_failed" });
       return;
     }
+
+    track("submit", STEPS.length, "Submitted", {
+      score: readiness.score,
+      tier: readiness.tier,
+      category: a.category,
+      markets: a.markets,
+    });
+
+    // Confirmation: email via the backend (best-effort) plus a WhatsApp thread
+    // prefilled with the same score, gaps and make-good terms.
+    void supabase.functions
+      .invoke("pipeline-lead-confirm", {
+        body: {
+          email: a.email.trim(),
+          companyName: a.companyName.trim(),
+          contactName: a.contactName.trim(),
+          phone: a.phone.trim(),
+          stepLabel: "Pipeline application received",
+          score: readiness.score,
+          tier: readiness.tier,
+          verdict: readiness.verdict,
+          gaps: readiness.gaps,
+          markets: a.markets,
+          category: a.category,
+        },
+      })
+      .then(({ data }) => {
+        const res = data as { emailSent?: boolean; whatsappLink?: string } | null;
+        if (res?.whatsappLink) setWhatsappLink(res.whatsappLink);
+        setEmailSent(!!res?.emailSent);
+      });
+
     setDone(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
+
   };
 
   const canonical = absoluteUrl("/get-customers/apply");
