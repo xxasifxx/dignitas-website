@@ -23,13 +23,6 @@ export function offerWhatsAppLink(args: {
 }
 
 export const CTA = {
-  /** Primary entry into the unified scoping wizard. */
-  openWizard: "Build my export plan",
-  /** Tight-spaces variant. */
-  openWizardShort: "Build my plan",
-  /** Lower-key variant: "skip the catalog and let us scope you." */
-  skipToWizard: "Not sure where to start? Build my plan",
-
   /** Standard "talk to us on WhatsApp" label. */
   whatsapp: "Message on WhatsApp",
   /** Short variant for tight spaces. */
@@ -42,7 +35,4 @@ export const CTA = {
 
   /** Generic contact form submit. */
   sendMessage: "Send message",
-
-  /** @deprecated — the advanced editor was merged into the unified wizard. */
-  openAdvancedEditor: "Build my export plan",
 } as const;

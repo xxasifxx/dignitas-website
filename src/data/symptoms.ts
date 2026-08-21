@@ -20,6 +20,12 @@ export type Symptom = {
   answer: string;
   practiceSlug: PracticeSlug;
   deliverableSlugs: string[];
+  /**
+   * Optional primary destination that outranks the practice page — used
+   * where the buyer wants the outcome, not the deliverable menu.
+   */
+  href?: string;
+  hrefLabel?: string;
   bundleSlug?: string;
   /**
    * Optional escape hatch to an outcome-risk offer, for symptoms where the
@@ -95,6 +101,7 @@ export const SYMPTOMS: Symptom[] = [
     answer:
       "We put real Western buyers in front of you: a stated minimum of qualified buyer conversations per 90-day cycle, written into the agreement. You need product photography and a wholesale linesheet — not a full rebrand.",
     href: "/get-customers",
+    hrefLabel: "See the buyer-conversation guarantee",
     practiceSlug: "brand-creative-studio",
     deliverableSlugs: ["packaging-photography", "wholesale-linesheet-faire"],
     altHref: "/bundles/factory-to-faire-launch",

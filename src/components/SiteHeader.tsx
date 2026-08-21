@@ -4,10 +4,13 @@ import { Menu, X, ChevronDown, MessageCircle } from "lucide-react";
 import dignitasLogo from "@/assets/dignitas-logo.png";
 import { WHATSAPP_HREF, WHATSAPP_NUMBER } from "@/data/ctas";
 
+// Top-level nav is deliberately short: Practices / Get customers / Work /
+// About / Contact. The SKU catalog (/services) and the paid-traffic offer
+// landings (/offers) stay live but are reached from page bodies and the
+// footer, not the header.
 const NAV = [
-  { to: "/solutions", label: "Solutions" },
+  { to: "/solutions", label: "Practices" },
   { to: "/get-customers", label: "Get customers" },
-  { to: "/services", label: "Services" },
   { to: "/about", label: "About" },
 ];
 
@@ -29,12 +32,12 @@ export function SiteHeader() {
           <img src={dignitasLogo} alt="Dignitas" className="h-9 md:h-11" />
           <span className="hidden sm:flex flex-col leading-tight">
             <span className="text-sm font-serif font-semibold tracking-wide text-foreground">Dignitas&trade;</span>
-            <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Export infrastructure</span>
+            <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Export infrastructure · Sialkot &rarr; US / EU</span>
           </span>
         </Link>
 
         <div className="hidden lg:flex items-center gap-1">
-          {NAV.slice(0, 3).map((n) => (
+          {NAV.slice(0, 2).map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
