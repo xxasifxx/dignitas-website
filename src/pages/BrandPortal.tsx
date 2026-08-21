@@ -241,8 +241,8 @@ export default function BrandPortal() {
     try {
       await call("POST", { action: "save_template", template: draft });
       toast.success(editingId ? "Product updated" : "Product added");
-      setDraft(EMPTY_TEMPLATE);
-      setEditingId(null);
+      // Keep the draft loaded while editing so the live preview stays on-screen.
+      if (!editingId) setDraft(EMPTY_TEMPLATE);
       await load(token);
       setPreviewKey((k) => k + 1);
     } catch (err) {
