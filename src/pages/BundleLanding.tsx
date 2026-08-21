@@ -148,7 +148,7 @@ const BundleLanding = () => {
           </div>
         </section>
 
-        <section className="px-4 md:px-6 py-16 md:py-24 text-center">
+        <section className="px-4 md:px-6 py-16 md:py-24 pb-28 md:pb-24 text-center">
           <div className="mx-auto max-w-2xl">
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Ready to scope it?</h2>
             <p className="text-muted-foreground mb-8">
@@ -158,12 +158,31 @@ const BundleLanding = () => {
               to={`/scope/${bundle.slug}`}
               className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-7 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Scope this bundle <ArrowRight className="h-4 w-4" />
+              Get a price <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>
       </main>
+
+      {/* Sticky mobile CTA */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/50 bg-background/95 backdrop-blur px-4 py-3 md:hidden">
+        <div className="flex items-center gap-3">
+          <Link
+            to="/contact"
+            className="flex-1 inline-flex items-center justify-center rounded-md border border-border/60 px-3 py-2.5 text-xs font-medium"
+          >
+            Book a call
+          </Link>
+          <Link
+            to={`/scope/${bundle.slug}`}
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md bg-gold-gradient px-3 py-2.5 text-xs font-medium text-primary-foreground"
+          >
+            Get a price <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
       <SiteFooter />
+
     </div>
   );
 };
