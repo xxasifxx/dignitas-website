@@ -437,17 +437,38 @@ const ManufacturerApply = () => {
                 ))}
               </div>
 
+              {/* Portal credential — shown once, also emailed. */}
+              <div className="mt-6 rounded-lg border border-primary/30 bg-primary/5 px-4 py-4">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-primary">Your portal access code</p>
+                <p className="mt-2 break-all font-mono text-xs md:text-sm">{portalToken}</p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Save this. It's the only credential for your portal, where you add products, edit their details later,
+                  and register an NFC tag to mint that unit's landing page.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    void navigator.clipboard.writeText(portalToken);
+                    toast({ title: "Access code copied" });
+                  }}
+                  className="mt-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-primary"
+                >
+                  <Copy className="h-3.5 w-3.5" /> Copy code
+                </button>
+              </div>
+
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  to={`/m/${form.brandSlug}`}
+                  to={`/m/${form.brandSlug}/manage?t=${portalToken}`}
                   className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
                 >
-                  View your passport page <ArrowRight className="h-4 w-4" />
+                  Open your portal <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link to="/solutions" className="rounded-md border border-border/60 px-5 py-3 text-sm">
-                  Browse practices
+                <Link to={`/m/${form.brandSlug}`} className="rounded-md border border-border/60 px-5 py-3 text-sm">
+                  View your public passport page
                 </Link>
               </div>
+
             </motion.div>
           </section>
         )}
