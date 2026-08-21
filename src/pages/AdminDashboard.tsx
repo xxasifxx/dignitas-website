@@ -292,6 +292,7 @@ const AdminDashboard = () => {
   const funnel = useMemo(() => wizardFunnel(intakeSteps), [intakeSteps]);
   const stages = useMemo(() => stageCounts(pipelineLeads), [pipelineLeads]);
   const period = useMemo(() => periodSummary(pipelineLeads, reportDays), [pipelineLeads, reportDays]);
+  const conversion = useMemo(() => stageConversion(period.rows), [period.rows]);
   const catQuality = useMemo(() => qualityByCategory(period.rows), [period.rows]);
   const marketQuality = useMemo(() => qualityByMarket(period.rows), [period.rows]);
   const gaps = useMemo(() => gapAnalysis(period.rows), [period.rows]);
