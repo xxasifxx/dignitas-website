@@ -55,7 +55,13 @@ const PracticeLanding = () => {
     "@type": "FAQPage",
     mainEntity: practice.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
+  const crumbsLd = breadcrumbLd([
+    { name: "Home", path: "/" },
+    { name: "Practices", path: "/solutions" },
+    { name: practice.name, path: `/solutions/${practice.slug}` },
+  ]);
 
+  const walkAway = PRACTICE_WALKAWAY[practice.slug] ?? [];
   const subGroups = practice.subPractices ?? [{ id: "", label: "" }];
 
   return (
@@ -68,9 +74,15 @@ const PracticeLanding = () => {
         <meta property="og:description" content={practice.metaDescription} />
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dignitas" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={practice.metaTitle} />
+        <meta name="twitter:description" content={practice.metaDescription} />
         <script type="application/ld+json">{JSON.stringify(serviceLd)}</script>
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(crumbsLd)}</script>
       </Helmet>
+
       <SiteHeader />
 
       <main className="pt-24 md:pt-28">
