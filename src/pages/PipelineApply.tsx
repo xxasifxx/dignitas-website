@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ArrowLeft, ArrowRight, Check, Loader2, ShieldCheck } from "lucide-react";
@@ -8,12 +8,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { WHATSAPP_HREF } from "@/data/ctas";
 import { absoluteUrl } from "@/lib/seo";
+import { useIntakeTracking } from "@/hooks/useIntakeTracking";
 import {
   ASSETS,
   BUDGET_BANDS,
   CAPACITIES,
   CATEGORIES,
   CRM_STAGES,
+  MAKE_GOOD_TERMS,
   MARKETS,
   PIPELINE_SOURCES,
   PRICE_POINTS,
@@ -143,6 +145,17 @@ export default function PipelineApply() {
   const [a, setA] = useState<Answers>(EMPTY);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [whatsappLink, setWhatsappLink] = useState<string>(WHATSAPP_HREF);
+  const [emailSent, setEmailSent] = useState<boolean | null>(null);
+
+  const { track } = useIntakeTracking("pipeline-apply");
+
+  // One step_view per step, per session — back-navigation doesn't inflate it.
+  useEffect(() => {
+    if (done) return;
+    track("step_view", step, STEPS[step - 1]?.label);
+  }, [step, done, track]);
+
 
   const set = <K extends keyof Answers>(k: K, v: Answers[K]) => setA((p) => ({ ...p, [k]: v }));
   const toggle = (k: "markets" | "sources" | "assets", id: string) =>
@@ -197,10 +210,44 @@ export default function PipelineApply() {
     setSubmitting(false);
     if (error) {
       toast.error("Could not submit — please message us on WhatsApp instead.");
+      track("abandon", step, STEPS[step - 1]?.label, { reason: "insert_failed" });
       return;
     }
+
+    track("submit", STEPS.length, "Submitted", {
+      score: readiness.score,
+      tier: readiness.tier,
+      category: a.category,
+      markets: a.markets,
+    });
+
+    // Confirmation: email via the backend (best-effort) plus a WhatsApp thread
+    // prefilled with the same score, gaps and make-good terms.
+    void supabase.functions
+      .invoke("pipeline-lead-confirm", {
+        body: {
+          email: a.email.trim(),
+          companyName: a.companyName.trim(),
+          contactName: a.contactName.trim(),
+          phone: a.phone.trim(),
+          stepLabel: "Pipeline application received",
+          score: readiness.score,
+          tier: readiness.tier,
+          verdict: readiness.verdict,
+          gaps: readiness.gaps,
+          markets: a.markets,
+          category: a.category,
+        },
+      })
+      .then(({ data }) => {
+        const res = data as { emailSent?: boolean; whatsappLink?: string } | null;
+        if (res?.whatsappLink) setWhatsappLink(res.whatsappLink);
+        setEmailSent(!!res?.emailSent);
+      });
+
     setDone(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
+
   };
 
   const canonical = absoluteUrl("/get-customers/apply");
@@ -236,6 +283,8 @@ export default function PipelineApply() {
                 <p className="mt-4 text-xs text-muted-foreground">
                   This is the same score we route on internally — nothing hidden. We reply from hello@dignitas.pk within one
                   business day.
+                  {emailSent === true && " A copy, with the make-good terms, is on its way to your inbox."}
+                  {emailSent === false && " Email confirmations aren't switched on yet — use WhatsApp below for a written copy."}
                 </p>
               </div>
 
@@ -278,14 +327,28 @@ export default function PipelineApply() {
                 </ol>
               </div>
 
+              <div className="mt-6 rounded-2xl border border-border/50 bg-background/40 p-6 md:p-8">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                  The make-good terms, unchanged
+                </p>
+                <ul className="mt-4 space-y-2.5 text-sm text-foreground/90">
+                  {MAKE_GOOD_TERMS.map((t) => (
+                    <li key={t} className="flex gap-3">
+                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" /> <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <a
-                  href={WHATSAPP_HREF}
+                  href={whatsappLink}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => track("step_complete", STEPS.length, "WhatsApp handoff")}
                   className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
                 >
-                  Skip the wait — message us now
+                  Continue on WhatsApp — score and gaps prefilled
                 </a>
                 <Link
                   to="/get-customers"
@@ -442,6 +505,21 @@ export default function PipelineApply() {
                       className="mt-2 w-full rounded-lg border border-border/50 bg-background/60 px-4 py-3 text-sm outline-none focus:border-primary/60"
                     />
                   </label>
+                  <div className="mt-8 rounded-xl border border-border/50 bg-background/40 p-5">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                      What you're agreeing to read, before you submit
+                    </p>
+                    <ul className="mt-4 space-y-2 text-xs text-foreground/85">
+                      {MAKE_GOOD_TERMS.map((t) => (
+                        <li key={t} className="flex gap-2.5">
+                          <Check className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" /> <span>{t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      These same terms arrive in your confirmation email and WhatsApp thread — word for word.
+                    </p>
+                  </div>
                   <p className="mt-4 text-xs text-muted-foreground">
                     We use this only to scope your engagement. No lists, no resale, no third-party marketing.
                   </p>
@@ -461,7 +539,11 @@ export default function PipelineApply() {
                 {step < STEPS.length ? (
                   <button
                     type="button"
-                    onClick={() => canAdvance() && setStep((s) => s + 1)}
+                    onClick={() => {
+                      if (!canAdvance()) return;
+                      track("step_complete", step, STEPS[step - 1]?.label);
+                      setStep((s) => s + 1);
+                    }}
                     disabled={!canAdvance()}
                     className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-2.5 text-sm font-medium text-primary-foreground disabled:opacity-40"
                   >

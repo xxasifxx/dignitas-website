@@ -27,6 +27,7 @@ export type Database = {
           markets: string | null
           notes: string | null
           phone: string | null
+          portal_token: string
           product_count: number | null
           status: string
         }
@@ -42,6 +43,7 @@ export type Database = {
           markets?: string | null
           notes?: string | null
           phone?: string | null
+          portal_token?: string
           product_count?: number | null
           status?: string
         }
@@ -57,6 +59,7 @@ export type Database = {
           markets?: string | null
           notes?: string | null
           phone?: string | null
+          portal_token?: string
           product_count?: number | null
           status?: string
         }
@@ -110,6 +113,39 @@ export type Database = {
           phone?: string | null
           quantity?: number | null
           reference_notes?: string | null
+        }
+        Relationships: []
+      }
+      intake_step_events: {
+        Row: {
+          action: string
+          created_at: string
+          id: string
+          metadata: Json
+          session_id: string
+          step: number
+          step_label: string | null
+          wizard: string
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          id?: string
+          metadata?: Json
+          session_id: string
+          step: number
+          step_label?: string | null
+          wizard: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: string
+          metadata?: Json
+          session_id?: string
+          step?: number
+          step_label?: string | null
+          wizard?: string
         }
         Relationships: []
       }
@@ -251,6 +287,7 @@ export type Database = {
       product_templates: {
         Row: {
           brand: string
+          brand_slug: string | null
           brand_story: string
           brand_values: string[]
           category: string
@@ -274,6 +311,7 @@ export type Database = {
         }
         Insert: {
           brand: string
+          brand_slug?: string | null
           brand_story: string
           brand_values?: string[]
           category: string
@@ -297,6 +335,7 @@ export type Database = {
         }
         Update: {
           brand?: string
+          brand_slug?: string | null
           brand_story?: string
           brand_values?: string[]
           category?: string

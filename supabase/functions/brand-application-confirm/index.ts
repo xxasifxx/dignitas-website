@@ -12,6 +12,7 @@ interface Payload {
   brandName?: string;
   contactName?: string;
   brandSlug?: string;
+  portalToken?: string;
 }
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -26,6 +27,7 @@ Deno.serve(async (req) => {
     const brandName = clean(body.brandName, 80);
     const contactName = clean(body.contactName, 80);
     const brandSlug = clean(body.brandSlug, 40).replace(/[^a-z0-9-]/g, "");
+    const portalToken = clean(body.portalToken, 100).replace(/[^a-f0-9]/g, "");
 
     if (!isEmail(email) || !brandName || !brandSlug) {
       return new Response(JSON.stringify({ error: "Invalid payload" }), {
@@ -60,6 +62,15 @@ Deno.serve(async (req) => {
             product passport address is held for you:</p>
             <p style="font-family:monospace"><a href="${pathUrl}">${pathUrl}</a><br/>
             <a href="${subUrl}">${subUrl}</a></p>
+            ${
+              portalToken
+                ? `<h2 style="font-size:16px">Your portal</h2>
+                   <p>Add products, edit their details at any time, and register an NFC tag to mint that unit's
+                   landing page:</p>
+                   <p style="font-family:monospace"><a href="https://dignitas.pk/m/${brandSlug}/manage?t=${portalToken}">https://dignitas.pk/m/${brandSlug}/manage</a></p>
+                   <p>Access code: <strong style="font-family:monospace">${portalToken}</strong> — keep this private.</p>`
+                : ""
+            }
             <p>Our team reviews your catalogue and comes back within two working days with the NFC tag
             format and the unit registration sheet.</p>
             <p style="color:#666;font-size:13px">— Dignitas</p>

@@ -55,26 +55,82 @@ Deno.serve(async (req) => {
     }
 
     if (table === "stats") {
-      const [leadsRes, eventsRes, templatesRes, unitsRes] = await Promise.all([
+      const [leadsRes, eventsRes, templatesRes, unitsRes, pipelineRes, stepsRes] = await Promise.all([
         supabase.from("manufacturer_leads").select("*").order("created_at", { ascending: false }).limit(500),
         supabase.from("page_events").select("*").order("created_at", { ascending: false }).limit(2000),
         supabase.from("product_templates").select("*").order("created_at", { ascending: false }),
         supabase.from("product_units").select("*, product_templates(name, brand)").order("created_at", { ascending: false }),
+        supabase.from("pipeline_leads").select("*").order("created_at", { ascending: false }).limit(1000),
+        supabase.from("intake_step_events").select("*").order("created_at", { ascending: false }).limit(5000),
       ]);
       if (leadsRes.error) throw leadsRes.error;
       if (eventsRes.error) throw eventsRes.error;
       if (templatesRes.error) throw templatesRes.error;
       if (unitsRes.error) throw unitsRes.error;
+      if (pipelineRes.error) throw pipelineRes.error;
+      if (stepsRes.error) throw stepsRes.error;
       return new Response(
         JSON.stringify({
           leads: leadsRes.data,
           events: eventsRes.data,
           templates: templatesRes.data,
           units: unitsRes.data,
+          pipelineLeads: pipelineRes.data,
+          intakeSteps: stepsRes.data,
         }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+
+    // Pipeline leads — read + CRM stage / owner note updates
+    if (table === "pipeline_leads") {
+      if (req.method === "GET") {
+        const { data, error } = await supabase
+          .from("pipeline_leads")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(1000);
+        if (error) throw error;
+        return new Response(JSON.stringify({ data }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      if (req.method === "PATCH" || req.method === "POST") {
+        const body = await req.json();
+        const id = String(body.id ?? "");
+        if (!id) throw new Error("Missing lead id");
+        const patch: Record<string, unknown> = {};
+        const allowedStages = ["new", "qualified", "call", "proposal", "running", "lost"];
+        if (typeof body.stage === "string") {
+          if (!allowedStages.includes(body.stage)) throw new Error("Invalid stage");
+          patch.stage = body.stage;
+        }
+        if (typeof body.owner_note === "string") patch.owner_note = body.owner_note.slice(0, 4000);
+        if (Object.keys(patch).length === 0) throw new Error("Nothing to update");
+        const { data, error } = await supabase.from("pipeline_leads").update(patch).eq("id", id).select();
+        if (error) throw error;
+        return new Response(JSON.stringify({ data }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+
+    // Brand passport applications (manufacturer intake)
+    if (table === "brand_applications") {
+      if (req.method === "GET") {
+        const { data, error } = await supabase
+          .from("brand_applications")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(500);
+        if (error) throw error;
+        return new Response(JSON.stringify({ data }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+
 
     // Product Templates CRUD
     if (table === "product_templates") {

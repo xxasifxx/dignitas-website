@@ -5,3 +5,9 @@ verify_jwt = false
 
 [functions.brand-application-confirm]
 verify_jwt = false
+
+[functions.pipeline-lead-confirm]
+verify_jwt = false
+
+[functions.brand-portal]
+verify_jwt = false
