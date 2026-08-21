@@ -118,6 +118,17 @@ export function SymptomTriage({
                   Get a price
                 </Link>
               </div>
+              {active.altHref && (
+                <p className="mt-4 text-xs text-muted-foreground">
+                  <Link
+                    to={active.altHref}
+                    className="text-primary underline underline-offset-4 hover:opacity-80"
+                  >
+                    {active.altLabel ?? "See the guaranteed-outcome option"}
+                  </Link>{" "}
+                  — a written minimum of qualified buyer conversations per 90-day cycle.
+                </p>
+              )}
               {bundle && (
                 <p className="mt-4 text-xs text-muted-foreground">
                   Usually handled as the{" "}
