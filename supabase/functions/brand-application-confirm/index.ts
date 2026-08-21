@@ -27,6 +27,7 @@ Deno.serve(async (req) => {
     const brandName = clean(body.brandName, 80);
     const contactName = clean(body.contactName, 80);
     const brandSlug = clean(body.brandSlug, 40).replace(/[^a-z0-9-]/g, "");
+    const portalToken = clean(body.portalToken, 100).replace(/[^a-f0-9]/g, "");
 
     if (!isEmail(email) || !brandName || !brandSlug) {
       return new Response(JSON.stringify({ error: "Invalid payload" }), {
