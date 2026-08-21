@@ -79,6 +79,11 @@ const About = () => {
             </p>
           </section>
 
+          <p className="mb-10 text-xs text-muted-foreground/80 leading-relaxed">
+            Dignitas&trade; is the firm you hire. Contracts and invoices are issued by Just In Time Trading Company LLC
+            (Wyoming, USA) and Just In Time Tech Services (Sialkot, Pakistan).
+          </p>
+
           <section className="rounded-xl border border-primary/30 bg-primary/5 p-8 text-center">
             <h3 className="font-serif text-2xl font-bold mb-3">Talk to us</h3>
             <p className="text-sm text-muted-foreground mb-5">WhatsApp is fastest. We reply within a business day.</p>
