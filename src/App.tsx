@@ -71,6 +71,9 @@ const App = () => (
             <Route path="/inquire" element={<InquireRedirect />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/manufacturers" element={<Navigate to="/services" replace />} />
+            <Route path="/manufacturers/apply" element={<ManufacturerApply />} />
+            <Route path="/m/:slug" element={<BrandPassportIndex />} />
+
             <Route path="/dignitas" element={<Navigate to="/offers/us-test-listing-299" replace />} />
             <Route path="/product/:id" element={<ProductPassport />} />
             <Route path="/template/:templateId" element={<ProductPassport />} />
