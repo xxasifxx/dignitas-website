@@ -201,6 +201,19 @@ export function scoreReadiness(input: {
   };
 }
 
+/**
+ * The make-good prerequisites. Printed on the intake form and repeated verbatim
+ * in the confirmation email and WhatsApp thread — the buyer never sees a
+ * different version of the deal after submitting.
+ */
+export const MAKE_GOOD_TERMS: string[] = [
+  "We only start counting conversations once product photography a Western buyer would accept exists.",
+  "A linesheet with real MOQs, prices and lead times has to exist before the first send.",
+  "Someone on your side answers buyer replies within one working day — we cannot install that for you.",
+  "If we miss the agreed minimum in a 90-day cycle, we keep working the cycle at no further fee until the minimum is met.",
+  "We never promise purchase orders, revenue or a specific named buyer — only qualified conversations.",
+];
+
 /** CRM pipeline stages, in order. Used by the confirmation screen copy. */
 export const CRM_STAGES: { id: string; label: string; blurb: string }[] = [
   { id: "new", label: "Received", blurb: "Your answers are in our pipeline board." },
