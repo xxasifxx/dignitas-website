@@ -6,8 +6,8 @@ import { WHATSAPP_HREF, WHATSAPP_NUMBER } from "@/data/ctas";
 
 const NAV = [
   { to: "/solutions", label: "Solutions" },
+  { to: "/get-customers", label: "Get customers" },
   { to: "/services", label: "Services" },
-  { to: "/offers", label: "Offers" },
   { to: "/about", label: "About" },
 ];
 
