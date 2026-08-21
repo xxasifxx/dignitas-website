@@ -27,6 +27,8 @@ import BundleLanding from "./pages/BundleLanding";
 import ScopePruner from "./pages/ScopePruner";
 import ManufacturerApply from "./pages/ManufacturerApply";
 import BrandPassportIndex from "./pages/BrandPassportIndex";
+import GetCustomers from "./pages/GetCustomers";
+import PipelineApply from "./pages/PipelineApply";
 
 
 const queryClient = new QueryClient();
