@@ -68,10 +68,12 @@ export function SiteFooter() {
             <li className="text-foreground/80">{WHATSAPP_NUMBER}</li>
             <li><a href="mailto:hello@dignitas.pk" className="hover:text-primary">hello@dignitas.pk</a></li>
           </ul>
-          <p className="mt-4 text-xs uppercase tracking-[0.18em] text-muted-foreground mb-2">Legal</p>
-          <ul className="space-y-2 text-xs text-muted-foreground">
-            <li>Dignitas&trade; is a registered trademark of Just In Time Trading Company LLC.</li>
-          </ul>
+          <p className="mt-4 text-xs uppercase tracking-[0.18em] text-muted-foreground mb-2">No pipeline yet?</p>
+          <p className="text-xs text-muted-foreground">
+            <Link to="/get-customers" className="text-primary hover:underline underline-offset-4">
+              Qualified buyer conversations, guaranteed in writing
+            </Link>
+          </p>
         </div>
       </div>
 
