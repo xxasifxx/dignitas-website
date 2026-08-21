@@ -505,6 +505,21 @@ export default function PipelineApply() {
                       className="mt-2 w-full rounded-lg border border-border/50 bg-background/60 px-4 py-3 text-sm outline-none focus:border-primary/60"
                     />
                   </label>
+                  <div className="mt-8 rounded-xl border border-border/50 bg-background/40 p-5">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                      What you're agreeing to read, before you submit
+                    </p>
+                    <ul className="mt-4 space-y-2 text-xs text-foreground/85">
+                      {MAKE_GOOD_TERMS.map((t) => (
+                        <li key={t} className="flex gap-2.5">
+                          <Check className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" /> <span>{t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      These same terms arrive in your confirmation email and WhatsApp thread — word for word.
+                    </p>
+                  </div>
                   <p className="mt-4 text-xs text-muted-foreground">
                     We use this only to scope your engagement. No lists, no resale, no third-party marketing.
                   </p>
@@ -524,7 +539,11 @@ export default function PipelineApply() {
                 {step < STEPS.length ? (
                   <button
                     type="button"
-                    onClick={() => canAdvance() && setStep((s) => s + 1)}
+                    onClick={() => {
+                      if (!canAdvance()) return;
+                      track("step_complete", step, STEPS[step - 1]?.label);
+                      setStep((s) => s + 1);
+                    }}
                     disabled={!canAdvance()}
                     className="inline-flex items-center gap-2 rounded-md bg-gold-gradient px-6 py-2.5 text-sm font-medium text-primary-foreground disabled:opacity-40"
                   >
