@@ -32,6 +32,7 @@ function resolveTarget(slug: string): ScopeTarget | null {
     return {
       slug: d.slug,
       name: d.name,
+      blurb: d.blurb,
       outcomes: d.outcomes,
       startingAt: d.startingAt,
       hardCostIds: d.hardCostIds,
@@ -49,6 +50,7 @@ function resolveTarget(slug: string): ScopeTarget | null {
     return {
       slug: b.slug,
       name: b.name,
+      blurb: b.tagline,
       outcomes: b.outcomes,
       startingAt: b.startingAt,
       hardCostIds,
