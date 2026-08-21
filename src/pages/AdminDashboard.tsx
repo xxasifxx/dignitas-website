@@ -593,11 +593,20 @@ const AdminDashboard = () => {
               <Users className="mr-2 h-4 w-4" />
               Leads ({leads.length})
             </TabsTrigger>
+            <TabsTrigger value="pipeline">
+              <Users className="mr-2 h-4 w-4" />
+              Pipeline ({pipelineLeads.length})
+            </TabsTrigger>
+            <TabsTrigger value="reports">
+              <BarChart3 className="mr-2 h-4 w-4" />
+              Reports
+            </TabsTrigger>
             <TabsTrigger value="products">
               <Package className="mr-2 h-4 w-4" />
               Products
             </TabsTrigger>
           </TabsList>
+
 
           {/* Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
