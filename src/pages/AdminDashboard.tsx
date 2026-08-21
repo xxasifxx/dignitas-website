@@ -66,6 +66,7 @@ import {
   qualityByCategory,
   qualityByMarket,
   stageCounts,
+  stageConversion,
   wizardFunnel,
   STAGE_OPTIONS,
   type IntakeStepRow,
@@ -291,6 +292,7 @@ const AdminDashboard = () => {
   const funnel = useMemo(() => wizardFunnel(intakeSteps), [intakeSteps]);
   const stages = useMemo(() => stageCounts(pipelineLeads), [pipelineLeads]);
   const period = useMemo(() => periodSummary(pipelineLeads, reportDays), [pipelineLeads, reportDays]);
+  const conversion = useMemo(() => stageConversion(period.rows), [period.rows]);
   const catQuality = useMemo(() => qualityByCategory(period.rows), [period.rows]);
   const marketQuality = useMemo(() => qualityByMarket(period.rows), [period.rows]);
   const gaps = useMemo(() => gapAnalysis(period.rows), [period.rows]);
@@ -738,6 +740,35 @@ const AdminDashboard = () => {
                 )}
               </CardContent>
             </Card>
+
+            <Card>
+              <CardHeader><CardTitle className="text-base">CRM stage conversion</CardTitle></CardHeader>
+              <CardContent className="space-y-3">
+                {period.leads === 0 ? (
+                  <p className="text-sm text-muted-foreground">No leads in this window.</p>
+                ) : (
+                  conversion.map((s) => (
+                    <div key={s.id} className="space-y-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                        <span>{s.label}</span>
+                        <span className="text-muted-foreground">
+                          {s.reached} leads · {s.shareOfAll}% of all
+                          {s.id === "lost" ? "" : ` · ${s.stepConversion}% from previous stage`}
+                        </span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-muted">
+                        <div
+                          className={`h-2 rounded-full ${s.id === "lost" ? "bg-destructive/70" : "bg-primary"}`}
+                          style={{ width: `${s.shareOfAll}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))
+                )}
+              </CardContent>
+            </Card>
+
+
 
             <div className="grid gap-6 lg:grid-cols-2">
               <Card>

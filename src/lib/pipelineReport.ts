@@ -144,6 +144,54 @@ export function stageCounts(leads: PipelineLeadRow[]): StageCount[] {
   }));
 }
 
+export type StageConversion = {
+  id: string;
+  label: string;
+  /** Leads that reached this stage or a later one (excluding "lost"). */
+  reached: number;
+  /** Share of all leads that reached this stage. */
+  shareOfAll: number;
+  /** Share of the previous stage's leads that advanced to this one. */
+  stepConversion: number;
+};
+
+/**
+ * Stage-to-stage conversion. Stages are ordered, so "reached" counts every lead
+ * currently sitting at or beyond the stage — a lead in "proposal" already passed
+ * "qualified". "lost" is reported separately as a terminal bucket.
+ */
+export function stageConversion(leads: PipelineLeadRow[]): StageConversion[] {
+  const labels: Record<string, string> = { lost: "Lost" };
+  for (const s of CRM_STAGES) labels[s.id] = s.label;
+  const order = CRM_STAGES.map((s) => s.id);
+  const rank = new Map(order.map((id, i) => [id, i]));
+  const total = leads.length;
+
+  const rows = order.map((id, i) => {
+    const reached = leads.filter((l) => {
+      const r = rank.get(l.stage);
+      return r !== undefined && r >= i;
+    }).length;
+    return { id, label: labels[id] ?? id, reached, shareOfAll: total ? Math.round((reached / total) * 100) : 0, stepConversion: 0 };
+  });
+
+  for (let i = 1; i < rows.length; i++) {
+    const prev = rows[i - 1].reached;
+    rows[i].stepConversion = prev ? Math.round((rows[i].reached / prev) * 100) : 0;
+  }
+  if (rows.length) rows[0].stepConversion = 100;
+
+  const lost = leads.filter((l) => l.stage === "lost").length;
+  rows.push({
+    id: "lost",
+    label: "Lost",
+    reached: lost,
+    shareOfAll: total ? Math.round((lost / total) * 100) : 0,
+    stepConversion: 0,
+  });
+  return rows;
+}
+
 export type FunnelStep = {
   step: number;
   label: string;

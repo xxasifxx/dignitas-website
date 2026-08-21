@@ -6,10 +6,12 @@ import {
   Check,
   Copy,
   ExternalLink,
+  Eye,
   KeyRound,
   Loader2,
   Package,
   Plus,
+  RefreshCw,
   Tag,
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -136,6 +138,17 @@ export default function BrandPortal() {
   const [draft, setDraft] = useState<TemplateDraft>(EMPTY_TEMPLATE);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // Bumped after every save so the embedded /m/:slug preview re-fetches.
+  const [previewKey, setPreviewKey] = useState(0);
+  // Bottleneck score: the weakest category, never averaged away.
+  const previewOverall = Math.min(
+    draft.espr_durability,
+    draft.espr_repairability,
+    draft.espr_energy_efficiency,
+    draft.espr_recyclability,
+  );
+
+
 
   const [unitTemplate, setUnitTemplate] = useState("");
   const [unitTag, setUnitTag] = useState("");
@@ -228,9 +241,10 @@ export default function BrandPortal() {
     try {
       await call("POST", { action: "save_template", template: draft });
       toast.success(editingId ? "Product updated" : "Product added");
-      setDraft(EMPTY_TEMPLATE);
-      setEditingId(null);
+      // Keep the draft loaded while editing so the live preview stays on-screen.
+      if (!editingId) setDraft(EMPTY_TEMPLATE);
       await load(token);
+      setPreviewKey((k) => k + 1);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not save");
     } finally {
@@ -260,6 +274,7 @@ export default function BrandPortal() {
       setUnitSerial("");
       setUnitOwner("");
       await load(token);
+      setPreviewKey((k) => k + 1);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not register the tag");
     } finally {
@@ -419,6 +434,101 @@ export default function BrandPortal() {
                   </div>
                 </form>
               </section>
+
+              {/* Live preview — the draft exactly as the NFC landing page renders it */}
+              <section className="mt-6 rounded-2xl border border-primary/25 bg-background/40 p-6 md:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="font-serif text-xl font-bold flex items-center gap-2">
+                    <Eye className="h-5 w-5 text-primary" /> Live preview
+                  </h2>
+                  <div className="flex items-center gap-3 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewKey((k) => k + 1)}
+                      className="inline-flex items-center gap-1 rounded-md border border-border/50 px-3 py-1.5 hover:border-primary/40"
+                    >
+                      <RefreshCw className="h-3 w-3" /> Refresh page preview
+                    </button>
+                    <a
+                      href={`/m/${slug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-primary hover:underline"
+                    >
+                      Open /m/{slug} <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  The card updates as you type. The page below is your real public passport index — it refreshes the
+                  moment you save.
+                </p>
+
+                <div className="mt-5 overflow-hidden rounded-xl border border-border/50 bg-card/40">
+                  <div className="aspect-[16/9] w-full bg-muted/40">
+                    {draft.hero_image ? (
+                      <img
+                        src={draft.hero_image}
+                        alt={draft.name || "Product hero image"}
+                        className="h-full w-full object-cover"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.visibility = "hidden";
+                        }}
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
+                        Hero image goes here
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-5">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-primary">
+                      {brand?.brand_name} · {draft.origin || "Origin not set"}
+                    </p>
+                    <h3 className="mt-2 font-serif text-2xl font-bold">{draft.name || "Untitled product"}</h3>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {draft.category || "Uncategorised"} · SKU {draft.sku || "—"}
+                    </p>
+                    <p className="mt-3 text-sm text-muted-foreground">
+                      {draft.brand_story || "Your product story will read here."}
+                    </p>
+                    <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                      {(
+                        [
+                          ["Durability", draft.espr_durability],
+                          ["Repairability", draft.espr_repairability],
+                          ["Energy efficiency", draft.espr_energy_efficiency],
+                          ["Recyclability", draft.espr_recyclability],
+                        ] as const
+                      ).map(([label, score]) => (
+                        <div key={label}>
+                          <div className="flex items-center justify-between text-xs">
+                            <span>{label}</span>
+                            <span className="text-muted-foreground">{score}/100</span>
+                          </div>
+                          <div className="mt-1 h-1.5 w-full rounded-full bg-muted">
+                            <div className="h-1.5 rounded-full bg-primary" style={{ width: `${score}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      Overall EU-compliance score:{" "}
+                      <span className="font-medium text-foreground">{previewOverall}/100</span> — the lowest of the four.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-5 overflow-hidden rounded-xl border border-border/50">
+                  <iframe
+                    key={previewKey}
+                    src={`/m/${slug}`}
+                    title={`Live preview of /m/${slug}`}
+                    className="h-[520px] w-full bg-background"
+                  />
+                </div>
+              </section>
+
 
               {/* Register an NFC tag */}
               <section className="mt-6 rounded-2xl border border-border/50 bg-background/40 p-6 md:p-8">
