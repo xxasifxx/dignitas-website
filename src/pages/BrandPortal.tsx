@@ -274,6 +274,7 @@ export default function BrandPortal() {
       setUnitSerial("");
       setUnitOwner("");
       await load(token);
+      setPreviewKey((k) => k + 1);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not register the tag");
     } finally {
