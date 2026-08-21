@@ -78,6 +78,8 @@ const App = () => (
             <Route path="/manufacturers" element={<Navigate to="/services" replace />} />
             <Route path="/manufacturers/apply" element={<ManufacturerApply />} />
             <Route path="/m/:slug" element={<BrandPassportIndex />} />
+            {/* Token-gated manufacturer portal — edit product details, mint NFC URLs. */}
+            <Route path="/m/:slug/manage" element={<BrandPortal />} />
 
             <Route path="/dignitas" element={<Navigate to="/offers/us-test-listing-299" replace />} />
             <Route path="/product/:id" element={<ProductPassport />} />
