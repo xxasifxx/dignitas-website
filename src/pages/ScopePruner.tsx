@@ -9,11 +9,13 @@ import { getBundle, getBundleDeliverables } from "@/data/bundles";
 import { getPractice } from "@/data/practices";
 import { getHardCosts } from "@/data/hardCosts";
 import { WHATSAPP_NUMBER } from "@/data/ctas";
+import { breadcrumbLd, clampDescription } from "@/lib/seo";
 
 /** Unified shape the pruner UI works from — either a deliverable or a bundle. */
 type ScopeTarget = {
   slug: string;
   name: string;
+  blurb: string;
   outcomes: string[];
   startingAt: number;
   hardCostIds: string[];
@@ -21,6 +23,7 @@ type ScopeTarget = {
   backHref: string;
   backLabel: string;
 };
+
 
 function resolveTarget(slug: string): ScopeTarget | null {
   const d = getDeliverable(slug);
