@@ -147,6 +147,11 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Guided practice selector — symptom chips */}
+      <SymptomTriage onSelect={(id) => trackEvent("symptom_select", { symptom: id })} />
+
+
+
       {/* Ladder intro */}
       <section className="pt-20 md:pt-28 pb-6 md:pb-10 px-4 md:px-6">
         <div className="mx-auto max-w-4xl text-center">
