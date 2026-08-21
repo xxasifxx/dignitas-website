@@ -26,10 +26,10 @@ export function SiteHeader() {
     <nav className="fixed top-0 z-50 w-full border-b border-border/40 bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 md:h-20 max-w-7xl items-center justify-between px-4 md:px-6">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <img src={dignitasLogo} alt="Just In Time Tech Services" className="h-9 md:h-11" />
+          <img src={dignitasLogo} alt="Dignitas" className="h-9 md:h-11" />
           <span className="hidden sm:flex flex-col leading-tight">
-            <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Just In Time</span>
-            <span className="text-xs font-medium text-foreground">Tech Services</span>
+            <span className="text-sm font-serif font-semibold tracking-wide text-foreground">Dignitas&trade;</span>
+            <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Export infrastructure</span>
           </span>
         </Link>
 
