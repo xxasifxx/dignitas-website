@@ -107,14 +107,15 @@ const Index = () => {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.18),transparent_60%)] pointer-events-none" />
         <div className="relative mx-auto max-w-4xl">
           <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={0} className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-primary">
-            Just In Time Tech Services &middot; Sialkot to Global
+            Dignitas &middot; Sialkot to the West
           </motion.p>
           <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={1} className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
-            We engineer the e-commerce pipeline for <span className="text-gold-gradient">Sialkot's manufacturers</span>.
+            You make it. We make the West <span className="text-gold-gradient">buy it directly from you</span>.
           </motion.h1>
           <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="mx-auto max-w-2xl text-base md:text-lg text-muted-foreground mb-8">
-            De minimis is dead, the new tariff floor is 19%, and Stripe is suspending accounts on address-cluster signals.
-            <span className="text-foreground font-medium"> Six practices — law, tax, customs, growth, brand, systems — under one roof.</span>
+            Selling into America and Europe now means duties on every parcel, paperwork buyers demand up front, and payment
+            processors that quietly close accounts from this region.
+            <span className="text-foreground font-medium"> We install all of it for you — and put real buyers in front of you.</span>
           </motion.p>
           <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
