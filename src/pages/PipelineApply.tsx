@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ArrowLeft, ArrowRight, Check, Loader2, ShieldCheck } from "lucide-react";
@@ -8,12 +8,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { WHATSAPP_HREF } from "@/data/ctas";
 import { absoluteUrl } from "@/lib/seo";
+import { useIntakeTracking } from "@/hooks/useIntakeTracking";
 import {
   ASSETS,
   BUDGET_BANDS,
   CAPACITIES,
   CATEGORIES,
   CRM_STAGES,
+  MAKE_GOOD_TERMS,
   MARKETS,
   PIPELINE_SOURCES,
   PRICE_POINTS,
