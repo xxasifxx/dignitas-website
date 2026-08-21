@@ -152,6 +152,10 @@ const AdminDashboard = () => {
   const [events, setEvents] = useState<PageEvent[]>([]);
   const [templates, setTemplates] = useState<AdminTemplate[]>([]);
   const [units, setUnits] = useState<AdminUnit[]>([]);
+  const [pipelineLeads, setPipelineLeads] = useState<PipelineLeadRow[]>([]);
+  const [intakeSteps, setIntakeSteps] = useState<IntakeStepRow[]>([]);
+  const [savingLeadId, setSavingLeadId] = useState<string | null>(null);
+  const [reportDays, setReportDays] = useState(30);
   const [productsTab, setProductsTab] = useState<"templates" | "units">("units");
 
   // New unit form
