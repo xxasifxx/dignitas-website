@@ -21,13 +21,34 @@ const BundleLanding = () => {
   const canonical = `https://dignitas.pk/bundles/${bundle.slug}`;
   const offerLd = {
     "@context": "https://schema.org",
-    "@type": "Offer",
+    "@type": "Service",
     name: bundle.name,
     description: bundle.metaDescription,
     url: canonical,
-    priceCurrency: "USD",
-    price: bundle.startingAt,
+    provider: { "@type": "Organization", name: "Dignitas", url: "https://dignitas.pk" },
+    areaServed: "Worldwide",
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "USD",
+      price: bundle.startingAt,
+      url: `https://dignitas.pk/scope/${bundle.slug}`,
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: bundle.name,
+      itemListElement: deliverables.map((d) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: d.name, description: d.blurb },
+        priceCurrency: "USD",
+        price: d.startingAt,
+      })),
+    },
   };
+  const crumbsLd = breadcrumbLd([
+    { name: "Home", path: "/" },
+    { name: "Practices", path: "/solutions" },
+    { name: bundle.name, path: `/bundles/${bundle.slug}` },
+  ]);
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
@@ -38,8 +59,15 @@ const BundleLanding = () => {
         <meta property="og:title" content={bundle.metaTitle} />
         <meta property="og:description" content={bundle.metaDescription} />
         <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dignitas" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={bundle.metaTitle} />
+        <meta name="twitter:description" content={bundle.metaDescription} />
         <script type="application/ld+json">{JSON.stringify(offerLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(crumbsLd)}</script>
       </Helmet>
+
       <SiteHeader />
 
       <main className="pt-24 md:pt-28">
