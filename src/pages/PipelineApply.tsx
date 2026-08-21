@@ -283,6 +283,8 @@ export default function PipelineApply() {
                 <p className="mt-4 text-xs text-muted-foreground">
                   This is the same score we route on internally — nothing hidden. We reply from hello@dignitas.pk within one
                   business day.
+                  {emailSent === true && " A copy, with the make-good terms, is on its way to your inbox."}
+                  {emailSent === false && " Email confirmations aren't switched on yet — use WhatsApp below for a written copy."}
                 </p>
               </div>
 
