@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PRACTICES } from "@/data/practices";
 import { getDeliverablesForPractice } from "@/data/deliverables";
 import { BUNDLES } from "@/data/bundles";
+import { breadcrumbLd } from "@/lib/seo";
+
 
 /**
  * The "meet the practices" directory. Six tiles, each a traditional firm
