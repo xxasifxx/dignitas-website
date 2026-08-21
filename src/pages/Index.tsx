@@ -5,9 +5,11 @@ import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, Check } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SymptomTriage } from "@/components/SymptomTriage";
 import { RUNGS } from "@/data/rungs";
 import { rungHref } from "@/data/practices";
 import { useAnalytics } from "@/hooks/useAnalytics";
+
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
 import rung01 from "@/assets/rung-01-credibility.jpg";
 import rung02 from "@/assets/rung-02-expo.jpg";
