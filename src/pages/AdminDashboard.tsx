@@ -608,8 +608,183 @@ const AdminDashboard = () => {
           </TabsList>
 
 
+          {/* Pipeline Tab — "bring me customers" intake, CRM stages */}
+          <TabsContent value="pipeline" className="space-y-4">
+            <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+              {stages.map((s) => (
+                <Card key={s.id}>
+                  <CardContent className="p-4">
+                    <p className="text-xs text-muted-foreground">{s.label}</p>
+                    <p className="mt-1 text-2xl font-semibold">{s.count}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {pipelineLeads.length === 0 ? (
+              <Card>
+                <CardContent className="p-8 text-center text-sm text-muted-foreground">
+                  No pipeline applications yet.
+                </CardContent>
+              </Card>
+            ) : (
+              pipelineLeads.map((l) => (
+                <Card key={l.id}>
+                  <CardHeader className="pb-3">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <CardTitle className="text-base">{l.company_name}</CardTitle>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {l.contact_name} · {l.email}
+                          {l.phone ? ` · ${l.phone}` : ""}
+                          {l.country ? ` · ${l.country}` : ""}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="secondary">{l.readiness_score}/100</Badge>
+                        <Badge>{l.readiness_tier}</Badge>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid gap-2 text-xs text-muted-foreground sm:grid-cols-2">
+                      <p>Category: {l.product_category ?? "—"} · Price: {l.price_point ?? "—"}</p>
+                      <p>Capacity: {l.monthly_capacity ?? "—"} · Budget: {l.budget_band ?? "—"}</p>
+                      <p>Markets: {(l.target_markets ?? []).join(", ") || "—"}</p>
+                      <p>Assets in place: {(l.assets ?? []).join(", ") || "none"}</p>
+                    </div>
+                    {l.notes && <p className="text-sm">{l.notes}</p>}
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {STAGE_OPTIONS.map((s) => (
+                        <Button
+                          key={s}
+                          size="sm"
+                          variant={l.stage === s ? "default" : "outline"}
+                          disabled={savingLeadId === l.id}
+                          onClick={() => updateLead(l.id, { stage: s })}
+                        >
+                          {s}
+                        </Button>
+                      ))}
+                    </div>
+
+                    <Textarea
+                      defaultValue={l.owner_note ?? ""}
+                      placeholder="Owner note — what happens next on this account"
+                      rows={2}
+                      onBlur={(e) => {
+                        const v = e.target.value;
+                        if (v !== (l.owner_note ?? "")) updateLead(l.id, { owner_note: v });
+                      }}
+                    />
+                    <p className="text-[11px] text-muted-foreground">
+                      Applied {new Date(l.created_at).toLocaleString()}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))
+            )}
+          </TabsContent>
+
+          {/* Reports Tab — funnel drop-off, lead quality, blocking gaps */}
+          <TabsContent value="reports" className="space-y-6">
+            <div className="flex flex-wrap items-center gap-2">
+              {[7, 30, 90].map((d) => (
+                <Button
+                  key={d}
+                  size="sm"
+                  variant={reportDays === d ? "default" : "outline"}
+                  onClick={() => setReportDays(d)}
+                >
+                  Last {d} days
+                </Button>
+              ))}
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => navigator.clipboard?.writeText(buildDigest(pipelineLeads, intakeSteps, reportDays))}
+              >
+                Copy digest
+              </Button>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">Leads</p><p className="mt-1 text-2xl font-semibold">{period.leads}</p></CardContent></Card>
+              <Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">Qualified or better</p><p className="mt-1 text-2xl font-semibold">{period.qualified}</p></CardContent></Card>
+              <Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">Qualified rate</p><p className="mt-1 text-2xl font-semibold">{period.qualifiedRate}%</p></CardContent></Card>
+              <Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">Avg readiness</p><p className="mt-1 text-2xl font-semibold">{period.avgScore}/100</p></CardContent></Card>
+            </div>
+
+            <Card>
+              <CardHeader><CardTitle className="text-base">Intake wizard drop-off</CardTitle></CardHeader>
+              <CardContent className="space-y-3">
+                {funnel.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No wizard sessions recorded yet.</p>
+                ) : (
+                  funnel.map((f) => (
+                    <div key={`${f.step}-${f.label}`} className="space-y-1">
+                      <div className="flex items-center justify-between text-sm">
+                        <span>{f.step}. {f.label}</span>
+                        <span className="text-muted-foreground">
+                          {f.sessions} sessions · {f.retention}% retained · {f.dropOff}% drop-off
+                        </span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-muted">
+                        <div className="h-2 rounded-full bg-primary" style={{ width: `${f.retention}%` }} />
+                      </div>
+                    </div>
+                  ))
+                )}
+              </CardContent>
+            </Card>
+
+            <div className="grid gap-6 lg:grid-cols-2">
+              <Card>
+                <CardHeader><CardTitle className="text-base">Lead quality by category</CardTitle></CardHeader>
+                <CardContent className="space-y-2">
+                  {catQuality.length === 0 && <p className="text-sm text-muted-foreground">No data in window.</p>}
+                  {catQuality.map((g) => (
+                    <div key={g.key} className="flex items-center justify-between text-sm">
+                      <span>{g.label}</span>
+                      <span className="text-muted-foreground">{g.leads} leads · avg {g.avgScore} · {g.qualifiedRate}% qualified</span>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader><CardTitle className="text-base">Lead quality by target market</CardTitle></CardHeader>
+                <CardContent className="space-y-2">
+                  {marketQuality.length === 0 && <p className="text-sm text-muted-foreground">No data in window.</p>}
+                  {marketQuality.map((g) => (
+                    <div key={g.key} className="flex items-center justify-between text-sm">
+                      <span>{g.label}</span>
+                      <span className="text-muted-foreground">{g.leads} leads · avg {g.avgScore} · {g.qualifiedRate}% qualified</span>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card>
+              <CardHeader><CardTitle className="text-base">Gaps blocking qualified handoff</CardTitle></CardHeader>
+              <CardContent className="space-y-2">
+                {gaps.length === 0 && <p className="text-sm text-muted-foreground">No missing assets in window.</p>}
+                {gaps.map((g) => (
+                  <div key={g.key} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span>{g.label}</span>
+                    <span className="text-muted-foreground">
+                      missing on {g.missing} ({g.missingRate}%) · {g.blocked} of those stalled ({g.blockedRate}%)
+                    </span>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           {/* Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
+
             <Card className="border-border/50">
               <CardHeader>
                 <CardTitle className="font-serif text-lg">Traffic Over Time</CardTitle>
