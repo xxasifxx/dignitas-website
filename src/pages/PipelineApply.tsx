@@ -327,14 +327,28 @@ export default function PipelineApply() {
                 </ol>
               </div>
 
+              <div className="mt-6 rounded-2xl border border-border/50 bg-background/40 p-6 md:p-8">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                  The make-good terms, unchanged
+                </p>
+                <ul className="mt-4 space-y-2.5 text-sm text-foreground/90">
+                  {MAKE_GOOD_TERMS.map((t) => (
+                    <li key={t} className="flex gap-3">
+                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" /> <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <a
-                  href={WHATSAPP_HREF}
+                  href={whatsappLink}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => track("step_complete", STEPS.length, "WhatsApp handoff")}
                   className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
                 >
-                  Skip the wait — message us now
+                  Continue on WhatsApp — score and gaps prefilled
                 </a>
                 <Link
                   to="/get-customers"
