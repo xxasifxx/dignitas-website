@@ -18,7 +18,7 @@ const PHASE_FILTERS: { value: "all" | Phase; label: string }[] = [
 ];
 
 const Services = () => {
-  useDocumentTitle("Services Catalog — Just In Time Tech Services");
+  useDocumentTitle("Services Catalog — Dignitas");
   const [params, setParams] = useSearchParams();
   const initial = (params.get("phase") as Phase | null) ?? "all";
   const [filter, setFilter] = useState<"all" | Phase>(initial);

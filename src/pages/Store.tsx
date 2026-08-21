@@ -208,7 +208,7 @@ const Store = () => {
             <Info className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
             <div className="text-sm">
               <p className="text-foreground">
-                <span className="font-medium">Online checkout is paused.</span> Dignitas is our showcase of what the Just In Time pipeline produces &mdash;{" "}
+                <span className="font-medium">Online checkout is paused.</span> Dignitas is our own showcase of what the export pipeline produces &mdash;{" "}
                 <Link to="/services" className="text-primary underline-offset-2 hover:underline">see how we build this for your factory</Link>.
               </p>
             </div>

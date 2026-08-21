@@ -111,7 +111,7 @@ export const OFFERS: Offer[] = [
     guaranteePlatforms: ["deliverability"],
   },
   {
-    slug: "expo-ready-kit",
+    slug: "expo-starter-kit",
     audience: "factory",
     rung: "mid",
     flatPrice: 649,

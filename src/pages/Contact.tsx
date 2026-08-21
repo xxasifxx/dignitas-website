@@ -145,10 +145,10 @@ const Contact = () => {
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>Contact — Just In Time Tech Services</title>
-        <meta name="description" content="Get in touch with Just In Time Tech Services. General questions, partnerships, press — we reply within one business day." />
+        <title>Contact Dignitas — Export infrastructure for Pakistani makers</title>
+        <meta name="description" content="Get in touch with Dignitas. General questions, partnerships, press — we reply within one business day." />
         <link rel="canonical" href="https://dignitas.pk/contact" />
-        <meta property="og:title" content="Contact — Just In Time Tech Services" />
+        <meta property="og:title" content="Contact Dignitas" />
         <meta property="og:description" content="General questions, partnerships, press. We reply within one business day." />
         <meta property="og:url" content="https://dignitas.pk/contact" />
       </Helmet>

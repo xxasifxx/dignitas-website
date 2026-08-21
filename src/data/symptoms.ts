@@ -93,12 +93,12 @@ export const SYMPTOMS: Symptom[] = [
     id: "wholesale-pipeline",
     chip: "I'm a factory with no buyer pipeline",
     answer:
-      "Brand identity, a wholesale linesheet, Faire and Joor listings, and LinkedIn outbound into the buyers already sourcing on them.",
+      "We put real Western buyers in front of you: a stated minimum of qualified buyer conversations per 90-day cycle, written into the agreement. You need product photography and a wholesale linesheet — not a full rebrand.",
+    href: "/get-customers",
     practiceSlug: "brand-creative-studio",
-    deliverableSlugs: ["brand-identity", "wholesale-linesheet-faire", "linkedin-outbound"],
-    bundleSlug: "factory-to-faire-launch",
-    altHref: "/get-customers",
-    altLabel: "Or have us guarantee the buyer conversations",
+    deliverableSlugs: ["packaging-photography", "wholesale-linesheet-faire"],
+    altHref: "/bundles/factory-to-faire-launch",
+    altLabel: "Or build the brand assets first",
   },
   {
     id: "3pl-landed-cost",
