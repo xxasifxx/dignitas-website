@@ -59,6 +59,18 @@ import {
   Legend,
 } from "recharts";
 import dignitasLogo from "@/assets/dignitas-logo.png";
+import {
+  buildDigest,
+  gapAnalysis,
+  periodSummary,
+  qualityByCategory,
+  qualityByMarket,
+  stageCounts,
+  wizardFunnel,
+  STAGE_OPTIONS,
+  type IntakeStepRow,
+  type PipelineLeadRow,
+} from "@/lib/pipelineReport";
 
 interface Lead {
   id: string;
