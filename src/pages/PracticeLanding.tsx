@@ -302,7 +302,7 @@ const PracticeLanding = () => {
         </section>
 
         {/* CTA */}
-        <section className="px-4 md:px-6 py-16 md:py-24 text-center">
+        <section className="px-4 md:px-6 py-16 md:py-24 pb-28 md:pb-24 text-center">
           <div className="mx-auto max-w-2xl">
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Book a scoping call.</h2>
             <p className="text-muted-foreground mb-8">
@@ -317,7 +317,26 @@ const PracticeLanding = () => {
           </div>
         </section>
       </main>
+
+      {/* Sticky mobile CTA — the ask stays reachable while they read the menu */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/50 bg-background/95 backdrop-blur px-4 py-3 md:hidden">
+        <div className="flex items-center gap-3">
+          <a
+            href="#menu"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md border border-border/60 px-3 py-2.5 text-xs font-medium"
+          >
+            Service menu
+          </a>
+          <Link
+            to="/contact"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md bg-gold-gradient px-3 py-2.5 text-xs font-medium text-primary-foreground"
+          >
+            Book a call <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
       <SiteFooter />
+
     </div>
   );
 };
