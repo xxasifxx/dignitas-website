@@ -173,6 +173,81 @@ export type Database = {
         }
         Relationships: []
       }
+      pipeline_leads: {
+        Row: {
+          assets: string[]
+          budget_band: string | null
+          company_name: string
+          contact_name: string
+          country: string | null
+          created_at: string
+          email: string
+          id: string
+          monthly_capacity: string | null
+          notes: string | null
+          owner_note: string | null
+          phone: string | null
+          pipeline_sources: string[]
+          price_point: string | null
+          product_category: string | null
+          readiness_score: number
+          readiness_tier: string
+          source_path: string | null
+          stage: string
+          target_markets: string[]
+          timeline: string | null
+          updated_at: string
+        }
+        Insert: {
+          assets?: string[]
+          budget_band?: string | null
+          company_name: string
+          contact_name: string
+          country?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          monthly_capacity?: string | null
+          notes?: string | null
+          owner_note?: string | null
+          phone?: string | null
+          pipeline_sources?: string[]
+          price_point?: string | null
+          product_category?: string | null
+          readiness_score?: number
+          readiness_tier?: string
+          source_path?: string | null
+          stage?: string
+          target_markets?: string[]
+          timeline?: string | null
+          updated_at?: string
+        }
+        Update: {
+          assets?: string[]
+          budget_band?: string | null
+          company_name?: string
+          contact_name?: string
+          country?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          monthly_capacity?: string | null
+          notes?: string | null
+          owner_note?: string | null
+          phone?: string | null
+          pipeline_sources?: string[]
+          price_point?: string | null
+          product_category?: string | null
+          readiness_score?: number
+          readiness_tier?: string
+          source_path?: string | null
+          stage?: string
+          target_markets?: string[]
+          timeline?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       product_templates: {
         Row: {
           brand: string
