@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      brand_applications: {
+        Row: {
+          brand_name: string
+          brand_slug: string
+          category: string | null
+          contact_name: string
+          country: string | null
+          created_at: string
+          email: string
+          id: string
+          markets: string | null
+          notes: string | null
+          phone: string | null
+          product_count: number | null
+          status: string
+        }
+        Insert: {
+          brand_name: string
+          brand_slug: string
+          category?: string | null
+          contact_name: string
+          country?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          markets?: string | null
+          notes?: string | null
+          phone?: string | null
+          product_count?: number | null
+          status?: string
+        }
+        Update: {
+          brand_name?: string
+          brand_slug?: string
+          category?: string | null
+          contact_name?: string
+          country?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          markets?: string | null
+          notes?: string | null
+          phone?: string | null
+          product_count?: number | null
+          status?: string
+        }
+        Relationships: []
+      }
       custom_order_requests: {
         Row: {
           category: string
@@ -294,7 +342,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_brand_slug_available: { Args: { _slug: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
