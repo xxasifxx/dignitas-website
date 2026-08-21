@@ -29,6 +29,7 @@ import ManufacturerApply from "./pages/ManufacturerApply";
 import BrandPassportIndex from "./pages/BrandPassportIndex";
 import GetCustomers from "./pages/GetCustomers";
 import PipelineApply from "./pages/PipelineApply";
+import BrandPortal from "./pages/BrandPortal";
 
 
 const queryClient = new QueryClient();
