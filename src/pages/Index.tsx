@@ -82,11 +82,12 @@ const Index = () => {
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>Just In Time Tech Services — Sialkot to Global E-Commerce</title>
-        <meta name="description" content="Infrastructure-as-a-Service for Sialkot exporters. From a Google listing to a global brand we run for you. 0% equity, flat fees, EU DPP, US marketplaces." />
+        <title>Dignitas — Export infrastructure & buyer pipeline for Pakistani makers</title>
+        <meta name="description" content="Dignitas installs the legal, storefront and logistics infrastructure Pakistani manufacturers need to sell in the West — and puts real Western buyers in front of them. Flat fees, you keep the brand." />
         <link rel="canonical" href="https://dignitas.pk/" />
-        <meta property="og:title" content="Just In Time Tech Services — Sialkot to Global E-Commerce" />
-        <meta property="og:description" content="From a Google listing to a global brand we run for you. Six rungs. One ladder." />
+        <meta property="og:site_name" content="Dignitas" />
+        <meta property="og:title" content="Dignitas — Export infrastructure & buyer pipeline for Pakistani makers" />
+        <meta property="og:description" content="Six practices under one roof — law, tax, customs, growth, brand, systems — plus a written guarantee on buyer conversations." />
         <meta property="og:url" content="https://dignitas.pk/" />
         <meta property="og:image" content="https://dignitas.pk/og/rung-01-credibility.jpg" />
         <script type="application/ld+json">{JSON.stringify(itemListLd)}</script>
