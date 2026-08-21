@@ -62,6 +62,21 @@ export type Database = {
         }
         Relationships: []
       }
+      brand_slugs: {
+        Row: {
+          created_at: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          slug?: string
+        }
+        Relationships: []
+      }
       custom_order_requests: {
         Row: {
           category: string
@@ -342,7 +357,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_brand_slug_available: { Args: { _slug: string }; Returns: boolean }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never
