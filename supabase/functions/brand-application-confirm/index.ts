@@ -12,6 +12,7 @@ interface Payload {
   brandName?: string;
   contactName?: string;
   brandSlug?: string;
+  portalToken?: string;
 }
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
