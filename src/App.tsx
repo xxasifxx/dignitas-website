@@ -25,6 +25,9 @@ import SolutionsIndex from "./pages/SolutionsIndex";
 import PracticeLanding from "./pages/PracticeLanding";
 import BundleLanding from "./pages/BundleLanding";
 import ScopePruner from "./pages/ScopePruner";
+import ManufacturerApply from "./pages/ManufacturerApply";
+import BrandPassportIndex from "./pages/BrandPassportIndex";
+
 
 const queryClient = new QueryClient();
 
