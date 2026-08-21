@@ -244,6 +244,7 @@ export default function BrandPortal() {
       setDraft(EMPTY_TEMPLATE);
       setEditingId(null);
       await load(token);
+      setPreviewKey((k) => k + 1);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not save");
     } finally {
