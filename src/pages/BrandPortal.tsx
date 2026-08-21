@@ -138,6 +138,17 @@ export default function BrandPortal() {
   const [draft, setDraft] = useState<TemplateDraft>(EMPTY_TEMPLATE);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // Bumped after every save so the embedded /m/:slug preview re-fetches.
+  const [previewKey, setPreviewKey] = useState(0);
+  // Bottleneck score: the weakest category, never averaged away.
+  const previewOverall = Math.min(
+    draft.espr_durability,
+    draft.espr_repairability,
+    draft.espr_energy_efficiency,
+    draft.espr_recyclability,
+  );
+
+
 
   const [unitTemplate, setUnitTemplate] = useState("");
   const [unitTag, setUnitTag] = useState("");
