@@ -145,6 +145,17 @@ export default function PipelineApply() {
   const [a, setA] = useState<Answers>(EMPTY);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [whatsappLink, setWhatsappLink] = useState<string>(WHATSAPP_HREF);
+  const [emailSent, setEmailSent] = useState<boolean | null>(null);
+
+  const { track } = useIntakeTracking("pipeline-apply");
+
+  // One step_view per step, per session — back-navigation doesn't inflate it.
+  useEffect(() => {
+    if (done) return;
+    track("step_view", step, STEPS[step - 1]?.label);
+  }, [step, done, track]);
+
 
   const set = <K extends keyof Answers>(k: K, v: Answers[K]) => setA((p) => ({ ...p, [k]: v }));
   const toggle = (k: "markets" | "sources" | "assets", id: string) =>
