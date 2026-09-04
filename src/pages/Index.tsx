@@ -2,13 +2,15 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck, Check } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SymptomTriage } from "@/components/SymptomTriage";
 import { RUNGS } from "@/data/rungs";
 import { rungHref } from "@/data/practices";
 import { useAnalytics } from "@/hooks/useAnalytics";
+import { StatRow } from "@/components/ledger/StatRow";
+
 
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
 import rung01 from "@/assets/rung-01-credibility.jpg";
@@ -94,60 +96,62 @@ const Index = () => {
       </Helmet>
       <SiteHeader />
 
-      {/* Hero */}
-      <section className="relative pt-28 md:pt-36 pb-20 md:pb-28 px-4 md:px-6 text-center overflow-hidden">
+      {/* Hero — one headline, one sentence, one button */}
+      <section className="section-x relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
         <img
           src={heroFactoryImg}
           alt=""
           width={1536}
           height={1024}
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          className="absolute inset-0 h-full w-full object-cover opacity-55"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.18),transparent_60%)] pointer-events-none" />
-        <div className="relative mx-auto max-w-4xl">
-          <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={0} className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-primary">
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40 pointer-events-none" />
+        <div className="relative mx-auto max-w-6xl">
+          <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={0} className="eyebrow">
             Dignitas &middot; Sialkot to the West
           </motion.p>
-          <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={1} className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
-            You make it. We make the West <span className="text-gold-gradient">buy it directly from you</span>.
+          <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={1} className="type-display mt-5 max-w-3xl">
+            You make it. We make the West <span className="text-gold-gradient">buy it from you</span>.
           </motion.h1>
-          <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="mx-auto max-w-2xl text-base md:text-lg text-muted-foreground mb-8">
-            Selling into America and Europe now means duties on every parcel, paperwork buyers demand up front, and payment
-            processors that quietly close accounts from this region.
-            <span className="text-foreground font-medium"> We install all of it for you — and put real buyers in front of you.</span>
+          <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="type-lead mt-6 max-w-xl">
+            We install the paperwork, storefront and shipping the West demands — then put real buyers in front of you.
           </motion.p>
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              to="/solutions"
-              onClick={() => trackEvent("hero_cta_click", { target: "solutions" })}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
-            >
-              Meet the practices <ArrowRight className="h-4 w-4" />
-            </Link>
+          <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
             <Link
               to="/get-customers"
               onClick={() => trackEvent("hero_cta_click", { target: "get-customers" })}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
+              className="btn-primary"
             >
-              I just want customers
+              Get customers <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/solutions"
+              onClick={() => trackEvent("hero_cta_click", { target: "solutions" })}
+              className="link-quiet"
+            >
+              Meet the six practices <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* Macro hook */}
-      <section className="border-y border-border/30 bg-card/40">
-        <div className="mx-auto max-w-5xl px-4 md:px-6 py-8 md:py-10 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8">
-          <ShieldCheck className="h-8 w-8 text-primary flex-shrink-0" />
-          <div className="flex-1">
-            <p className="text-sm md:text-base text-foreground/90">
-              <span className="font-semibold">The macroeconomic moment:</span> the State Bank of Pakistan has abolished mandatory E-Forms for B2C consignments under $5,000.
-              Registered couriers file your Goods Declaration directly via WeBOC. We build the infrastructure so you can ship direct.
-            </p>
+      {/* Macro hook — three facts, not a paragraph */}
+      <section className="section-x border-y border-border py-12 md:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-7 flex items-center gap-3">
+            <ShieldCheck className="h-5 w-5 text-primary" />
+            <p className="eyebrow">Why direct export works now</p>
           </div>
+          <StatRow
+            stats={[
+              { value: "$5,000", label: "E-Form free", note: "No mandatory E-Form on B2C consignments under this value." },
+              { value: "WeBOC", label: "Filed for you", note: "Registered couriers file your Goods Declaration directly." },
+              { value: "1 roof", label: "Six practices", note: "Law, tax, customs, growth, brand and systems in-house." },
+            ]}
+          />
         </div>
       </section>
+
 
       {/* Guided practice selector — symptom chips */}
       <SymptomTriage onSelect={(id) => trackEvent("symptom_select", { symptom: id })} />
@@ -155,17 +159,18 @@ const Index = () => {
 
 
       {/* Ladder intro */}
-      <section className="pt-20 md:pt-28 pb-6 md:pb-10 px-4 md:px-6">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary mb-3">What we actually do</p>
-          <h2 className="font-serif text-3xl md:text-5xl font-bold leading-tight">
+      <section className="section-x pt-20 pb-6 md:pt-28 md:pb-10">
+        <div className="mx-auto max-w-6xl">
+          <p className="eyebrow">What we actually do</p>
+          <h2 className="type-h2 mt-4 max-w-3xl">
             From a <span className="text-gold-gradient">Google listing</span> to a <span className="text-gold-gradient">global brand</span> we run for you.
           </h2>
-          <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
-            Six rungs of the same ladder. Step on at whichever one matches today — we can carry you all the way up.
+          <p className="type-lead mt-5 max-w-xl">
+            Seven rungs of one ladder. Step on wherever you are today.
           </p>
         </div>
       </section>
+
 
       {/* Zig-zag ladder */}
       {LADDER.map(({ s, rung }, i) => {
@@ -207,34 +212,29 @@ const Index = () => {
                 </div>
               </div>
 
-              {/* Copy */}
+              {/* Copy — number, heading, one sentence, one quiet link */}
               <div className={`order-2 ${imageLeft ? "md:order-2" : "md:order-1"}`}>
-                {rung && (
-                  <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.3em] text-primary">{rung}</p>
-                )}
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground mb-3">{s.eyebrow}</p>
-                <h3 className="font-serif text-2xl md:text-4xl font-bold leading-tight mb-4">
-                  {s.h1}
-                </h3>
-                <p className="text-base text-muted-foreground mb-6">{s.sub}</p>
-                <ul className="space-y-2.5 mb-7">
-                  {s.outcomes.map((o) => (
-                    <li key={o} className="flex items-start gap-3 text-sm text-foreground/90">
-                      <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                      <span>{o}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                  <Link
-                    to={solutionHref}
-                    onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "solution" })}
-                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
-                  >
-                    See the practice <ArrowRight className="h-4 w-4" />
-                  </Link>
+                <div className="flex items-baseline gap-4">
+                  <span className="ledger-number" aria-hidden>{num}</span>
+                  {rung && <p className="eyebrow">{rung}</p>}
                 </div>
+                <p className="type-micro mt-4">{s.eyebrow}</p>
+                <h3 className="type-h2 mt-3">{s.h1}</h3>
+                <p className="type-lead mt-4 max-w-xl">{s.sub}</p>
+                <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1">
+                  {s.outcomes.slice(0, 3).map((o) => (
+                    <span key={o} className="type-micro text-foreground/70">{o}</span>
+                  ))}
+                </p>
+                <Link
+                  to={solutionHref}
+                  onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "solution" })}
+                  className="link-quiet mt-7"
+                >
+                  See the practice <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
+
             </motion.div>
           </section>
         );

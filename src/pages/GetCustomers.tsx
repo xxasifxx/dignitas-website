@@ -110,18 +110,18 @@ export default function GetCustomers() {
         {/* Hero */}
         <section className="px-4 md:px-6 py-14 md:py-20 border-b border-border/30 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.14),transparent_65%)]">
           <div className="mx-auto max-w-4xl">
-            <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">Buyer pipeline</p>
-            <h1 className="mt-4 font-serif text-4xl md:text-6xl font-bold leading-[1.05]">
+            <p className="eyebrow">Buyer pipeline</p>
+            <h1 className="type-display mt-5 max-w-3xl">
               You make the product. We put <span className="text-gold-gradient">real Western buyers</span> in front of you.
             </h1>
-            <p className="mt-5 max-w-2xl text-base md:text-lg text-muted-foreground">
+            <p className="type-lead mt-6 max-w-xl">
               A stated number of qualified buyer conversations per 90-day cycle, written into the agreement. If we miss the
               number, we keep working at no fee until we hit it. This page is the mechanic — read it before you talk to us.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link
                 to="/get-customers/apply"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+                className="btn-primary"
               >
                 Check if we can guarantee your pipeline <ArrowRight className="h-4 w-4" />
               </Link>
@@ -129,7 +129,7 @@ export default function GetCustomers() {
                 href={WHATSAPP_HREF}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40"
+                className="btn-quiet"
               >
                 Ask on WhatsApp first
               </a>
@@ -184,8 +184,8 @@ export default function GetCustomers() {
         <section className="px-4 md:px-6 py-14 md:py-20 bg-card/30 border-b border-border/30">
           <div className="mx-auto max-w-5xl">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary">The definition</p>
-              <h2 className="mt-3 font-serif text-3xl md:text-4xl font-bold leading-tight">
+              <p className="eyebrow">The definition</p>
+              <h2 className="type-h2 mt-4">
                 What counts as a qualified conversation
               </h2>
               <p className="mt-3 text-sm text-muted-foreground">
@@ -219,8 +219,8 @@ export default function GetCustomers() {
         {/* Promise / won't promise */}
         <section className="px-4 md:px-6 py-14 md:py-20 border-b border-border/30">
           <div className="mx-auto max-w-5xl">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary">The promise, both halves</p>
-            <h2 className="mt-3 font-serif text-3xl md:text-4xl font-bold leading-tight">
+            <p className="eyebrow">The promise, both halves</p>
+            <h2 className="type-h2 mt-4">
               What we will promise — and what we never will.
             </h2>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -261,8 +261,8 @@ export default function GetCustomers() {
         <section className="px-4 md:px-6 py-14 md:py-20 bg-card/30 border-b border-border/30">
           <div className="mx-auto max-w-5xl grid gap-10 md:grid-cols-2 items-start">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary">The make-good</p>
-              <h2 className="mt-3 font-serif text-3xl md:text-4xl font-bold leading-tight">
+              <p className="eyebrow">The make-good</p>
+              <h2 className="type-h2 mt-4">
                 We don't write cheques. We keep working.
               </h2>
               <ul className="mt-6 space-y-4 text-sm text-foreground/90">
@@ -298,8 +298,8 @@ export default function GetCustomers() {
         {/* Ledger sample */}
         <section className="px-4 md:px-6 py-14 md:py-20 border-b border-border/30">
           <div className="mx-auto max-w-5xl">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary">The lead ledger</p>
-            <h2 className="mt-3 font-serif text-3xl md:text-4xl font-bold leading-tight">
+            <p className="eyebrow">The lead ledger</p>
+            <h2 className="type-h2 mt-4">
               Every lead, marked by both sides. This is the actual product.
             </h2>
             <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
@@ -346,8 +346,8 @@ export default function GetCustomers() {
         {/* Prerequisites */}
         <section className="px-4 md:px-6 py-14 md:py-20 bg-card/30 border-b border-border/30">
           <div className="mx-auto max-w-5xl">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary">Before the first send</p>
-            <h2 className="mt-3 font-serif text-3xl md:text-4xl font-bold leading-tight">
+            <p className="eyebrow">Before the first send</p>
+            <h2 className="type-h2 mt-4">
               Four things have to exist. Not fourteen.
             </h2>
             <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
@@ -396,7 +396,7 @@ export default function GetCustomers() {
             viewport={{ once: true }}
             className="mx-auto max-w-3xl text-center"
           >
-            <h2 className="font-serif text-3xl md:text-4xl font-bold leading-tight">
+            <h2 className="type-h2">
               Find out whether we'd take the risk on your pipeline.
             </h2>
             <p className="mt-4 text-sm md:text-base text-muted-foreground">

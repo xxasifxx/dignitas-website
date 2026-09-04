@@ -346,7 +346,7 @@ export default function PipelineApply() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => track("step_complete", STEPS.length, "WhatsApp handoff")}
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+                  className="btn-primary"
                 >
                   Continue on WhatsApp — score and gaps prefilled
                 </a>
