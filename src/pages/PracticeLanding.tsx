@@ -155,14 +155,33 @@ const PracticeLanding = () => {
           </section>
         )}
 
-        {/* Service menu */}
-        <section id="menu" className="px-4 md:px-6 py-16 md:py-20 scroll-mt-20">
-          <div className="mx-auto max-w-4xl">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">Service menu</p>
-            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-3">Pick the piece you need today.</h2>
-            <p className="text-sm text-muted-foreground max-w-2xl mb-10">
-              Every line is priced and can be bought on its own. Prices are our fee — third-party filing
-              costs are itemised separately when you scope it.
+        {/* Service menu — sticky summary panel + scrolling detail */}
+        <section id="menu" className="section-x scroll-mt-20 py-16 md:py-20">
+          <SplitPanel
+            panel={
+              <>
+                <p className="eyebrow">{practice.firmArchetype}</p>
+                <h2 className="type-h3 mt-2">{practice.name}</h2>
+                <p className="mt-3 text-sm text-muted-foreground">{practice.tagline}</p>
+                <div className="mt-6">
+                  <PanelFact label="Who it's for">Pakistan-based factories and brands selling in the US, EU and UK.</PanelFact>
+                  <PanelFact label="Price from">
+                    {deliverables.length
+                      ? `$${Math.min(...deliverables.map((d) => d.startingAt)).toLocaleString()}`
+                      : "On scoping"}
+                  </PanelFact>
+                  <PanelFact label="Lines available">{deliverables.length} priced deliverables</PanelFact>
+                </div>
+                <Link to="/contact" className="btn-primary mt-6 w-full">
+                  Book a scoping call
+                </Link>
+              </>
+            }
+          >
+            <p className="eyebrow">Service menu</p>
+            <h2 className="type-h2 mt-3">Pick the piece you need today.</h2>
+            <p className="type-lead mt-4 max-w-xl">
+              Every line is priced and can be bought on its own. Third-party filing costs are itemised separately.
             </p>
 
             {subGroups.map((group) => {
@@ -172,26 +191,22 @@ const PracticeLanding = () => {
               if (rows.length === 0) return null;
               const intro = SUBPRACTICE_INTRO[`${practice.slug}:${group.label}`];
               return (
-                <div key={group.id || "all"} className="mb-12">
+                <div key={group.id || "all"} className="mt-12">
                   {group.label && (
-                    <div className="mb-4">
-                      <p className="text-[11px] uppercase tracking-[0.22em] text-primary">{group.label}</p>
-                      {intro && <p className="mt-1 text-sm text-muted-foreground">{intro}</p>}
+                    <div className="mb-4 border-b border-border pb-3">
+                      <p className="eyebrow">{group.label}</p>
+                      {intro && <p className="mt-2 text-sm text-muted-foreground">{intro}</p>}
                     </div>
                   )}
-                  <ul className="space-y-3">
+                  <ul className="hairline-grid grid grid-cols-1 overflow-hidden rounded-2xl border border-border">
                     {rows.map((d) => (
-                      <li
-                        key={d.slug}
-                        id={d.slug}
-                        className="scroll-mt-24 rounded-xl border border-border/50 bg-card/30 p-5 hover:border-primary/40 transition-colors"
-                      >
+                      <li key={d.slug} id={d.slug} className="hairline-cell scroll-mt-24 p-5 md:p-6">
                         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                          <div className="flex-1 min-w-0">
-                            <h3 className="font-serif text-lg font-semibold">{d.name}</h3>
-                            <p className="mt-1 text-sm text-muted-foreground">{d.blurb}</p>
+                          <div className="min-w-0 flex-1">
+                            <h3 className="type-h3">{d.name}</h3>
+                            <p className="mt-2 text-sm text-muted-foreground">{d.blurb}</p>
                             <details className="group mt-3">
-                              <summary className="cursor-pointer list-none text-xs font-medium text-muted-foreground hover:text-primary">
+                              <summary className="cursor-pointer list-none text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground hover:text-primary">
                                 What's included
                               </summary>
                               <ul className="mt-3 space-y-1.5">
@@ -204,14 +219,11 @@ const PracticeLanding = () => {
                               </ul>
                             </details>
                           </div>
-                          <div className="flex items-center justify-between gap-4 md:flex-col md:items-end md:justify-start md:text-right">
-                            <span className="text-sm text-foreground/80 whitespace-nowrap">
-                              from <span className="font-medium">${d.startingAt.toLocaleString()}</span>
+                          <div className="flex items-center justify-between gap-4 md:w-36 md:flex-col md:items-end md:justify-start md:text-right">
+                            <span className="type-micro whitespace-nowrap">
+                              from ${d.startingAt.toLocaleString()}
                             </span>
-                            <Link
-                              to={`/scope/${d.slug}`}
-                              className="inline-flex items-center gap-1.5 rounded-md bg-gold-gradient px-4 py-2 text-xs font-medium text-primary-foreground hover:opacity-90 whitespace-nowrap"
-                            >
+                            <Link to={`/scope/${d.slug}`} className="link-quiet whitespace-nowrap">
                               Get a price <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
                           </div>
@@ -222,8 +234,9 @@ const PracticeLanding = () => {
                 </div>
               );
             })}
-          </div>
+          </SplitPanel>
         </section>
+
 
 
         {/* Bundles routing here */}
