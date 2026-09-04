@@ -87,37 +87,32 @@ const PracticeLanding = () => {
 
       <main className="pt-24 md:pt-28">
         {/* Hero */}
-        <section className="px-4 md:px-6 py-14 md:py-20 border-b border-border/30">
-          <div className="mx-auto max-w-4xl">
-            <Link to="/solutions" className="text-xs uppercase tracking-[0.18em] text-muted-foreground hover:text-primary">
+        <section className="section-x border-b border-border py-14 md:py-20">
+          <div className="mx-auto max-w-6xl">
+            <Link to="/solutions" className="type-micro hover:text-primary">
               ← All practices
             </Link>
-            <p className="mt-4 text-xs font-medium uppercase tracking-[0.25em] text-primary">{practice.hero.eyebrow}</p>
+            <p className="eyebrow mt-6">{practice.hero.eyebrow}</p>
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="font-serif text-4xl md:text-6xl font-bold leading-[1.05] mt-3"
+              className="type-display mt-4 max-w-3xl"
             >
               {practice.hero.h1}
             </motion.h1>
-            <p className="mt-5 text-base md:text-lg text-muted-foreground max-w-2xl">{practice.hero.sub}</p>
-            <div className="mt-7 flex flex-col sm:flex-row gap-3">
-              <a
-                href="#menu"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
-              >
+            <p className="type-lead mt-6 max-w-xl">{practice.hero.sub}</p>
+            <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
+              <a href="#menu" className="btn-primary">
                 See what you get <ArrowRight className="h-4 w-4" />
               </a>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border/60 px-6 py-3 text-sm font-medium hover:border-primary/40"
-              >
-                Book a scoping call
+              <Link to="/contact" className="link-quiet">
+                Book a scoping call <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
         </section>
+
 
         {/* Symptoms */}
         <section className="px-4 md:px-6 py-14 md:py-16 bg-card/40 border-b border-border/30">
