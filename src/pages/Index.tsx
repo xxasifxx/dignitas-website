@@ -211,34 +211,29 @@ const Index = () => {
                 </div>
               </div>
 
-              {/* Copy */}
+              {/* Copy — number, heading, one sentence, one quiet link */}
               <div className={`order-2 ${imageLeft ? "md:order-2" : "md:order-1"}`}>
-                {rung && (
-                  <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.3em] text-primary">{rung}</p>
-                )}
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground mb-3">{s.eyebrow}</p>
-                <h3 className="font-serif text-2xl md:text-4xl font-bold leading-tight mb-4">
-                  {s.h1}
-                </h3>
-                <p className="text-base text-muted-foreground mb-6">{s.sub}</p>
-                <ul className="space-y-2.5 mb-7">
-                  {s.outcomes.map((o) => (
-                    <li key={o} className="flex items-start gap-3 text-sm text-foreground/90">
-                      <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                      <span>{o}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                  <Link
-                    to={solutionHref}
-                    onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "solution" })}
-                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
-                  >
-                    See the practice <ArrowRight className="h-4 w-4" />
-                  </Link>
+                <div className="flex items-baseline gap-4">
+                  <span className="ledger-number" aria-hidden>{num}</span>
+                  {rung && <p className="eyebrow">{rung}</p>}
                 </div>
+                <p className="type-micro mt-4">{s.eyebrow}</p>
+                <h3 className="type-h2 mt-3">{s.h1}</h3>
+                <p className="type-lead mt-4 max-w-xl">{s.sub}</p>
+                <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1">
+                  {s.outcomes.slice(0, 3).map((o) => (
+                    <span key={o} className="type-micro text-foreground/70">{o}</span>
+                  ))}
+                </p>
+                <Link
+                  to={solutionHref}
+                  onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "solution" })}
+                  className="link-quiet mt-7"
+                >
+                  See the practice <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
+
             </motion.div>
           </section>
         );
