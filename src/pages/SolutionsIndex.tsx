@@ -7,13 +7,14 @@ import { PRACTICES } from "@/data/practices";
 import { getDeliverablesForPractice } from "@/data/deliverables";
 import { BUNDLES } from "@/data/bundles";
 import { breadcrumbLd } from "@/lib/seo";
-
+import { PracticeLedger, type LedgerRow } from "@/components/ledger/PracticeLedger";
+import { SectionRule } from "@/components/ledger/SectionRule";
 
 /**
- * The "meet the practices" directory. Six tiles, each a traditional firm
- * archetype (law, CPA, customs, growth, brand, systems). This replaces the
- * pre-pivot 16-SKU dump — individual deliverables now live as anchored
- * rows inside each practice page.
+ * The "meet the practices" directory, rebuilt as a numbered ledger: one row per
+ * practice, a large index number, one sentence, three short items — with the
+ * full deliverable list behind a disclosure. Content still comes from
+ * src/data/*; only the presentation changed.
  */
 const SolutionsIndex = () => {
   const canonical = "https://dignitas.pk/solutions";
@@ -34,6 +35,20 @@ const SolutionsIndex = () => {
     { name: "Home", path: "/" },
     { name: "Practices", path: "/solutions" },
   ]);
+
+  const rows: LedgerRow[] = PRACTICES.map((p) => {
+    const items = getDeliverablesForPractice(p.slug);
+    const from = items.length ? Math.min(...items.map((d) => d.startingAt)) : undefined;
+    return {
+      href: `/solutions/${p.slug}`,
+      kicker: p.firmArchetype,
+      name: p.name,
+      summary: p.tagline,
+      items: items.slice(0, 3).map((d) => d.name),
+      allItems: items.map((d) => d.name),
+      meta: from ? `from $${from.toLocaleString()}` : undefined,
+    };
+  });
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
@@ -56,72 +71,40 @@ const SolutionsIndex = () => {
       <SiteHeader />
 
       <main className="pt-24 md:pt-28 pb-20">
-        <section className="px-4 md:px-6 py-14 md:py-20 text-center border-b border-border/30">
-          <div className="mx-auto max-w-3xl">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-primary">Six practices, one roof</p>
-            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Hire the firm you were already about to hire.</h1>
-            <p className="text-muted-foreground">
-              Whether you'd normally call a corporate lawyer, a CPA, a customs broker, a growth agency, a brand studio,
-              or a Shopify systems shop — we run all six practices in-house, staffed for Pakistan-based owners.
+        {/* Hero — one heading, one sentence, one button */}
+        <section className="section-x border-b border-border py-14 md:py-20">
+          <div className="mx-auto max-w-6xl">
+            <p className="eyebrow">Six practices, one roof</p>
+            <h1 className="type-display mt-5 max-w-3xl">Hire the firm you were already about to hire.</h1>
+            <p className="type-lead mt-6 max-w-xl">
+              A corporate lawyer, a CPA, a customs broker, a growth agency, a brand studio, a systems shop. We run all six
+              in-house, for owners based in Pakistan.
             </p>
+            <Link to="/contact" className="btn-primary mt-8">
+              Book a scoping call <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </section>
 
-        <section className="px-4 md:px-6 mt-14">
-          <div className="mx-auto max-w-6xl grid gap-5 md:grid-cols-2">
-            {PRACTICES.map((p) => {
-              const items = getDeliverablesForPractice(p.slug).slice(0, 5);
-              return (
-                <Link
-                  key={p.slug}
-                  to={`/solutions/${p.slug}`}
-                  className="group flex flex-col rounded-2xl border border-border/50 bg-card/40 p-7 hover:border-primary/40 hover:bg-card transition-all"
-                >
-                  <p className="text-[11px] uppercase tracking-[0.24em] text-primary mb-2">{p.firmArchetype}</p>
-                  <h2 className="font-serif text-xl md:text-2xl font-semibold leading-snug group-hover:text-primary transition-colors">
-                    {p.name}
-                  </h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{p.tagline}</p>
-
-                  <ul className="mt-5 space-y-1.5 text-sm text-foreground/80">
-                    {items.map((d) => (
-                      <li key={d.slug} className="flex items-start gap-2">
-                        <span className="mt-2 h-1 w-1 rounded-full bg-primary/70 flex-shrink-0" />
-                        <span>{d.name}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <span className="mt-6 inline-flex items-center gap-1 text-xs font-medium text-primary">
-                    Enter the practice <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              );
-            })}
+        {/* The ledger */}
+        <section className="section-x mt-14 md:mt-20">
+          <div className="mx-auto max-w-6xl">
+            <PracticeLedger rows={rows} />
           </div>
         </section>
 
         {/* Cross-practice bundles */}
-        <section className="px-4 md:px-6 mt-20">
+        <section className="section-x mt-20 md:mt-28">
           <div className="mx-auto max-w-6xl">
-            <div className="mb-6 border-l-2 border-primary pl-5">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-primary mb-1">Cross-practice</p>
-              <h2 className="font-serif text-2xl md:text-3xl font-bold">Bundles that span multiple firms.</h2>
-              <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
-                When the job crosses disciplines — EU compliance, US brand rebuild, factory-to-buyer pipeline — we run one
-                engagement across practices instead of quoting three separately.
-              </p>
-            </div>
-            <div className="grid gap-4 md:grid-cols-3">
+            <SectionRule eyebrow="Cross-practice" heading="When the job crosses disciplines.">
+              One engagement across several practices instead of three separate quotes.
+            </SectionRule>
+            <div className="hairline-grid mt-8 grid grid-cols-1 overflow-hidden rounded-2xl border border-border md:grid-cols-3">
               {BUNDLES.map((b) => (
-                <Link
-                  key={b.slug}
-                  to={`/bundles/${b.slug}`}
-                  className="group flex flex-col rounded-xl border border-border/50 bg-card/40 p-5 hover:border-primary/40 hover:bg-card transition-all"
-                >
-                  <h3 className="font-serif text-base font-semibold leading-snug group-hover:text-primary transition-colors">{b.name}</h3>
-                  <p className="mt-2 text-xs text-muted-foreground flex-1">{b.tagline}</p>
-                  <span className="mt-4 text-[11px] text-muted-foreground">from ${b.startingAt.toLocaleString()}</span>
+                <Link key={b.slug} to={`/bundles/${b.slug}`} className="hairline-cell group p-6 md:p-7">
+                  <h3 className="type-h3 group-hover:text-primary">{b.name}</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">{b.tagline}</p>
+                  <p className="type-micro mt-5">from ${b.startingAt.toLocaleString()}</p>
                 </Link>
               ))}
             </div>
@@ -129,21 +112,14 @@ const SolutionsIndex = () => {
         </section>
 
         {/* The atomic SKU catalog lives here now, not in the header nav. */}
-        <section className="px-4 md:px-6 mt-16">
-          <div className="mx-auto max-w-6xl rounded-xl border border-border/50 bg-card/30 p-6 md:flex md:items-center md:justify-between gap-6">
-            <div>
-              <h2 className="font-serif text-lg font-semibold">Looking for one specific line item?</h2>
-              <p className="mt-1 text-sm text-muted-foreground max-w-2xl">
-                Every practice is assembled from atomic services with published prices. Browse the full catalog if you
-                already know the deliverable you need.
-              </p>
-            </div>
-            <Link
-              to="/services"
-              className="mt-4 md:mt-0 inline-flex flex-shrink-0 items-center justify-center rounded-md border border-border/60 px-5 py-2.5 text-sm font-medium hover:border-primary/40"
-            >
-              Services catalog
-            </Link>
+        <section className="section-x mt-16">
+          <div className="mx-auto max-w-6xl border-t border-border pt-8">
+            <p className="text-sm text-muted-foreground">
+              Know the exact line item you need?{" "}
+              <Link to="/services" className="link-quiet">
+                Browse the services catalog
+              </Link>
+            </p>
           </div>
         </section>
       </main>
