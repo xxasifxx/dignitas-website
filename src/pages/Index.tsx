@@ -159,17 +159,18 @@ const Index = () => {
 
 
       {/* Ladder intro */}
-      <section className="pt-20 md:pt-28 pb-6 md:pb-10 px-4 md:px-6">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary mb-3">What we actually do</p>
-          <h2 className="font-serif text-3xl md:text-5xl font-bold leading-tight">
+      <section className="section-x pt-20 pb-6 md:pt-28 md:pb-10">
+        <div className="mx-auto max-w-6xl">
+          <p className="eyebrow">What we actually do</p>
+          <h2 className="type-h2 mt-4 max-w-3xl">
             From a <span className="text-gold-gradient">Google listing</span> to a <span className="text-gold-gradient">global brand</span> we run for you.
           </h2>
-          <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
-            Six rungs of the same ladder. Step on at whichever one matches today — we can carry you all the way up.
+          <p className="type-lead mt-5 max-w-xl">
+            Seven rungs of one ladder. Step on wherever you are today.
           </p>
         </div>
       </section>
+
 
       {/* Zig-zag ladder */}
       {LADDER.map(({ s, rung }, i) => {
