@@ -9,6 +9,8 @@ import { SymptomTriage } from "@/components/SymptomTriage";
 import { RUNGS } from "@/data/rungs";
 import { rungHref } from "@/data/practices";
 import { useAnalytics } from "@/hooks/useAnalytics";
+import { StatRow } from "@/components/ledger/StatRow";
+
 
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
 import rung01 from "@/assets/rung-01-credibility.jpg";
