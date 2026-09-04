@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -40,42 +40,55 @@
     --gold-dark: 43 50% 38%;
     --charcoal: 0 0% 8%;
     --charcoal-light: 0 0% 14%;
+
+    /* Ledger design system */
+    --surface: 0 0% 100%;
+    --surface-raised: 40 10% 97%;
+    --hairline: 40 10% 85%;
+    --ghost: 43 54% 51%;
   }
 
   .dark {
+    /* Locked palette: charcoal #0D0D0D, panels #141414, gold #C9A54A, cream #F2E6C8 */
     --background: 0 0% 5%;
-    --foreground: 40 20% 92%;
+    --foreground: 43 46% 87%;
     --card: 0 0% 8%;
-    --card-foreground: 40 20% 92%;
+    --card-foreground: 43 46% 87%;
     --popover: 0 0% 8%;
-    --popover-foreground: 40 20% 92%;
-    --primary: 43 54% 51%;
+    --popover-foreground: 43 46% 87%;
+    --primary: 43 54% 54%;
     --primary-foreground: 0 0% 5%;
     --secondary: 0 0% 12%;
-    --secondary-foreground: 40 20% 92%;
+    --secondary-foreground: 43 46% 87%;
     --muted: 0 0% 14%;
-    --muted-foreground: 40 10% 55%;
-    --accent: 43 54% 51%;
+    --muted-foreground: 42 14% 64%;
+    --accent: 43 54% 54%;
     --accent-foreground: 0 0% 5%;
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 62.8% 40.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 0 0% 18%;
     --input: 0 0% 18%;
-    --ring: 43 54% 51%;
+    --ring: 43 54% 54%;
     --sidebar-background: 0 0% 8%;
-    --sidebar-foreground: 40 20% 92%;
-    --sidebar-primary: 43 54% 51%;
+    --sidebar-foreground: 43 46% 87%;
+    --sidebar-primary: 43 54% 54%;
     --sidebar-primary-foreground: 0 0% 5%;
     --sidebar-accent: 0 0% 14%;
-    --sidebar-accent-foreground: 40 20% 92%;
+    --sidebar-accent-foreground: 43 46% 87%;
     --sidebar-border: 0 0% 18%;
-    --sidebar-ring: 43 54% 51%;
+    --sidebar-ring: 43 54% 54%;
 
-    --gold: 43 54% 51%;
-    --gold-light: 43 60% 65%;
-    --gold-dark: 43 50% 38%;
-    --charcoal: 0 0% 8%;
-    --charcoal-light: 0 0% 14%;
+    --gold: 43 54% 54%;
+    --gold-light: 43 60% 68%;
+    --gold-dark: 43 50% 40%;
+    --charcoal: 0 0% 5%;
+    --charcoal-light: 0 0% 8%;
+
+    /* Ledger design system */
+    --surface: 0 0% 5%;
+    --surface-raised: 0 0% 8%;
+    --hairline: 0 0% 16%;
+    --ghost: 43 54% 54%;
   }
 }
 
@@ -86,25 +99,96 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Work Sans', system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
 }
 
 @layer utilities {
   .text-gold-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(43 60% 65%), hsl(43 54% 51%), hsl(43 50% 38%));
+    background-image: linear-gradient(135deg, hsl(43 60% 68%), hsl(43 54% 54%), hsl(43 50% 42%));
   }
 
   .border-gold-gradient {
-    border-image: linear-gradient(135deg, hsl(43 60% 65%), hsl(43 54% 51%)) 1;
+    border-image: linear-gradient(135deg, hsl(43 60% 68%), hsl(43 54% 54%)) 1;
   }
 
   .bg-gold-gradient {
-    background-image: linear-gradient(135deg, hsl(43 60% 65%), hsl(43 54% 51%), hsl(43 50% 38%));
+    background-image: linear-gradient(135deg, hsl(43 60% 68%), hsl(43 54% 54%), hsl(43 50% 42%));
+  }
+
+  /* ── Ledger primitives ─────────────────────────────────────────── */
+
+  /* Small-caps label used above every section heading. */
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-primary;
+  }
+
+  /* Ghosted serif index number (01 … 06). */
+  .ledger-number {
+    font-family: 'Instrument Serif', Georgia, serif;
+    @apply text-5xl md:text-6xl leading-none text-primary/25 transition-colors;
+  }
+
+  /* Hairline grid: the 1px gaps become the rules between cells. */
+  .hairline-grid {
+    background-color: hsl(var(--hairline));
+    gap: 1px;
+  }
+
+  .hairline-cell {
+    background-color: hsl(var(--background));
+  }
+
+  /* One primary action per screen. */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 min-h-[48px];
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-border px-6 py-3.5 text-sm font-medium text-foreground/90 transition-colors hover:border-primary/50 min-h-[48px];
+  }
+
+  .link-quiet {
+    @apply inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline;
+  }
+
+  /* Display / heading scale — sections stop hand-rolling sizes. */
+  .type-display {
+    @apply font-serif text-[2.4rem] leading-[1.05] md:text-6xl lg:text-[4.25rem];
+  }
+
+  .type-h2 {
+    @apply font-serif text-3xl leading-[1.1] md:text-[2.75rem];
+  }
+
+  .type-h3 {
+    @apply font-serif text-xl leading-snug md:text-2xl;
+  }
+
+  .type-lead {
+    @apply text-base text-muted-foreground md:text-lg;
+  }
+
+  .type-micro {
+    @apply text-[11px] uppercase tracking-[0.18em] text-muted-foreground;
+  }
+
+  /* Section rhythm. */
+  .section-y {
+    @apply py-16 md:py-24;
+  }
+
+  .section-x {
+    @apply px-5 md:px-8;
   }
 }
