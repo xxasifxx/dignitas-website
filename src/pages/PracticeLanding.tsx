@@ -10,6 +10,8 @@ import { getBundle } from "@/data/bundles";
 import { LEGACY_SOLUTION_REDIRECTS } from "@/data/legacyRedirects";
 import { PRACTICE_WALKAWAY, SUBPRACTICE_INTRO } from "@/data/practiceOutcomes";
 import { breadcrumbLd } from "@/lib/seo";
+import { SplitPanel, PanelFact } from "@/components/ledger/SplitPanel";
+
 
 
 /**
