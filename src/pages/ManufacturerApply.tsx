@@ -206,7 +206,7 @@ const ManufacturerApply = () => {
       <main className="pt-24 md:pt-28 pb-24">
         <section className="px-4 md:px-6 py-12 md:py-16 border-b border-border/30">
           <div className="mx-auto max-w-3xl">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary">Product passports</p>
+            <p className="eyebrow">Product passports</p>
             <h1 className="mt-3 font-serif text-3xl md:text-5xl font-bold leading-[1.08]">
               Give every unit you ship a verifiable identity.
             </h1>

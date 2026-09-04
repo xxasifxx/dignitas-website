@@ -91,7 +91,7 @@ const BundleLanding = () => {
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
               <Link
                 to={`/scope/${bundle.slug}`}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+                className="btn-primary"
               >
                 Scope this bundle <ArrowRight className="h-4 w-4" />
               </Link>

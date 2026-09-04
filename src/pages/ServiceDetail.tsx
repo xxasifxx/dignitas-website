@@ -101,7 +101,7 @@ const ServiceDetail = () => {
           <div className="mt-12 flex flex-col sm:flex-row gap-3">
             <Link
               to={`/contact?services=${service.slug}`}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+              className="btn-primary"
             >
               <CheckCircle2 className="h-4 w-4" /> Send proposal
             </Link>

@@ -198,7 +198,7 @@ const OfferLanding = () => {
                     target: "whatsapp",
                   })
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+                className="btn-primary"
               >
                 <MessageCircle className="h-4 w-4" /> Claim on WhatsApp · {fmt(offer.flatPrice)}
               </a>
@@ -394,7 +394,7 @@ const OfferLanding = () => {
                   target: "whatsapp_footer",
                 })
               }
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+              className="btn-primary"
             >
               <MessageCircle className="h-4 w-4" /> Claim on WhatsApp · {fmt(offer.flatPrice)}
             </a>
