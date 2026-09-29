@@ -20,6 +20,14 @@ interface SitemapEntry {
 
 const STATIC_ROUTES: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/how-it-works", changefreq: "monthly", priority: "0.9" },
+  { path: "/network", changefreq: "weekly", priority: "0.9" },
+  { path: "/find", changefreq: "weekly", priority: "0.9" },
+  { path: "/provide", changefreq: "weekly", priority: "0.8" },
+  { path: "/operate", changefreq: "monthly", priority: "0.7" },
+  { path: "/build-with-dignitas", changefreq: "monthly", priority: "0.8" },
+  { path: "/infrastructure", changefreq: "monthly", priority: "0.9" },
+  { path: "/export", changefreq: "weekly", priority: "0.8" },
   { path: "/solutions", changefreq: "weekly", priority: "0.9" },
   { path: "/about", changefreq: "monthly", priority: "0.6" },
   { path: "/services", changefreq: "monthly", priority: "0.6" },
