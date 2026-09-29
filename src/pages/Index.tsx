@@ -1,264 +1,154 @@
-import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Network } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SymptomTriage } from "@/components/SymptomTriage";
-import { RUNGS } from "@/data/rungs";
-import { rungHref } from "@/data/practices";
 import { useAnalytics } from "@/hooks/useAnalytics";
-import { StatRow } from "@/components/ledger/StatRow";
-
-
+import { COMMITMENT_STEPS, INFRASTRUCTURE, NETWORK_ENTRANCES, NETWORK_WINDOWS, TRUST_MARKERS } from "@/data/network";
 import heroFactoryImg from "@/assets/hero-factory-night.jpg";
-import rung01 from "@/assets/rung-01-credibility.jpg";
-import rung02 from "@/assets/rung-02-expo.jpg";
-import rung03 from "@/assets/rung-03-eu-customs.jpg";
-import rung04 from "@/assets/rung-04-us-now.jpg";
-import rung05 from "@/assets/rung-05-own-brand.jpg";
-import rung06 from "@/assets/rung-06-growth.jpg";
-
-const RUNG_IMAGES: Record<string, string> = {
-  integrity: rung05,
-  credibility: rung01,
-  expo: rung02,
-  "eu-customs": rung03,
-  "us-now": rung04,
-  "own-brand": rung05,
-  "already-selling": rung06,
-};
-
-// Ladder order — lightest engagement to full end-to-end management.
-// Each row alternates left/right on md+ to create the zig-zag rhythm.
-const LADDER_ORDER: Array<{ id: typeof RUNGS[number]["id"]; rung?: string }> = [
-  { id: "integrity", rung: "Start here →" },
-  { id: "credibility" },
-  { id: "expo" },
-  { id: "eu-customs" },
-  { id: "us-now" },
-  { id: "own-brand" },
-  { id: "already-selling", rung: "…all the way to here." },
-];
-const LADDER = LADDER_ORDER
-  .map((r) => ({ ...r, s: RUNGS.find((x) => x.id === r.id)! }))
-  .filter((r) => r.s);
+import craftsmanImg from "@/assets/craftsman-hands.jpg";
+import expoImg from "@/assets/expo-booth.jpg";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" as const },
-  }),
+  hidden: { opacity: 0, y: 18 },
+  visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.09, duration: 0.5 } }),
 };
 
-const Index = () => {
-  const { trackEvent, observeSection } = useAnalytics("/");
-  const rungRefs = useRef<Record<string, HTMLElement | null>>({});
-
-  useEffect(() => {
-    LADDER.forEach(({ s }) => {
-      const el = rungRefs.current[s.id];
-      if (el) observeSection(el, `rung_${s.id}`);
-    });
-  }, [observeSection]);
-
-  const itemListLd = {
+export default function Index() {
+  const { trackEvent } = useAnalytics("/");
+  const organizationLd = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListOrder: "https://schema.org/ItemListOrderAscending",
-    name: "Seven rungs — from Google listing to fully managed global brand",
-    itemListElement: LADDER.map(({ s }, i) => {
-      return {
-        "@type": "ListItem",
-        position: i + 1,
-        url: `https://dignitas.pk${rungHref(s.id)}`,
-        name: s.h1,
-        description: s.sub,
-      };
-    }),
+    "@type": "Organization",
+    name: "Dignitas",
+    url: "https://dignitas.pk/",
+    description: "A Pakistani export consortium and trusted transaction network.",
+    areaServed: ["Pakistan", "United States", "European Union", "United Kingdom"],
   };
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>Dignitas — Export infrastructure & buyer pipeline for Pakistani makers</title>
-        <meta name="description" content="Dignitas installs the legal, storefront and logistics infrastructure Pakistani manufacturers need to sell in the West — and puts real Western buyers in front of them. Flat fees, you keep the brand." />
+        <title>Dignitas — Pakistan’s trusted commercial network</title>
+        <meta name="description" content="Dignitas turns high-intent demand in low-trust markets into verified, recorded commitments—and makes Pakistani capability easier to buy worldwide." />
         <link rel="canonical" href="https://dignitas.pk/" />
         <meta property="og:site_name" content="Dignitas" />
-        <meta property="og:title" content="Dignitas — Export infrastructure & buyer pipeline for Pakistani makers" />
-        <meta property="og:description" content="Six practices under one roof — law, tax, customs, growth, brand, systems — plus a written guarantee on buyer conversations." />
+        <meta property="og:title" content="Dignitas — Pakistan’s trusted commercial network" />
+        <meta property="og:description" content="Shared trust, export infrastructure and transaction systems for a growing network of Pakistani markets." />
         <meta property="og:url" content="https://dignitas.pk/" />
-        <meta property="og:image" content="https://dignitas.pk/og/rung-01-credibility.jpg" />
-        <script type="application/ld+json">{JSON.stringify(itemListLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(organizationLd)}</script>
       </Helmet>
       <SiteHeader />
 
-      {/* Hero — one headline, one sentence, one button */}
-      <section className="section-x relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
-        <img
-          src={heroFactoryImg}
-          alt=""
-          width={1536}
-          height={1024}
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40 pointer-events-none" />
-        <div className="relative mx-auto max-w-6xl">
-          <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={0} className="eyebrow">
-            Dignitas &middot; Sialkot to the West
-          </motion.p>
-          <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={1} className="type-display mt-5 max-w-3xl">
-            You make it. We make the West <span className="text-gold-gradient">buy it from you</span>.
-          </motion.h1>
-          <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="type-lead mt-6 max-w-xl">
-            We install the paperwork, storefront and shipping the West demands — then put real buyers in front of you.
-          </motion.p>
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
-            <Link
-              to="/get-customers"
-              onClick={() => trackEvent("hero_cta_click", { target: "get-customers" })}
-              className="btn-primary"
-            >
-              Get customers <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/solutions"
-              onClick={() => trackEvent("hero_cta_click", { target: "solutions" })}
-              className="link-quiet"
-            >
-              Meet the six practices <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Macro hook — three facts, not a paragraph */}
-      <section className="section-x border-y border-border py-12 md:py-16">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-7 flex items-center gap-3">
-            <ShieldCheck className="h-5 w-5 text-primary" />
-            <p className="eyebrow">Why direct export works now</p>
-          </div>
-          <StatRow
-            stats={[
-              { value: "$5,000", label: "E-Form free", note: "No mandatory E-Form on B2C consignments under this value." },
-              { value: "WeBOC", label: "Filed for you", note: "Registered couriers file your Goods Declaration directly." },
-              { value: "1 roof", label: "Six practices", note: "Law, tax, customs, growth, brand and systems in-house." },
-            ]}
-          />
-        </div>
-      </section>
-
-
-      {/* Guided practice selector — symptom chips */}
-      <SymptomTriage onSelect={(id) => trackEvent("symptom_select", { symptom: id })} />
-
-
-
-      {/* Ladder intro */}
-      <section className="section-x pt-20 pb-6 md:pt-28 md:pb-10">
-        <div className="mx-auto max-w-6xl">
-          <p className="eyebrow">What we actually do</p>
-          <h2 className="type-h2 mt-4 max-w-3xl">
-            From a <span className="text-gold-gradient">Google listing</span> to a <span className="text-gold-gradient">global brand</span> we run for you.
-          </h2>
-          <p className="type-lead mt-5 max-w-xl">
-            Seven rungs of one ladder. Step on wherever you are today.
-          </p>
-        </div>
-      </section>
-
-
-      {/* Zig-zag ladder */}
-      {LADDER.map(({ s, rung }, i) => {
-        const solutionHref = rungHref(s.id);
-        const imageLeft = i % 2 === 0; // row 1 image-left, row 2 image-right, ...
-        const altBg = i % 2 === 1;
-        const num = String(i + 1).padStart(2, "0");
-        return (
-          <section
-            key={s.id}
-            id={`rung-${s.id}`}
-            ref={(el) => { rungRefs.current[s.id] = el; }}
-            className={`relative px-4 md:px-6 py-16 md:py-24 ${altBg ? "bg-card/40 border-y border-border/30" : ""}`}
-          >
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={fadeUp}
-              custom={0}
-              className="mx-auto max-w-6xl grid md:grid-cols-2 gap-10 md:gap-14 items-center"
-            >
-              {/* Visual — order controls left/right on md+, but image always renders first on mobile */}
-              <div className={`order-1 ${imageLeft ? "md:order-1" : "md:order-2"}`}>
-                <div className="relative aspect-[4/5] md:aspect-square w-full rounded-2xl border border-primary/30 overflow-hidden bg-card/40">
-                  <img
-                    src={RUNG_IMAGES[s.id]}
-                    alt={s.h1}
-                    loading="lazy"
-                    width={1024}
-                    height={1536}
-                    className="h-full w-full object-cover"
-                  />
-                  {/* readability scrim for the rung pill */}
-                  <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background/70 to-transparent pointer-events-none" />
-                  <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/60 backdrop-blur px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-primary">
-                    Rung {num} / {String(LADDER.length).padStart(2, "0")}
-                  </div>
-                </div>
-              </div>
-
-              {/* Copy — number, heading, one sentence, one quiet link */}
-              <div className={`order-2 ${imageLeft ? "md:order-2" : "md:order-1"}`}>
-                <div className="flex items-baseline gap-4">
-                  <span className="ledger-number" aria-hidden>{num}</span>
-                  {rung && <p className="eyebrow">{rung}</p>}
-                </div>
-                <p className="type-micro mt-4">{s.eyebrow}</p>
-                <h3 className="type-h2 mt-3">{s.h1}</h3>
-                <p className="type-lead mt-4 max-w-xl">{s.sub}</p>
-                <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1">
-                  {s.outcomes.slice(0, 3).map((o) => (
-                    <span key={o} className="type-micro text-foreground/70">{o}</span>
-                  ))}
-                </p>
-                <Link
-                  to={solutionHref}
-                  onClick={() => trackEvent("rung_cta_click", { situation: s.id, rung: i + 1, target: "solution" })}
-                  className="link-quiet mt-7"
-                >
-                  See the practice <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-
+      <main>
+        <section className="section-x relative flex min-h-[720px] items-end overflow-hidden pb-16 pt-32 md:min-h-[760px] md:pb-24">
+          <img src={heroFactoryImg} alt="Pakistani manufacturing floor" className="absolute inset-0 h-full w-full object-cover opacity-65" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-background/10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/35 to-transparent" />
+          <div className="relative mx-auto w-full max-w-6xl">
+            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={0} className="eyebrow">Built in Pakistan · open to the world</motion.p>
+            <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={1} className="type-display mt-5 max-w-4xl md:max-w-5xl">
+              Demand is everywhere. <span className="text-gold-gradient">Trust is the missing infrastructure.</span>
+            </motion.h1>
+            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="type-lead mt-6 max-w-2xl text-foreground/80">
+              Dignitas turns high-intent searches into verified, recorded commitments—and makes Pakistani capability easier to buy worldwide.
+            </motion.p>
+            <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
+              <Link to="/find" onClick={() => trackEvent("hero_cta_click", { target: "find" })} className="btn-primary">Bring us a requirement <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/how-it-works" className="link-quiet">See how commitment works <ArrowRight className="h-4 w-4" /></Link>
             </motion.div>
-          </section>
-        );
-      })}
+          </div>
+        </section>
 
-      {/* Quiet outro — explore everything, then talk. No upsell stack. */}
-      <section className="py-16 md:py-20 px-4 md:px-6 border-t border-border/30 text-center">
-        <div className="mx-auto max-w-2xl">
-          <Link
-            to="/solutions"
-            onClick={() => trackEvent("footer_cta_click", { target: "solutions" })}
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4"
-          >
-            Meet all six practices <ArrowRight className="h-4 w-4" />
-          </Link>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Or just <Link to="/contact" className="text-foreground/90 hover:text-primary underline underline-offset-4">say hi</Link>.
-          </p>
-        </div>
-      </section>
+        <section className="section-x border-y border-border bg-card">
+          <div className="mx-auto grid max-w-6xl md:grid-cols-3">
+            {TRUST_MARKERS.map(({ icon: Icon, label }) => (
+              <div key={label} className="flex items-center gap-3 border-b border-border py-5 last:border-b-0 md:border-b-0 md:border-r md:px-7 first:md:pl-0 last:md:border-r-0">
+                <Icon className="h-4 w-4 text-primary" />
+                <span className="type-micro text-foreground/80">{label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
 
+        <section className="section-x section-y">
+          <div className="mx-auto max-w-6xl grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
+            <div>
+              <p className="eyebrow">One commercial standard</p>
+              <h2 className="type-h2 mt-4 max-w-md">From search to commitment, without blind trust.</h2>
+              <p className="mt-5 max-w-md text-muted-foreground">The parties know who is responsible, what was verified, when the agreement binds and what happens if it fails.</p>
+              <Link to="/how-it-works" className="link-quiet mt-7">Read the trust standard <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+            <div>
+              {COMMITMENT_STEPS.map((step) => (
+                <article key={step.number} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-border py-7 last:border-b">
+                  <span className="ledger-number">{step.number}</span>
+                  <div><h3 className="type-h3">{step.title}</h3><p className="mt-2 text-sm text-muted-foreground">{step.description}</p></div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-x section-y border-y border-border bg-card">
+          <div className="mx-auto max-w-6xl">
+            <div className="grid gap-7 md:grid-cols-[0.7fr_1.3fr] md:items-end">
+              <div><p className="eyebrow">Shared export infrastructure</p><Network className="mt-5 h-9 w-9 text-primary" /></div>
+              <div><h2 className="type-h2 max-w-3xl">Six capabilities every market in the network can draw on.</h2><p className="type-lead mt-4 max-w-2xl">Not a menu of agency services. A reusable operating backbone from Pakistani supply to domestic and global demand.</p></div>
+            </div>
+            <div className="mt-12 grid hairline-grid md:grid-cols-2 lg:grid-cols-3">
+              {INFRASTRUCTURE.map(({ number, title, description, href, icon: Icon }) => (
+                <Link key={number} to={href} className="hairline-cell group min-h-[245px] p-7">
+                  <div className="flex items-start justify-between"><span className="ledger-number">{number}</span><Icon className="h-5 w-5 text-primary" /></div>
+                  <h3 className="type-h3 mt-8 group-hover:text-primary">{title}</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">{description}</p>
+                </Link>
+              ))}
+            </div>
+            <Link to="/infrastructure" className="link-quiet mt-8">See the shared backbone <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        </section>
+
+        <section className="section-x section-y">
+          <div className="mx-auto max-w-6xl">
+            <p className="eyebrow">Enter Dignitas</p>
+            <h2 className="type-h2 mt-4 max-w-3xl">One network. Different reasons to enter.</h2>
+            <div className="mt-10 grid hairline-grid md:grid-cols-2">
+              {NETWORK_ENTRANCES.map(({ number, title, description, action, href, icon: Icon }) => (
+                <Link key={number} to={href} className="hairline-cell group p-7 md:p-9">
+                  <div className="flex justify-between"><span className="ledger-number">{number}</span><Icon className="h-5 w-5 text-primary" /></div>
+                  <h3 className="type-h3 mt-7 group-hover:text-primary">{title}</h3>
+                  <p className="mt-3 max-w-md text-sm text-muted-foreground">{description}</p>
+                  <span className="link-quiet mt-6">{action} <ArrowRight className="h-4 w-4" /></span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-y border-border">
+          <div className="grid lg:grid-cols-2">
+            <div className="relative min-h-[460px]"><img src={craftsmanImg} alt="A Pakistani maker at work" className="absolute inset-0 h-full w-full object-cover" /></div>
+            <div className="section-x flex items-center bg-card py-16 lg:py-20"><div className="max-w-xl lg:pl-10"><p className="eyebrow">The economic thesis</p><h2 className="type-h2 mt-4">Pakistan does not lack capability. It lacks a trusted route to demand.</h2><p className="type-lead mt-5">Dignitas makes productive capacity discoverable, legible, verifiable, purchasable and exportable—then lets every completed transaction strengthen the next.</p><Link to="/pakistan" className="link-quiet mt-7">Why Pakistan <ArrowRight className="h-4 w-4" /></Link></div></div>
+          </div>
+        </section>
+
+        <section className="section-x section-y">
+          <div className="mx-auto max-w-6xl">
+            <div className="grid gap-8 md:grid-cols-[0.7fr_1.3fr]"><p className="eyebrow">Network windows</p><div><h2 className="type-h2">The network grows through complete markets, not more service pages.</h2><p className="type-lead mt-4 max-w-2xl">Each vertical can own its domain, search surface, advertising, workflow and economics while sharing Dignitas trust.</p></div></div>
+            <div className="mt-12 grid gap-px border border-border bg-border md:grid-cols-2">
+              {NETWORK_WINDOWS.map(({ label, title, description, status, href, icon: Icon }, index) => (
+                <Link key={title} to={href} className="group relative min-h-[330px] overflow-hidden bg-background p-7 md:p-9">
+                  {index === 3 && <img src={expoImg} alt="Pakistani export exhibition" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
+                  <div className="relative flex h-full flex-col"><div className="flex items-center justify-between"><p className="type-micro text-primary">{label}</p><Icon className="h-5 w-5 text-primary" /></div><h3 className="type-h3 mt-auto pt-20 group-hover:text-primary">{title}</h3><p className="mt-3 max-w-md text-sm text-muted-foreground">{description}</p><p className="type-micro mt-6">{status}</p></div>
+                </Link>
+              ))}
+            </div>
+            <Link to="/network" className="btn-primary mt-10">Explore the network <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        </section>
+      </main>
       <SiteFooter />
     </div>
   );
-};
-
-export default Index;
+}
