@@ -1,384 +1,46 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Mail, Phone, MapPin, Star, ArrowRight, Smartphone } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useAnalytics } from "@/hooks/useAnalytics";
-import { supabase } from "@/integrations/supabase/client";
-import { z } from "zod";
-import dignitasLogo from "@/assets/dignitas-logo.png";
+import { ArrowRight } from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import sialkotImg from "@/assets/sialkot-skyline.jpg";
+import craftsmanImg from "@/assets/craftsman-hands.jpg";
+import expoImg from "@/assets/expo-booth.jpg";
 
-const HERO_IMAGES = [
-  "/images/hero-1.jpg?v=3",
-  "/images/hero-2.jpg?v=3",
-  "/images/hero-3.jpg?v=3",
-  "/images/hero-4.jpg?v=3",
+const MOVES = [
+  { number: "01", title: "Make capability legible", text: "Products, facilities, specialists and standards become clear enough for an unfamiliar buyer to evaluate." },
+  { number: "02", title: "Make trust portable", text: "Verification and completed-work evidence travel across events, products, sites and markets." },
+  { number: "03", title: "Make demand actionable", text: "Searches, scans and meetings become structured intent with a clear path to commitment." },
+  { number: "04", title: "Keep value in the network", text: "Shared infrastructure lowers the cost of launching each market and strengthens the next Pakistani operator." },
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.12, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
-
-const emailSchema = z.string().trim().email("Please enter a valid email");
-const phoneSchema = z
-  .string()
-  .trim()
-  .min(7, "Phone number is too short")
-  .max(20, "Phone number is too long")
-  .regex(/^[+\d\s()-]+$/, "Please enter a valid phone number");
-
-const TIMELINE = [
-  { title: "Priority Registration", detail: "Be among the first to register and secure your personalized product." },
-  { title: "Grand Opening — Brands Village", detail: "Visit us in person at Brands Village, Sialkot. Every product sold carries the first owner's name." },
-  { title: "Limited First-Owner Collection", detail: "A curated collection where each item is permanently marked with your name — your dignitas." },
-];
-
-const Pakistan = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [contactType, setContactType] = useState<"email" | "phone">("phone");
-  const [contactValue, setContactValue] = useState("");
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const { trackEvent } = useAnalytics("/pakistan");
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  useEffect(() => {
-    intervalRef.current = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 5000);
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, []);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-
-    const schema = contactType === "email" ? emailSchema : phoneSchema;
-    const result = schema.safeParse(contactValue);
-    if (!result.success) {
-      setError(result.error.errors[0].message);
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const { error: dbError } = await supabase
-        .from("waitlist_signups")
-        .insert({ contact_type: contactType, contact_value: result.data, source: "pakistan" });
-      if (dbError) throw dbError;
-      setSuccess(true);
-      trackEvent("waitlist_signup", { contact_type: contactType, source: "pakistan" });
-    } catch (err) {
-      console.error("Waitlist signup failed:", err);
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
+export default function Pakistan() {
   return (
     <div className="dark min-h-screen bg-background text-foreground">
-      {/* Nav */}
-      <nav className="fixed top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 md:h-20 max-w-7xl items-center justify-between px-4 md:px-6">
-          <Link to="/pakistan">
-            <img src={dignitasLogo} alt="Dignitas" className="h-10 md:h-12" />
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link to="/store" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-              Global Store
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <Helmet>
+        <title>Pakistan — The productive base of Dignitas</title>
+        <meta name="description" content="Dignitas makes Pakistani productive capacity discoverable, verifiable, purchasable and exportable." />
+        <link rel="canonical" href="https://dignitas.pk/pakistan" />
+        <meta property="og:title" content="Pakistan — The productive base of Dignitas" />
+        <meta property="og:description" content="A trusted route from Pakistani capability to domestic and global demand." />
+      </Helmet>
+      <SiteHeader />
+      <main className="pt-16 md:pt-20">
+        <section className="section-x relative flex min-h-[720px] items-end overflow-hidden py-16 md:py-24">
+          <img src={sialkotImg} alt="Sialkot, Pakistan" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/45 to-background/10" />
+          <div className="relative mx-auto w-full max-w-6xl"><p className="eyebrow">Pakistan is the productive base</p><h1 className="type-display mt-5 max-w-4xl">Capability exists here. Dignitas builds the route to demand.</h1><p className="type-lead mt-6 max-w-2xl text-foreground/85">Pakistan already has the makers, specialists, facilities and ambition. The missing layer is commercial trust that can travel.</p><Link to="/provide" className="btn-primary mt-9">Bring your capability <ArrowRight className="h-4 w-4" /></Link></div>
+        </section>
 
-      {/* Hero */}
-      <section className="relative flex min-h-[75vh] md:min-h-[80vh] items-center justify-center pt-16 md:pt-20 overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentSlide}
-            className="absolute inset-0"
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1, ease: "easeInOut" }}
-          >
-            <img
-              src={HERO_IMAGES[currentSlide]}
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          </motion.div>
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-black/60 z-[1]" />
+        <section className="section-x section-y"><div className="mx-auto max-w-6xl grid gap-12 lg:grid-cols-[0.75fr_1.25fr]"><div><p className="eyebrow">The work</p><h2 className="type-h2 mt-4">Build proof once. Let it compound.</h2></div><div>{MOVES.map((move) => <article key={move.number} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-border py-8 last:border-b"><span className="ledger-number">{move.number}</span><div><h3 className="type-h3">{move.title}</h3><p className="mt-2 text-sm text-muted-foreground">{move.text}</p></div></article>)}</div></div></section>
 
-        <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-          <motion.p
-            className="mb-3 text-sm font-medium uppercase tracking-[0.3em] text-primary"
-            initial="hidden" animate="visible" variants={fadeUp} custom={0}
-          >
-            From Sialkot to the World
-          </motion.p>
-          <motion.h1
-            className="mb-4 font-serif text-4xl md:text-5xl lg:text-7xl font-bold leading-tight text-white"
-            initial="hidden" animate="visible" variants={fadeUp} custom={1}
-          >
-            Your Name, Your{" "}
-            <span className="text-gold-gradient">Dignitas</span>
-          </motion.h1>
-          <motion.p
-            className="mx-auto max-w-xl text-sm md:text-base text-white/70"
-            initial="hidden" animate="visible" variants={fadeUp} custom={2}
-          >
-            For a limited time, every product from our Brands Village Sialkot storefront
-            will carry the first owner's name — a permanent mark of honor and authenticity.
-          </motion.p>
+        <section className="border-y border-border bg-card"><div className="grid lg:grid-cols-2"><div className="relative min-h-[440px]"><img src={craftsmanImg} alt="Pakistani craft and production" className="absolute inset-0 h-full w-full object-cover" /></div><div className="section-x flex items-center py-16 lg:py-20"><div className="max-w-xl lg:pl-10"><p className="eyebrow">Domestic strength</p><h2 className="type-h2 mt-4">Fast local cycles build the operating base.</h2><p className="type-lead mt-5">Photography, events, staging and future service markets create dense local exchange. Deposits, delivery and repeat work build the relationships and operating discipline the larger network needs.</p><Link to="/network" className="link-quiet mt-7">See the network model <ArrowRight className="h-4 w-4" /></Link></div></div></div></section>
 
-          <motion.div
-            className="mt-8 flex justify-center gap-2"
-            initial="hidden" animate="visible" variants={fadeUp} custom={4}
-          >
-            {HERO_IMAGES.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentSlide(idx)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  idx === currentSlide ? "w-6 bg-primary" : "w-2 bg-white/40"
-                }`}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            ))}
-          </motion.div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gold-gradient opacity-30 z-10" />
-      </section>
+        <section className="border-b border-border"><div className="grid lg:grid-cols-2"><div className="section-x flex items-center py-16 lg:order-1 lg:py-20"><div className="max-w-xl lg:ml-auto lg:pr-10"><p className="eyebrow">Global proof</p><h2 className="type-h2 mt-4">Products and events make capability tangible.</h2><p className="type-lead mt-5">A delivered product, passport scan or exhibition meeting should not disappear. It should connect to the maker, evidence, market requirements and a clear next transaction.</p><Link to="/export" className="link-quiet mt-7">Explore the export graph <ArrowRight className="h-4 w-4" /></Link></div></div><div className="relative min-h-[440px] lg:order-2"><img src={expoImg} alt="Pakistani products presented at an international exhibition" className="absolute inset-0 h-full w-full object-cover" /></div></div></section>
 
-      {/* Personalization Feature */}
-      <section className="py-16 md:py-24">
-        <div className="mx-auto max-w-5xl px-4 md:px-6">
-          <motion.div
-            className="text-center mb-14"
-            initial="hidden" whileInView="visible" viewport={{ once: true }}
-            variants={fadeUp} custom={0}
-          >
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">
-              Limited Offer
-            </p>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
-              The First Owner's Name — <span className="text-gold-gradient">Forever</span>
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Every product carries a permanent record of who it was made for.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                icon: <Star className="h-6 w-6 text-primary" />,
-                title: "Personalized Authentication",
-                desc: "Your name, permanently inscribed on the NFC-authenticated Digital Product Passport. It stays with the product forever.",
-              },
-              {
-                icon: <Smartphone className="h-6 w-6 text-primary" />,
-                title: "Digital Product Passport",
-                desc: "Tap the NFC tag to verify authenticity, see supply chain data, and confirm the first owner.",
-              },
-              {
-                icon: <MapPin className="h-6 w-6 text-primary" />,
-                title: "Made in Sialkot",
-                desc: "World-class Sialkot craftsmanship — now with digital proof of origin and ownership.",
-              },
-            ].map((item, i) => (
-              <motion.div
-                key={item.title}
-                className="rounded-xl border border-border/50 bg-card p-6 md:p-8 text-center"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                custom={i + 1}
-              >
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                  {item.icon}
-                </div>
-                <h3 className="font-serif text-lg font-bold mb-2">{item.title}</h3>
-                
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Brands Village Announcement */}
-      <section className="py-16 md:py-24 border-t border-border/30">
-        <div className="mx-auto max-w-4xl px-4 md:px-6">
-          <motion.div
-            className="rounded-xl border border-primary/20 bg-gradient-to-b from-primary/5 to-transparent p-8 md:p-12 text-center"
-            initial="hidden" whileInView="visible" viewport={{ once: true }}
-            variants={fadeUp} custom={0}
-          >
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 border border-primary/20">
-              <MapPin className="h-8 w-8 text-primary" />
-            </div>
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-primary mb-3">
-              Coming Soon
-            </p>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
-              Brands Village, <span className="text-gold-gradient">Sialkot</span>
-            </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              Our first storefront opens at Brands Village, Sialkot — the heartland of Pakistan's manufacturing. Authenticated products, crafted with dignitas. Be among the first to own one with your name inscribed.
-            </p>
-          </motion.div>
-
-          {/* Timeline */}
-          <div className="mt-16 space-y-0">
-            <motion.p
-              className="text-center text-xs font-medium uppercase tracking-[0.25em] text-primary mb-10"
-              initial="hidden" whileInView="visible" viewport={{ once: true }}
-              variants={fadeUp} custom={0}
-            >
-              Roadmap
-            </motion.p>
-            <div className="relative border-l-2 border-primary/20 ml-4 md:ml-0 md:mx-auto md:max-w-lg pl-8 space-y-10">
-              {TIMELINE.map((step, i) => (
-                <motion.div
-                  key={step.title}
-                  className="relative"
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}
-                  custom={i + 1}
-                >
-                  <div className="absolute -left-[2.55rem] top-1 h-4 w-4 rounded-full border-2 border-primary bg-background" />
-                  <h3 className="font-serif text-lg font-bold mb-1">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground">{step.detail}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Example DPP */}
-      <section className="pb-4 pt-4">
-        <div className="mx-auto max-w-lg px-4 md:px-6 text-center">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <Link
-              to="/product/NFC-7A3F-B2C1"
-              className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
-            >
-              <Smartphone className="h-4 w-4" />
-              View a Digital Product Passport
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Waitlist */}
-      <section className="py-10 md:py-24">
-        <div className="mx-auto max-w-lg px-4 md:px-6">
-          <motion.div
-            className="rounded-xl border border-border/50 bg-card p-8 md:p-10 text-center"
-            initial="hidden" whileInView="visible" viewport={{ once: true }}
-            variants={fadeUp} custom={0}
-          >
-            {success ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="flex flex-col items-center gap-4 py-6"
-              >
-                <CheckCircle2 className="h-14 w-14 text-primary" />
-                <h2 className="font-serif text-2xl font-bold">You're Registered!</h2>
-                <p className="text-muted-foreground">
-                  You're on the list! We'll notify you when Brands Village opens.
-                </p>
-              </motion.div>
-            ) : (
-              <>
-                <p className="mb-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
-                  Register Now
-                </p>
-                <h2 className="mb-3 font-serif text-2xl md:text-3xl font-bold">
-                  Be the First to Know
-                </h2>
-                <p className="mb-8 text-sm text-muted-foreground">
-                  Register for priority access when Brands Village opens. Early registrants get first-owner personalization.
-                </p>
-
-                {/* Toggle */}
-                <div className="mx-auto mb-6 flex w-fit rounded-lg border border-border/50 bg-secondary/20 p-1">
-                  <button
-                    type="button"
-                    onClick={() => { setContactType("phone"); setError(""); }}
-                    className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-medium transition-all ${
-                      contactType === "phone"
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    <Phone className="h-4 w-4" /> Phone
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => { setContactType("email"); setError(""); }}
-                    className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-medium transition-all ${
-                      contactType === "email"
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    <Mail className="h-4 w-4" /> Email
-                  </button>
-                </div>
-
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <Input
-                    type={contactType === "email" ? "email" : "tel"}
-                    placeholder={contactType === "email" ? "you@example.com" : "+92 300 1234567"}
-                    value={contactValue}
-                    onChange={(e) => { setContactValue(e.target.value); setError(""); }}
-                    className="h-12 text-center text-base"
-                  />
-                  {error && <p className="text-sm text-destructive">{error}</p>}
-                  <Button
-                    type="submit"
-                    className="w-full h-12 bg-gold-gradient text-primary-foreground hover:opacity-90 text-base font-semibold"
-                    disabled={submitting}
-                  >
-                    {submitting ? "Registering..." : "Register Now"}
-                  </Button>
-                </form>
-              </>
-            )}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-border/30 bg-card px-4 md:px-6 py-10">
-        <div className="mx-auto max-w-7xl text-center">
-          <img src={dignitasLogo} alt="Dignitas" className="mx-auto mb-4 h-10" />
-          <p className="text-sm text-muted-foreground mb-1">Brands Village, Sialkot — Coming Soon</p>
-          <p className="text-xs text-muted-foreground">Every product NFC-verified with a Digital Product Passport.</p>
-        </div>
-      </footer>
+        <section className="section-x py-16 md:py-20"><div className="mx-auto max-w-6xl flex flex-col gap-8 md:flex-row md:items-end md:justify-between"><div><p className="eyebrow">Build from Pakistan</p><h2 className="type-h2 mt-4 max-w-2xl">A larger commercial surface, without a fixed ceiling.</h2></div><Link to="/build-with-dignitas" className="btn-primary shrink-0">Build with Dignitas <ArrowRight className="h-4 w-4" /></Link></div></section>
+      </main>
+      <SiteFooter />
     </div>
   );
-};
-
-export default Pakistan;
+}

@@ -30,6 +30,7 @@ import BrandPassportIndex from "./pages/BrandPassportIndex";
 import GetCustomers from "./pages/GetCustomers";
 import PipelineApply from "./pages/PipelineApply";
 import BrandPortal from "./pages/BrandPortal";
+import NetworkPage from "./pages/NetworkPage";
 
 
 const queryClient = new QueryClient();
@@ -50,6 +51,18 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
+            <Route path="/how-it-works" element={<NetworkPage />} />
+            <Route path="/how-it-works/trust-standard" element={<NetworkPage />} />
+            <Route path="/how-it-works/commitment-and-recourse" element={<NetworkPage />} />
+            <Route path="/how-it-works/shared-infrastructure" element={<NetworkPage />} />
+            <Route path="/how-it-works/network-governance" element={<NetworkPage />} />
+            <Route path="/network" element={<NetworkPage />} />
+            <Route path="/find" element={<NetworkPage />} />
+            <Route path="/provide" element={<NetworkPage />} />
+            <Route path="/operate" element={<NetworkPage />} />
+            <Route path="/build-with-dignitas" element={<NetworkPage />} />
+            <Route path="/infrastructure" element={<NetworkPage />} />
+            <Route path="/export" element={<NetworkPage />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/offers" element={<Offers />} />

@@ -1,106 +1,60 @@
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ShieldCheck, Building2, Globe2, Handshake, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { OPERATIONAL_FLOOR } from "@/data/guarantees";
-import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import sialkotImg from "@/assets/sialkot-skyline.jpg";
 
-const About = () => {
-  useDocumentTitle("About Dignitas — Export infrastructure for Pakistani makers");
+const ROLES = [
+  { number: "01", title: "Consortium steward", text: "Shared standards, identity, governance and strategic direction across the network." },
+  { number: "02", title: "Infrastructure operator", text: "Reusable commercial, export, media, technology, logistics and data capability." },
+  { number: "03", title: "Trusted transaction layer", text: "Structured intent, verified parties, recorded commitments, execution evidence and recourse." },
+  { number: "04", title: "Venture platform", text: "A way to launch complete category businesses without rebuilding institutional machinery." },
+];
+
+export default function About() {
   return (
     <div className="dark min-h-screen bg-background text-foreground">
+      <Helmet>
+        <title>About Dignitas — A Pakistani commercial institution</title>
+        <meta name="description" content="Dignitas is a Pakistani consortium, shared infrastructure operator, trusted transaction layer and venture platform." />
+        <link rel="canonical" href="https://dignitas.pk/about" />
+        <meta property="og:title" content="About Dignitas — A Pakistani commercial institution" />
+        <meta property="og:description" content="A shared system for turning demand into trusted commitments and Pakistani capability into global trade." />
+      </Helmet>
       <SiteHeader />
-      <main className="pt-24 md:pt-28 pb-20">
-        <div className="mx-auto max-w-3xl px-4 md:px-6">
-          <p className="text-xs uppercase tracking-[0.18em] text-primary mb-3">About</p>
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
-            We engineer the e-commerce pipeline for Sialkot's manufacturers.
-          </h1>
-          <p className="text-lg text-muted-foreground mb-10">
-            Dignitas is one firm with six practices &mdash; corporate, tax, customs, growth, brand, and systems &mdash;
-            built so that the factory keeps its brand, its margin, and its enterprise value.
-          </p>
-
-          <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid gap-5 sm:grid-cols-2 mb-12">
-            <div className="rounded-xl border border-border/50 bg-card/50 p-6">
-              <Building2 className="h-6 w-6 text-primary mb-3" />
-              <h2 className="font-serif text-xl font-semibold mb-2">Built in Sialkot</h2>
-              <p className="text-sm text-muted-foreground">Our engineering, design, and documentation teams sit in Pakistan. We build, configure, administer, and ship the stack that gets your factory exporting.</p>
+      <main className="pt-16 md:pt-20">
+        <section className="grid min-h-[650px] lg:grid-cols-2">
+          <div className="section-x flex items-end border-b border-border py-16 lg:border-b-0 lg:border-r lg:py-24">
+            <div className="mx-auto w-full max-w-xl lg:mr-12">
+              <p className="eyebrow">About Dignitas</p>
+              <h1 className="type-display mt-5">A Pakistani institution for trusted commercial exchange.</h1>
+              <p className="type-lead mt-6">Dignitas organizes demand, capability and execution so people can make commitments without relying on blind trust.</p>
+              <Link to="/network" className="btn-primary mt-9">See the network <ArrowRight className="h-4 w-4" /></Link>
             </div>
-            <div className="rounded-xl border border-border/50 bg-card/50 p-6">
-              <Globe2 className="h-6 w-6 text-primary mb-3" />
-              <h2 className="font-serif text-xl font-semibold mb-2">Anchored in the US</h2>
-              <p className="text-sm text-muted-foreground">Our US side carries the compliance, seller-of-record and listing work &mdash; branded or generic &mdash; so a first order never waits on your entity being ready.</p>
+          </div>
+          <div className="relative min-h-[420px]"><img src={sialkotImg} alt="Sialkot, Pakistan" className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" /><p className="absolute bottom-7 left-7 type-micro text-foreground">Sialkot · Pakistan</p></div>
+        </section>
+
+        <section className="section-x section-y border-t border-border">
+          <div className="mx-auto max-w-6xl">
+            <div className="grid gap-8 md:grid-cols-[0.7fr_1.3fr]"><p className="eyebrow">One system, four roles</p><h2 className="type-h2">Dignitas works above and beneath the markets it helps create.</h2></div>
+            <div className="mt-12 ml-auto max-w-4xl">
+              {ROLES.map((role) => <article key={role.number} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-border py-8 last:border-b"><span className="ledger-number">{role.number}</span><div><h3 className="type-h3">{role.title}</h3><p className="mt-2 max-w-xl text-sm text-muted-foreground">{role.text}</p></div></article>)}
             </div>
-          </motion.section>
+          </div>
+        </section>
 
-          <section className="mb-12">
-            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-4 flex items-center gap-3">
-              <ShieldCheck className="h-7 w-7 text-primary" /> 0% equity by default
-            </h2>
-            <p className="text-muted-foreground leading-relaxed">
-              Local incumbent agencies routinely demand massive upfront fees <em>and</em> a permanent equity stake. Our default
-              is the opposite: <span className="text-foreground font-medium">a flat, transparent fee — and 0% of your brand</span>.
-              You keep 100% of your factory's brand equity and enterprise value.
-            </p>
-            <p className="mt-3 text-muted-foreground leading-relaxed">
-              For exporters who'd rather pay in revenue than in cash, we run a <Link to="/ventures" className="text-primary hover:underline">limited equity-aligned venture program</Link> —
-              minority stake, written kill-switches, your call.
-            </p>
-          </section>
+        <section className="section-x section-y border-y border-border bg-card">
+          <div className="mx-auto max-w-6xl grid gap-10 md:grid-cols-2">
+            <div><p className="eyebrow">What stays local</p><h2 className="type-h2 mt-4">Category knowledge, relationships and operations.</h2><p className="type-lead mt-5">Each vertical has its own audience, language, workflow, economics and team. Photography is not governed like surgical instruments. Events do not transact like logistics.</p></div>
+            <div><p className="eyebrow">What becomes shared</p><h2 className="type-h2 mt-4">Trust, evidence and commercial infrastructure.</h2><p className="type-lead mt-5">Identity, verification, commitments, attribution, export capability and earned reputation can strengthen every market without flattening their differences.</p></div>
+          </div>
+        </section>
 
-          <section className="mb-12">
-            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-1 flex items-center gap-3">
-              <Handshake className="h-7 w-7 text-primary" /> The operational floor
-            </h2>
-            <p className="text-sm text-muted-foreground mb-5">
-              The things we do on every single setup. This is what separates us from a $200 Lahore shop — and the reason our
-              accounts don't end up in suspension queues.
-            </p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {OPERATIONAL_FLOOR.map((o) => (
-                <div key={o.title} className="rounded-lg border border-border/50 bg-card/40 p-4">
-                  <p className="text-sm font-semibold mb-1">{o.title}</p>
-                  <p className="text-xs text-muted-foreground">{o.detail}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="mb-12">
-            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-4 flex items-center gap-3">
-              <Sparkles className="h-7 w-7 text-primary" /> Dignitas &mdash; proof of pipeline
-            </h2>
-            <p className="text-muted-foreground leading-relaxed">
-              <Link to="/store" className="text-primary hover:underline">Dignitas</Link> is our showcase brand: a curated catalog of NFC-authenticated,
-              EU-DPP-ready products that demonstrates exactly what the pipeline produces &mdash; from manufacturing to compliance to a tap-to-verify
-              digital passport. When you engage us, your factory's products run on the same infrastructure.
-            </p>
-          </section>
-
-          <p className="mb-10 text-xs text-muted-foreground/80 leading-relaxed">
-            Dignitas&trade; is the firm you hire. Contracts and invoices are issued by Just In Time Trading Company LLC
-            (Wyoming, USA) and Just In Time Tech Services (Sialkot, Pakistan).
-          </p>
-
-          <section className="rounded-xl border border-primary/30 bg-primary/5 p-8 text-center">
-            <h3 className="font-serif text-2xl font-bold mb-3">Talk to us</h3>
-            <p className="text-sm text-muted-foreground mb-5">WhatsApp is fastest. We reply within a business day.</p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a href="https://wa.me/923091617191" target="_blank" rel="noreferrer" className="rounded-md bg-gold-gradient px-6 py-3 text-sm font-medium text-primary-foreground">
-                Message on WhatsApp
-              </a>
-              <Link to="/contact" className="rounded-md border border-border/50 px-6 py-3 text-sm font-medium hover:border-primary/40">
-                Send a written message
-              </Link>
-            </div>
-          </section>
-        </div>
+        <section className="section-x py-16 md:py-20"><div className="mx-auto max-w-6xl flex flex-col gap-7 md:flex-row md:items-end md:justify-between"><div><p className="eyebrow">The legal role matters</p><h2 className="type-h2 mt-4 max-w-2xl">We state who is responsible in every transaction.</h2><p className="mt-4 max-w-2xl text-sm text-muted-foreground">Dignitas may act as infrastructure provider, contractor, agent, marketplace or seller of record. The applicable entity, obligations and recourse are stated before commitment.</p></div><Link to="/how-it-works" className="btn-quiet shrink-0">How it works <ArrowRight className="h-4 w-4" /></Link></div></section>
       </main>
       <SiteFooter />
     </div>
   );
-};
-
-export default About;
+}
