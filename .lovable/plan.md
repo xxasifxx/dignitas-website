@@ -1,326 +1,382 @@
-# Dignitas: the trusted clearing house for Pakistani enterprise
+# Dignitas: a Pakistani export consortium and transaction network
 
-## Strategic definition
+## The transformed thesis
 
-Dignitas is not a services firm with a few side businesses, and it is not a fixed collection of marketplaces. It is a layered institution:
+Dignitas is a consortium-like commercial system built from the capabilities already assembled for export: corporate setup, tax, customs, compliance, branding, media production, buyer acquisition, commerce systems, logistics, product passports, seller-of-record pathways, events, and physical products.
 
-1. **Parent and standard-setter** — the Pakistani institution whose name signals quality, fair dealing, and national commercial ambition.
-2. **Operating network** — shared teams, systems, facilities, logistics, compliance, payments, media, and market access that multiple verticals use.
-3. **Central counterparty** — the trusted layer between intent and commitment. Dignitas verifies both sides, defines what is being bought, makes terms comparable, records acceptance, controls handoffs, and provides recourse when trust is thin.
-4. **Venture builder** — a repeatable method for launching new category platforms without rebuilding identity, intake, trust, transactions, operations, and data each time.
+Those capabilities are not merely services to sell from one website. They are the common infrastructure beneath a growing network of category businesses and market-facing websites.
 
-The website must answer one question: **how does Dignitas convert high-intent searches in low-trust ecosystems into transactions people will commit to?**
+Each website can own a market, audience, search surface, operating model, and advertising program. Dignitas connects them through shared trust, supply, data, operations, distribution, and capital allocation.
 
-Pakistani pride is not decorative branding. It is the thesis: Pakistan already has makers, specialists, facilities, and commercial talent. Dignitas makes that capability legible, verifiable, purchasable, and globally trusted.
+The central promise is:
 
-## The platform DNA
+> Dignitas converts high-intent demand in low-trust markets into commitments people can act on.
 
-Every Dignitas vertical uses the same transaction grammar:
+Pakistani pride is the economic thesis. Pakistan already has deep productive capacity, skilled specialists, cultural output, facilities, and entrepreneurial talent. Dignitas makes that capacity discoverable, legible, verifiable, purchasable, financeable, and exportable.
+
+## What Dignitas is
+
+Dignitas operates in four layers at once:
+
+1. **Consortium steward** — establishes shared standards, identity, governance, reputation, and strategic direction across the network.
+2. **Infrastructure operator** — supplies reusable export, commercial, media, technology, logistics, compliance, payment, and data capabilities.
+3. **Trusted transaction layer** — structures intent, verifies counterparties, standardizes terms, records commitments, coordinates execution, and provides recourse.
+4. **Venture platform** — launches or supports many vertical businesses without forcing each one to rebuild the same institutional machinery.
+
+Dignitas is not limited to three companies, six practices, one marketplace, or one export funnel. Its visible surface can keep expanding as new areas of Pakistani capability become commercially organized.
+
+## The network model
 
 ```text
-High-intent search
-  → structured request
-  → verified counterparties
-  → comparable scope and terms
-  → Dignitas-backed commitment
-  → controlled delivery and evidence
-  → acceptance, payment, and recourse
-  → reputation data that improves the next match
+                         DIGNITAS.PK
+             institutional trust + network map
+                                │
+       ┌────────────────────────┼────────────────────────┐
+       │                        │                        │
+  Vertical sites          Export nodes            Shared systems
+  own audiences           expose capability       make exchange safe
+       │                        │                        │
+ photography site         events and expos        identity + verification
+ décor site               product passports       requests + matching
+ manufacturing site       global storefronts      contracts + commitments
+ specialist site          overseas buyers         payments + recourse
+ future categories        physical showrooms      logistics + evidence
+       │                        │                        │
+       └──────────── shared data, reputation, operations ────────────┘
+                                │
+                   completed trusted transactions
 ```
 
-The shared primitives are:
+### Vertical websites
 
-- **Identity:** verified people, firms, facilities, credentials, capabilities, ownership, and authority to transact.
-- **Intent:** a structured expression of what someone needs, where, when, at what standard, and under what constraints.
-- **Inventory:** products, services, capacity, availability, locations, equipment, expertise, export readiness, and bookable slots.
-- **Match:** eligibility, relevance, geography, timing, budget, risk, and fit—not a directory sorted by advertising spend.
-- **Commitment:** quote, reservation, purchase order, contract, deposit, escrow, or another vertical-appropriate transaction object.
-- **Execution:** milestones, handoffs, logistics, documents, communication, and exception management.
-- **Proof:** provenance, inspection, work samples, chain of custody, product passports, reviews, acceptance records, and outcomes.
-- **Settlement and recourse:** payment routing, release conditions, disputes, replacements, refunds, make-goods, and insurance where appropriate.
-- **Reputation:** evidence-based performance accumulated across transactions without flattening every vertical into one crude star rating.
+Every vertical is a complete market surface, not a landing page beneath Dignitas. It may have:
 
-These are the common platform, not a claim that every vertical has the same workflow. Photography may reserve a crew and studio slot; décor may coordinate a venue, fabricator, and installer; export may clear a buyer, factory, goods, documents, and shipment. The primitives remain stable while each vertical defines its own transaction states, risks, and evidence.
+- its own domain and brand treatment;
+- its own search taxonomy and high-intent pages;
+- category-specific supply and demand onboarding;
+- its own booking, quote, order, or contracting workflow;
+- its own content, partnerships, events, and advertising;
+- category-specific verification and recourse;
+- its own profit-and-loss view and operating team.
 
-## Economic system and compounding loops
+Photography, for example, can include photographers, studios, production crews, models, equipment, locations, post-production, rights, availability, bookings, delivery, and dispute handling. It is one expression of the shared system, not the limit of it.
 
-The site will explain the complete system through connected loops:
+### Dignitas.pk
 
-- **Intent loop:** focused search demand enters through a precise category or problem page and becomes structured demand data.
-- **Trust loop:** verification, fulfillment evidence, and dispute outcomes improve future matching and reduce diligence costs.
-- **Liquidity loop:** more credible demand attracts stronger providers; stronger supply improves conversion; successful transactions attract more demand.
-- **Capability loop:** repeated gaps reveal which shared assets Dignitas should build—studios, inspection, logistics, software, financing, representation, or training.
-- **Domestic-to-global loop:** local verticals create recurring transactions and operating cash flow; events, products, passports, and export nodes present Pakistani capability to the world; global demand then returns into the same provider network.
-- **Venture loop:** a proven pattern in one category becomes infrastructure for the next category, while each new vertical strengthens shared identity, payments, operations, and reputation.
+The parent site is the institutional and network layer. It must:
 
-Photography is therefore one vertical among many. A photo studio can become a trusted market for photographers, studios, equipment, production crews, retouching, locations, bookings, rights, and delivery—not merely a lead form for photographers. The same depth applies to every later vertical.
+- explain the consortium thesis;
+- show how demand becomes trusted commitment;
+- display the shared export and commercial capabilities;
+- route visitors to the correct vertical, market, event, product, or institutional relationship;
+- show live proof across the network;
+- recruit providers, operators, partners, and category founders;
+- explain standards, governance, legal roles, and recourse;
+- make the network legible to investors, government, trade bodies, and global buyers.
 
-Events and exports are not isolated businesses. They are high-leverage discovery and proof environments: places where global buyers first encounter Dignitas products, Pakistani makers, and verified capability.
+It should not behave like the largest vertical site or force all high-intent traffic through a corporate homepage.
 
-## Audiences and entry contracts
+## Shared export infrastructure must be front and center
 
-The platform must visibly serve all four sides without sending everyone through one generic funnel:
+The current six practices become the visible operating backbone of the consortium:
 
-- **Buyers and clients:** find a credible answer, submit a structured requirement, compare qualified options, and commit with protection.
-- **Providers and makers:** establish verified capability, publish inventory or capacity, receive relevant demand, transact, and build portable reputation.
-- **Operators and partners:** run local supply, inspections, logistics, finance, facilities, events, and category operations through defined responsibilities and service levels.
-- **Investors and institutions:** understand the economic thesis, governance, transaction evidence, geographic expansion, and infrastructure being created.
+- **Corporate and securities:** entities, contracts, ownership, representation, and market entry.
+- **Tax and accounting:** registrations, filings, books, cross-border reporting, and financial hygiene.
+- **Trade and customs:** classification, documents, border clearance, product compliance, and market-specific requirements.
+- **Growth and buyer acquisition:** high-intent demand capture, outbound, qualified conversations, marketplaces, and conversion systems.
+- **Brand and media production:** identity, catalogs, photography, video, packaging, exhibitions, and commercial proof.
+- **Commerce, fulfillment, and data systems:** storefronts, inventory, 3PL, returns, product records, NFC passports, and operational software.
 
-Each audience gets a distinct entrance, but all entrances resolve into the same entities, transaction records, and trust system.
+Their implication is larger than an agency catalog: a new vertical can inherit a credible route from Pakistani supply to domestic or global demand. Dignitas can package identity, media, compliance, demand, commitment, and fulfillment around a category while the vertical team concentrates on category liquidity and quality.
 
-## Brand architecture
+The site must show this as a reusable capability matrix attached to every network member and transaction—not as dozens of equal-weight service cards.
 
-Use **Dignitas-first institutional branding** on dignitas.pk. The parent site expresses Pakistani pride and the whole economic system.
+## Shared transaction DNA
 
-Verticals may use one of three market-facing forms without changing the underlying platform:
+Every vertical uses a common grammar:
 
-- `Category by Dignitas` when parent trust helps conversion.
-- A distinct endorsed brand when category language should lead.
-- An independent front when market conditions require separation.
+```text
+high-intent search
+→ structured intent
+→ eligible and verified supply
+→ comparable scope and terms
+→ protected commitment
+→ controlled execution
+→ evidence and acceptance
+→ settlement and recourse
+→ reputation that improves the next match
+```
 
-This is decided per vertical through a brand-policy field, not frozen as one universal naming rule. Every version retains machine-readable and contractual linkage to Dignitas as operator or clearing layer.
+The shared platform primitives are:
 
-## Information architecture and sitemap
+- organizations, people, roles, and authority;
+- verticals, markets, locations, and network membership;
+- capabilities, credentials, facilities, and verification;
+- listings for services, products, capacity, places, events, and opportunities;
+- requests expressing need, constraints, timing, location, and budget;
+- eligibility, matching, proposals, and commercial terms;
+- commitments such as bookings, deposits, contracts, purchase orders, reservations, or orders;
+- milestones, handoffs, evidence, acceptance, and exceptions;
+- payments, releases, commissions, adjustments, and refunds;
+- disputes, replacement, make-good, and escalation;
+- evidence-based reputation from completed platform activity;
+- attribution from first search or advertisement through transaction and repeat activity.
 
-The sitemap must be entity-driven and expandable. It should not expose internal taxonomy as a wall of services.
+Each vertical defines its own states and rules on top of these primitives. The shared model does not justify a generic user experience.
+
+## Consortium relationships and governance
+
+Every network member needs an explicit relationship to Dignitas:
+
+- Dignitas-owned vertical;
+- joint venture;
+- independently owned member;
+- licensed operator;
+- service or infrastructure client;
+- verified provider;
+- regulated or specialist partner;
+- event, distribution, or export node.
+
+For each relationship define brand rights, data rights, customer ownership, territory, quality standards, shared-service obligations, fees, advertising participation, reputation portability, audit rights, and exit terms.
+
+Dignitas may be the marketplace, agent, contractor, seller or merchant of record, escrow facilitator, licensor, or infrastructure provider in different flows. Each vertical must state the real legal role. Do not use “central counterparty” as a financial guarantee where the legal and settlement structure does not support it.
+
+## Connected advertising and demand allocation
+
+Advertising is both independent and shared.
+
+### Vertical-owned advertising
+
+Each site can run campaigns against its own intent language, category economics, audience, creative, landing pages, and conversion events. It controls its daily optimization and can establish a distinct market voice.
+
+### Consortium advertising
+
+Dignitas can run shared campaigns around Pakistani capability, trusted sourcing, events, export collections, institutional programs, and cross-category demand. Shared campaigns route intent to the most relevant vertical or network node rather than to a generic services page.
+
+### Shared advertising infrastructure
+
+The network needs:
+
+- one governed taxonomy for source, campaign, market, vertical, intent, and conversion;
+- first-party attribution across domains with consent and privacy controls;
+- shared creative and proof libraries with ownership and usage rights;
+- vertical-specific ad accounts or clearly separated business units;
+- common conversion definitions mapped to vertical-specific commitments;
+- lead and transaction routing rules;
+- duplicate-lead, conflict, territory, and attribution policies;
+- budget ownership and cost-allocation rules;
+- cross-sell rules based on relevance and consent, not indiscriminate retargeting;
+- network reporting from spend to verified commitment, fulfillment, and repeat exchange;
+- brand-safety and claims review before campaigns use Dignitas trust.
+
+No campaign may treat inquiry volume as success when the platform thesis is commitment. The primary measures are qualified intent, accepted match, commitment, fulfilled value, dispute rate, repeat activity, and contribution margin.
+
+## Compounding economic loops
+
+- **Demand loop:** exact searches enter through specialized sites and produce structured market intelligence.
+- **Trust loop:** verification and delivery evidence reduce diligence and increase conversion.
+- **Supply loop:** credible demand attracts stronger providers and reveals capacity gaps.
+- **Infrastructure loop:** recurring gaps justify shared studios, inspection, logistics, software, financing, representation, and training.
+- **Advertising loop:** each vertical learns its own acquisition economics while shared campaigns create demand no single category could afford.
+- **Export loop:** local transactions strengthen providers; events, products, passports, and overseas nodes make their capability visible globally; global demand returns through the network.
+- **Reputation loop:** performance in one context strengthens an entity’s profile while category-specific evidence prevents false equivalence.
+- **Venture loop:** every successful vertical lowers the cost of launching the next and expands the useful audience of the others.
+
+Events and export are privileged first-impression channels. An expo stand, product scan, overseas listing, showroom, or delivered item should lead into a persistent verified graph of maker, product, capability, vertical, and transaction opportunity.
+
+## Audience entrances
+
+Dignitas.pk must serve four constituencies directly:
+
+- **Find:** buyers and clients searching for a product, specialist, facility, or outcome.
+- **Provide:** makers and providers proving capability, publishing supply, and receiving relevant demand.
+- **Operate:** local operators and partners running verification, facilities, logistics, finance, events, and exceptions.
+- **Build with Dignitas:** category founders, institutions, and investors launching or supporting new verticals and export nodes.
+
+Each entrance has a distinct journey but writes to a shared network model.
+
+## Federated sitemap
+
+### Parent site
 
 ```text
 /
-├── /how-dignitas-works
+├── /how-it-works
 │   ├── /trust-standard
 │   ├── /commitment-and-recourse
-│   └── /network
-├── /find
-│   ├── /find/:vertical
-│   ├── /find/:vertical/:intent
-│   └── /request/:vertical
-├── /provide
-│   ├── /provide/:vertical
-│   ├── /join/:vertical
-│   └── /account/*
-├── /verticals
+│   ├── /shared-infrastructure
+│   └── /network-governance
+├── /network
+│   ├── /verticals
 │   ├── /verticals/:vertical
-│   ├── /verticals/:vertical/providers/:provider
-│   ├── /verticals/:vertical/listings/:listing
-│   └── /verticals/:vertical/opportunities/:opportunity
-├── /markets
 │   ├── /markets/:market
-│   └── /markets/:market/:vertical
-├── /events
 │   ├── /events/:event
-│   └── /events/:event/exhibitors/:entity
-├── /products
+│   └── /partners/:partner
+├── /find
+├── /provide
+├── /operate
+├── /build-with-dignitas
+├── /export
+│   ├── /capabilities
 │   ├── /products/:product
-│   └── /passports/:passport-or-unit
-├── /services
-│   ├── /services/:practice
-│   ├── /services/:practice/:engagement
-│   └── /scope/:engagement
-├── /ventures
-│   ├── /ventures/:vertical
-│   └── /launch-a-vertical
+│   ├── /brands/:brand
+│   └── /passports/:passport
+├── /infrastructure
+│   ├── /corporate
+│   ├── /tax
+│   ├── /trade-customs
+│   ├── /buyer-acquisition
+│   ├── /brand-media
+│   └── /commerce-fulfillment
 ├── /institution
 │   ├── /about
 │   ├── /pakistan
-│   ├── /partners
 │   ├── /investors
-│   └── /governance
-└── /contact
+│   └── /contact
+└── /account/*
 ```
 
-### Search-intent page model
+### Every vertical site
 
-High-intent pages are generated only where there is real supply, an operating workflow, and a commitment mechanism. Each page contains:
+```text
+vertical-domain/
+├── /                         category promise and search
+├── /find/:intent             high-intent demand pages
+├── /providers/:provider      verified supply profiles
+├── /listings/:listing        services, products, places, or capacity
+├── /request                  structured demand intake
+├── /how-it-works             vertical-specific trust and commitment
+├── /standards                verification and quality rules
+├── /join                     provider onboarding
+├── /stories or /proof        completed work and transaction evidence
+└── /account/*                role-specific workspace
+```
 
-1. the exact job or item sought;
-2. the trust problem Dignitas removes;
-3. verified available supply or a structured request path;
-4. clear terms, evidence, and response expectations;
-5. one commitment action;
-6. the relevant recourse mechanism;
-7. proof from completed activity.
+Vertical sites link to relevant Dignitas standards, infrastructure, products, events, and other verticals. Dignitas.pk links back with clear relationship labels. Cross-site recommendations are based on transaction relevance, not a universal menu.
 
-The SEO system supports vertical, intent, location, market, and event intersections, but publishes only approved combinations. This prevents thin combinatorial pages.
+### Search publishing rules
 
-### Existing-site transition
+Create pages for search intersections only when Dignitas has real supply, an operating workflow, and a commitment action. Support vertical, intent, location, market, event, and product intersections in data, but publish only approved combinations. Each domain owns canonical pages for its category to prevent duplicate content and ranking conflict.
 
-- Preserve the six practices as the professional infrastructure arm, not the definition of Dignitas.
-- Preserve `/get-customers` as one demand-acquisition product, not the platform thesis.
-- Preserve the service catalog for pricing and fulfillment decomposition; keep it below the public outcome layer.
-- Promote passports, brands, products, manufacturers, events, and export markets into connected first-class entities.
-- Keep all printed NFC URLs and valuable inbound paths permanently resolvable.
-- Consolidate existing redirects into one governed registry.
-- Replace the present homepage ladder of service engagements with the clearing-house story, audience entrances, active verticals, live proof nodes, and institutional thesis.
-
-## Product architecture
-
-Build one configurable transaction platform rather than a separate application per vertical.
+## Product and data architecture
 
 ### Canonical entities
 
-- `organizations` and `people`
-- `roles` and organization memberships
-- `verticals` and vertical-specific configuration
-- `markets`, locations, and service areas
-- `capabilities`, credentials, and verification records
-- `listings` as a common envelope for products, services, capacity, facilities, and opportunities
-- `intents` or requests from demand-side users
-- `matches` with reason and eligibility evidence
-- `proposals` and comparable commercial terms
-- `commitments` with vertical-specific type and state machine
-- `milestones`, handoffs, evidence, and acceptance
-- `payments`, fees, releases, and adjustments
-- `cases` for exceptions, disputes, and make-goods
-- `reputation_events` sourced from verified platform activity
-- `events`, participation, exhibits, and buyer interactions
-- `products`, templates, units, and passports
-- `content_pages`, SEO templates, and publication controls
+- organizations, people, memberships, and roles;
+- consortium relationships and brand policies;
+- verticals, domains, markets, territories, and operating nodes;
+- capabilities, credentials, facilities, and verification records;
+- listings, availability, inventory, products, and product units;
+- requests, matches, proposals, and commitments;
+- workflow states, milestones, handoffs, and evidence;
+- payments, fees, releases, refunds, and adjustments;
+- cases, disputes, make-goods, and decisions;
+- reputation events and derived trust views;
+- events, exhibits, scans, meetings, and follow-ups;
+- campaigns, creative assets, attribution events, and consent;
+- content pages, search templates, canonicals, and publication status.
 
-A typed extension layer stores vertical-specific fields and validation rules. Core identity, transaction, payment, evidence, and audit records remain normalized and shared.
+### Configurable vertical contract
 
-### Configurable vertical definition
+Launching a vertical requires a configuration that declares:
 
-A new vertical must be launchable through configuration that declares:
-
-- participant roles;
-- listing and request types;
-- required fields and evidence;
-- verification rules;
-- matching eligibility and ranking inputs;
-- commitment instrument;
-- workflow states and service levels;
-- pricing and fee model;
-- payment/release conditions;
-- dispute and make-good policy;
+- participants and consortium relationship;
+- domain and brand treatment;
+- listing, inventory, and request types;
+- required evidence and verification;
+- eligibility and matching rules;
+- commitment instrument and workflow states;
+- prices, fees, deposits, and settlement conditions;
+- cancellation, dispute, replacement, and make-good rules;
 - reputation signals;
-- market and location coverage;
-- search-page templates;
-- brand treatment;
-- operator permissions and reporting.
+- operator roles and service levels;
+- geography and market coverage;
+- advertising ownership, attribution, and conversion map;
+- search templates and publication approvals;
+- reporting and unit economics.
 
-This is the reusable DNA. A vertical still receives a purpose-built user experience; it does not inherit a generic form merely because the data model is shared.
+## Existing-site migration
 
-## Trust and CCP boundary
+- Reframe the six practices as **shared export infrastructure**, not the whole Dignitas proposition.
+- Keep `/get-customers` as one demand engine and operating proof.
+- Keep the atomic service catalog as internal pricing and fulfillment decomposition; do not make visitors browse it to understand Dignitas.
+- Promote manufacturers, brands, products, passports, events, buyers, markets, and operators into connected first-class entities.
+- Replace separate lead tables and one-off funnels over time with shared requests, applications, and attribution, using adapters so current flows continue working.
+- Preserve every printed NFC URL and valuable inbound path indefinitely.
+- Replace the current homepage service ladder with the consortium thesis, transaction mechanism, export capability backbone, active network windows, audience entrances, and live proof.
+- Move from a shared admin password to authenticated memberships, scoped roles, and audit records before exposing partner workspaces.
 
-The site and product must state precisely what Dignitas guarantees in each transaction. “Trusted” cannot remain a vague claim.
+## Experience direction
 
-For every vertical define:
+The site should feel like a proud Pakistani institution and a functioning market, not an agency brochure.
 
-- who Dignitas verifies and to what level;
-- which facts are provider claims versus independently checked facts;
-- whether Dignitas is marketplace, agent, seller/merchant of record, escrow facilitator, contractor, or another legal role;
-- when commitment becomes binding;
-- who holds money and under what authority;
-- what evidence releases payment;
-- cancellation, rejection, replacement, and dispute rules;
-- insurance or bond coverage where needed;
-- excluded risks and limits of liability;
-- operator service levels and audit trail.
+- Lead with the search-to-commitment mechanism.
+- Show the export capability backbone immediately beneath it.
+- Use real Pakistani makers, specialists, facilities, products, places, events, and transaction evidence.
+- Present verticals as live windows into growing markets, not a fixed set of divisions.
+- Show network activity: verified supply, requests, availability, export destinations, event participation, completed commitments, and proof.
+- Explain trust through real states and remedies rather than generic claims.
+- Give each vertical a domain-specific interface and visual voice while retaining a clear Dignitas trust mark.
+- Retain gold and charcoal only if the expanded design phase proves they can express industrial scale, culture, optimism, and market activity—not merely luxury consulting.
 
-Do not market Dignitas as a financial CCP where regulation or settlement architecture does not support that term. The product may perform a central-counterparty function operationally, but each vertical’s legal role must be reviewed and named accurately before launch.
+## Delivery sequence
 
-## Experience design
+### 1. Institutional reset
 
-The visual system should express an institution and a live market, not a brochure of cards:
+- Rewrite the parent narrative, homepage, navigation, About, Pakistan, and institutional surfaces.
+- Define the consortium relationship model, brand architecture, trust standard, legal-role matrix, and advertising covenant.
+- Inventory every current route, offer, service, product, passport, lead, and data flow against the new entities.
+- Establish network metrics: intent, verification, match, commitment, fulfilled value, dispute, repeat rate, time to liquidity, and contribution margin.
 
-- Pakistani origin is visible through real makers, facilities, places, materials, events, and transaction evidence—not flags pasted onto generic corporate imagery.
-- The first screen states the transformation from search to trusted commitment and offers four direct entrances: Find, Provide, Operate, Build/Invest.
-- Active verticals appear as live market windows with supply, demand, location, availability, and proof—not fixed “business divisions.”
-- System diagrams explain the trust flow using real transaction states.
-- Each vertical gets a domain-specific search and decision interface.
-- Product passports, event exhibits, completed work, verified facilities, and fulfillment evidence form a connected proof layer.
-- Institutional pages explain standards, governance, recourse, and expansion logic.
-- Mobile flows prioritize search, request, response, commitment, and evidence capture.
+### 2. Shared platform core
 
-The existing gold/charcoal identity can remain, but the next design phase must derive a broader visual language from Pakistani industrial and cultural confidence rather than extending the current professional-services ledger mechanically.
+- Build organizations, memberships, verticals, markets, verification, listings, requests, matches, commitments, evidence, disputes, reputation, events, and attribution.
+- Build shared identity and consent across domains without collapsing distinct brands or audiences.
+- Create role-specific workspaces for buyers, providers, operators, and consortium administrators.
+- Create domain, SEO, analytics, advertising, and event contracts every vertical can adopt.
 
-## Operating model and governance
+### 3. First complete vertical proof
 
-The platform needs explicit operating layers:
+- Select the first vertical by search intent, fragmented supply, trust failure, transaction frequency, controllable recourse, attainable density, and export adjacency.
+- Build the entire market surface, not a thin directory: demand, supply, verification, matching, commitment, fulfillment, evidence, settlement handoff, recourse, reputation, and advertising.
+- Photography is a strong candidate because it also strengthens product media and export presentation, but selection remains evidence-based.
 
-- **Central:** identity, product, data, standards, payments policy, risk, brand governance, and shared technology.
-- **Vertical:** category expertise, workflow rules, supply quality, pricing logic, and unit economics.
-- **Local node:** onboarding, facilities, inspections, fulfillment, events, and exception handling.
-- **External partner:** regulated or specialized functions with contracts, service levels, and evidence requirements.
+### 4. Export and event graph
 
-Permissions must be role-based and server-validated. Operators only see the organizations, verticals, markets, and transaction steps assigned to them. Admin access must move away from a shared-password pattern before multi-operator use.
+- Connect manufacturers, products, passports, exhibitions, scans, buyers, inspections, logistics, and follow-up commitments.
+- Make every overseas impression persist as an attributable path into the relevant maker, product, vertical, and opportunity.
+- Establish market-specific compliance and distribution nodes on the shared platform.
 
-## Business model
+### 5. Consortium replication
 
-Support multiple monetization modes by vertical:
+- Create the internal launch console and operating playbook for additional vertical sites.
+- Define admission, ownership, governance, brand mode, advertising participation, pilot, scale, and exit rules.
+- Launch subsequent verticals from observed demand and capability gaps, not a predetermined finite list.
 
-- transaction take rate;
-- buyer or provider subscription;
-- verification and inspection fees;
-- booking or listing fees;
-- managed-service fees;
-- fulfillment, logistics, and payment margin;
-- event participation and sponsorship;
-- seller/merchant-of-record margin where legally and operationally appropriate;
-- data or infrastructure contracts for institutions;
-- venture equity only where explicitly negotiated.
+## Technical requirements
 
-Every vertical must have its own contribution-margin model, loss/claims assumptions, liquidity requirements, and path to density. Do not force one revenue model across all markets.
+- Keep the current public app operational during migration; introduce domain modules and shared packages before splitting deployments.
+- Move live network entities out of static code registries and into versioned, governed records.
+- Use strict row-level access, explicit grants, dedicated role tables, server-validated permissions, and immutable audit events.
+- Make authoritative transaction, payment, verification, notification, and state changes idempotent and server-controlled.
+- Implement cross-domain identity and attribution with explicit consent, domain allowlists, data minimization, deletion rules, and per-vertical access boundaries.
+- Maintain a shared event vocabulary from advertisement and search through commitment and fulfillment.
+- Separate ad-account ownership and billing while aggregating authorized performance into consortium reporting.
+- Generate sitemap indexes per domain and entity family. Exclude portals, admin, drafts, applications, filters, and unapproved intersections.
+- Apply entity-specific structured data for organizations, services, products, offers, events, places, lists, and breadcrumbs.
+- Keep legacy and physically distributed URLs resolvable through governed aliases.
+- Record schema and vertical-definition versions so old commitments remain interpretable after rules evolve.
 
-## Delivery program
+## Completion criteria
 
-### Foundation: one institutional truth
+The transformation succeeds when:
 
-- Rewrite the master narrative, homepage, navigation, About, Pakistan, and institutional pages around the clearing-house thesis.
-- Establish the canonical entity vocabulary, route registry, brand policy, trust-standard template, and legal-role matrix.
-- Map every current route, data object, lead table, offer, product, and passport into the new model; preserve redirects and historical records.
-- Define measurable platform outcomes: qualified intent, verified supply, match acceptance, commitment conversion, fulfillment, dispute rate, repeat rate, and time to liquidity.
-
-### Shared platform core
-
-- Introduce organization/membership, vertical, market, capability, verification, listing, intent, match, commitment, evidence, case, and reputation models.
-- Add a vertical configuration registry and schema-versioned extension fields.
-- Unify fragmented lead capture into a common intent/application pipeline while maintaining adapters for existing forms and tables.
-- Create role-specific workspaces for buyers, providers, operators, and institutional administrators.
-- Build analytics around the full transaction funnel rather than page views alone.
-
-### First complete proof vertical
-
-- Select the first vertical using evidence: high search intent, fragmented supply, painful trust failure, transaction frequency, feasible verification, controllable recourse, and attainable local density.
-- Build that vertical end to end: discovery, request, provider onboarding, verification, matching, proposal, commitment, delivery evidence, settlement handoff, dispute flow, and reputation.
-- Photography is a candidate, not a predetermined terminal scope. Its complete market must be modeled if selected.
-
-### Global proof and distribution nodes
-
-- Connect products, manufacturer profiles, passports, events, exhibits, export opportunities, buyers, inspections, and shipments.
-- Make an event or exported product a persistent acquisition node: scan or visit → verified story → maker/product/capability → inquiry or order → tracked commitment.
-- Build market-specific compliance and partner layers without duplicating the core platform.
-
-### Venture replication
-
-- Create the internal launch console for configuring and operating additional verticals.
-- Establish a vertical admission rubric, pilot protocol, governance review, brand-mode choice, and kill/scale criteria.
-- Expose “launch with Dignitas” for category operators and institutions only after the first vertical proves the common transaction core.
-
-## Technical direction
-
-- Keep React/Vite for the current public application during transition; split by domain modules rather than adding more page-specific files to one flat surface.
-- Treat static TypeScript catalogs as migration sources, not the future source of truth for live verticals, inventory, providers, and transactions.
-- Use the existing database for canonical entities, strict row-level access, audit trails, and operator-scoped permissions. Every new public table receives explicit role grants before policies.
-- Store roles in a dedicated role/membership table and validate privilege server-side.
-- Use append-only events for commitment state changes, verification decisions, evidence, and reputation derivation.
-- Keep personally identifiable information out of public entity pages and analytics payloads.
-- Add idempotent server functions for commitment, payment, notification, and status transitions; do not let clients write authoritative states directly.
-- Introduce search indexing only after canonical entities and publication rules exist.
-- Generate sitemap indexes from published entity registries, partitioned by route family and vertical. Include only canonical public pages; exclude portals, admin, applications, filters, drafts, and thin intersections.
-- Add structured data appropriate to each entity: Organization, Service, Product, Offer, Event, Place, ItemList, and BreadcrumbList.
-- Preserve `/m/:slug`, `/product/:id`, and other physically distributed or externally linked URLs indefinitely through aliases.
-- Replace the current shared admin password with authenticated users, memberships, scoped roles, and immutable audit records before partner access.
-
-## Definition of success
-
-The transformation is complete when:
-
-- a visitor can explain Dignitas without calling it only an agency, exporter, studio, marketplace, or holding company;
-- a high-intent visitor reaches a relevant commitment path without browsing the internal service catalog;
-- providers can join and prove capability once, then participate in permitted verticals;
-- each transaction shows who is responsible, what is verified, what commitment means, and what happens when delivery fails;
-- products, events, services, manufacturers, markets, and verticals reinforce one trust graph;
-- a new vertical can reuse the platform core without pretending its workflow is identical to an existing one;
-- the site visibly communicates Pakistani capability as an investable, transactable economic network;
-- platform reporting measures intent-to-commitment, fulfillment quality, market liquidity, and repeat exchange.
+- Dignitas is understood as a Pakistani consortium and trusted transaction network, not merely an agency or store;
+- its export capabilities are visibly the common infrastructure powering many businesses;
+- each vertical can own its website, audience, advertising, workflow, and economics while sharing trusted systems;
+- high-intent search reaches a credible commitment path without traversing internal service taxonomy;
+- every transaction states who is responsible, what was verified, when it binds, and what happens if it fails;
+- products, events, services, providers, manufacturers, markets, and advertisements feed one governed trust and attribution graph;
+- new verticals expand the network without a fixed ceiling or a new one-off architecture;
+- reporting connects search and ad spend to commitments, fulfilled value, reputation, and repeat exchange;
+- the network makes Pakistani capability globally legible, trusted, and transactible.
