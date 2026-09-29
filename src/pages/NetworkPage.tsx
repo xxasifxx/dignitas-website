@@ -108,6 +108,57 @@ const PAGES: Record<string, PageConfig> = {
     cta: "See product proof",
     href: "/store",
   },
+  "/how-it-works/trust-standard": {
+    eyebrow: "Dignitas trust standard",
+    title: "Trust must be evidenced, not advertised.",
+    intro: "The standard separates identity, authority, capability and delivery evidence so one weak claim cannot stand in for proof.",
+    sectionTitle: "Four checks before trust travels",
+    items: [
+      { title: "Identity", description: "The person and organization are known, contactable and attached to a real operating location." },
+      { title: "Authority", description: "The person making the commitment has the right to bind the organization or asset." },
+      { title: "Capability", description: "Credentials, facilities, samples, capacity and market requirements are checked for the specific job." },
+      { title: "Performance", description: "Acceptance, exceptions and completed-work evidence become the basis of reputation." },
+    ],
+    cta: "Bring us a requirement",
+    href: "/find",
+  },
+  "/how-it-works/commitment-and-recourse": {
+    eyebrow: "Commitment and recourse",
+    title: "Before work starts, failure needs an owner.",
+    intro: "A Dignitas commitment records the parties, scope, money, milestones, acceptance test and remedy appropriate to the transaction.",
+    sectionTitle: "What a commitment must answer",
+    items: [
+      { title: "Who is responsible?", description: "The contracting parties, operator and Dignitas legal role are named." },
+      { title: "What has been promised?", description: "Scope, timing, price, dependencies and acceptance criteria are recorded." },
+      { title: "When does it bind?", description: "The signature, deposit, booking, order or other commitment event is explicit." },
+      { title: "What happens if it fails?", description: "Cancellation, replacement, make-good, refund and escalation rules are known in advance." },
+    ],
+    cta: "See how Dignitas works",
+    href: "/how-it-works",
+  },
+  "/how-it-works/shared-infrastructure": {
+    eyebrow: "Shared infrastructure",
+    title: "Every vertical inherits a route from capability to demand.",
+    intro: "Common commercial systems support distinct market experiences without forcing every category to rebuild the same machinery.",
+    sectionTitle: "The inherited backbone",
+    items: INFRASTRUCTURE.map(({ title, description }) => ({ title, description })),
+    cta: "Explore all six capabilities",
+    href: "/infrastructure",
+  },
+  "/how-it-works/network-governance": {
+    eyebrow: "Network governance",
+    title: "Shared trust requires explicit rights and boundaries.",
+    intro: "Every member relationship states ownership, authority, data access, quality obligations, economics and exit terms.",
+    sectionTitle: "What governance controls",
+    items: [
+      { title: "Relationship", description: "Owned vertical, joint venture, member, licensed operator, provider or specialist partner." },
+      { title: "Rights", description: "Brand use, data access, customer ownership, territory and reputation portability." },
+      { title: "Obligations", description: "Quality, response times, verification, shared services, reporting and audit." },
+      { title: "Economics and exit", description: "Fees, advertising participation, conflict rules, termination and continuity for open commitments." },
+    ],
+    cta: "Build with Dignitas",
+    href: "/build-with-dignitas",
+  },
 };
 
 export default function NetworkPage() {

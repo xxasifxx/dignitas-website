@@ -52,6 +52,10 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
             <Route path="/how-it-works" element={<NetworkPage />} />
+            <Route path="/how-it-works/trust-standard" element={<NetworkPage />} />
+            <Route path="/how-it-works/commitment-and-recourse" element={<NetworkPage />} />
+            <Route path="/how-it-works/shared-infrastructure" element={<NetworkPage />} />
+            <Route path="/how-it-works/network-governance" element={<NetworkPage />} />
             <Route path="/network" element={<NetworkPage />} />
             <Route path="/find" element={<NetworkPage />} />
             <Route path="/provide" element={<NetworkPage />} />

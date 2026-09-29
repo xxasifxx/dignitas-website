@@ -21,6 +21,10 @@ interface SitemapEntry {
 const STATIC_ROUTES: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/how-it-works", changefreq: "monthly", priority: "0.9" },
+  { path: "/how-it-works/trust-standard", changefreq: "monthly", priority: "0.8" },
+  { path: "/how-it-works/commitment-and-recourse", changefreq: "monthly", priority: "0.8" },
+  { path: "/how-it-works/shared-infrastructure", changefreq: "monthly", priority: "0.8" },
+  { path: "/how-it-works/network-governance", changefreq: "monthly", priority: "0.8" },
   { path: "/network", changefreq: "weekly", priority: "0.9" },
   { path: "/find", changefreq: "weekly", priority: "0.9" },
   { path: "/provide", changefreq: "weekly", priority: "0.8" },
