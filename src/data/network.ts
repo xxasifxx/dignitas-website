@@ -95,3 +95,46 @@ export const TRUST_MARKERS = [
   { icon: ClipboardCheck, label: "Recorded terms" },
   { icon: ShieldCheck, label: "Defined recourse" },
 ];
+
+export type NetworkSite = {
+  domain: string;
+  role: string;
+  description: string;
+  status: string;
+  href: string;
+  external: boolean;
+};
+
+export const NETWORK_SITES: NetworkSite[] = [
+  {
+    domain: "dignitas.pk",
+    role: "The root",
+    description: "Product passports, verification and the shared record every network site settles through.",
+    status: "Live",
+    href: "/store",
+    external: false,
+  },
+  {
+    domain: "dignitas-events.com · photo-studio.online",
+    role: "Events and photography",
+    description: "Bookings with held deposits, written deliverables and payment on delivery.",
+    status: "First operating site",
+    href: "https://dignitas-events.com",
+    external: true,
+  },
+  {
+    domain: "Industry sites",
+    role: "Leather, sports goods, surgical instruments",
+    description: "Separate sites for specific industries. Each links back to and settles through dignitas.pk.",
+    status: "Coming",
+    href: "/build-with-dignitas",
+    external: false,
+  },
+];
+
+export const CLEARING_STEPS = [
+  { number: "01", title: "Agree", description: "Scope, price, dates and acceptance are written down." },
+  { number: "02", title: "Hold", description: "The deposit is held, not paid out on a promise." },
+  { number: "03", title: "Deliver", description: "The work or goods are delivered and checked against the agreement." },
+  { number: "04", title: "Release", description: "Payment is released. The record stays attached to the provider." },
+];

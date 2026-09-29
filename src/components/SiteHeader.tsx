@@ -6,10 +6,15 @@ import dignitasLogo from "@/assets/dignitas-logo.png";
 import { WHATSAPP_HREF, WHATSAPP_NUMBER } from "@/data/ctas";
 
 const NAV = [
-  { to: "/how-it-works", label: "How it works" },
+  { to: "/store", label: "Passports" },
+  { to: "https://dignitas-events.com", label: "Events", external: true },
   { to: "/network", label: "Network" },
-  { to: "/infrastructure", label: "Infrastructure" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ];
+
+const navCls = (isActive: boolean) =>
+  `rounded-md px-3 py-2 text-sm transition-colors ${isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"}`;
 
 const WORK_GROUP = [
   { to: "/find", label: "Find", hint: "Source a product, specialist or outcome" },
