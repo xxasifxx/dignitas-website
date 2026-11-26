@@ -23,17 +23,21 @@ export function PathFinder() {
   const [role, setRole] = useState<Role | undefined>(() => (sessionStorage.getItem("dignitas-role") as Role) || undefined);
   useEffect(() => { if (role) sessionStorage.setItem("dignitas-role", role); }, [role]);
   const [q, setQ] = useState("");
+  const [email, setEmail] = useState(() => sessionStorage.getItem("dignitas-email") ?? "");
+  const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string>();
   const [path, setPath] = useState<Path>(() => { try { return JSON.parse(sessionStorage.getItem("dignitas-path") || "null") ?? undefined; } catch { return undefined; } });
   const [step, setStep] = useState<number | null>(null);
   useEffect(() => { if (path) sessionStorage.setItem("dignitas-path", JSON.stringify(path)); }, [path]);
 
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   const ask = async () => {
-    if (!role || !q.trim() || busy) return;
+    if (!role || !q.trim() || !emailOk || busy) return;
+    sessionStorage.setItem("dignitas-email", email.trim());
     setBusy(true); setErr(undefined); setPath(undefined); setStep(null);
     const chapters = CHAPTERS.map((c) => ({ slug: c.slug, title: c.title, summary: c.summary, section: SECTIONS.find((s) => s.id === c.section)!.label }));
-    const { data, error } = await supabase.functions.invoke("prospectus-path", { body: { role, question: q.trim(), chapters } });
+    const { data, error } = await supabase.functions.invoke("prospectus-path", { body: { role, question: q.trim(), chapters, email: email.trim(), name: name.trim() } });
     setBusy(false);
     if (error) {
       let msg = "The suggestion failed. Please try again.";
@@ -58,7 +62,14 @@ export function PathFinder() {
             <textarea value={q} onChange={(e) => setQ(e.target.value)} maxLength={600} rows={3} placeholder={hint}
               className="mt-3 w-full rounded-xl border border-border bg-background p-4 text-sm outline-none focus:border-primary" />
           </label>
-          <button type="button" onClick={ask} disabled={!role || !q.trim() || busy} className="btn-primary mt-4 disabled:opacity-50">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={255} placeholder="Email (required)" aria-label="Email"
+              className="rounded-xl border border-border bg-background p-3 text-sm outline-none focus:border-primary" />
+            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder="Name (optional)" aria-label="Name"
+              className="rounded-xl border border-border bg-background p-3 text-sm outline-none focus:border-primary" />
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">We keep your email with your path so Dignitas can follow up. No mailing list.</p>
+          <button type="button" onClick={ask} disabled={!role || !q.trim() || !emailOk || busy} className="btn-primary mt-4 disabled:opacity-50">
             {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Working out your path…</> : "Suggest my path"}
           </button>
           {err && <p className="mt-4 text-sm text-destructive">{err}</p>}

@@ -58,6 +58,7 @@ import {
   Line,
   Legend,
 } from "recharts";
+import { ProspectusLeadsTab } from "@/components/admin/ProspectusLeadsTab";
 import dignitasLogo from "@/assets/dignitas-logo.png";
 import {
   buildDigest,
@@ -599,6 +600,10 @@ const AdminDashboard = () => {
               <Users className="mr-2 h-4 w-4" />
               Pipeline ({pipelineLeads.length})
             </TabsTrigger>
+            <TabsTrigger value="prospectus">
+              <Users className="mr-2 h-4 w-4" />
+              Prospectus
+            </TabsTrigger>
             <TabsTrigger value="reports">
               <BarChart3 className="mr-2 h-4 w-4" />
               Reports
@@ -609,6 +614,8 @@ const AdminDashboard = () => {
             </TabsTrigger>
           </TabsList>
 
+
+          <TabsContent value="prospectus"><ProspectusLeadsTab password={password} /></TabsContent>
 
           {/* Pipeline Tab — "bring me customers" intake, CRM stages */}
           <TabsContent value="pipeline" className="space-y-4">

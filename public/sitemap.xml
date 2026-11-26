@@ -96,6 +96,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://dignitas.pk/prospectus/allocation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://dignitas.pk/prospectus/sialkot</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

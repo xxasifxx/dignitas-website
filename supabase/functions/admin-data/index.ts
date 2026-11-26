@@ -116,6 +116,29 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Prospectus reading-path leads
+    if (table === "prospectus_leads") {
+      if (req.method === "GET") {
+        const { data, error } = await supabase.from("prospectus_leads").select("*").order("created_at", { ascending: false }).limit(1000);
+        if (error) throw error;
+        return new Response(JSON.stringify({ data }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+      if (req.method === "PATCH") {
+        const body = await req.json();
+        const id = String(body.id ?? "");
+        if (!id) throw new Error("Missing lead id");
+        const patch: Record<string, unknown> = {};
+        if (typeof body.stage === "string") {
+          if (!["new", "contacted", "meeting", "engaged", "closed"].includes(body.stage)) throw new Error("Invalid stage");
+          patch.stage = body.stage;
+        }
+        if (typeof body.owner_note === "string") patch.owner_note = body.owner_note.slice(0, 4000);
+        const { data, error } = await supabase.from("prospectus_leads").update(patch).eq("id", id).select();
+        if (error) throw error;
+        return new Response(JSON.stringify({ data }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+    }
+
     // Brand passport applications (manufacturer intake)
     if (table === "brand_applications") {
       if (req.method === "GET") {

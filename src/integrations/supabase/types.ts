@@ -406,6 +406,42 @@ export type Database = {
           },
         ]
       }
+      prospectus_leads: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string | null
+          owner_note: string | null
+          path_slugs: string[]
+          question: string
+          role: string
+          stage: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name?: string | null
+          owner_note?: string | null
+          path_slugs?: string[]
+          question: string
+          role: string
+          stage?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string | null
+          owner_note?: string | null
+          path_slugs?: string[]
+          question?: string
+          role?: string
+          stage?: string
+        }
+        Relationships: []
+      }
       venture_applications: {
         Row: {
           company: string

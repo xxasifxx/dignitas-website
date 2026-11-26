@@ -1,3 +1,4 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { createOpenAI } from "npm:@ai-sdk/openai";
 import { NoObjectGeneratedError, Output, streamText } from "npm:ai";
 import { z } from "npm:zod";
@@ -25,12 +26,15 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
-  let body: { role?: string; question?: string; chapters?: { slug: string; title: string; summary: string; section: string }[] };
+  let body: { role?: string; question?: string; email?: string; name?: string; chapters?: { slug: string; title: string; summary: string; section: string }[] };
   try { body = await req.json(); } catch { return json({ error: "Invalid request" }, 400); }
   const role = ROLES[body.role ?? ""];
   const question = String(body.question ?? "").trim().slice(0, 600);
   const chapters = (body.chapters ?? []).slice(0, 40).map((c) => ({ slug: String(c.slug).slice(0, 60), title: String(c.title).slice(0, 120), summary: String(c.summary).slice(0, 200), section: String(c.section).slice(0, 40) }));
   if (!role || !question || chapters.length === 0) return json({ error: "Choose a role and say what you want to understand." }, 400);
+  const email = String(body.email ?? "").trim().toLowerCase().slice(0, 255);
+  const name = String(body.name ?? "").trim().slice(0, 120) || null;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Enter a valid email so we can send your path." }, 400);
 
   const apiKey = Deno.env.get("LOVABLE_API_KEY");
   if (!apiKey) return json({ error: "AI is not configured." }, 500);
@@ -69,6 +73,9 @@ ${catalog}`;
     const steps = out.steps.filter((s) => valid.has(s.slug) && !seen.has(s.slug) && seen.add(s.slug)).slice(0, 5);
     if (steps.length === 0) return json({ error: "No path could be suggested. Try rephrasing what you want to understand." }, 422);
     const h = new Headers(); const id = runIdFetch.getRunId(); if (id) h.set("X-Lovable-AIG-Run-ID", id);
+    const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { error: dbErr } = await db.from("prospectus_leads").insert({ email, name, role: body.role, question, path_slugs: steps.map((s) => s.slug) });
+    if (dbErr) console.error("prospectus_leads insert failed", dbErr.message);
     return json({ summary: out.summary, steps }, 200, h);
   } catch (e) {
     if (NoObjectGeneratedError.isInstance(e)) return json({ error: "The suggestion came back incomplete. Please try again." }, 502);
