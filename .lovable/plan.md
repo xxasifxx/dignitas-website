@@ -1,45 +1,50 @@
-# Prospectus as a connected thesis map (chapters 01–09 + photographers)
+# Prospectus chapters 06–09 and the photographers page
 
-## What changes for visitors
-The prospectus stops being a row of numbered pages. It opens on a map: the nine chapters are nodes grouped into four threads, with gold lines showing how they feed each other. Visitors pick a role first, and the map highlights the path that matters to them.
+The navigation stays as it is for now. More slides are coming, so a navigation redesign can wait until the full set exists. This plan builds each new section around the single point it makes. Its motion is there to show that point.
 
-### Opening (/prospectus)
-- Chapter 01 headline stays at the top.
-- Below it, a role switch: **Capital partner / Manufacturer / Buyer / Creative professional**. Each role lights up its own route through the chapters and shows one sentence on where that role sits.
-- The map: four threads, each a column of chapter cards.
-  - **Precedent** — 02 Sialkot, 03 Technology
-  - **Method** — 06 Commercial Discovery, 07 Idea to Product
-  - **Operating model** — 04 Institution, 08 Photography, 09 Shared Capabilities
-  - **Proof** — 05 Impressions Salon, Photographers programme
-- Gold connector lines draw between linked chapters (e.g. 05 → 07 salon scissors become a product; 08 → 09 shared studio resources become shared facilities; 02 → 09 merchants co-funding a port become enterprises co-funding a lab).
-- The four slide-01 numbers sit as a funnel: 56 → 26 → 13 → 32, each step linked to the chapter that explains it.
+## What each section says, and how the page shows it
 
-### Inside a chapter (/prospectus/:chapter)
-- A slim side index (drawer on phone) shows the four threads, current chapter in gold.
-- Each chapter ends with "Connected to" cards: the 2–3 chapters it links to, with the reason in one line. No Previous/Next as the main path; arrow keys still work.
-- The pill chapter bar is removed.
+### 06 The Art of Commercial Discovery
+**Point:** Dignitas does not start from a business plan. It starts with a test that is allowed to say no.
+- Two real starting points side by side. In the first, the customer defines the problem (2025 public procurement inquiry, no contract awarded). In the second, capability comes before the market (Nov 2026 manufacturing pre-feasibility, a proposal only).
+- Four steps run along a line: Define, Qualify, Compare, Authorize. The line ends in three branches: **Stop** (preserve capital), **Pilot** (test a bounded proposition), **Full feasibility** (commission deeper study). Clicking a branch explains it. Stop is shown as a good result too.
+- Closing line: "The guarantee is an independent process, not a positive conclusion."
 
-### New chapters, each with its own motion
-- **06 The Art of Commercial Discovery** — two cases side by side (2025 public procurement inquiry, no contract awarded; Nov 2026 manufacturing pre-feasibility, proposed). A four-step track (Define, Qualify, Compare, Authorize) that ends in a three-way fork: **Stop / Pilot / Full feasibility**. Visitors click a fork to see what it means. Closing line: "The guarantee is an independent process, not a positive conclusion."
-- **07 From an Idea to a Manufactured Product** — USB-C cable case. Four stages (Define, Engineer, Qualify, Commercialize) on a scroll-driven line; the cable photo shifts from blueprint wireframe to finished product as you move through.
-- **08 An Education in Photography** — "The customer buys an outcome / Independent specialists, shared resources / Professional responsibility." Five-step chevron flow (Brief → Creative direction → Production → Finishing → Delivery); each step swaps the side photo (camera crew, lighting, edit suite).
-- **09 The Economics of Shared Capabilities** — Enterprise A and B on either side, shared facilities in the middle (workshop, testing lab, compute). A toggle switches between "Independent ownership" (duplicated costs) and "Qualified shared access"; the diagram redraws. Note: "Capacity, quality, access rights and total cost must be verified. No realized savings claimed."
-- **Photographers & filmmakers** — the announcement as a proof chapter: "Your work establishes your standing." Four benefits (earn what your work deserves, protect your earnings, earn beyond wedding season, make earnings go further). Links out to dignitas-events.com / photo-studio.online as the place to join.
+### 07 From an Idea to a Manufactured Product
+**Point:** Dignitas owns the product idea and hires the factory. It does not pick from a factory's catalogue.
+- USB-C cable case. Headline: "Own the proposition. Commission the capability."
+- As the visitor scrolls through Define, Engineer, Qualify and Commercialize, the cable image changes from a wireframe drawing into a finished cable.
+- A short note says who owns what at each step: Dignitas owns the requirement and the rights, and the factory supplies production.
+- Closing line: "Not merely sourcing what exists — developing what deserves to exist."
 
-### Look
-Stays on the locked gold-on-charcoal palette, Instrument Serif and Work Sans. The cream backgrounds in slides 06 and 08 are not copied; those chapters use the same charcoal panels with cream text.
+### 08 An Education in Photography
+**Point:** A studio can deliver large jobs without owning everything. Specialists are brought in under clear roles. This is the working model for the whole consortium.
+- Three ideas: the customer buys an outcome, independent specialists do the work, and each party has a stated professional responsibility.
+- A five-step flow: Brief, Creative direction, Production, Finishing, Delivery. Each step shows who does it and swaps the photo.
+- Closing line: "The lesson extends far beyond photography."
 
-### Photos
-New generated photos for each new chapter (procurement papers before a capitol building, sewing machine with fabric swatches, braided USB-C cable on a blueprint, wedding shoot with gimbal, lighting setup, edit suite, CNC workshop, testing lab, shared facility hall, photographer directing a model). Slide images are used only as reference.
+### 09 The Economics of Shared Capabilities
+**Point:** Two businesses with different busy seasons can share one workshop, lab or compute setup and stay independent.
+- Enterprise A and Enterprise B sit either side of the shared facilities (specialist workshop, testing lab, compute infrastructure).
+- A toggle switches between **Independent ownership** and **Qualified shared access**. In the first, the diagram shows duplicated costs and idle capacity. In the second, it shows one facility serving both businesses' demand peaks.
+- Two panels: economies of scope and complementary capabilities.
+- A gold warning bar: "Capacity, quality, access rights and total cost must be verified."
+- Fine print kept: "No realized savings claimed."
 
-### All disclaimers kept
-Each chapter keeps its slide's fine print word for word.
+### Photographers and filmmakers (announcement)
+**Point:** This is where chapter 08 turns into a real offer, aimed at the creative professionals who supply photo-studio.online.
+- "Your work establishes your standing." Four benefits: earn what your work deserves, protect your earnings, earn beyond wedding season, make your earnings go further.
+- One button links to dignitas-events.com / photo-studio.online.
+- It is placed after chapter 08 so the idea and its working form sit next to each other.
+
+## Kept consistent
+- Same chapter header, gold closing line and word-for-word fine print on every section.
+- Gold on charcoal throughout. The cream slides are rendered in the dark palette.
+- A new generated photo for each section, used only where the slide has a picture.
+- Each new chapter is added to the chapter bar, the opening page cards and the sitemap.
 
 ## Technical details
-- `registry.ts`: add `thread`, `links: {slug, reason}[]`, and `roles` per chapter; add entries 06–09 and `photographers`.
-- New chapter components in `src/components/prospectus/` (one file per new chapter to keep Chapters.tsx small).
-- New `ThesisMap` component (SVG connectors measured from card positions, framer-motion pathLength draw), `RoleSwitch` (state in `?role=` search param), `ChapterIndex` side drawer, `ConnectedChapters` footer. Remove the pill bar.
-- `Prospectus.tsx` opening renders map + funnel; chapter route keeps `/prospectus/:chapter`.
-- Sitemap: add the five new chapter URLs.
-- Images generated into `src/assets/prosp-*.jpg`.
-- Check on desktop and at 390px phone width.
+- One file per new chapter in `src/components/prospectus/`, reusing `ChapterHead` and `Count` (moved to a shared helper file).
+- Register `discovery`, `product-development`, `photography`, `photographers` and `shared-capabilities` in `registry.ts`, in slide order.
+- Add five sitemap entries. Generate photos into `src/assets/prosp-*.jpg`.
+- Check each chapter on desktop and at 390px phone width. This includes the branch clicks, the toggle and the scroll-driven image.
