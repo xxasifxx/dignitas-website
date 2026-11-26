@@ -31,6 +31,7 @@ import GetCustomers from "./pages/GetCustomers";
 import PipelineApply from "./pages/PipelineApply";
 import BrandPortal from "./pages/BrandPortal";
 import NetworkPage from "./pages/NetworkPage";
+import Prospectus from "./pages/Prospectus";
 
 
 const queryClient = new QueryClient();
@@ -68,6 +69,7 @@ const App = () => (
             <Route path="/offers" element={<Offers />} />
             <Route path="/offers/:slug" element={<OfferLanding />} />
             <Route path="/ventures" element={<Ventures />} />
+            <Route path="/prospectus" element={<Prospectus />} />
             {/* Demand generation — the one surface where we carry outcome risk. */}
             <Route path="/get-customers" element={<GetCustomers />} />
             <Route path="/get-customers/apply" element={<PipelineApply />} />

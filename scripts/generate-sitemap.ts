@@ -37,6 +37,7 @@ const STATIC_ROUTES: SitemapEntry[] = [
   { path: "/services", changefreq: "monthly", priority: "0.6" },
   { path: "/offers", changefreq: "monthly", priority: "0.6" },
   { path: "/ventures", changefreq: "monthly", priority: "0.5" },
+  { path: "/prospectus", changefreq: "monthly", priority: "0.6" },
   { path: "/contact", changefreq: "monthly", priority: "0.6" },
   { path: "/store", changefreq: "weekly", priority: "0.6" },
   { path: "/pakistan", changefreq: "monthly", priority: "0.5" },
