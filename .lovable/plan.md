@@ -1,60 +1,56 @@
-# Prospectus chapters 06–18: make every point something you do
+# The prospectus as one argument, not 18 pages
 
-The navigation stays as it is until all the slides are in. Each chapter has one point, and the visitor gets to it by doing something on the page: dragging, choosing, toggling or building. Text is limited to the slide's headline, its closing line and its fine print. Fine print is kept word for word.
+## What the slides add up to
+Read together, the slides don't describe a list of businesses. They describe **one decision machine** that is used again and again:
 
-Slide 07 uses the newer **lumbar support belt** version. The USB-C version is dropped.
+- 06 Define → Qualify → Compare → Authorize
+- 13 Define → Source → Evaluate → Contract → Verify
+- 14 Evidence → Mandate → Commitment → Measured outcomes
+- 15 Originate → Evaluate → Authorize → Execute → Learn
+- 17 Define → Authorize → Invite → Evaluate → Award
 
-## Chapter by chapter
+Each is the same gate seen from a different seat: the customer's, the supplier's, the capital's, the leader's and the programme's. Dignitas is the institution that runs that gate fairly and keeps the record. The rest of the deck supplies what passes through the gate (products, people, facilities, technology) and the reason to trust it (Sialkot's history).
 
-**06 The Art of Commercial Discovery** — *point: a good process is allowed to say no.*
-Pick one of two real cases: the 2025 procurement inquiry or the Nov 2026 pre-feasibility. Move it through four gates (Define, Qualify, Compare, Authorize). At each gate, the facts the case passes or fails on light up. It ends at **Stop**, **Pilot** or **Full feasibility**. Stop is shown as capital saved, not as a failure.
+A second pattern: every slide says what is **not** claimed, for example "no contract awarded" or "no realized savings". That restraint is the brand. The site should make it visible rather than hide it in fine print.
 
-**07 From an Idea to a Manufactured Product** — *point: Dignitas develops the product rather than picking one from a catalogue.*
-A scrubber with five stops: concept sketch, materials, prototype on the sewing machine, production line, boxed belt. Dragging it changes one belt from pencil sketch to finished box. Below it, the seven-capability strip lights up the capabilities used at each stop.
+## The four questions a serious reader brings
+The 18 slides sort into four questions. These become the four sections of the prospectus. There are no numbered tabs.
 
-**08 An Education in Photography** — *point: big jobs get done by specialists who don't belong to one company.*
-Pick a brief: a wedding, a product shoot or a commercial film. A crew assembles itself from independent specialists (director, camera, lighting, edit). A cost bar compares it with a studio that owns everything year-round, and the comparison is labelled illustrative.
+1. **Why here?** — 01 Opening, 02 Sialkot, 03 Industry to technology, 12 Beyond export
+2. **Why you?** — 04 The institution, 05 Impressions Salon, 08 Photography, plus the photographers offer
+3. **How do you decide?** — 06 Discovery, 07 Lumbar belt, 13 Merit, 14 Capital, 09 Shared capability
+4. **What am I joining?** — 10 Technology, 11 Professional standard, 15 Leadership, 16 Founding, 17 Programme, 18 Prosperity
 
-**Photographers and filmmakers** — *point: chapter 08, turned into an offer.*
-A season calendar. Wedding months fill in, and visitors can then toggle commercial work, equipment rental and international post-production to fill the quiet months. The four benefits sit beside it. One button goes to photo-studio.online.
+Opening the prospectus shows these four questions as the entry points. Inside, the reader sees which question they are in and can move to any other.
 
-**09 The Economics of Shared Capabilities** — *point: share what makes sense and stay independent.*
-Two demand curves, Enterprise A and Enterprise B, peak at different times. A toggle switches between two owned workshops, each idle half the year, and one shared facility that both curves fill. The gold warning bar stays on screen the whole time.
+## Show, don't tell: one undertaking travels through the whole site
+The reader is not asked to read about the gate. They push a real example through it.
 
-**10 Technology as a Productive Asset** — *point: build a system once and reuse it.*
-Tap a mock NFC tag on a leather bag and a passport opens. It shows Product details, Manufacturer, Materials and origin, Production record and Authentication. Then follow one record through the chain: Shop-floor record, Enterprise data, Product identity, Authorized market access. A link goes to the real passport area on dignitas.pk.
+- The example is the **lumbar support belt** (from the new slide 07). It is the most concrete undertaking in the deck.
+- A small, persistent "undertaking tracker" follows the reader. It records how far the belt has gone: requirement defined, demand qualified, manufacturer selected on merit, capital type matched, passport issued, market access authorized.
+- Each chapter in "How do you decide?" moves the belt one gate further, and the reader performs the step: score suppliers blind, match the belt to the right kind of capital, choose Stop, Pilot or Full feasibility.
+- Choosing Stop is allowed and is shown as capital preserved. That demonstrates the slide 06 line, "the guarantee is a process, not a positive conclusion".
+- The belt ends in chapter 10 with a mock NFC tap that opens its product passport. That ties the prospectus to what dignitas.pk does today.
 
-**11 A New Standard of Professional Excellence** — *point: responsibility becomes verifiable and travels between industries.*
-Choose a person: a machinist, a film director or a trade coordinator. They climb the same five rungs (Junior, Associate, Senior, Lead, Master). Each rung shows the evidence that earns it. Master is marked as organizational capability, not seniority.
+## A second lens: your seat
+A "Read as" switch: **Capital partner / Manufacturer / Professional / Buyer**. The content stays the same. The switch changes which seat the reader sees the gate from, so each gate highlights what that seat contributes and receives. Capital sees 14 and 16, the professional sees 11 and the photographers offer, the manufacturer sees 07 and 13, and the buyer sees 10 and 05.
 
-**12 Beyond the Export Economy** — *point: move up from making to owning.*
-A four-step ladder: Contract manufacturing, Original product development, Brand ownership, Technology and enterprise. Climbing it fills a "value captured" meter, from production margin to IP to customer relationships to recurring enterprise value.
+## The restraint made visible
+Each chapter has a small "Claimed / Not claimed" toggle that lists the slide's limits in plain words. A reader who is checking can see that the institution is honest about being in formation.
 
-**13 Business on Merit** — *point: work is won against standards, not through connections.*
-A mock RFP. Three anonymous suppliers are scored against fixed criteria, and the visitor can reveal who owns each one only after the award. That shows ownership did not decide it. The five process steps check off as the visitor goes.
+## What stays
+- Gold on charcoal, Instrument Serif and Work Sans.
+- One chapter per address (`/prospectus/:chapter`), so links and sharing still work.
+- The slide-level interactions from the previous plan become the gate steps where they fit, and stay as single interactions elsewhere.
 
-**14 The Architecture of Commercial Investment** — *point: different work needs different money.*
-Drag an undertaking (build the institution, prototype a product, fund an order) onto one of three capital types: Founding equity, Development capital or Transaction finance. A wrong match explains why it doesn't fit. A right match runs the four allocation steps.
-
-**15 Experienced Leadership, Expanded Possibilities** — *point: capable people get more inside the institution than alone.*
-A "Build alone / Develop within" toggle for one founder's idea. The Originate, Evaluate, Authorize, Execute, Learn loop shows what the founder has to supply themselves and what the institution supplies.
-
-**16 The Founding Proposition** — *point: how the company is formed and governed.*
-Four structure roles shown as a governance diagram. Tap a role to see what it gives and what it oversees. The five-step formation roadmap shows which step is current. Fine print: no offer of shares.
-
-**17 The Commercial Programme** — *point: an advance notice of work to prepare for.*
-Six programme areas as cards. Choosing your area shows what to prepare and where it is in Define, Authorize, Invite, Evaluate, Award. Fine print: not an invitation to bid.
-
-**18 What Prosperity Makes Possible** — *point: the closing.*
-The six outcomes connect back to the chapters that produce them. Tapping one jumps to its chapter, which ties the whole prospectus together. The ambition line closes it, followed by "Talk to us".
-
-## Kept consistent
-- Gold on charcoal throughout. The slides' cream bands become charcoal panels.
-- Each chapter has a new generated photo where the slide shows a scene, with no text on the images.
-- Everything works by touch at phone width, and every interaction can also be done by keyboard.
+## Build order
+1. The four-question structure and entry, the "Read as" switch, and the tracker shell.
+2. The "How do you decide?" chapters with the belt moving through each gate.
+3. The remaining chapters, each with one interaction that shows its point.
+4. The closing chapter 18 links each outcome back to the gate step that produces it.
 
 ## Technical details
-- One component per chapter in `src/components/prospectus/chapters/`, with shared `ChapterHead`/`Count` moved to `shared.tsx`.
-- Interactions use local state only, framer-motion and SVG, with no backend.
-- Register 06–18 plus `photographers` in `registry.ts` in slide order, and add their sitemap entries.
-- Build in three batches (06–09 + photographers, 10–13, 14–18). Check each chapter's main interaction with Playwright at desktop and 390px width.
+- `registry.ts` gains `section` (why-here | why-you | how | joining), `gate` (optional step id) and `claims: {claimed[], notClaimed[]}`.
+- The tracker state lives in a small Zustand store persisted to sessionStorage. The reader's seat is held in the `?seat=` param.
+- The current pill bar is replaced by a four-section index (a rail on desktop, a sheet on phone).
+- No backend.
