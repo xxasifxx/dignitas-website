@@ -1,56 +1,59 @@
-# The prospectus as one argument, not 18 pages
+# The prospectus: what it is for, and how the site should work
 
-## What the slides add up to
-Read together, the slides don't describe a list of businesses. They describe **one decision machine** that is used again and again:
+## 1. What kind of document this is
+Read as a whole, the 18 slides follow the order of an offering document. They are not a brochure.
 
-- 06 Define → Qualify → Compare → Authorize
-- 13 Define → Source → Evaluate → Contract → Verify
-- 14 Evidence → Mandate → Commitment → Measured outcomes
-- 15 Originate → Evaluate → Authorize → Execute → Learn
-- 17 Define → Authorize → Invite → Evaluate → Award
+| Offering document section | Slides |
+|---|---|
+| Background and precedent | 01, 02, 03 |
+| Track record | 04, 05, 08 |
+| Operating model | 06, 07, 09, 10, 11 |
+| Strategy | 12 |
+| Governance and controls | 13, 14, 15 |
+| Structure | 16 |
+| The offer (December 2026 programme) | 17 |
+| Purpose | 18 |
 
-Each is the same gate seen from a different seat: the customer's, the supplier's, the capital's, the leader's and the programme's. Dignitas is the institution that runs that gate fairly and keeps the record. The rest of the deck supplies what passes through the gate (products, people, facilities, technology) and the reason to trust it (Sialkot's history).
+It ends with a dated call to action: a proposed December 2026 programme, with founding roles to fill. That means the prospectus is a **recruitment instrument with a deadline**. It is not a description of a company that already exists. The site should be judged on one thing: whether the right people leave knowing their seat and having taken a first step.
 
-A second pattern: every slide says what is **not** claimed, for example "no contract awarded" or "no realized savings". That restraint is the brand. The site should make it visible rather than hide it in fine print.
+## 2. Who must be persuaded, and of what
+Each reader has to make a different decision.
 
-## The four questions a serious reader brings
-The 18 slides sort into four questions. These become the four sections of the prospectus. There are no numbered tabs.
+- **Sialkot business families and diaspora capital.** Should I be a founding shareholder? They need precedent, discipline and structure (02, 13, 14, 16).
+- **Experienced operators and potential directors.** Is this more valuable than building alone? (15, 16, 11)
+- **Manufacturers and suppliers.** Should I prepare for the programme, and how is work awarded? (07, 13, 17)
+- **Professionals (machinists, photographers, engineers).** Will my standing be recognized and paid? (11, 08, photographers offer)
+- **Clients and buyers.** Can they deliver across disciplines? (05, 10)
 
-1. **Why here?** — 01 Opening, 02 Sialkot, 03 Industry to technology, 12 Beyond export
-2. **Why you?** — 04 The institution, 05 Impressions Salon, 08 Photography, plus the photographers offer
-3. **How do you decide?** — 06 Discovery, 07 Lumbar belt, 13 Merit, 14 Capital, 09 Shared capability
-4. **What am I joining?** — 10 Technology, 11 Professional standard, 15 Leadership, 16 Founding, 17 Programme, 18 Prosperity
+The same page cannot persuade all five by saying more. It persuades each of them by letting them see their own seat.
 
-Opening the prospectus shows these four questions as the entry points. Inside, the reader sees which question they are in and can move to any other.
+## 3. The strongest asset is the precedent
+Slide 02 carries the most weight in the whole deck. Sialkot's merchants paid for their own dry port (1984), airport (2001) and airline (2015) when the state did not provide them. Dignitas is the next item in that line: an institution for developing enterprises, built by the same community, for the same reason.
 
-## Show, don't tell: one undertaking travels through the whole site
-The reader is not asked to read about the gate. They push a real example through it.
+The site shows this rather than stating it. The timeline runs 1984, 2001, 2015, then a fourth slot, **2026 · in formation**, which is left open. Everything after that explains what fills the slot and who fills it.
 
-- The example is the **lumbar support belt** (from the new slide 07). It is the most concrete undertaking in the deck.
-- A small, persistent "undertaking tracker" follows the reader. It records how far the belt has gone: requirement defined, demand qualified, manufacturer selected on merit, capital type matched, passport issued, market access authorized.
-- Each chapter in "How do you decide?" moves the belt one gate further, and the reader performs the step: score suppliers blind, match the belt to the right kind of capital, choose Stop, Pilot or Full feasibility.
-- Choosing Stop is allowed and is shown as capital preserved. That demonstrates the slide 06 line, "the guarantee is a process, not a positive conclusion".
-- The belt ends in chapter 10 with a mock NFC tap that opens its product passport. That ties the prospectus to what dignitas.pk does today.
+## 4. The engine underneath
+Five slides repeat the same gate from different seats (06, 13, 14, 15, 17): define → qualify → evaluate on merit → authorize → verify. That gate is the product. Products, people, facilities and technology pass through it. Its honesty, which is the "not claimed" fine print on every slide, is what makes it credible to people who have been burned before.
 
-## A second lens: your seat
-A "Read as" switch: **Capital partner / Manufacturer / Professional / Buyer**. The content stays the same. The switch changes which seat the reader sees the gate from, so each gate highlights what that seat contributes and receives. Capital sees 14 and 16, the professional sees 11 and the photographers offer, the manufacturer sees 07 and 13, and the buyer sees 10 and 05.
+The visitor is shown this by running it. One real undertaking, the lumbar support belt, goes through the gate. The visitor scores suppliers blind, matches the right capital and is allowed to choose **Stop**.
 
-## The restraint made visible
-Each chapter has a small "Claimed / Not claimed" toggle that lists the slide's limits in plain words. A reader who is checking can see that the institution is honest about being in formation.
+## 5. How this connects to the rest of dignitas.pk
+The prospectus describes the institution. The current homepage (clearing house, product passports, events) describes the first systems that institution operates. Slide 10 is where they meet: the passport on the leather bag. In the prospectus, those live pages appear as evidence ("this exists today") and are labelled differently from what is proposed.
 
-## What stays
-- Gold on charcoal, Instrument Serif and Work Sans.
-- One chapter per address (`/prospectus/:chapter`), so links and sharing still work.
-- The slide-level interactions from the previous plan become the gate steps where they fit, and stay as single interactions elsewhere.
+## 6. How the site behaves
+- **Entry.** The precedent timeline with the open 2026 slot, then one question: "Where would you sit?" The visitor picks Capital, Leadership, Supplier, Professional or Client. The choice can be skipped and changed at any time.
+- **Four sections, not 18 tabs.** Why Sialkot · How it decides · What exists today · What you would join. The visitor's seat orders the chapters inside each section and marks the ones most relevant to that seat.
+- **Every chapter has one thing to do** that proves its point. These are the interactions from the earlier plan, including the blind supplier scoring, the capital matching, the qualification ladder, the shared-capacity curves and the NFC passport tap.
+- **"Claimed / Not claimed"** is a visible toggle on each chapter, written in plain words.
+- **The ending is built from what the visitor did.** It summarizes their seat, the chapters they spent time on and the next step for that seat in the December 2026 programme, followed by one button: register interest.
 
-## Build order
-1. The four-question structure and entry, the "Read as" switch, and the tracker shell.
-2. The "How do you decide?" chapters with the belt moving through each gate.
-3. The remaining chapters, each with one interaction that shows its point.
-4. The closing chapter 18 links each outcome back to the gate step that produces it.
+## 7. Decisions only you can make
+- Whether "register interest" should save submissions (this uses the existing backend) or just open WhatsApp or email.
+- Whether the prospectus becomes the main story of dignitas.pk, or stays a separate document linked from it.
+- Which seats are actually open now. For example, slide 16 says "no offer of shares", so the Capital seat may need to be "register to be informed" rather than "invest".
 
 ## Technical details
-- `registry.ts` gains `section` (why-here | why-you | how | joining), `gate` (optional step id) and `claims: {claimed[], notClaimed[]}`.
-- The tracker state lives in a small Zustand store persisted to sessionStorage. The reader's seat is held in the `?seat=` param.
-- The current pill bar is replaced by a four-section index (a rail on desktop, a sheet on phone).
-- No backend.
+- `registry.ts` entries gain `section`, `seats[]`, `gate?` and `claims {claimed[], notClaimed[]}`.
+- A Zustand store persisted to sessionStorage holds the seat, visited chapters, interaction outcomes and the belt's progress. The seat is also kept in `?seat=` so links can be shared.
+- The pill bar is replaced by a four-section rail on desktop and a sheet on phone.
+- Chapter components go in `src/components/prospectus/chapters/`. Build order: entry with timeline and seat, then the "How it decides" chapters, then the rest, then the ending.
