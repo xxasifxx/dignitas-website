@@ -10,7 +10,12 @@ import tech from "@/assets/paid-ads-dashboard.jpg";
 import studio from "@/assets/social-studio.jpg";
 import growth from "@/assets/rung-06-growth.jpg";
 import credibility from "@/assets/rung-01-credibility.jpg";
-import usnow from "@/assets/rung-04-us-now.jpg";
+import dryport from "@/assets/prosp-dryport.jpg";
+import airport from "@/assets/prosp-airport.jpg";
+import aircraft from "@/assets/prosp-aircraft.jpg";
+import cad from "@/assets/prosp-cad.jpg";
+import salon from "@/assets/prosp-salon.jpg";
+import shears from "@/assets/prosp-shears.jpg";
 
 function ChapterHead({ n, title, gold, lead }: { n: string; title: string; gold: string; lead: string }) {
   return (
@@ -41,9 +46,9 @@ function Count({ to, prefix = "", suffix = "", decimals = 0 }: { to: number; pre
 }
 
 const MILESTONES = [
-  { year: "1984", label: "Sialkot Dry Port Trust", img: customs, note: "Traders funded a dry port so goods could clear customs at home." },
-  { year: "2001", label: "Sialkot International Airport project", img: skyline, note: "The business community financed its own international airport." },
-  { year: "2015", label: "AirSial initiative", img: warehouse, note: "Local exporters launched an airline to reach buyers directly." },
+  { year: "1984", label: "Sialkot Dry Port Trust", img: dryport, note: "Traders funded a dry port so goods could clear customs at home." },
+  { year: "2001", label: "Sialkot International Airport project", img: airport, note: "The business community financed its own international airport." },
+  { year: "2015", label: "AirSial initiative", img: aircraft, note: "Local exporters launched an airline to reach buyers directly." },
 ];
 
 export function ChapterTradition() {
@@ -116,7 +121,7 @@ export function ChapterLeadership() {
           onKeyDown={(e) => { if (e.key === "ArrowLeft") setPos((p) => Math.max(0, p - 5)); if (e.key === "ArrowRight") setPos((p) => Math.min(100, p + 5)); }}
           role="slider" tabIndex={0} aria-label="Compare manufacturing capability with technological leadership" aria-valuenow={Math.round(pos)} aria-valuemin={0} aria-valuemax={100}
           className="relative mt-14 h-[26rem] cursor-ew-resize touch-none select-none overflow-hidden rounded-2xl border border-border">
-          <img src={tech} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={cad} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-l from-background/90 via-background/30 to-transparent" />
           <div className="absolute bottom-8 right-8 text-right">
             <Cpu className="ml-auto h-8 w-8 text-primary" />
@@ -165,7 +170,7 @@ const STREAMS = [
   { t: "E-Commerce & Global Retail", s: "Products · platforms · distribution", img: warehouse },
   { t: "Enterprise Software & Procurement", s: "Requirements · systems · tendering", img: tech },
   { t: "Creative Production & Events", s: "Professional standards · managed contracts", img: expo },
-  { t: "Impressions Salon (U.S.)", s: "Marketing · operations", img: studio },
+  { t: "Impressions Salon (U.S.)", s: "Marketing · operations", img: salon },
   { t: "Manufacturing & Product Development", s: "Sourcing · quality · market access", img: craft },
   { t: "Commercial & Financial Research", s: "Opportunity mapping · feasibility", img: growth },
 ];
@@ -251,9 +256,9 @@ export function ChapterInstitution() {
 }
 
 const STAGES = [
-  { k: "Existing work", items: ["Digital marketing", "Website development"], img: usnow },
+  { k: "Existing work", items: ["Digital marketing", "Website development"], img: salon },
   { k: "Requirements identified", items: ["Service capacity", "Booking and payment integration", "Operational controls"], img: tech },
-  { k: "Potential commercial development", items: ["Professional tool specifications", "Qualified manufacturing in Pakistan", "Product development", "International distribution"], img: credibility },
+  { k: "Potential commercial development", items: ["Professional tool specifications", "Qualified manufacturing in Pakistan", "Product development", "International distribution"], img: shears },
 ];
 
 export function ChapterCustomer() {
