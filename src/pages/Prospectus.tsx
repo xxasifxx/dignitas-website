@@ -11,6 +11,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { List } from "lucide-react";
 import { PathFinder } from "@/components/prospectus/PathFinder";
 import { LiveRails } from "@/components/prospectus/LiveRails";
+import { ChapterPage } from "@/components/prospectus/ChapterPage";
 import skyline from "@/assets/prosp-hero.jpg";
 import studio from "@/assets/prosp-salon.jpg";
 import product from "@/assets/prosp-cable.jpg";
@@ -165,7 +166,6 @@ const PRECEDENT = [
 ];
 
 function Precedent() {
-  const first = CHAPTERS[0].slug;
   return (
     <section className="section-x section-y border-t border-border">
       <div className="mx-auto max-w-7xl">
@@ -182,14 +182,14 @@ function Precedent() {
             </motion.li>
           ))}
           <motion.li initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 1.3 }} className="relative">
-            <Link to={`/prospectus/${first}`} className="group block">
+            <Link to="/about" className="group block">
               <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-dashed border-primary bg-background">
                 <span className="absolute inset-0 animate-ping rounded-full border border-primary/40" />
                 <ArrowRight className="h-4 w-4 text-primary" />
               </span>
               <p className="mt-4 font-serif text-4xl text-primary">2026</p>
               <p className="mt-1 font-serif text-xl">In formation</p>
-              <p className="mt-1 text-sm text-muted-foreground">An institution for building enterprises. Open the prospectus <span className="text-primary transition-transform group-hover:translate-x-1">→</span></p>
+              <p className="mt-1 text-sm text-muted-foreground">Dignitas is founded as an institution for building enterprises. About Dignitas <span className="text-primary transition-transform group-hover:translate-x-1">→</span></p>
             </Link>
           </motion.li>
         </ol>
@@ -319,6 +319,7 @@ export default function Prospectus() {
               <meta property="og:description" content={current.summary} />
             </Helmet>
             <current.Component />
+            <ChapterPage slug={current.slug} />
             {current.live && <LiveRails rails={current.live} />}
           </>
         ) : (

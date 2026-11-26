@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { CHAPTERS, SECTIONS } from "./registry";
 import { Chip } from "./shared";
 import { LiveRails } from "./LiveRails";
+import { ChapterPage } from "./ChapterPage";
 
 const ROLES = [
   { id: "capital", label: "Capital partner", hint: "e.g. How do you avoid wasting money on bad ideas?" },
@@ -131,6 +132,7 @@ function GuidedPath({ path, step, setStep }: { path: Path; step: number; setStep
       <AnimatePresence mode="wait">
         <motion.div key={s.slug} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
           <c.Component />
+          <ChapterPage slug={c.slug} />
           {c.live && <LiveRails rails={c.live} />}
           <p className="section-x pb-6 text-xs text-muted-foreground"><span className="type-micro mr-2 text-primary">Not claimed</span>{c.notClaimed}</p>
         </motion.div>

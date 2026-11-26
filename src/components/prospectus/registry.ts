@@ -70,3 +70,25 @@ export const CHAPTERS: ProspectusChapter[] = [
   { section: "join", slug: "programme", n: "17", title: "The commercial programme", summary: "Pick your area. See what to prepare.", img: retail, notClaimed: "Advance notice, not an invitation to bid.", Component: ChapterProgramme },
   { section: "join", slug: "prosperity", live: ["passport","events","clearing"], n: "18", title: "What prosperity makes possible", summary: "Where would you sit?", img: port, notClaimed: "Not a guarantee of results.", Component: ChapterProsperity },
 ];
+
+/** Each chapter's own live page on dignitas.pk, where the idea operates today. */
+export const CHAPTER_PAGES: Record<string, { to: string; label: string }> = {
+  sialkot: { to: "/pakistan", label: "Dignitas in Pakistan" },
+  technology: { to: "/manufacturers", label: "For manufacturers" },
+  "beyond-export": { to: "/export", label: "Export services" },
+  institution: { to: "/network", label: "The Dignitas network" },
+  "impressions-salon": { to: "/get-customers", label: "Get customers" },
+  photography: { to: "/services", label: "Production services" },
+  photographers: { to: "/provide", label: "Work with Dignitas as a specialist" },
+  "technology-asset": { to: "/store", label: "Product passport registry" },
+  discovery: { to: "/find", label: "Find what you need" },
+  "product-development": { to: "/custom", label: "Request a made-to-order product" },
+  merit: { to: "/how-it-works/trust-standard", label: "The trust standard" },
+  capital: { to: "/how-it-works/commitment-and-recourse", label: "Commitment and recourse" },
+  "shared-capabilities": { to: "/how-it-works/shared-infrastructure", label: "Shared infrastructure" },
+  "professional-standard": { to: "/operate", label: "Operate with Dignitas" },
+  leadership: { to: "/how-it-works/network-governance", label: "Network governance" },
+  founding: { to: "/about", label: "About Dignitas" },
+  programme: { to: "/build-with-dignitas", label: "Build with Dignitas" },
+  prosperity: { to: "/ventures", label: "Dignitas ventures" },
+};
