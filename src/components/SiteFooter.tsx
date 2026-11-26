@@ -25,11 +25,11 @@ export function SiteFooter() {
           <div>
             <p className="font-serif text-3xl">Dignitas&trade;</p>
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              A Pakistani consortium and trusted transaction network turning high-intent demand into commitments.
+              The clearing house behind Pakistani trade. Agreed terms, verified delivery, and a record that lasts.
             </p>
             <Link to="/network" className="link-quiet mt-6">Explore the network <ArrowUpRight className="h-4 w-4" /></Link>
           </div>
-          <div className="grid gap-10 sm:grid-cols-3">
+          <div className="grid gap-10 sm:grid-cols-4">
             {GROUPS.map((group) => (
               <div key={group.title}>
                 <p className="type-micro mb-4 text-primary">{group.title}</p>
@@ -38,6 +38,12 @@ export function SiteFooter() {
                 </ul>
               </div>
             ))}
+            <div>
+              <p className="type-micro mb-4 text-primary">Our sites</p>
+              <ul className="space-y-2.5 text-sm">
+                {["dignitas-events.com", "photo-studio.online"].map((d) => <li key={d}><a href={`https://${d}`} target="_blank" rel="noopener" className="text-foreground/75 hover:text-primary">{d}</a></li>)}
+              </ul>
+            </div>
           </div>
         </div>
         <div className="mt-14 grid gap-5 border-t border-border pt-6 text-xs text-muted-foreground md:grid-cols-2">

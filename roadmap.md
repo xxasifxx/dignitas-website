@@ -12,4 +12,5 @@
 - [ ] Unify legacy intake records behind shared request and application adapters.
 - [ ] Build the first complete vertical after evidence-based selection.
 - [ ] Connect manufacturers, products, passports, events, buyers, and attribution into the export graph.
-- [ ] Add a governed launch console for future vertical sites.
+- [ ] Add a governed launch console for future vertical sites.- [x] Ground the homepage and network page in the real sites (dignitas.pk, dignitas-events.com, photo-studio.online).
+- [ ] Subdomain routing plan for satellite sites — waiting on domain decisions.

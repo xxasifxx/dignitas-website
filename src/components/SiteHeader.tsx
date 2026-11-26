@@ -37,19 +37,13 @@ export function SiteHeader() {
         </Link>
 
         <div className="hidden lg:flex items-center gap-1">
-          {NAV.map((n) => (
-            <NavLink
-              key={n.to}
-              to={n.to}
-              className={({ isActive }) =>
-                `rounded-md px-3 py-2 text-sm transition-colors ${
-                  isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
-                }`
-              }
-            >
-              {n.label}
-            </NavLink>
-          ))}
+          {NAV.map((n) =>
+            n.external ? (
+              <a key={n.to} href={n.to} target="_blank" rel="noopener" className={navCls(false)}>{n.label}</a>
+            ) : (
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => navCls(isActive)}>{n.label}</NavLink>
+            )
+          )}
 
           <div className="relative group">
             <Button
@@ -101,22 +95,13 @@ export function SiteHeader() {
       {open && (
         <div className="lg:hidden border-t border-border/40 bg-background/95 backdrop-blur-xl">
           <div className="px-4 py-3 flex flex-col gap-1">
-            {NAV.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-md px-3 py-2.5 text-sm border-l-2 transition-colors ${
-                    isActive
-                      ? "text-primary border-primary bg-primary/5 font-medium"
-                      : "text-foreground border-transparent hover:bg-secondary/40"
-                  }`
-                }
-              >
-                {n.label}
-              </NavLink>
-            ))}
+            {NAV.map((n) =>
+              n.external ? (
+                <a key={n.to} href={n.to} target="_blank" rel="noopener" onClick={() => setOpen(false)} className="rounded-md px-3 py-2.5 text-sm text-foreground hover:bg-secondary/40">{n.label}</a>
+              ) : (
+                <NavLink key={n.to} to={n.to} onClick={() => setOpen(false)} className={({ isActive }) => `rounded-md px-3 py-2.5 text-sm border-l-2 ${isActive ? "text-primary border-primary bg-primary/5 font-medium" : "text-foreground border-transparent hover:bg-secondary/40"}`}>{n.label}</NavLink>
+              )
+            )}
 
             <p className="mt-3 mb-1 px-3 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Enter the network</p>
             {WORK_GROUP.map((w) => (

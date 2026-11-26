@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { COMMITMENT_STEPS, INFRASTRUCTURE, NETWORK_ENTRANCES, NETWORK_WINDOWS } from "@/data/network";
+import { COMMITMENT_STEPS, INFRASTRUCTURE, NETWORK_ENTRANCES, NETWORK_SITES } from "@/data/network";
 
 type PageConfig = {
   eyebrow: string;
@@ -27,10 +27,10 @@ const PAGES: Record<string, PageConfig> = {
   },
   "/network": {
     eyebrow: "The Dignitas network",
-    title: "Many market-facing businesses. One trusted commercial system.",
-    intro: "Each vertical owns its audience, workflow and economics. Dignitas supplies the standards, infrastructure and transaction record that make the network stronger together.",
-    sectionTitle: "The first network windows",
-    items: NETWORK_WINDOWS.map(({ title, description }) => ({ title, description })),
+    title: "One root. Separate sites for each industry.",
+    intro: "dignitas.pk holds the passports and the shared record. Industry sites carry their own search traffic and link back and settle through dignitas.pk.",
+    sectionTitle: "The sites today",
+    items: NETWORK_SITES.map(({ domain, status, description }) => ({ title: `${domain} — ${status}`, description })),
     cta: "Build a vertical with us",
     href: "/build-with-dignitas",
   },
