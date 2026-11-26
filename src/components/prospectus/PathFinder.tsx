@@ -8,6 +8,7 @@ import { CHAPTERS, SECTIONS } from "./registry";
 import { Chip } from "./shared";
 import { LiveRails } from "./LiveRails";
 import { ChapterPage } from "./ChapterPage";
+import { ChapterAnswer } from "./ChapterAnswer";
 
 const ROLES = [
   { id: "capital", label: "Capital partner", hint: "e.g. How do you avoid wasting money on bad ideas?" },
@@ -19,7 +20,8 @@ type Path = { summary: string; steps: { slug: string; why: string; connects: str
 
 /** Visitor states their role and question; Lovable AI suggests an ordered chapter path. */
 export function PathFinder() {
-  const [role, setRole] = useState<Role>();
+  const [role, setRole] = useState<Role | undefined>(() => (sessionStorage.getItem("dignitas-role") as Role) || undefined);
+  useEffect(() => { if (role) sessionStorage.setItem("dignitas-role", role); }, [role]);
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string>();
@@ -98,13 +100,13 @@ export function PathFinder() {
           </AnimatePresence>
         </div>
       </div>
-      {path && step !== null && <GuidedPath path={path} step={step} setStep={setStep} />}
+      {path && step !== null && <GuidedPath path={path} step={step} setStep={setStep} role={role ?? "buyer"} />}
     </section>
   );
 }
 
 /** Renders the recommended chapters inline, one at a time, with the reason and the link to the next. */
-function GuidedPath({ path, step, setStep }: { path: Path; step: number; setStep: (n: number | null) => void }) {
+function GuidedPath({ path, step, setStep, role }: { role: Role; path: Path; step: number; setStep: (n: number | null) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { ref.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [step]);
   const s = path.steps[step];
@@ -131,10 +133,11 @@ function GuidedPath({ path, step, setStep }: { path: Path; step: number; setStep
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={s.slug} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+          <ChapterAnswer slug={c.slug} role={role} stillProposed={c.notClaimed} />
           <c.Component />
           <ChapterPage slug={c.slug} />
           {c.live && <LiveRails rails={c.live} />}
-          <p className="section-x pb-6 text-xs text-muted-foreground"><span className="type-micro mr-2 text-primary">Not claimed</span>{c.notClaimed}</p>
+          
         </motion.div>
       </AnimatePresence>
       <div className="section-x flex flex-wrap items-center gap-4 border-t border-border bg-card/50 py-6">
