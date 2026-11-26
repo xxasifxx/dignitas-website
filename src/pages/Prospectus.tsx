@@ -157,9 +157,9 @@ function Opening() {
 }
 
 const PRECEDENT = [
-  { y: "1984", t: "Sialkot Dry Port", b: "Built by local exporters when no customs station existed." },
-  { y: "2001", t: "Sialkot International Airport", b: "Financed largely by the city's business community." },
-  { y: "2015", t: "AirSial", b: "An airline started by Sialkot's merchants." },
+  { y: "1984", t: "Sialkot Dry Port Trust", b: "52 exporters each gave a non-returnable contribution so goods could clear customs in Sialkot instead of Karachi. Asia's first private-sector dry port.", to: "/solutions/international-trade-customs", cta: "Customs and trade clearance today" },
+  { y: "2001", t: "Sialkot International Airport", b: "The government could not fund an airport, so the Chamber of Commerce won approval to build, own and operate one. Buyers and cargo could now fly in and out of Sialkot directly.", to: "/store", cta: "Verify a product without travelling" },
+  { y: "2015", t: "AirSial", b: "Chamber members conceived an airline on the airport's success. It flew its first route on 25 December 2020.", to: "/network", cta: "The sites we are building" },
 ];
 
 function Precedent() {
@@ -176,6 +176,7 @@ function Precedent() {
               <p className="mt-4 font-serif text-4xl text-primary">{p.y}</p>
               <p className="mt-1 font-serif text-xl">{p.t}</p>
               <p className="mt-1 text-sm text-muted-foreground">{p.b}</p>
+              <Link to={p.to} className="mt-3 inline-flex items-center gap-1 text-xs text-primary hover:underline">{p.cta} <ArrowRight className="h-3 w-3" /></Link>
             </motion.li>
           ))}
           <motion.li initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 1.3 }} className="relative">

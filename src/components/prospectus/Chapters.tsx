@@ -51,9 +51,9 @@ export function Count({ to, prefix = "", suffix = "", decimals = 0 }: { to: numb
 }
 
 const MILESTONES = [
-  { year: "1984", label: "Sialkot Dry Port Trust", img: dryport, note: "Traders funded a dry port so goods could clear customs at home." },
-  { year: "2001", label: "Sialkot International Airport project", img: airport, note: "The business community financed its own international airport." },
-  { year: "2015", label: "AirSial initiative", img: aircraft, note: "Local exporters launched an airline to reach buyers directly." },
+  { year: "1984", label: "Sialkot Dry Port Trust", img: dryport, note: "52 exporters funded Asia's first private-sector dry port so goods could clear customs in Sialkot." },
+  { year: "2001", label: "Sialkot International Airport project", img: airport, note: "With no state funding, the Chamber of Commerce won approval to build, own and operate an airport." },
+  { year: "2015", label: "AirSial initiative", img: aircraft, note: "Chamber members conceived AirSial. It flew its first route in December 2020." },
 ];
 
 export function ChapterTradition() {
