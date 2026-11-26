@@ -15,6 +15,11 @@ import airport from "@/assets/prosp-airport.jpg";
 import aircraft from "@/assets/prosp-aircraft.jpg";
 import cad from "@/assets/prosp-cad.jpg";
 import salon from "@/assets/prosp-salon.jpg";
+import retail from "@/assets/prosp-retail.jpg";
+import software from "@/assets/prosp-software.jpg";
+import events from "@/assets/prosp-events.jpg";
+import research from "@/assets/prosp-research.jpg";
+import stitching from "@/assets/prosp-stitching.jpg";
 import shears from "@/assets/prosp-shears.jpg";
 
 function ChapterHead({ n, title, gold, lead }: { n: string; title: string; gold: string; lead: string }) {
@@ -167,12 +172,12 @@ export function ChapterLeadership() {
 }
 
 const STREAMS = [
-  { t: "E-Commerce & Global Retail", s: "Products · platforms · distribution", img: warehouse },
-  { t: "Enterprise Software & Procurement", s: "Requirements · systems · tendering", img: tech },
-  { t: "Creative Production & Events", s: "Professional standards · managed contracts", img: expo },
+  { t: "E-Commerce & Global Retail", s: "Products · platforms · distribution", img: retail },
+  { t: "Enterprise Software & Procurement", s: "Requirements · systems · tendering", img: software },
+  { t: "Creative Production & Events", s: "Professional standards · managed contracts", img: events },
   { t: "Impressions Salon (U.S.)", s: "Marketing · operations", img: salon },
-  { t: "Manufacturing & Product Development", s: "Sourcing · quality · market access", img: craft },
-  { t: "Commercial & Financial Research", s: "Opportunity mapping · feasibility", img: growth },
+  { t: "Manufacturing & Product Development", s: "Sourcing · quality · market access", img: stitching },
+  { t: "Commercial & Financial Research", s: "Opportunity mapping · feasibility", img: research },
 ];
 const INSTITUTION = ["Commercial Discovery", "Product & Technology Development", "Industrial Coordination", "Professional Development", "International Commerce", "Investment & Enterprise Development"];
 const GAINED = ["Market understanding, local and international", "Requirements and solution design", "Networked production and service delivery", "Commercial and financial evaluation", "The discipline to scale beyond the individual"];

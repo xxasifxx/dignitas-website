@@ -6,13 +6,13 @@ import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ChapterTradition, ChapterLeadership, ChapterInstitution, ChapterCustomer } from "@/components/prospectus/Chapters";
-import skyline from "@/assets/sialkot-skyline.jpg";
-import studio from "@/assets/social-studio.jpg";
-import product from "@/assets/rung-05-own-brand.jpg";
-import craft from "@/assets/craftsman-hands.jpg";
-import expo from "@/assets/expo-booth.jpg";
-import tech from "@/assets/paid-ads-dashboard.jpg";
-import port from "@/assets/us-warehouse.jpg";
+import skyline from "@/assets/prosp-hero.jpg";
+import studio from "@/assets/prosp-salon.jpg";
+import product from "@/assets/prosp-cable.jpg";
+import craft from "@/assets/prosp-stitching.jpg";
+import expo from "@/assets/prosp-camera.jpg";
+import tech from "@/assets/prosp-cad.jpg";
+import port from "@/assets/prosp-port.jpg";
 
 const PILLARS = [
   { title: "Enterprises", tag: "Business development", img: studio, body: "We work with existing businesses to formalise, finance and grow them." },
