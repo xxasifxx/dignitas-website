@@ -1,3 +1,5 @@
+> **Superseded — historical record (26 Nov 2026).** This document reflects an earlier model and does not govern current work. Where it conflicts, follow [AGENTS.md](../AGENTS.md) and the canonical docs listed in [docs/README.md](README.md). Disposition: [docs/source-and-claims-register.md](source-and-claims-register.md).
+
 # Dignitas as an extensible clearing house — conceptual model
 
 Planning document. Defines the model the website and product architecture must express. Not copy, not a nav spec, not a fixed vertical list. Written against the current codebase state: six practices, a qualified-lead guarantee (`/get-customers`), a Shopify showcase (`/store`), a physical/First-Owner retail concept (`/pakistan`), NFC/DPP passports, and an expo/trade-show motion already present in the ladder (`rungs.ts`) and deliverables (`expo-ready-kit`, `packaging-photography`).

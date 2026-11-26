@@ -1,5 +1,31 @@
-# Architecture decisions
+# Agent instructions — Dignitas Prestige
 
-- Model Dignitas as a consortium network with reusable transaction primitives; this keeps new verticals independent without duplicating trust infrastructure.
-- Keep legacy public and NFC routes resolvable during migration; printed tags and inbound links are durable commercial assets.
-- Treat the six practices as shared export infrastructure rather than the top-level product taxonomy; visitors enter by role or intent.- Prospectus chapters are registered in src/components/prospectus/registry.ts and served at /prospectus/:chapter; chapters are reached by navigation, not by scrolling one long page.
+These instructions control all agent work in this repository. They supersede every earlier architecture note, plan, memory or document that conflicts with them. Earlier material is history, not instruction; see [docs/source-and-claims-register.md](docs/source-and-claims-register.md).
+
+## What Dignitas is
+- Dignitas is a founder-led multidisciplinary enterprise in formation. Its thesis is the ability to originate, qualify, commission, acquire, integrate and govern productive activities across disciplines, independently of the founder's daily presence. It is not a clearing house, broker, transaction intermediary, export help desk, agency, passport platform or catalogue. Read [docs/institutional-model.md](docs/institutional-model.md) first.
+
+## Precedence
+1. The founder's latest explicit, dated decisions.
+2. The canonical documents in [docs/](docs/README.md), in the order listed there.
+3. Approved, dated source records named in the [source register](docs/source-and-claims-register.md).
+4. Everything else — current code, routes, database contents, screenshots, prior plans in `.lovable/plan/`, old docs and memory notes — is an object of evaluation, never an authority.
+When two sources conflict, the later approved source wins. Do not blend them silently; record the conflict in the register.
+
+## How to work
+- Start every task from the current institutional model, the actual requirement, the evidence and the maturity of what is being touched. Do not infer a requirement from existing code, and do not preserve a prototype, route or feature merely because it exists.
+- Keep six statuses distinct and never promote an item to another: source fact, design proposal, requirement, approved policy, illustrative example, commercial commitment. See [docs/editorial-standard.md](docs/editorial-standard.md).
+- Public claims need source, date, scope, maturity, evidence, approval and limits. Unsupported claims are omitted, not softened.
+- Implement the requested deliverable. Do not restate plans or loop through further planning when the task is specified.
+- Report changed files, tests actually run with their results, and what remains unverified. Never claim a test passed that was not run.
+
+## Hard limits
+- No production database writes, deletions or schema changes, no deployment or publishing, no Shopify account changes, credential revocation, billing cancellation or external outreach without explicit founder approval for that action.
+- No public solicitation (RFI, RFP, EOI, share offer) without separate scope and circulation authorisation.
+- No named client, partner, endorsement, staff, premises, funding or accreditation claims without documented permission and evidence.
+- Private founder material stays out of the public bundle.
+
+## Technical rules
+- Prospectus chapters are registered in `src/components/prospectus/registry.ts` and served at `/prospectus/:chapter`; chapters are reached by navigation.
+- Shopify is being removed as a runtime dependency; do not add new Shopify calls. See [docs/technical-redevelopment.md](docs/technical-redevelopment.md).
+- Route retention is decided by family disposition in [docs/website-requirements.md](docs/website-requirements.md), not by hypothetical installed users.

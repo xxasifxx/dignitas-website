@@ -1,3 +1,5 @@
+> **Superseded — historical record (26 Nov 2026).** This document reflects an earlier model and does not govern current work. Where it conflicts, follow [AGENTS.md](../../AGENTS.md) and the canonical docs listed in [docs/README.md](../../docs/README.md). Disposition: [docs/source-and-claims-register.md](../../docs/source-and-claims-register.md).
+
 # Visual reset: from word soup to a readable firm
 
 The screenshots confirm the problem. Every page is dark grey text on dark grey, six identical boxes with thirty equal-weight bullets, and the only calls to action are small gold links that look like footnotes. Nothing is bigger, brighter, or first. On a phone the homepage is four straight paragraphs before anything happens.

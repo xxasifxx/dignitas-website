@@ -1,3 +1,5 @@
+> **Superseded — historical record (26 Nov 2026).** This document reflects an earlier model and does not govern current work. Where it conflicts, follow [AGENTS.md](../../AGENTS.md) and the canonical docs listed in [docs/README.md](../../docs/README.md). Disposition: [docs/source-and-claims-register.md](../../docs/source-and-claims-register.md).
+
 # Dignitas: a Pakistani export consortium and transaction network
 
 ## The transformed thesis

@@ -2,8 +2,8 @@
 
 # North star
 
-Pakistani manufacturers win foreign buyers who trust their goods enough to buy
+Form an independently operable, commercially productive cross-industry enterprise in Sialkot for domestic and international markets
 
 ## Metric
 
-Passported products whose passport page a buyer opens each month
+Paid mandates delivered and accepted under signed agreements, counted each quarter

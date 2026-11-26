@@ -1,3 +1,5 @@
+> **Superseded — historical record (26 Nov 2026).** This document reflects an earlier model and does not govern current work. Where it conflicts, follow [AGENTS.md](../AGENTS.md) and the canonical docs listed in [docs/README.md](README.md). Disposition: [docs/source-and-claims-register.md](source-and-claims-register.md).
+
 # Brand Coherence Review + the Demand-Generation Gap
 
 Written review only. No code was changed in this pass. Every claim below is quoted from the current source so it can be checked line by line.

@@ -1,3 +1,5 @@
+> **Superseded — historical record (26 Nov 2026).** This document reflects an earlier model and does not govern current work. Where it conflicts, follow [AGENTS.md](../../AGENTS.md) and the canonical docs listed in [docs/README.md](../../docs/README.md). Disposition: [docs/source-and-claims-register.md](../../docs/source-and-claims-register.md).
+
 # Dignitas identity cleanup, pipeline routing, and taxonomy debt
 
 Most of item 2 already ships: `/get-customers` exists with the 5-point qualified-lead standard, the 90-day minimum, the shared ledger with a five-business-day marking rule, and the make-good. It is already in the header nav. So this pass is mainly enforcing the brand decision, tightening the pipeline routing/prerequisites, and clearing codebase debt.

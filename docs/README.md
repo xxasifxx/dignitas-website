@@ -1,0 +1,13 @@
+# Canonical documentation — Dignitas
+
+Current as of 26 November 2026. Read in this order; an earlier document governs a later one where they conflict, and all of them yield to a later dated founder decision.
+
+1. [institutional-model.md](institutional-model.md) — what Dignitas is, its thesis, economics test and maturity.
+2. [formation-and-programmes.md](formation-and-programmes.md) — formation, governance, RFI/RFP lifecycle, December work packages, professional ladder.
+3. [commercial-operating-model.md](commercial-operating-model.md) — how individual commercial work is taken, scoped and contracted; examples and their status.
+4. [editorial-standard.md](editorial-standard.md) — claim statuses, evidence rules, voice, visual direction.
+5. [website-requirements.md](website-requirements.md) — public proposition, prospectus manuscript, journeys, route dispositions.
+6. [technical-redevelopment.md](technical-redevelopment.md) — current state, Shopify exit, data domains, release gates and tests.
+7. [source-and-claims-register.md](source-and-claims-register.md) — sources, document dispositions, claims needing verification or consent, unresolved decisions.
+
+Superseded: [dignitas-clearing-house-model.md](dignitas-clearing-house-model.md), [brand-coherence-review.md](brand-coherence-review.md) and the plans in `../.lovable/plan/`. They are kept as history.

@@ -1,73 +1,35 @@
-# Welcome to your Lovable project
+# Dignitas Prestige — dignitas.pk
 
-## Project info
+The public website and working code of Dignitas, a founder-led multidisciplinary enterprise being formed in Sialkot for domestic and international markets. The site presents the enterprise and lets people act: submit a requirement, respond to an authorised programme, propose a capability or opportunity, or express leadership, professional or founding interest.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Agent and contributor rules: [AGENTS.md](AGENTS.md). Documentation index: [docs/README.md](docs/README.md).
 
-## How can I edit this code?
+## Current architecture (as of 26 Nov 2026)
+- React 18, Vite 5, TypeScript, Tailwind CSS, shadcn/ui.
+- Lovable Cloud backend (Postgres, auth, edge functions). 12 typed tables; see `src/integrations/supabase/types.ts`.
+- A prospectus at `/prospectus/:chapter` with an AI reading-path function on the Lovable AI Gateway.
+- Legacy prototypes still in the code: Shopify storefront, cart and checkout hooks; product passport and brand portal routes; a 132-slug service catalogue, 17 offers, practices, bundles and lead intake wizards. These are research material, not current offerings.
 
-There are several ways of editing your application.
+## Target architecture
+- A parent site for the enterprise with four layout archetypes: home, long-form reading, programme detail and action, transactional forms.
+- Intent-based journeys writing to separate records (requirements, declarations, programme responses, interest) with explicit consent and role-based review.
+- No Shopify runtime dependency. Passport and storefront code archived unless a current requirement retains it.
+- Institutional operations on an adopted open-source ERP where suitable, not a custom platform built inside the site.
+Details: [docs/technical-redevelopment.md](docs/technical-redevelopment.md).
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
+## Development
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+bun install
+bun run dev        # regenerates sitemap, starts Vite on :8080
+bun run build      # regenerates sitemap, production build
+bun run build:dev  # development-mode build
+bun run lint       # eslint
+bun run test       # vitest run (src/test)
+bun run preview    # serve the build locally
 ```
 
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Deployment safeguards
+- Publishing to dignitas.pk requires explicit founder approval each time. Review and acceptance are separate from publish.
+- Preview and production share one backend. Preview testing must not write to production tables; use fixtures or delete test rows under approval.
+- No migration, data deletion, Shopify disconnection or credential change without approval.
+- Release gates: [docs/technical-redevelopment.md#release-gates](docs/technical-redevelopment.md#release-gates).
