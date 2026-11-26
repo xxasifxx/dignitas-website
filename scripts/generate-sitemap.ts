@@ -38,6 +38,7 @@ const STATIC_ROUTES: SitemapEntry[] = [
   { path: "/offers", changefreq: "monthly", priority: "0.6" },
   { path: "/ventures", changefreq: "monthly", priority: "0.5" },
   { path: "/prospectus", changefreq: "monthly", priority: "0.6" },
+  { path: "/prospectus/allocation", changefreq: "monthly", priority: "0.5" },
   { path: "/prospectus/sialkot", changefreq: "monthly", priority: "0.5" },
   { path: "/prospectus/technology", changefreq: "monthly", priority: "0.5" },
   { path: "/prospectus/institution", changefreq: "monthly", priority: "0.5" },

@@ -4,6 +4,7 @@ import { ChapterTradition, ChapterLeadership, ChapterInstitution, ChapterCustome
 import { ChapterBeyondExport } from "./chapters/WhySialkot";
 import { ChapterPhotography, ChapterPhotographers, ChapterTechAsset } from "./chapters/Exists";
 import { ChapterDiscovery, ChapterDevelopment, ChapterMerit, ChapterCapital, ChapterShared } from "./chapters/Decides";
+import { ChapterAllocation } from "./chapters/Allocation";
 import { ChapterStandard, ChapterLeaders, ChapterFounding, ChapterProgramme, ChapterProsperity } from "./chapters/Join";
 import dryport from "@/assets/prosp-dryport.jpg";
 import cad from "@/assets/prosp-cad.jpg";
@@ -63,6 +64,7 @@ export const CHAPTERS: ProspectusChapter[] = [
   { section: "decides", slug: "merit", live: ["clearing"], n: "13", title: "Business on merit", summary: "Score blind. Then see who owns whom.", img: production, notClaimed: "Terms vary by engagement.", Component: ChapterMerit },
   { section: "decides", slug: "capital", live: ["clearing"], n: "14", title: "The architecture of commercial investment", summary: "Match each need to the right money.", img: research, notClaimed: "No funding commitments or returns.", Component: ChapterCapital },
   { section: "decides", slug: "shared-capabilities", n: "09", title: "The economics of shared capabilities", summary: "Two busy seasons, one lab.", img: materials, notClaimed: "No realized savings.", Component: ChapterShared },
+  { section: "decides", slug: "allocation", live: ["clearing"], n: "—", title: "The allocation terminal", summary: "Your position on the shared ledger.", img: research, notClaimed: "Illustrative amounts. No live ledger yet.", Component: ChapterAllocation },
 
   { section: "join", slug: "professional-standard", n: "11", title: "A new standard of professional excellence", summary: "Climb Junior to Master in any trade.", img: machinist, notClaimed: "No external accreditation.", Component: ChapterStandard },
   { section: "join", slug: "leadership", n: "15", title: "Experienced leadership, expanded possibilities", summary: "Build alone, or within.", img: software, notClaimed: "No appointments implied.", Component: ChapterLeaders },
@@ -90,5 +92,6 @@ export const CHAPTER_PAGES: Record<string, { to: string; label: string }> = {
   leadership: { to: "/how-it-works/network-governance", label: "Network governance" },
   founding: { to: "/about", label: "About Dignitas" },
   programme: { to: "/build-with-dignitas", label: "Build with Dignitas" },
+  allocation: { to: "/how-it-works/commitment-and-recourse", label: "How payments are held and released" },
   prosperity: { to: "/ventures", label: "Dignitas ventures" },
 };
