@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, Loader2, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, Loader2, Sparkles, X } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { CHAPTERS, SECTIONS } from "./registry";
 import { Chip } from "./shared";
@@ -20,11 +21,13 @@ export function PathFinder() {
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string>();
-  const [path, setPath] = useState<Path>();
+  const [path, setPath] = useState<Path>(() => { try { return JSON.parse(sessionStorage.getItem("dignitas-path") || "null") ?? undefined; } catch { return undefined; } });
+  const [step, setStep] = useState<number | null>(null);
+  useEffect(() => { if (path) sessionStorage.setItem("dignitas-path", JSON.stringify(path)); }, [path]);
 
   const ask = async () => {
     if (!role || !q.trim() || busy) return;
-    setBusy(true); setErr(undefined); setPath(undefined);
+    setBusy(true); setErr(undefined); setPath(undefined); setStep(null);
     const chapters = CHAPTERS.map((c) => ({ slug: c.slug, title: c.title, summary: c.summary, section: SECTIONS.find((s) => s.id === c.section)!.label }));
     const { data, error } = await supabase.functions.invoke("prospectus-path", { body: { role, question: q.trim(), chapters } });
     setBusy(false);
@@ -83,7 +86,7 @@ export function PathFinder() {
                     );
                   })}
                 </ol>
-                <Link to={`/prospectus/${path.steps[0].slug}`} className="btn-primary">Start with step 1</Link>
+                <button type="button" onClick={() => setStep(0)} className="btn-primary">Follow this path here</button>
               </motion.div>
             ) : (
               <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid h-full min-h-[18rem] place-items-center rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
@@ -93,6 +96,50 @@ export function PathFinder() {
           </AnimatePresence>
         </div>
       </div>
+      {path && step !== null && <GuidedPath path={path} step={step} setStep={setStep} />}
     </section>
+  );
+}
+
+/** Renders the recommended chapters inline, one at a time, with the reason and the link to the next. */
+function GuidedPath({ path, step, setStep }: { path: Path; step: number; setStep: (n: number | null) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { ref.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [step]);
+  const s = path.steps[step];
+  const c = CHAPTERS.find((x) => x.slug === s.slug)!;
+  const last = step === path.steps.length - 1;
+  return (
+    <div ref={ref} className="mx-auto mt-16 max-w-7xl scroll-mt-24 overflow-hidden rounded-3xl border border-primary/40">
+      <div className="sticky top-16 z-20 flex flex-wrap items-center gap-2 border-b border-border bg-background/95 p-3 backdrop-blur md:top-20">
+        <span className="type-micro mr-2 text-primary">Your path</span>
+        {path.steps.map((p, i) => {
+          const ch = CHAPTERS.find((x) => x.slug === p.slug)!;
+          return (
+            <button key={p.slug} type="button" onClick={() => setStep(i)} aria-current={i === step ? "step" : undefined}
+              className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${i === step ? "border-primary bg-primary text-primary-foreground" : i < step ? "border-primary/50 text-primary" : "border-border text-muted-foreground"}`}>
+              {i + 1}. <span className="hidden sm:inline">{ch.title}</span>
+            </button>
+          );
+        })}
+        <button type="button" onClick={() => setStep(null)} className="ml-auto rounded-full p-2 hover:bg-muted" aria-label="Close path"><X className="h-4 w-4" /></button>
+      </div>
+      <div className="section-x bg-card/50 py-6">
+        <p className="type-micro text-primary">Step {step + 1} of {path.steps.length} · why this chapter</p>
+        <p className="mt-2 max-w-3xl font-serif text-xl italic">{s.why}</p>
+      </div>
+      <AnimatePresence mode="wait">
+        <motion.div key={s.slug} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+          <c.Component />
+          <p className="section-x pb-6 text-xs text-muted-foreground"><span className="type-micro mr-2 text-primary">Not claimed</span>{c.notClaimed}</p>
+        </motion.div>
+      </AnimatePresence>
+      <div className="section-x flex flex-wrap items-center gap-4 border-t border-border bg-card/50 py-6">
+        <p className="flex-1 text-sm text-muted-foreground"><ArrowDown className="mr-2 inline h-4 w-4 text-primary" />{s.connects}</p>
+        {step > 0 && <button type="button" onClick={() => setStep(step - 1)} className="btn-quiet"><ArrowLeft className="h-4 w-4" /> Previous</button>}
+        {last
+          ? <Link to="/prospectus/prosperity#register" className="btn-primary">Where would you sit? <ArrowRight className="h-4 w-4" /></Link>
+          : <button type="button" onClick={() => setStep(step + 1)} className="btn-primary">Next: {CHAPTERS.find((x) => x.slug === path.steps[step + 1].slug)!.title} <ArrowRight className="h-4 w-4" /></button>}
+      </div>
+    </div>
   );
 }
