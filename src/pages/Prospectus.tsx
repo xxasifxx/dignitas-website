@@ -10,6 +10,7 @@ import { useProspectus } from "@/stores/prospectusStore";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { List } from "lucide-react";
 import { PathFinder } from "@/components/prospectus/PathFinder";
+import { LiveRails } from "@/components/prospectus/LiveRails";
 import skyline from "@/assets/prosp-hero.jpg";
 import studio from "@/assets/prosp-salon.jpg";
 import product from "@/assets/prosp-cable.jpg";
@@ -150,6 +151,7 @@ function Opening() {
       </section>
 
       <Precedent />
+      <LiveRails rails={["passport", "events", "clearing"]} />
       <PathFinder />
       <ChapterIndex />
     </>
@@ -317,6 +319,7 @@ export default function Prospectus() {
               <meta property="og:description" content={current.summary} />
             </Helmet>
             <current.Component />
+            {current.live && <LiveRails rails={current.live} />}
           </>
         ) : (
           <Opening />
