@@ -4,18 +4,15 @@ The public website and working code of Dignitas, a founder-led multidisciplinary
 
 Agent and contributor rules: [AGENTS.md](AGENTS.md). Documentation index: [docs/README.md](docs/README.md).
 
-## Current architecture (as of 26 Nov 2026)
-- React 18, Vite 5, TypeScript, Tailwind CSS, shadcn/ui.
-- Lovable Cloud backend (Postgres, auth, edge functions). 12 typed tables; see `src/integrations/supabase/types.ts`.
-- A prospectus at `/prospectus/:chapter` with an AI reading-path function on the Lovable AI Gateway.
-- Legacy prototypes still in the code: Shopify storefront, cart and checkout hooks; product passport and brand portal routes; a 132-slug service catalogue, 17 offers, practices, bundles and lead intake wizards. These are research material, not current offerings.
+## Current review architecture (26 Nov 2026)
+- React 18, Vite 5, TypeScript, Tailwind CSS, shadcn/ui; no added runtime packages.
+- Seven public routes, one long-form prospectus, editorial parent site and six intent-led local brief paths in `src/enterprise/`.
+- Preview briefs stay in memory. Copy/download and user-initiated email/WhatsApp drafts do not create backend records or receipts.
+- Existing password-protected administration is retained and lazy-loaded. Public pages do not load backend, AI reading-path, analytics, storefront or cart code.
+- Historical prototypes remain in source/git but are not accessible public pages. No account, billing, database or deployment changes.
+- Existing static sitemap generator retained; public registry controls its seven entries, with no inferred modification dates.
 
-## Target architecture
-- A parent site for the enterprise with four layout archetypes: home, long-form reading, programme detail and action, transactional forms.
-- Intent-based journeys writing to separate records (requirements, declarations, programme responses, interest) with explicit consent and role-based review.
-- No Shopify runtime dependency. Passport and storefront code archived unless a current requirement retains it.
-- Institutional operations on an adopted open-source ERP where suitable, not a custom platform built inside the site.
-Details: [docs/technical-redevelopment.md](docs/technical-redevelopment.md).
+Persistence and institutional operations require separately authorised domain records or an evaluated ERP. See [technical redevelopment](docs/technical-redevelopment.md) and [review acceptance](docs/implementation-acceptance.md).
 
 ## Development
 ```sh
@@ -30,6 +27,6 @@ bun run preview    # serve the build locally
 
 ## Deployment safeguards
 - Publishing to dignitas.pk requires explicit founder approval each time. Review and acceptance are separate from publish.
-- Preview and production share one backend. Preview testing must not write to production tables; use fixtures or delete test rows under approval.
+- Preview and production share one backend. Preview testing must not write to production tables; use local fixtures only unless a separate write approval exists.
 - No migration, data deletion, Shopify disconnection or credential change without approval.
 - Release gates: [docs/technical-redevelopment.md#release-gates](docs/technical-redevelopment.md#release-gates).

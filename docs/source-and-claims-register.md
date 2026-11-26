@@ -42,7 +42,7 @@ Status: canonical. Sources below were supplied to the agent as summaries in the 
 - Keep legacy NFC routes vs no installed base → disposition by requirement; DB shows no units.
 - Charcoal/gold luxury vs petrol green/navy/ivory → prospectus artwork reference.
 - Passport views as metric vs evidence of formation and paid mandates → latter.
-- Qualified-lead guarantee and offers → designated for removal from public pages pending implementation; still live until then. No new guarantees.
+- Qualified-lead guarantee and offers → removed from accessible routes and metadata in the review preview, 26 Nov 2026. The previously published version is unchanged; no publish occurred.
 
 ## Unresolved decisions
 - Foundational equity, board and reserved-authority terms.
@@ -54,3 +54,22 @@ Status: canonical. Sources below were supplied to the agent as summaries in the 
 - Approved prices and the reconciled NROI methodology.
 - Numeric progress targets, if any.
 - Choice of open-source ERP after W05 evaluation.
+
+## First public review release — implementation dispositions
+Authority: explicit founder build instruction, 26 Nov 2026, following commits `1e1b86b` and `b9e535f`. It authorises code retirement without account changes, and local preview briefs without backend persistence.
+
+| Public statement or family | Source / maturity | Decision / limits |
+|---|---|---|
+| Founder-led multidisciplinary enterprise in formation | Current founder brief + institutional model, 26 Nov 2026 | Public; does not imply independent incorporation, board or operating programmes |
+| General founder experience in engineering verification, software and commercial/project work | Explicit publication scope in current brief + institutional model summary | Public in general terms; no named clients, private employment detail or PMP date/credential claim pending original verification |
+| Anonymous salon acquisition/web work | Commercial operating model summary + current brief | Historical founder work; no conversion figures, sales inference or named client. Capacity controls and product sourcing remain conditional |
+| Photography arrangements and utilisation | Commercial operating model + current brief | Illustrative configurations; not an operating or accredited network |
+| Orthopedic support development | Sourcing exploration + current brief | Requirement/specification illustration, not certified manufacture, sample or order |
+| AI and open-source ERP | W05 + current brief | Research/iteration benefit and formation priority; no deployment claim |
+| Eight December packages, RFI lifecycle, professional ladder and capital categories | Formation and institutional models + current brief | Tentative priorities/proposed responsibility; no public RFI, accreditation, share offer or return forecast |
+| Contact details | Existing public footer and contact path read 26 Nov 2026 | `hello@dignitas.pk`, `+92 309 161 7191`; used only for user-initiated handoff. Deliverability/ownership not independently tested |
+| Curated machining, CAD, camera and research imagery | Existing prospectus generated assets | Explicit conceptual captions. Not real staff, facilities, client or performance evidence |
+| Old offers, guarantees, stores, passports, network/clearing pages and role-dependent claims | Superseded prototypes | Inert source retained; routes unavailable/noindex. No data deletion or account operation |
+| External infrastructure dates and unsupported figures | Unverified originals | Omitted; no historic timeline dates published |
+
+Intent-matching redirects and archived families are recorded in [implementation acceptance](implementation-acceptance.md). New public wording is authored argument based on the explicit brief, not independent verification of private originals. Founder review remains required.

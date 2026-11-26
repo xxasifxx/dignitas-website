@@ -11,3 +11,6 @@ Current as of 26 November 2026. Read in this order; an earlier document governs 
 7. [source-and-claims-register.md](source-and-claims-register.md) — sources, document dispositions, claims needing verification or consent, unresolved decisions.
 
 Superseded: [dignitas-clearing-house-model.md](dignitas-clearing-house-model.md), [brand-coherence-review.md](brand-coherence-review.md) and the plans in `../.lovable/plan/`. They are kept as history.
+
+## Implementation review
+[implementation-acceptance.md](implementation-acceptance.md) records the first parent-site review preview, route family dispositions, actual checks and remaining approval gates. It reports implementation rather than creating new institutional policy.

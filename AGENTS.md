@@ -29,3 +29,7 @@ When two sources conflict, the later approved source wins. Do not blend them sil
 - The current prospectus implementation (chapter registry and `/prospectus/:chapter` routes) is historical, not a mandate. Presentation, layout and route decisions come from [docs/website-requirements.md](docs/website-requirements.md).
 - Shopify is being removed as a runtime dependency; do not add new Shopify calls. See [docs/technical-redevelopment.md](docs/technical-redevelopment.md).
 - Route retention is decided by family disposition in [docs/website-requirements.md](docs/website-requirements.md), not by hypothetical installed users.
+
+- Public entry points use `src/enterprise/` and its route registry; historical pages are not imported by the public shell, so retired claims cannot return through route parity.
+- Enquiry preview validates and composes briefs in memory only; persistence requires separately authorised purpose-specific records and consent/reviewer controls, so legacy lead tables are never repurposed.
+- Administration is lazy-loaded behind the existing password guard; its authentication is unchanged and storefront fetching is retired, so public browsing loads neither admin data nor commerce code.

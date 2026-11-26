@@ -1,6 +1,6 @@
 # Website requirements
 
-Status: canonical requirements. Not yet implemented; the live site still carries legacy material (see [technical-redevelopment.md](technical-redevelopment.md)).
+Status: canonical requirements. First review preview implemented on 26 November 2026; not published. The previously published site remains unchanged. See [implementation acceptance](implementation-acceptance.md).
 
 ## Purpose
 dignitas.pk is the site of the enterprise. It is not a catalogue, a marketplace for every vertical, a passport showcase or an educational funnel. It makes one coherent proposition that holds for NIC Sialkot, experienced industrialists, customers and professionals alike. There is no separate NIC pitch with a different identity.
@@ -45,3 +45,8 @@ Each record has draft / submitted / under review / closed statuses, visible only
 
 ## Quality
 Responsive desktop and mobile, RTL for Urdu, WCAG 2.2 AA keyboard and screen-reader access, reduced-motion support, fast loading on mobile networks.
+
+## First review preview — 26 November 2026
+The founder's explicit build instruction authorises local brief preparation instead of persistence for this release. The six intents are requirement, capability, opportunity, professional, leadership and private founding conversation. No RFI response interface is exposed. Budget, organisation and timing can be unknown or omitted; consent, name, email and a meaningful purpose are required. Evidence, arrangement sought or relevant background is requested according to purpose.
+
+The manuscript is a single ungated page with contents and anchors, not role-dependent chapter claims. Primary actions open `/contact?intent=…` directly. `/enterprise`, `/programmes`, `/participate` and `/founding` complete the public surface. Historical chapter URLs redirect only to matching manuscript sections; allocation is archived. Other retired commercial and prototype families display an unavailable page with useful navigation and noindex. No claim of server-side HTTP 410 is made by this static preview.

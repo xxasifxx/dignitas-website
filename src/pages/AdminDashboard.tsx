@@ -1,6 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
-import { storefrontApiRequest } from "@/lib/shopify";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -129,25 +128,6 @@ interface ShopifyProductNode {
   variants: { edges: Array<{ node: { id: string; title: string; sku?: string } }> };
 }
 
-const SHOPIFY_PRODUCTS_WITH_VENDOR_QUERY = `
-  query GetProducts($first: Int!) {
-    products(first: $first) {
-      edges {
-        node {
-          id
-          title
-          description
-          handle
-          vendor
-          productType
-          images(first: 1) { edges { node { url } } }
-          variants(first: 1) { edges { node { id title sku } } }
-        }
-      }
-    }
-  }
-`;
-
 const CHART_COLORS = [
   "hsl(43, 54%, 51%)",
   "hsl(43, 60%, 65%)",
@@ -196,19 +176,10 @@ const AdminDashboard = () => {
   });
   const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
 
-  // Fetch Shopify products when authenticated
+  // Historical product linkage stays readable; remote storefront access is retired.
   const fetchShopifyProducts = useCallback(async () => {
-    setLoadingShopify(true);
-    try {
-      const data = await storefrontApiRequest(SHOPIFY_PRODUCTS_WITH_VENDOR_QUERY, { first: 50 });
-      if (data?.data?.products?.edges) {
-        setShopifyProducts(data.data.products.edges.map((e: { node: ShopifyProductNode }) => e.node));
-      }
-    } catch (err) {
-      console.error("Failed to fetch Shopify products:", err);
-    } finally {
-      setLoadingShopify(false);
-    }
+    setShopifyProducts([]);
+    setLoadingShopify(false);
   }, []);
 
   // Available = Shopify products not already linked to a template

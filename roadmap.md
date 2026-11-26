@@ -1,19 +1,20 @@
-# Roadmap — redevelopment deliverables
+# Roadmap — institutional redevelopment
 
-Supersedes the earlier page-by-page roadmap (consortium/clearing-house era, retained in git history and summarised in [docs/source-and-claims-register.md](docs/source-and-claims-register.md)). Each deliverable lists dependencies, the gate it must pass and the acceptance outcome.
+Authority: current founder build instruction, 26 November 2026. Historical page-count parity is not a requirement. Review is separate from publication; the previously published site is unchanged.
 
-| # | Deliverable | Depends on | Gate | Acceptance outcome |
-|---|---|---|---|---|
-| D1 | Canonical documentation and traceability | Founder brief 26 Nov | Founder review | Docs set in `docs/`; old docs marked superseded; register lists every source with disposition. **Done in this commit, pending review.** |
-| D2 | Claims audit of live site | D1 | Claims register sign-off | Every public claim mapped to keep / revise / remove with source; unsupported metrics, prices, partners and guarantees listed for removal. |
-| D3 | Route disposition | D1, D2 | Founder approval of dispositions | Each route family has retain / rewrite / archive / redirect decision; redirects specified; no route kept for parity alone. |
-| D4 | Shopify exit, stage 1 (code) | Inventory of real Shopify data and obligations | Approval that no orders or obligations block removal | No storefront, cart or checkout calls at runtime; tests confirm no Shopify network requests. Account untouched. |
-| D5 | Shopify exit, stage 2 (account) | D4, exported records | Separate founder approval | Data exported and archived; disconnect/cancel only if approved. |
-| D6 | Editorial and visual system | D1 | Design review against reference artwork | Tokens, type, four layout archetypes, imagery labelling, EN/UR with RTL. |
-| D7 | Home and prospectus rewrite | D2, D6, manuscript evidence | Claims and permissions check | Prospectus follows the manuscript outline in [website-requirements](docs/website-requirements.md); no slide-as-image; evidence gaps shown as gaps. |
-| D8 | Intent journeys and records | D3, data-domain decisions | Consent, permission and persistence tests | Five journeys write to separate records with statuses and review roles; contact honours intent. |
-| D9 | Programme/RFI publication capability | D8, approved governance | Per-RFI scope and circulation authorisation | Draft/open/closed states; nothing public until authorised. |
-| D10 | Operations system selection | W05 evaluation | Founder decision | Open-source ERP evaluated against actual requirements before any custom build. |
-| D11 | Release | D2–D8 | All release gates | Founder approves publish separately. |
+| Deliverable | Dependency / gate | Status and acceptance |
+|---|---|---|
+| D1 Canonical authority | Founder review | Documentation baseline `1e1b86b`, QA `b9e535f`; retained. |
+| D2 Public claims disposition | Supplied summaries + founder review | Review preview removes legacy offers, guarantees, scores, affiliation/traction claims and role-dependent prospectus assertions. Implementation claim register updated; original evidence not independently verified. |
+| D3 Route disposition | Actual intent, not page count | Seven public routes. Matching editorial/intake redirects only; other legacy families unavailable/noindex. Registry tests pass. |
+| D4 Shopify runtime exit | Explicit code-retirement authority in this brief | Public shell has no cart/storefront dependency; admin storefront fetch/query retired. Browser observed no Shopify requests. Historical link fields/code retained inert; no record/account operation. |
+| D5 Account/export gate | Founder account approval + actual inventory/obligation export | **Blocked: no account action authorised.** Nothing disconnected, deleted or cancelled. Not needed for the isolated public preview. |
+| D6 Editorial/visual system | Artwork direction + design review | Actual logo, conceptual captions, petrol/ivory/gold tokens, serif display, varied editorial sections; desktop/phone and reduced-motion checks completed. Native Urdu editorial review remains external. |
+| D7 Home and prospectus | Canonical model + bounded evidence | Founder-led home, 12-section ungated manuscript, economics table and distinct programme/inquiry diagram implemented. Eight packages are tentative priorities, not solicitations. Founder acceptance pending. |
+| D8 Intent preview | Consent + local-only gate | Six distinct intents; validation, review, copy/download and user-initiated drafts tested on desktop/phone. No persistence, uploads or automatic sends. |
+| D8b Future enquiry records | Separate backend/schema authority + domain/reviewer decisions | **Blocked: not authorised.** Requirements and release checks documented; legacy lead records not repurposed. |
+| D9 Public RFI capability | Approved programme + separate scope/circulation approval | **Deferred: no public RFI authorised.** Website exposes no response interface. |
+| D10 Operations evaluation | Actual W05 requirements + founder choice | **Formation work, not website scope.** Evaluate existing ERP before custom platform. No operations platform commissioned. |
+| D11 Review release | Regression suite + preview + founder acceptance | Implemented and checked, not published. Exact checks and limitations in [acceptance](docs/implementation-acceptance.md). Production publish remains **blocked on separate approval**. |
 
-Open decisions are listed in [docs/source-and-claims-register.md#unresolved-decisions](docs/source-and-claims-register.md#unresolved-decisions).
+No active build task remains. External/authorisation gates above do not run automatically after this turn.
