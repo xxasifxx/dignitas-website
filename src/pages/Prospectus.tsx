@@ -5,7 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { CHAPTERS } from "@/components/prospectus/registry";
+import { CHAPTERS, SECTIONS } from "@/components/prospectus/registry";
+import { useProspectus } from "@/stores/prospectusStore";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { List } from "lucide-react";
 import skyline from "@/assets/prosp-hero.jpg";
 import studio from "@/assets/prosp-salon.jpg";
 import product from "@/assets/prosp-cable.jpg";
@@ -145,8 +148,48 @@ function Opening() {
         </div>
       </section>
 
+      <Precedent />
       <ChapterIndex />
     </>
+  );
+}
+
+const PRECEDENT = [
+  { y: "1984", t: "Sialkot Dry Port", b: "Built by local exporters when no customs station existed." },
+  { y: "2001", t: "Sialkot International Airport", b: "Financed largely by the city's business community." },
+  { y: "2015", t: "AirSial", b: "An airline started by Sialkot's merchants." },
+];
+
+function Precedent() {
+  const first = CHAPTERS[0].slug;
+  return (
+    <section className="section-x section-y border-t border-border">
+      <div className="mx-auto max-w-7xl">
+        <p className="type-micro">When the infrastructure did not exist, Sialkot built it</p>
+        <ol className="relative mt-10 grid gap-6 md:grid-cols-4">
+          <motion.span aria-hidden initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.6 }} className="absolute left-0 right-0 top-6 hidden h-px origin-left bg-primary md:block" />
+          {PRECEDENT.map((p, i) => (
+            <motion.li key={p.y} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.3 }} className="relative">
+              <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-primary bg-background font-serif text-primary">{i + 1}</span>
+              <p className="mt-4 font-serif text-4xl text-primary">{p.y}</p>
+              <p className="mt-1 font-serif text-xl">{p.t}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{p.b}</p>
+            </motion.li>
+          ))}
+          <motion.li initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 1.3 }} className="relative">
+            <Link to={`/prospectus/${first}`} className="group block">
+              <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-dashed border-primary bg-background">
+                <span className="absolute inset-0 animate-ping rounded-full border border-primary/40" />
+                <ArrowRight className="h-4 w-4 text-primary" />
+              </span>
+              <p className="mt-4 font-serif text-4xl text-primary">2026</p>
+              <p className="mt-1 font-serif text-xl">In formation</p>
+              <p className="mt-1 text-sm text-muted-foreground">An institution for building enterprises. Open the prospectus <span className="text-primary transition-transform group-hover:translate-x-1">→</span></p>
+            </Link>
+          </motion.li>
+        </ol>
+      </div>
+    </section>
   );
 }
 
@@ -154,22 +197,23 @@ function ChapterIndex() {
   return (
     <section className="section-x section-y border-t border-border">
       <div className="mx-auto max-w-7xl">
-        <p className="type-micro">Choose a chapter</p>
-        <h2 className="type-display mt-4 max-w-2xl">Read the prospectus in <span className="text-gold-gradient">chapters.</span></h2>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CHAPTERS.map((c, i) => (
-            <motion.div key={c.slug} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-              <Link to={`/prospectus/${c.slug}`} className="group relative block h-80 overflow-hidden rounded-2xl border border-border transition-colors hover:border-primary/70">
-                <img src={c.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/10" />
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <p className="font-serif text-4xl leading-none text-primary">{c.n}</p>
-                  <p className="mt-3 font-serif text-xl leading-snug">{c.title}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">{c.summary}</p>
-                  <span className="type-micro mt-4 inline-flex items-center gap-2 text-primary">Open <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
-                </div>
-              </Link>
-            </motion.div>
+        <h2 className="type-display max-w-3xl">Four questions, <span className="text-gold-gradient">in order.</span></h2>
+        <div className="mt-12 grid gap-10 lg:grid-cols-4">
+          {SECTIONS.map((sec, si) => (
+            <div key={sec.id}>
+              <p className="font-serif text-5xl text-primary">{si + 1}</p>
+              <p className="mt-2 font-serif text-2xl">{sec.label}</p>
+              <ul className="mt-5 space-y-2">
+                {CHAPTERS.filter((c) => c.section === sec.id).map((c) => (
+                  <li key={c.slug}>
+                    <Link to={`/prospectus/${c.slug}`} className="group flex gap-3 rounded-xl border border-border p-3 transition-colors hover:border-primary/60">
+                      <img src={c.img} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
+                      <span className="min-w-0"><span className="block text-sm leading-snug">{c.title}</span><span className="block text-xs text-muted-foreground">{c.summary}</span></span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </div>
@@ -177,17 +221,52 @@ function ChapterIndex() {
   );
 }
 
-function ChapterBar({ active }: { active?: string }) {
+function Contents({ active }: { active?: string }) {
   return (
-    <nav aria-label="Prospectus chapters" className="sticky top-16 z-30 border-b border-border bg-background/90 backdrop-blur md:top-20">
-      <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto section-x py-2">
-        <Link to="/prospectus" className={`type-micro shrink-0 rounded-full px-4 py-2 transition-colors ${!active ? "bg-primary !text-primary-foreground" : "hover:text-foreground"}`}>01 Opening</Link>
-        {CHAPTERS.map((c) => (
-          <Link key={c.slug} to={`/prospectus/${c.slug}`} aria-current={active === c.slug ? "page" : undefined}
-            className={`type-micro shrink-0 rounded-full px-4 py-2 transition-colors ${active === c.slug ? "bg-primary !text-primary-foreground" : "hover:text-foreground"}`}>
-            {c.n} {c.short}
-          </Link>
-        ))}
+    <div className="space-y-6">
+      {SECTIONS.map((sec, si) => (
+        <div key={sec.id}>
+          <p className="type-micro text-primary">{si + 1} · {sec.label}</p>
+          <ul className="mt-2 space-y-1">
+            {CHAPTERS.filter((c) => c.section === sec.id).map((c) => (
+              <li key={c.slug}><Link to={`/prospectus/${c.slug}`} className={`block rounded-lg px-3 py-2 text-sm ${active === c.slug ? "bg-primary/15 text-primary" : "hover:bg-muted"}`}>{c.title}</Link></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SectionBar({ active }: { active?: string }) {
+  const cur = CHAPTERS.find((c) => c.slug === active);
+  const visited = useProspectus((s) => s.visited);
+  return (
+    <nav aria-label="Prospectus sections" className="sticky top-16 z-30 border-b border-border bg-background/90 backdrop-blur md:top-20">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 section-x py-2">
+        <Link to="/prospectus" className="type-micro shrink-0 hover:text-foreground">Prospectus</Link>
+        <ol className="flex flex-1 items-center gap-1 overflow-x-auto">
+          {SECTIONS.map((sec, si) => {
+            const list = CHAPTERS.filter((c) => c.section === sec.id);
+            const on = cur?.section === sec.id;
+            const seen = list.filter((c) => visited.includes(c.slug)).length;
+            return (
+              <li key={sec.id} className="shrink-0">
+                <Link to={`/prospectus/${list[0].slug}`} className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs transition-colors ${on ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>
+                  <span className="font-serif">{si + 1}</span><span className="hidden md:inline">{sec.label}</span>
+                  <span className={`h-1 w-8 overflow-hidden rounded-full ${on ? "bg-primary-foreground/30" : "bg-border"}`}><span className={`block h-full ${on ? "bg-primary-foreground" : "bg-primary"}`} style={{ width: `${(seen / list.length) * 100}%` }} /></span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+        <Sheet>
+          <SheetTrigger className="btn-quiet shrink-0 !px-3 !py-1.5 text-xs"><List className="h-4 w-4" /> Contents</SheetTrigger>
+          <SheetContent className="dark overflow-y-auto bg-background text-foreground">
+            <SheetHeader><SheetTitle className="font-serif">The prospectus</SheetTitle></SheetHeader>
+            <div className="mt-6"><Contents active={active} /></div>
+          </SheetContent>
+        </Sheet>
       </div>
     </nav>
   );
@@ -201,7 +280,8 @@ export default function Prospectus() {
   const prev = idx > 0 ? `/prospectus/${CHAPTERS[idx - 1].slug}` : idx === 0 ? "/prospectus" : undefined;
   const next = idx < CHAPTERS.length - 1 ? `/prospectus/${CHAPTERS[idx + 1].slug}` : undefined;
 
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [chapter]);
+  const visit = useProspectus((s) => s.visit);
+  useEffect(() => { window.scrollTo({ top: 0 }); if (chapter) visit(chapter); }, [chapter, visit]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.closest("input,textarea,[role=slider]")) return;
@@ -212,13 +292,16 @@ export default function Prospectus() {
     return () => window.removeEventListener("keydown", onKey);
   }, [next, prev, navigate]);
 
+  const nextCh = idx >= 0 ? CHAPTERS[idx + 1] : undefined;
+  const handoff = current && nextCh && nextCh.section !== current.section ? SECTIONS.find((x) => x.id === current.section)?.handoff : undefined;
+
   if (chapter && !current) return <Navigate to="/prospectus" replace />;
 
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <SiteHeader />
       <div className="pt-16 md:pt-20">
-        <ChapterBar active={current?.slug} />
+        <SectionBar active={current?.slug} />
       </div>
       <motion.main key={chapter ?? "opening"} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         {current ? (
@@ -237,13 +320,25 @@ export default function Prospectus() {
         )}
       </motion.main>
 
-      <section className="section-x border-t border-border py-10">
+      {current && (
+        <section className="section-x">
+          <div className="mx-auto max-w-7xl">
+            <p className="inline-flex items-center gap-3 rounded-full border border-border px-4 py-2 text-xs text-muted-foreground"><span className="type-micro text-primary">Not claimed</span>{current.notClaimed}</p>
+          </div>
+        </section>
+      )}
+      {handoff && (
+        <section className="section-x pt-12">
+          <div className="mx-auto max-w-7xl"><p className="font-serif text-3xl italic">{handoff}</p></div>
+        </section>
+      )}
+      <section className="section-x border-t border-border py-10 mt-10">
         <div className="mx-auto grid max-w-7xl items-center gap-4 sm:grid-cols-3">
           <div>{prev && <Link to={prev} className="btn-quiet"><ArrowLeft className="h-4 w-4" /> Previous</Link>}</div>
           <p className="type-micro hidden text-center sm:block">Use ← → to move between chapters</p>
           <div className="flex justify-end gap-3">
-            {next ? <Link to={next} className="btn-primary">Next: {CHAPTERS[idx + 1].n} <ArrowRight className="h-4 w-4" /></Link>
-              : <Link to="/contact" className="btn-primary">Talk to us <ArrowRight className="h-4 w-4" /></Link>}
+            {next ? <Link to={next} className="btn-primary">Next: {CHAPTERS[idx + 1].title} <ArrowRight className="h-4 w-4" /></Link>
+                : current ? <a href="#register" className="btn-primary">Register interest</a> : <Link to="/contact" className="btn-primary">Talk to us <ArrowRight className="h-4 w-4" /></Link>}
           </div>
         </div>
       </section>

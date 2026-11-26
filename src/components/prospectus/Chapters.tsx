@@ -22,7 +22,7 @@ import research from "@/assets/prosp-research.jpg";
 import stitching from "@/assets/prosp-stitching.jpg";
 import shears from "@/assets/prosp-shears.jpg";
 
-function ChapterHead({ n, title, gold, lead }: { n: string; title: string; gold: string; lead: string }) {
+export function ChapterHead({ n, title, gold, lead }: { n: string; title: string; gold: string; lead: string }) {
   return (
     <div>
       <div className="flex items-center gap-4 type-micro">
@@ -38,7 +38,7 @@ function ChapterHead({ n, title, gold, lead }: { n: string; title: string; gold:
   );
 }
 
-function Count({ to, prefix = "", suffix = "", decimals = 0 }: { to: number; prefix?: string; suffix?: string; decimals?: number }) {
+export function Count({ to, prefix = "", suffix = "", decimals = 0 }: { to: number; prefix?: string; suffix?: string; decimals?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const [v, setV] = useState(0);
