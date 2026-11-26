@@ -1,11 +1,11 @@
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { motion, useInView, useScroll, useTransform, animate } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ChapterTradition, ChapterLeadership, ChapterInstitution, ChapterCustomer } from "@/components/prospectus/Chapters";
+import { CHAPTERS } from "@/components/prospectus/registry";
 import skyline from "@/assets/prosp-hero.jpg";
 import studio from "@/assets/prosp-salon.jpg";
 import product from "@/assets/prosp-cable.jpg";
@@ -44,14 +44,14 @@ function Count({ to }: { to: number }) {
 
 const DESC = "Dignitas conceives, develops, finances and runs enterprises, products and technologies in Pakistan for global markets.";
 
-export default function Prospectus() {
+function Opening() {
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <div className="dark min-h-screen bg-background text-foreground">
+    <>
       <Helmet>
         <title>Dignitas Venture Prospectus — The business of building businesses</title>
         <meta name="description" content={DESC} />
@@ -60,9 +60,8 @@ export default function Prospectus() {
         <meta property="og:description" content={DESC} />
         <meta property="og:url" content="https://dignitas.pk/prospectus" />
       </Helmet>
-      <SiteHeader />
 
-      <section ref={heroRef} className="relative overflow-hidden pt-16 md:pt-20">
+      <section ref={heroRef} className="relative overflow-hidden">
         <motion.img
           src={skyline}
           alt="Sialkot at dusk"
@@ -146,15 +145,106 @@ export default function Prospectus() {
         </div>
       </section>
 
-      <ChapterTradition />
-      <ChapterLeadership />
-      <ChapterInstitution />
-      <ChapterCustomer />
+      <ChapterIndex />
+    </>
+  );
+}
 
-      <section className="section-x section-y border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-wrap gap-3">
-          <Link to="/contact" className="btn-primary">Talk to us <ArrowRight className="h-4 w-4" /></Link>
-          <Link to="/network" className="btn-quiet">See the network</Link>
+function ChapterIndex() {
+  return (
+    <section className="section-x section-y border-t border-border">
+      <div className="mx-auto max-w-7xl">
+        <p className="type-micro">Choose a chapter</p>
+        <h2 className="type-display mt-4 max-w-2xl">Read the prospectus in <span className="text-gold-gradient">chapters.</span></h2>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {CHAPTERS.map((c, i) => (
+            <motion.div key={c.slug} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
+              <Link to={`/prospectus/${c.slug}`} className="group relative block h-80 overflow-hidden rounded-2xl border border-border transition-colors hover:border-primary/70">
+                <img src={c.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/10" />
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <p className="font-serif text-4xl leading-none text-primary">{c.n}</p>
+                  <p className="mt-3 font-serif text-xl leading-snug">{c.title}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{c.summary}</p>
+                  <span className="type-micro mt-4 inline-flex items-center gap-2 text-primary">Open <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ChapterBar({ active }: { active?: string }) {
+  return (
+    <nav aria-label="Prospectus chapters" className="sticky top-16 z-30 border-b border-border bg-background/90 backdrop-blur md:top-20">
+      <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto section-x py-2">
+        <Link to="/prospectus" className={`type-micro shrink-0 rounded-full px-4 py-2 transition-colors ${!active ? "bg-primary !text-primary-foreground" : "hover:text-foreground"}`}>01 Opening</Link>
+        {CHAPTERS.map((c) => (
+          <Link key={c.slug} to={`/prospectus/${c.slug}`} aria-current={active === c.slug ? "page" : undefined}
+            className={`type-micro shrink-0 rounded-full px-4 py-2 transition-colors ${active === c.slug ? "bg-primary !text-primary-foreground" : "hover:text-foreground"}`}>
+            {c.n} {c.short}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+export default function Prospectus() {
+  const { chapter } = useParams();
+  const navigate = useNavigate();
+  const idx = chapter ? CHAPTERS.findIndex((c) => c.slug === chapter) : -1;
+  const current = idx >= 0 ? CHAPTERS[idx] : undefined;
+  const prev = idx > 0 ? `/prospectus/${CHAPTERS[idx - 1].slug}` : idx === 0 ? "/prospectus" : undefined;
+  const next = idx < CHAPTERS.length - 1 ? `/prospectus/${CHAPTERS[idx + 1].slug}` : undefined;
+
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [chapter]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.closest("input,textarea,[role=slider]")) return;
+      if (e.key === "ArrowRight" && next) navigate(next);
+      if (e.key === "ArrowLeft" && prev) navigate(prev);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [next, prev, navigate]);
+
+  if (chapter && !current) return <Navigate to="/prospectus" replace />;
+
+  return (
+    <div className="dark min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <div className="pt-16 md:pt-20">
+        <ChapterBar active={current?.slug} />
+      </div>
+      <motion.main key={chapter ?? "opening"} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+        {current ? (
+          <>
+            <Helmet>
+              <title>{`${current.n} ${current.title} — Dignitas Venture Prospectus`}</title>
+              <meta name="description" content={current.summary} />
+              <link rel="canonical" href={`https://dignitas.pk/prospectus/${current.slug}`} />
+              <meta property="og:title" content={`${current.title} — Dignitas Venture Prospectus`} />
+              <meta property="og:description" content={current.summary} />
+            </Helmet>
+            <current.Component />
+          </>
+        ) : (
+          <Opening />
+        )}
+      </motion.main>
+
+      <section className="section-x border-t border-border py-10">
+        <div className="mx-auto grid max-w-7xl items-center gap-4 sm:grid-cols-3">
+          <div>{prev && <Link to={prev} className="btn-quiet"><ArrowLeft className="h-4 w-4" /> Previous</Link>}</div>
+          <p className="type-micro hidden text-center sm:block">Use ← → to move between chapters</p>
+          <div className="flex justify-end gap-3">
+            {next ? <Link to={next} className="btn-primary">Next: {CHAPTERS[idx + 1].n} <ArrowRight className="h-4 w-4" /></Link>
+              : <Link to="/contact" className="btn-primary">Talk to us <ArrowRight className="h-4 w-4" /></Link>}
+          </div>
         </div>
       </section>
       <SiteFooter />

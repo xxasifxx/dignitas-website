@@ -70,6 +70,7 @@ const App = () => (
             <Route path="/offers/:slug" element={<OfferLanding />} />
             <Route path="/ventures" element={<Ventures />} />
             <Route path="/prospectus" element={<Prospectus />} />
+              <Route path="/prospectus/:chapter" element={<Prospectus />} />
             {/* Demand generation — the one surface where we carry outcome risk. */}
             <Route path="/get-customers" element={<GetCustomers />} />
             <Route path="/get-customers/apply" element={<PipelineApply />} />
