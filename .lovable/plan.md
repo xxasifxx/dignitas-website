@@ -1,59 +1,55 @@
-# The prospectus: what it is for, and how the site should work
+# Prospectus build plan
 
-## 1. What kind of document this is
-Read as a whole, the 18 slides follow the order of an offering document. They are not a brochure.
+## Decisions made (common sense)
+- The prospectus stays a separate document at /prospectus and is linked from the homepage and the menu. The homepage keeps describing what runs today.
+- "Register interest" saves to the existing backend in the leads table that is already used. It also offers WhatsApp. Nothing is described as an investment. The capital seat says "Be informed of the founding round".
+- Slide 07 uses the lumbar support belt version.
+- No numbered tabs. Four sections, and the reader is free to move between them.
 
-| Offering document section | Slides |
-|---|---|
-| Background and precedent | 01, 02, 03 |
-| Track record | 04, 05, 08 |
-| Operating model | 06, 07, 09, 10, 11 |
-| Strategy | 12 |
-| Governance and controls | 13, 14, 15 |
-| Structure | 16 |
-| The offer (December 2026 programme) | 17 |
-| Purpose | 18 |
+## The story in four sections
+The reader moves through the sections in this order. Each section ends by handing off to the next.
 
-It ends with a dated call to action: a proposed December 2026 programme, with founding roles to fill. That means the prospectus is a **recruitment instrument with a deadline**. It is not a description of a company that already exists. The site should be judged on one thing: whether the right people leave knowing their seat and having taken a first step.
+### A. Why Sialkot (01, 02, 03, 12)
+- **Entry:** the 01 headline over the hero photo, then the precedent timeline: 1984 Dry Port, 2001 Airport, 2015 AirSial. A fourth slot, **2026 · in formation**, pulses softly. Clicking it opens the rest of the prospectus.
+- **03:** the existing before/after slider, manufacturing to technology.
+- **12:** a four-rung ladder (contract manufacturing → own product → own brand → own technology). Climbing it fills a "value kept in Pakistan" meter.
+- Hand-off: "So who builds the fourth institution, and how?"
 
-## 2. Who must be persuaded, and of what
-Each reader has to make a different decision.
+### B. What already exists (04, 05, 08, 10)
+- **04:** the six lines of work drawing into one, as built now.
+- **05:** the Impressions Salon numbers counting up. Then the salon's journey is shown as a path: marketing → booking system → professional scissors spec → Sialkot workshop.
+- **08:** pick a job (wedding, product shoot or commercial). A crew of independent specialists assembles around it.
+- **10:** tap the NFC tag on the leather bag and the passport opens. "See a live passport" links to /store.
+- Photographers offer: a season calendar where wedding months fill in, and toggling commercial work and rentals fills the quiet months. A button goes to photo-studio.online.
+- Hand-off: "Here is how new work is decided."
 
-- **Sialkot business families and diaspora capital.** Should I be a founding shareholder? They need precedent, discipline and structure (02, 13, 14, 16).
-- **Experienced operators and potential directors.** Is this more valuable than building alone? (15, 16, 11)
-- **Manufacturers and suppliers.** Should I prepare for the programme, and how is work awarded? (07, 13, 17)
-- **Professionals (machinists, photographers, engineers).** Will my standing be recognized and paid? (11, 08, photographers offer)
-- **Clients and buyers.** Can they deliver across disciplines? (05, 10)
+### C. How it decides (06, 07, 13, 14, 09)
+One undertaking, the **lumbar support belt**, goes through every step. A small tracker on the side shows its progress.
+- **06 Discovery:** check the demand and capability facts, then choose Stop, Pilot or Full feasibility. Stop shows "capital preserved" and still lets the reader continue to see the rest.
+- **07 Development:** drag a scrubber and the belt goes from sketch to materials to prototype to production to boxed.
+- **13 Merit:** three anonymous workshops are scored against fixed criteria. Owners are revealed only after the award.
+- **14 Capital:** drag the belt's three needs (build the team, prototype, fund the first order) onto Founding equity, Development capital or Transaction finance. A wrong match explains why.
+- **09 Shared capability:** the belt's testing lab need is shared with a second enterprise that has an opposite busy season. The demand curves show it.
+- Hand-off: "Who runs this, and who can join."
 
-The same page cannot persuade all five by saying more. It persuades each of them by letting them see their own seat.
+### D. What you would join (11, 15, 16, 17, 18)
+- **11:** pick a trade (machinist, director or coordinator) and climb Junior → Master. Each rung shows its evidence.
+- **15:** a "Build alone / Build within" toggle shows what the founder must supply themselves and what the institution supplies.
+- **16:** tap a structure role (shareholders, board, executives, capital) to see what it gives and what it oversees. Five roadmap steps, with "Form the company" marked current.
+- **17:** pick your area out of six. You see what to prepare and where the December 2026 programme stands.
+- **18 Ending:** the six outcomes link back to the chapters behind them. Then "Where would you sit?" offers Capital, Leadership, Supplier, Professional or Client. Choosing one opens a short register-interest form prefilled with what the reader explored.
 
-## 3. The strongest asset is the precedent
-Slide 02 carries the most weight in the whole deck. Sialkot's merchants paid for their own dry port (1984), airport (2001) and airline (2015) when the state did not provide them. Dignitas is the next item in that line: an institution for developing enterprises, built by the same community, for the same reason.
-
-The site shows this rather than stating it. The timeline runs 1984, 2001, 2015, then a fourth slot, **2026 · in formation**, which is left open. Everything after that explains what fills the slot and who fills it.
-
-## 4. The engine underneath
-Five slides repeat the same gate from different seats (06, 13, 14, 15, 17): define → qualify → evaluate on merit → authorize → verify. That gate is the product. Products, people, facilities and technology pass through it. Its honesty, which is the "not claimed" fine print on every slide, is what makes it credible to people who have been burned before.
-
-The visitor is shown this by running it. One real undertaking, the lumbar support belt, goes through the gate. The visitor scores suppliers blind, matches the right capital and is allowed to choose **Stop**.
-
-## 5. How this connects to the rest of dignitas.pk
-The prospectus describes the institution. The current homepage (clearing house, product passports, events) describes the first systems that institution operates. Slide 10 is where they meet: the passport on the leather bag. In the prospectus, those live pages appear as evidence ("this exists today") and are labelled differently from what is proposed.
-
-## 6. How the site behaves
-- **Entry.** The precedent timeline with the open 2026 slot, then one question: "Where would you sit?" The visitor picks Capital, Leadership, Supplier, Professional or Client. The choice can be skipped and changed at any time.
-- **Four sections, not 18 tabs.** Why Sialkot · How it decides · What exists today · What you would join. The visitor's seat orders the chapters inside each section and marks the ones most relevant to that seat.
-- **Every chapter has one thing to do** that proves its point. These are the interactions from the earlier plan, including the blind supplier scoring, the capital matching, the qualification ladder, the shared-capacity curves and the NFC passport tap.
-- **"Claimed / Not claimed"** is a visible toggle on each chapter, written in plain words.
-- **The ending is built from what the visitor did.** It summarizes their seat, the chapters they spent time on and the next step for that seat in the December 2026 programme, followed by one button: register interest.
-
-## 7. Decisions only you can make
-- Whether "register interest" should save submissions (this uses the existing backend) or just open WhatsApp or email.
-- Whether the prospectus becomes the main story of dignitas.pk, or stays a separate document linked from it.
-- Which seats are actually open now. For example, slide 16 says "no offer of shares", so the Capital seat may need to be "register to be informed" rather than "invest".
+## Throughout
+- Each chapter has a "Claimed / Not claimed" line, taken from its fine print in plain words.
+- A new generated photo for each scene, in gold on charcoal, using the existing fonts.
+- Every interaction works by touch at phone width and by keyboard.
+- Each chapter keeps its own URL so it can be shared.
 
 ## Technical details
-- `registry.ts` entries gain `section`, `seats[]`, `gate?` and `claims {claimed[], notClaimed[]}`.
-- A Zustand store persisted to sessionStorage holds the seat, visited chapters, interaction outcomes and the belt's progress. The seat is also kept in `?seat=` so links can be shared.
-- The pill bar is replaced by a four-section rail on desktop and a sheet on phone.
-- Chapter components go in `src/components/prospectus/chapters/`. Build order: entry with timeline and seat, then the "How it decides" chapters, then the rest, then the ending.
+- `registry.ts` gains `section`, `claims`, and `gate?` for the belt step. All slides are registered in story order.
+- New `src/components/prospectus/chapters/*` (one per chapter); shared helpers in `shared.tsx`.
+- A `useProspectus` Zustand store persisted to sessionStorage holds the belt progress, the chapters visited and the chosen seat.
+- A four-section rail (desktop) and bottom sheet (phone) replace the pill bar.
+- The form inserts into the existing leads table with `source: "prospectus"` and the seat. I'll check the table and its access rules before wiring it.
+- Sitemap entries are added for every chapter. Playwright checks each interaction at 1280px and 390px.
+- Built in four batches, A to D, with a check after each.
