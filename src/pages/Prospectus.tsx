@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ChapterTradition, ChapterLeadership, ChapterInstitution, ChapterCustomer } from "@/components/prospectus/Chapters";
 import skyline from "@/assets/sialkot-skyline.jpg";
 import studio from "@/assets/social-studio.jpg";
 import product from "@/assets/rung-05-own-brand.jpg";
@@ -145,7 +146,12 @@ export default function Prospectus() {
         </div>
       </section>
 
-      <section className="section-x pb-20">
+      <ChapterTradition />
+      <ChapterLeadership />
+      <ChapterInstitution />
+      <ChapterCustomer />
+
+      <section className="section-x section-y border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-wrap gap-3">
           <Link to="/contact" className="btn-primary">Talk to us <ArrowRight className="h-4 w-4" /></Link>
           <Link to="/network" className="btn-quiet">See the network</Link>
