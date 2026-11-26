@@ -91,6 +91,31 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://dignitas.pk/prospectus</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dignitas.pk/prospectus/sialkot</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://dignitas.pk/prospectus/technology</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://dignitas.pk/prospectus/institution</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://dignitas.pk/prospectus/impressions-salon</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://dignitas.pk/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
