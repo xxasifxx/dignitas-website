@@ -9,6 +9,7 @@ import { CHAPTERS, SECTIONS } from "@/components/prospectus/registry";
 import { useProspectus } from "@/stores/prospectusStore";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { List } from "lucide-react";
+import { PathFinder } from "@/components/prospectus/PathFinder";
 import skyline from "@/assets/prosp-hero.jpg";
 import studio from "@/assets/prosp-salon.jpg";
 import product from "@/assets/prosp-cable.jpg";
@@ -149,6 +150,7 @@ function Opening() {
       </section>
 
       <Precedent />
+      <PathFinder />
       <ChapterIndex />
     </>
   );

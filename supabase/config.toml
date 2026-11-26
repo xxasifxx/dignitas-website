@@ -11,3 +11,6 @@ verify_jwt = false
 
 [functions.brand-portal]
 verify_jwt = false
+
+[functions.prospectus-path]
+verify_jwt = false
