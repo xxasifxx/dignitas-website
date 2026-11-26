@@ -6,4 +6,4 @@ Form an independently operable, commercially productive cross-industry enterpris
 
 ## Metric
 
-Paid mandates delivered and accepted under signed agreements, counted each quarter
+Evidenced formation milestones and tested commercial capabilities reached, counted each quarter

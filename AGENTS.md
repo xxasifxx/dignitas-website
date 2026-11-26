@@ -26,6 +26,6 @@ When two sources conflict, the later approved source wins. Do not blend them sil
 - Private founder material stays out of the public bundle.
 
 ## Technical rules
-- Prospectus chapters are registered in `src/components/prospectus/registry.ts` and served at `/prospectus/:chapter`; chapters are reached by navigation.
+- The current prospectus implementation (chapter registry and `/prospectus/:chapter` routes) is historical, not a mandate. Presentation, layout and route decisions come from [docs/website-requirements.md](docs/website-requirements.md).
 - Shopify is being removed as a runtime dependency; do not add new Shopify calls. See [docs/technical-redevelopment.md](docs/technical-redevelopment.md).
 - Route retention is decided by family disposition in [docs/website-requirements.md](docs/website-requirements.md), not by hypothetical installed users.

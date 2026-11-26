@@ -12,13 +12,13 @@ Status: canonical. Facts from read-only production inspection, 26 Nov 2026.
 - Catalogue data: 132 service slugs, 17 offers, 33 practice deliverables, 3 bundles. Treated as old research.
 
 ## Shopify exit
-Shopify is removed as an application runtime dependency by controlled migration, not account deletion.
+Shopify is to be removed as an application runtime dependency (not yet done; still live) by controlled migration, not account deletion.
 1. Inventory and export any real products, variants, images, handles, customers, orders, fulfilments, refunds and outstanding obligations.
 2. Remove Storefront API calls, cart sync, cart state and drawer, and checkout hooks once dependencies and data disposition are verified. Preview uses fixtures.
 3. Only with separate approval: disconnect the store, revoke credentials, cancel billing. No live deletion or disconnection is authorised now.
 No substitute cart or payment stack is built for parity. Shopify consulting as a service capability is separate from using Shopify for Dignitas's own site.
 
-Prototype code and sample data (passports, ESPR scoring, catalogue) are archived where they may be reused. Actual business records are preserved. No preservation constraint is imposed for a hypothetical installed base.
+Prototype code and sample data (passports, ESPR scoring, catalogue) are to be archived where they may be reused. Actual business records are preserved. No preservation constraint is imposed for a hypothetical installed base.
 
 ## Data domains
 Required record types, to be implemented only when a journey needs them and after checking whether the selected ERP covers them:

@@ -29,4 +29,4 @@ Use anonymous illustrative examples in public unless the named party has approve
 - **photo-studio.online** — a working preview. **dignitas-events.com** — demo businesses and prices. Neither counts as an operating network or evidence of real suppliers.
 
 ## Pricing
-No prices are public until approved and sourced. Some prices in the Founding-Studio Dossier are working figures. The legacy retail formula (1.5× wholesale) and fixed exchange rate apply to the archived storefront only.
+No new prices are published until approved and sourced; prices still shown on legacy pages are designated for removal pending implementation. Some prices in the Founding-Studio Dossier are working figures. The legacy retail formula (1.5× wholesale) and fixed exchange rate apply only to the legacy storefront, which is designated for archiving.

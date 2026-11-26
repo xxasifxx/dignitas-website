@@ -34,7 +34,7 @@ Status: canonical. Sources below were supplied to the agent as summaries in the 
 | `roadmap.md` | Replaced | Page-list roadmap built on the consortium model; history in git |
 | `docs/dignitas-clearing-house-model.md` | Superseded, kept | Clearing-house model rejected by founder |
 | `docs/brand-coherence-review.md` | Superseded, kept | Agency practices and lead guarantee no longer current |
-| `.lovable/plan/*.md` (7 files) | Superseded, kept | Historical plans; each carries a notice |
+| `.lovable/plan/*.md` (7 files) | Superseded, kept | Historical plans; each carries a supersession notice |
 | Project memory notes (luxury dark/gold, Shopify stack, pricing, ESPR, passports, fast-track, manufacturer portal, launch) | Historical | Index marked; AGENTS.md governs |
 
 ## Conflicts resolved
@@ -42,7 +42,7 @@ Status: canonical. Sources below were supplied to the agent as summaries in the 
 - Keep legacy NFC routes vs no installed base → disposition by requirement; DB shows no units.
 - Charcoal/gold luxury vs petrol green/navy/ivory → prospectus artwork reference.
 - Passport views as metric vs evidence of formation and paid mandates → latter.
-- Qualified-lead guarantee and offers → removed from public; no guarantees.
+- Qualified-lead guarantee and offers → designated for removal from public pages pending implementation; still live until then. No new guarantees.
 
 ## Unresolved decisions
 - Foundational equity, board and reserved-authority terms.
