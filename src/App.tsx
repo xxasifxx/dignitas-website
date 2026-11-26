@@ -14,6 +14,7 @@ import Pakistan from "./pages/Pakistan";
 import CustomOrder from "./pages/CustomOrder";
 import NotFound from "./pages/NotFound";
 import About from "./pages/About";
+import Founding from "./pages/Founding";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Offers from "./pages/Offers";
@@ -52,6 +53,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
+            <Route path="/founding" element={<Founding />} />
             <Route path="/how-it-works" element={<NetworkPage />} />
             <Route path="/how-it-works/trust-standard" element={<NetworkPage />} />
             <Route path="/how-it-works/commitment-and-recourse" element={<NetworkPage />} />

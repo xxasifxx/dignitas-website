@@ -90,7 +90,7 @@ export const CHAPTER_PAGES: Record<string, { to: string; label: string }> = {
   "shared-capabilities": { to: "/how-it-works/shared-infrastructure", label: "Shared infrastructure" },
   "professional-standard": { to: "/operate", label: "Operate with Dignitas" },
   leadership: { to: "/how-it-works/network-governance", label: "Network governance" },
-  founding: { to: "/about", label: "About Dignitas" },
+  founding: { to: "/founding", label: "Founding Dignitas, 2026" },
   programme: { to: "/build-with-dignitas", label: "Build with Dignitas" },
   allocation: { to: "/how-it-works/commitment-and-recourse", label: "How payments are held and released" },
   prosperity: { to: "/ventures", label: "Dignitas ventures" },

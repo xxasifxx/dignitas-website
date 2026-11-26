@@ -182,14 +182,14 @@ function Precedent() {
             </motion.li>
           ))}
           <motion.li initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 1.3 }} className="relative">
-            <Link to="/about" className="group block">
+            <Link to="/founding" className="group block">
               <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-dashed border-primary bg-background">
                 <span className="absolute inset-0 animate-ping rounded-full border border-primary/40" />
                 <ArrowRight className="h-4 w-4 text-primary" />
               </span>
               <p className="mt-4 font-serif text-4xl text-primary">2026</p>
               <p className="mt-1 font-serif text-xl">In formation</p>
-              <p className="mt-1 text-sm text-muted-foreground">Dignitas is founded as an institution for building enterprises. About Dignitas <span className="text-primary transition-transform group-hover:translate-x-1">→</span></p>
+              <p className="mt-1 text-sm text-muted-foreground">Dignitas is founded as an institution for building enterprises. Where the founding stands <span className="text-primary transition-transform group-hover:translate-x-1">→</span></p>
             </Link>
           </motion.li>
         </ol>
