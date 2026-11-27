@@ -133,6 +133,9 @@ import pr_p2_commerce from "@/assets/pros/p2-commerce.jpg.asset.json";
 import pr_p2_governance from "@/assets/pros/p2-governance.jpg.asset.json";
 import pr_p2_hero from "@/assets/pros/p2-hero.jpg.asset.json";
 import pr_p2_systems from "@/assets/pros/p2-systems.jpg.asset.json";
+import pr_p2_commerce_story from "@/assets/pros/p2-commerce-story.jpg.asset.json";
+import pr_p2_engineering_story from "@/assets/pros/p2-engineering-story.jpg.asset.json";
+import pr_p2_governance_story from "@/assets/pros/p2-governance-story.jpg.asset.json";
 import pr_p2_probe from "@/assets/pros/p2-probe.jpg.asset.json";
 import pr_p3_caliper from "@/assets/pros/p3-caliper.jpg.asset.json";
 import pr_p3_hero from "@/assets/pros/p3-hero.jpg.asset.json";
@@ -289,6 +292,9 @@ export const IMAGES = {
   pr_p2_hero: img(pr_p2_hero.url, "Illustration: CAD and schedule workstation"),
   pr_p2_systems: img(pr_p2_systems.url, "Illustration: engineering and planning workstation", "50% 43%"),
   pr_p2_commerce: img(pr_p2_commerce.url, "Illustration: scanning shipping cartons"),
+  pr_p2_commerce_story: img(pr_p2_commerce_story.url, "Editorial illustration of a parcel-handling operation"),
+  pr_p2_engineering_story: img(pr_p2_engineering_story.url, "Editorial illustration of precision measurement equipment"),
+  pr_p2_governance_story: img(pr_p2_governance_story.url, "Editorial illustration of a project planning desk"),
   pr_p2_probe: img(pr_p2_probe.url, "Illustration: measuring probe on machined part"),
   pr_p2_governance: img(pr_p2_governance.url, "Illustration: project planning desk"),
   pr_p3_hero: img(pr_p3_hero.url, "Illustration: CNC machining hall"),

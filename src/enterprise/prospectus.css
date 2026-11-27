@@ -554,3 +554,136 @@
   .pxs-foot { display: block; padding: 22px; }
   .pxs-foot p { margin-top: 12px; }
 }
+
+/* ---- Tab 02 corrected editorial spreads: commerce, engineering, governance ---- */
+.pxm-revision-scrim { padding: 0; }
+.pxr {
+  --pxr-paper: #f1ecdf;
+  --pxr-ink: #102d2c;
+  --pxr-gold: #b49551;
+  width: 100%;
+  height: 100%;
+  max-height: 100vh;
+  background: var(--pxr-paper);
+  color: var(--pxr-ink);
+  font-family: Arial, sans-serif;
+}
+.pxr-folio { max-width: 1440px; min-height: 100%; margin: auto; padding: 0 4.2% 24px; }
+.pxr-head {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 7px 0;
+  border-bottom: 1px solid #aa985c66;
+  background: var(--pxr-paper);
+  color: #896c32;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.pxr-head span:first-child { min-width: 0; }
+.pxr-head span:nth-child(2) { margin-left: auto; text-align: right; }
+.pxr-head button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.pxr-head button svg { width: 20px; height: 20px; }
+.pxr h2 {
+  margin: 0 0 16px;
+  color: var(--pxr-ink);
+  font-family: Georgia, "Liberation Serif", serif;
+  font-size: clamp(39px, 4.6vw, 69px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.038em;
+}
+.pxr h2 em { font-weight: 400; }
+.pxr h3 { margin: 0 0 3px; font-family: Georgia, "Liberation Serif", serif; font-size: 21px; font-weight: 400; line-height: 1.14; }
+.pxr p { margin: 0; font-size: 14px; line-height: 1.55; }
+.pxr .pxr-intro { max-width: 620px; font-size: 17px; }
+.pxr .pxr-eyebrow { margin: 0 0 13px; color: #896c32; font-size: 10px; font-weight: 700; letter-spacing: .19em; line-height: 1.4; text-transform: uppercase; }
+.pxr-art { position: relative; min-width: 0; margin: 0; overflow: hidden; background: #173432; }
+.pxr-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pxr-art figcaption { position: absolute; right: 0; bottom: 0; padding: 5px 9px; background: #102c2bdb; color: #f1ecdf; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+.pxr-year { display: block; margin: 2px 0 8px; color: #9b7a3a; font-family: Georgia, serif; font-size: 24px; font-style: italic; }
+.pxr-recordline { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid #c8bfa8; }
+.pxr-recordline:last-child { border-bottom: 0; }
+.pxr-recordline .pxr-year { font-size: 18px; }
+.pxr-recordline h3 { font-size: 18px; }
+.pxr-recordline p { font-size: 13px; }
+.pxr-transfer { display: grid; grid-template-columns: 175px 1fr; align-items: start; gap: 22px; margin-top: 25px; padding: 17px 0 12px; border-top: 1px solid #b59d60; }
+.pxr-transfer span { padding-top: 5px; color: #9b7a3a; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.pxr-transfer p { font-family: Georgia, serif; font-size: 23px; line-height: 1.25; }
+.pxr .pxr-provenance { padding-bottom: 10px; color: #686e62; font-size: 10px; line-height: 1.4; }
+.pxr-tradehero { display: grid; grid-template-columns: 1.28fr .72fr; align-items: center; gap: 30px; margin: 24px 0; }
+.pxr-tradehero .pxr-art { height: 244px; }
+.pxr-tradebody { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; }
+.pxr-marketnote { padding-top: 15px; border-top: 1px solid #bba570; }
+.pxr-numbers { align-self: start; padding: 23px 25px; background: #102c2c; color: #f0eadb; }
+.pxr-numbers .pxr-eyebrow { color: #d6bb78; }
+.pxr-economic { display: grid; margin: 12px 0 15px; }
+.pxr-economic > div { display: grid; grid-template-columns: 100px 1fr; align-items: start; gap: 14px; padding: 11px 0; border-bottom: 1px solid #bfa66a66; }
+.pxr-economic > div:last-child { border: 0; }
+.pxr-economic strong { color: #e9cc87; font-family: Georgia, serif; font-size: 26px; font-style: italic; font-weight: 400; }
+.pxr-economic span { font-size: 13px; line-height: 1.45; }
+.pxr .pxr-receipts { padding-top: 13px; border-top: 1px solid #bfa66a66; font-size: 13px; }
+.pxr-enghero { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: 36px; margin: 24px 0 26px; }
+.pxr-enghero .pxr-art { height: 300px; clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%); }
+.pxr-enghero .pxr-art figcaption { right: auto; left: 0; }
+.pxr-enghero h2 { max-width: 660px; }
+.pxr-engbody { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.pxr-engrecord { padding-top: 14px; border-top: 1px solid #bba570; }
+.pxr-assurance { align-self: start; padding: 19px 23px; border-top: 3px solid #ac9358; background: #e1dbcd; }
+.pxr-assurance .pxr-eyebrow { margin-bottom: 11px; }
+.pxr-assurance dl { margin: 0; }
+.pxr-assurance dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px solid #bcb39b; }
+.pxr-assurance dt { font-family: Georgia, serif; font-size: 19px; }
+.pxr-assurance dd { margin: 0; font-size: 12px; line-height: 1.45; }
+.pxr .pxr-small { margin-top: 12px; color: #5e6459; font-size: 11px; }
+.pxm-governance { --pxr-paper: #e9e4d7; }
+.pxr-govhero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 36px; margin: 24px 0 25px; }
+.pxr-govhero .pxr-art { height: 270px; }
+.pxr-govbody { display: grid; grid-template-columns: 1.3fr .7fr; gap: 35px; }
+.pxr-govrecord { padding-top: 15px; border-top: 1px solid #b49b5e; }
+.pxr-govrecord .pxr-recordline { grid-template-columns: 105px 1fr; }
+.pxr-qualification { align-self: start; padding: 23px 25px; border-left: 4px solid #b89b54; background: #102c2b; color: #f1ecdf; }
+.pxr-qualification .pxr-eyebrow { color: #d6bb78; }
+.pxr-award { margin: 4px 0 8px; color: #e2c478; font-family: Georgia, serif; font-size: 61px; font-style: italic; line-height: 1; }
+.pxr .pxr-date2 { margin-bottom: 16px; color: #e6d6aa; font-size: 14px; line-height: 1.35; }
+.pxr .pxr-rule { margin-top: 16px; padding-top: 13px; border-top: 1px solid #b49b5e66; font-family: Georgia, serif; font-size: 21px; line-height: 1.3; }
+.pxr-qualification .pxr-small { color: #cbd0c3; }
+
+@media (max-width: 700px) {
+  .pxr-folio { padding: 0 18px 22px; }
+  .pxr-head { min-height: 55px; gap: 9px; font-size: 9px; letter-spacing: .1em; }
+  .pxr-head span:first-child { font-size: 8px; }
+  .pxr-head span:nth-child(2) { max-width: 130px; font-size: 9px; }
+  .pxr-head button { width: 30px; height: 30px; }
+  .pxr h2 { max-width: 90%; font-size: clamp(32px, 9.7vw, 43px); overflow-wrap: break-word; }
+  .pxr .pxr-intro { font-size: 16px; }
+  .pxr-tradehero, .pxr-tradebody, .pxr-enghero, .pxr-engbody, .pxr-govhero, .pxr-govbody { grid-template-columns: 1fr; gap: 18px; margin-top: 18px; margin-bottom: 20px; }
+  .pxr-tradehero .pxr-art, .pxr-enghero .pxr-art, .pxr-govhero .pxr-art { height: 210px; clip-path: none; }
+  .pxr-enghero .pxr-art { grid-row: 2; }
+  .pxr-transfer { grid-template-columns: 1fr; gap: 6px; margin-top: 18px; padding-top: 13px; }
+  .pxr-transfer p { font-size: 22px; }
+  .pxr-recordline, .pxr-govrecord .pxr-recordline { grid-template-columns: 65px 1fr; gap: 10px; }
+  .pxr-recordline .pxr-year { font-size: 16px; }
+  .pxr-numbers, .pxr-qualification, .pxr-assurance { padding: 19px; }
+  .pxr-economic > div { grid-template-columns: 86px 1fr; }
+}

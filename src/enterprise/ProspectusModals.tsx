@@ -5,15 +5,19 @@ import { Link } from "react-router-dom";
 import { ArrowRight, X } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES, type SiteImage } from "./assets";
+import { CommerceRevision, EngineeringRevision, GovernanceRevision } from "./ProspectusRevisions";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
-export type Kind = "machinery" | "products" | "planning" | "systems";
+export type Kind = "machinery" | "products" | "planning" | "systems" | "commerce" | "engineering" | "governance";
 
-/** Strip photo (by image) → modal kind, for tab 01. */
+/** Strip photo (by image) → modal kind. */
 export const STRIP_MODALS: Partial<Record<string, Kind>> = {
   [IMAGES.pr_p1_cnc.src]: "machinery",
   [IMAGES.pr_p1_goods.src]: "products",
   [IMAGES.pr_p1_drafting.src]: "planning",
+  [IMAGES.pr_p2_commerce.src]: "commerce",
+  [IMAGES.pr_p2_probe.src]: "engineering",
+  [IMAGES.pr_p2_governance.src]: "governance",
 };
 
 const CROSS: Record<Kind, Text> = {
@@ -21,15 +25,22 @@ const CROSS: Record<Kind, Text> = {
   products: T("Cross-industry competence", "صنعتوں کے پار مہارت"),
   planning: T("The commercial mandate", "تجارتی مینڈیٹ"),
   systems: T("Enterprise systems", "انٹرپرائز نظام"),
+  commerce: T("Commercial development & global commerce", "Commercial development & global commerce"),
+  engineering: T("Engineering & technical assurance", "Engineering & technical assurance"),
+  governance: T("Project governance", "Project governance"),
 };
 
 /** Hero photo (by tab) → modal kind. */
 export const HERO_MODALS: Partial<Record<string, Kind>> = { capability: "systems" };
 
+const REVISION_KINDS: Kind[] = ["commerce", "engineering", "governance"];
+const REVISION_NUMBERS: Partial<Record<Kind, string>> = { commerce: "02", engineering: "03", governance: "04" };
+
 function Shell({ kind, onClose, children }: { kind: Kind; onClose: () => void; children: React.ReactNode }) {
   const { t } = useLocale();
   const box = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const revision = REVISION_KINDS.includes(kind);
   useLayoutEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     closeBtn.current?.focus({ preventScroll: true });
@@ -46,13 +57,26 @@ function Shell({ kind, onClose, children }: { kind: Kind; onClose: () => void; c
     }
   };
   return createPortal(
-    <div className="pxm-scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={box} className={`pxm pxm-${kind}`} role="dialog" aria-modal="true" aria-labelledby="pxm-title" onKeyDown={onKey}>
-        <header className="pxm-bar">
-          <p>{t(T("Prospectus", "پراسپیکٹس"))} / {kind === "systems" ? "02" : "01"} — {t(CROSS[kind])}</p>
-          <button ref={closeBtn} type="button" onClick={onClose} aria-label={t(T("Close", "بند کریں"))}><X aria-hidden /></button>
-        </header>
-        <div className="pxm-body">{children}</div>
+    <div className={`pxm-scrim${revision ? " pxm-revision-scrim" : ""}`} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div ref={box} className={`pxm pxm-${kind}${revision ? " pxr" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pxm-title" onKeyDown={onKey} lang={revision ? "en" : undefined} dir={revision ? "ltr" : undefined}>
+        {revision ? (
+          <div className="pxr-folio">
+            <header className="pxr-head">
+              <span>DIGNITAS / FOUNDING CAPABILITY</span>
+              <span>02 · {REVISION_NUMBERS[kind]} / {t(CROSS[kind])}</span>
+              <button ref={closeBtn} type="button" onClick={onClose} aria-label={`Close ${CROSS[kind].en}`}><X aria-hidden /></button>
+            </header>
+            {children}
+          </div>
+        ) : (
+          <>
+            <header className="pxm-bar">
+              <p>{t(T("Prospectus", "پراسپیکٹس"))} / {kind === "systems" ? "02" : "01"} — {t(CROSS[kind])}</p>
+              <button ref={closeBtn} type="button" onClick={onClose} aria-label={t(T("Close", "بند کریں"))}><X aria-hidden /></button>
+            </header>
+            <div className="pxm-body">{children}</div>
+          </>
+        )}
       </div>
     </div>,
     document.body,
@@ -286,7 +310,13 @@ function Systems() {
 export function ProspectusModal({ kind, onClose }: { kind: Kind; onClose: () => void }) {
   return (
     <Shell kind={kind} onClose={onClose}>
-      {kind === "machinery" ? <Machinery /> : kind === "products" ? <Products /> : kind === "systems" ? <Systems /> : <Planning />}
+      {kind === "machinery" ? <Machinery />
+        : kind === "products" ? <Products />
+        : kind === "systems" ? <Systems />
+        : kind === "commerce" ? <CommerceRevision />
+        : kind === "engineering" ? <EngineeringRevision />
+        : kind === "governance" ? <GovernanceRevision />
+        : <Planning />}
     </Shell>
   );
 }

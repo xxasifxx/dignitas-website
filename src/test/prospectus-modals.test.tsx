@@ -36,3 +36,29 @@ describe("founding capability hero modal", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
+
+describe("founding capability strip modals", () => {
+  it("each strip photo opens its corrected editorial story", () => {
+    render(<MemoryRouter initialEntries={["/prospectus?tab=capability"]}><LocaleProvider><ProspectusTabs /></LocaleProvider></MemoryRouter>);
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".pt-strip-btn");
+    expect(buttons).toHaveLength(3);
+    const titles = [/The economics of putting resources to work/, /The integrity of the result/, /From managing projects to establishing undertakings/];
+    const evidence = [/2016–18/, /New Jersey Institute of Technology in 2018/, /Project Management Professional · Awarded 2024/];
+    buttons.forEach((button, index) => {
+      fireEvent.click(button);
+      const dialog = screen.getByRole("dialog");
+      expect(within(dialog).getByRole("heading", { level: 2 }).textContent).toMatch(titles[index]);
+      expect(dialog.textContent).toMatch(evidence[index]);
+      expect(dialog.querySelectorAll(".pxr-recordline")).toHaveLength(3);
+      fireEvent.keyDown(dialog, { key: "Escape" });
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+  });
+
+  it("keeps the assurance example and maturity limits explicit", () => {
+    render(<MemoryRouter initialEntries={["/prospectus?tab=capability"]}><LocaleProvider><ProspectusTabs /></LocaleProvider></MemoryRouter>);
+    fireEvent.click(document.querySelectorAll<HTMLButtonElement>(".pt-strip-btn")[1]);
+    expect(screen.getByRole("dialog").textContent).toContain("not a claim of completed system deployment");
+    expect(screen.getByRole("dialog").textContent).toContain("No independent engineering licence or product certification is asserted");
+  });
+});
