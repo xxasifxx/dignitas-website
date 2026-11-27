@@ -36,7 +36,7 @@ describe("undertakings stories", () => {
     const photo = screen.getByRole("button", { name: /Cosmetology shears/ });
     photo.focus();
     fireEvent.click(photo);
-    expect(screen.getByRole("dialog")).toHaveTextContent(/appointment\./);
+    expect(screen.getByRole("dialog")).toHaveTextContent(/Professional\s*Instruments/);
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
     await raf();
     expect(screen.queryByRole("dialog")).toBeNull();
