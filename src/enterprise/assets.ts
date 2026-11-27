@@ -83,6 +83,11 @@ import orgMeters from "@/assets/und/org-04-utility-meters.png.asset.json";
 import orgInvoice from "@/assets/und/org-05-utility-invoice.png.asset.json";
 import orgDash from "@/assets/und/org-06-enterprise-dashboard.png.asset.json";
 import orgRacks from "@/assets/und/org-07-server-racks.png.asset.json";
+import pfHouse from "@/assets/und/pf-01-state-house-background-2.png.asset.json";
+import pfDossier from "@/assets/und/pf-02-procurement-dossier-and-pen.png.asset.json";
+import pfBespoke from "@/assets/und/pf-03-bespoke-software-development.png.asset.json";
+import pfProduct from "@/assets/und/pf-04-established-enterprise-product.png.asset.json";
+import pfPartner from "@/assets/und/pf-05-commercial-partnership.png.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -188,6 +193,11 @@ export const IMAGES = {
   orgInvoice: img(orgInvoice.url, "Illustration: utility invoices", "50% 50%"),
   orgDash: img(orgDash.url, "Illustration: reporting dashboard", "50% 50%"),
   orgRacks: img(orgRacks.url, "Illustration: server racks", "50% 50%"),
+  pfHouse: img(pfHouse.url, "Illustration: state house dome at dusk", "50% 50%"),
+  pfDossier: img(pfDossier.url, "Illustration: procurement document and pen", "50% 50%"),
+  pfBespoke: img(pfBespoke.url, "Illustration: developer at work", "50% 50%"),
+  pfProduct: img(pfProduct.url, "Illustration: software product dashboard", "50% 50%"),
+  pfPartner: img(pfPartner.url, "Illustration: handshake", "50% 50%"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",
