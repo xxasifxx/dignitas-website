@@ -150,11 +150,11 @@ export default function Undertakings() {
           <p>{t(C.ph.p)}</p>
           <Cta intent="requirement" label={C.ph.cta} />
         </div>
-        <Frame className="u-a" img={IMAGES.u_photographyBridalPortrait} ar={1.458} awaiting="" />
-        <Frame className="u-b" img={IMAGES.u_photographyCinemaCamera} ar={1.511} awaiting="" />
-        <Frame className="u-c" img={IMAGES.u_photographyDrone} ar={2.612} awaiting="" />
-        <Frame className="u-d" img={IMAGES.u_photographyLighting} ar={2.422} awaiting="" />
-        <Frame className="u-e" img={IMAGES.u_photographyEditingWorkstation} ar={2.083} awaiting="" />
+        <Frame className="u-a" img={IMAGES.u_photographyBridalPortrait} ar={1.284} awaiting="" />
+        <Frame className="u-b" img={IMAGES.u_photographyCinemaCamera} ar={1.282} awaiting="" />
+        <Frame className="u-c" img={IMAGES.u_photographyDrone} ar={1.198} awaiting="" />
+        <Frame className="u-d" img={IMAGES.u_photographyLighting} ar={1.219} awaiting="" />
+        <Frame className="u-e" img={IMAGES.u_photographyEditingWorkstation} ar={1.198} awaiting="" />
       </section>
     </div>
   );
