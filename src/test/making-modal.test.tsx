@@ -11,8 +11,8 @@ describe("jacket drawing modal", () => {
     fireEvent.click(container.querySelector('[data-modal="mfg-drawing"]') as HTMLElement);
     const dialog = screen.getByRole("dialog");
     expect(dialog.textContent).toMatch(/What Deserves\s*to Be Made\?/);
-    expect(dialog.querySelectorAll(".mk-questions li")).toHaveLength(4);
-    expect(dialog.querySelectorAll(".mk-details img")).toHaveLength(5);
+    expect(dialog.querySelectorAll(".ms-questions li")).toHaveLength(4);
+    expect(dialog.querySelectorAll(".ms-thumbs img")).toHaveLength(5);
     fireEvent.keyDown(dialog, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
   });

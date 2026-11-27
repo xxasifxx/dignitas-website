@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, Layers, Shirt, Triangle, X } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES } from "./assets";
+import { aspect, pos } from "./modalLayers";
 import "./capability.css";
 
 const T = {
@@ -47,34 +48,32 @@ export default function MakingModal({ onClose }: { onClose: () => void }) {
   };
   const lines = T.title[locale === "ur" ? "ur" : "en"];
   return (
-    <div ref={box} className="cap mk" role="dialog" aria-modal="true" aria-labelledby="mk-title" onKeyDown={onKey}>
-      <section className="cap-hero mk-hero">
-        <img className="cap-hero-img" src={IMAGES.artHero.src} alt={IMAGES.artHero.subject} />
-        <div className="cap-top">
-          <p className="cap-crumb"><span className="cap-brand">Dignitas</span><span className="mk-crumb">{t(T.crumb)}</span></p>
-          <button ref={closeBtn} type="button" className="cap-close" onClick={onClose} aria-label={t(T.close)}><X aria-hidden="true" /></button>
+    <div ref={box} className="cap sm st ms" role="dialog" aria-modal="true" aria-labelledby="ms-title" onKeyDown={onKey}>
+      <div className="sm-stage" style={aspect("making")}>
+        <img className="sm-img st-hero" style={pos("making", "artHero")} src={IMAGES.artHero.src} alt={IMAGES.artHero.subject} />
+        <img className="sm-img st-thumb fs-dk" style={pos("making", "artFabric")} src={IMAGES.artFabric.src} alt={IMAGES.artFabric.subject} />
+        <img className="sm-img st-thumb fs-dk" style={pos("making", "artSeam")} src={IMAGES.artSeam.src} alt={IMAGES.artSeam.subject} />
+        <img className="sm-img st-thumb fs-dk" style={pos("making", "artZip")} src={IMAGES.artZip.src} alt={IMAGES.artZip.subject} />
+        <img className="sm-img st-thumb fs-dk" style={pos("making", "artButton")} src={IMAGES.artButton.src} alt={IMAGES.artButton.subject} />
+        <img className="sm-img st-thumb fs-dk" style={pos("making", "artCuff")} src={IMAGES.artCuff.src} alt={IMAGES.artCuff.subject} />
+        <img className="sm-img ms-sleeve" style={pos("making", "artSleeve")} src={IMAGES.artSleeve.src} alt={IMAGES.artSleeve.subject} />
+        <div className="sm-top">
+          <p className="sm-crumb"><span className="sm-brand">Dignitas</span><span>{t(T.crumb)}</span></p>
+          <button ref={closeBtn} type="button" className="sm-close" onClick={onClose} aria-label={t(T.close)}><X aria-hidden="true" /></button>
         </div>
-        <div className="cap-intro">
-          <h2 id="mk-title" className="mk-title">{lines.map((l) => <span key={l}>{l}</span>)}</h2>
-          <p className="cap-dek">{t(T.dek)}</p>
-          <p className="cap-body">{t(T.body)}</p>
+        <div className="sm-intro st-intro">
+          <h2 id="ms-title">{lines.map((l) => <span key={l}>{l}</span>)}</h2>
+          <p className="st-dek">{t(T.dek)}</p>
+          <p className="st-body">{t(T.body)}</p>
         </div>
-        <blockquote className="mk-quote"><p>{t(T.quote)}</p></blockquote>
-      </section>
-
-      <div className="mk-lower">
-        <div className="mk-main">
-          <ul className="mk-details">
-            {DETAILS.map((k) => <li key={k}><img src={IMAGES[k].src} alt={IMAGES[k].subject} loading="lazy" /></li>)}
-          </ul>
-          <ol className="mk-questions">
-            {QUESTIONS.map(({ icon: Icon, h, p }) => (
-              <li key={h.en}><Icon aria-hidden="true" strokeWidth={1.2} /><div><h4>{t(h)}</h4><p>{t(p)}</p></div></li>
-            ))}
-          </ol>
-          <Link className="home-btn is-gold mk-action" to="/contact?intent=capability">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
-        </div>
-        <img className="mk-sleeve" src={IMAGES.artSleeve.src} alt={IMAGES.artSleeve.subject} loading="lazy" />
+        <blockquote className="ms-quote"><p>{t(T.quote)}</p></blockquote>
+        <ul className="ms-thumbs fs-mb">{DETAILS.map((k) => <li key={k}><img src={IMAGES[k].src} alt={IMAGES[k].subject} loading="lazy" /></li>)}</ul>
+        <ol className="ms-questions">
+          {QUESTIONS.map(({ icon: Icon, h, p }) => (
+            <li key={h.en}><Icon aria-hidden="true" strokeWidth={1.1} /><div><h3>{t(h)}</h3><p>{t(p)}</p></div></li>
+          ))}
+        </ol>
+        <Link className="sm-action ms-action" to="/contact?intent=capability">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
       </div>
     </div>
   );

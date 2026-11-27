@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, FileSearch, Layers, BarChart3, Network, X } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES } from "./assets";
+import { aspect, pos } from "./modalLayers";
 import "./capability.css";
 
 const T = {
@@ -53,13 +54,17 @@ export default function OriginationModal({ onClose }: { onClose: () => void }) {
     }
   };
   const lines = T.title[locale === "ur" ? "ur" : "en"];
-  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
+  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} style={pos("org", k)} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
   return (
     <div ref={box} className="cap sm og" role="dialog" aria-modal="true" aria-labelledby="og-title" onKeyDown={onKey}>
-      <div className="sm-stage og-stage">
+      <div className="sm-stage og-stage" style={aspect("org")}>
         {I("orgHouse", "og-house")}
         {I("orgDossier", "og-dossier")}
         {I("orgPen", "og-pen")}
+        <img className="sm-img fs-dk" style={pos("org", "orgMeters")} src={IMAGES.orgMeters.src} alt="" aria-hidden="true" />
+        <img className="sm-img fs-dk" style={pos("org", "orgInvoice")} src={IMAGES.orgInvoice.src} alt="" aria-hidden="true" />
+        <img className="sm-img fs-dk" style={pos("org", "orgDash")} src={IMAGES.orgDash.src} alt="" aria-hidden="true" />
+        <img className="sm-img fs-dk" style={pos("org", "orgRacks")} src={IMAGES.orgRacks.src} alt="" aria-hidden="true" />
         <div className="sm-top">
           <p className="sm-crumb"><span className="sm-brand">Dignitas</span><span>{t(T.crumb)}</span></p>
           <button ref={closeBtn} type="button" className="sm-close" onClick={onClose} aria-label={t(T.close)}><X aria-hidden="true" /></button>
@@ -72,7 +77,7 @@ export default function OriginationModal({ onClose }: { onClose: () => void }) {
         <ul className="og-layers">
           {LAYERS.map((l) => (
             <li key={l.k.en}>
-              <img src={IMAGES[l.img].src} alt={IMAGES[l.img].subject} loading="lazy" />
+              <img src={IMAGES[l.img].src} alt={IMAGES[l.img].subject} className="fs-mb" loading="lazy" />
               <div><h3 className="sm-k">{t(l.k)}</h3><p>{t(l.p)}</p></div>
             </li>
           ))}

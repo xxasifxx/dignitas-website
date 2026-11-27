@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Boxes, RefreshCw, ShieldCheck, Truck, Users, Wallet, X } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES } from "./assets";
+import { aspect, pos } from "./modalLayers";
 import "./capability.css";
 
 const T = {
@@ -85,33 +86,33 @@ export default function ModelsModal({ onClose }: { onClose: () => void }) {
   };
   const lines = T.title[locale === "ur" ? "ur" : "en"];
   return (
-    <div ref={box} className="cap bm" role="dialog" aria-modal="true" aria-labelledby="bm-title" onKeyDown={onKey}>
-      <section className="bm-hero">
-        <img className="bm-hero-img" src={IMAGES.bizHero.src} alt={IMAGES.bizHero.subject} />
-        <div className="cap-top">
-          <p className="cap-crumb"><span className="cap-brand">Dignitas</span><span className="bm-crumb">{t(T.crumbA)} / {t(T.crumbB)}</span></p>
-          <button ref={closeBtn} type="button" className="cap-close" onClick={onClose} aria-label={t(T.close)}><X aria-hidden="true" /></button>
+    <div ref={box} className="cap sm st bs" role="dialog" aria-modal="true" aria-labelledby="bs-title" onKeyDown={onKey}>
+      <div className="sm-stage" style={aspect("models")}>
+        <img className="sm-img bs-hero" style={pos("models", "bizHero")} src={IMAGES.bizHero.src} alt={IMAGES.bizHero.subject} />
+        <img className="sm-img bs-strip fs-dk" style={pos("models", "bizContract")} src={IMAGES.bizContract.src} alt={IMAGES.bizContract.subject} />
+        <img className="sm-img bs-strip fs-dk" style={pos("models", "bizWholesale")} src={IMAGES.bizWholesale.src} alt={IMAGES.bizWholesale.subject} />
+        <img className="sm-img bs-strip fs-dk" style={pos("models", "bizRetail")} src={IMAGES.bizRetail.src} alt={IMAGES.bizRetail.subject} />
+        <img className="sm-img bs-strip fs-dk" style={pos("models", "bizBrand")} src={IMAGES.bizBrand.src} alt={IMAGES.bizBrand.subject} />
+        <div className="sm-top">
+          <p className="sm-crumb"><span className="sm-brand">Dignitas</span><span>{t(T.crumbA)} / {t(T.crumbB)}</span></p>
+          <button ref={closeBtn} type="button" className="sm-close" onClick={onClose} aria-label={t(T.close)}><X aria-hidden="true" /></button>
         </div>
-        <div className="bm-intro">
-          <p className="bm-kicker">{t(T.kicker)}</p>
-          <h2 id="bm-title">{lines.map((l) => <span key={l}>{l}</span>)}</h2>
-          <p className="bm-dek">{t(T.dek)}</p>
-          <p className="bm-body">{t(T.body)}</p>
+        <div className="sm-intro st-intro">
+          <p className="st-kicker">{t(T.kicker)}</p>
+          <h2 id="bs-title">{lines.map((l) => <span key={l}>{l}</span>)}</h2>
+          <p className="st-dek">{t(T.dek)}</p>
+          <p className="st-body">{t(T.body)}</p>
         </div>
-      </section>
-
-      <ol className="bm-models">
-        {MODELS.map((m) => (
-          <li key={m.h.en}>
-            <img src={IMAGES[m.img].src} alt={IMAGES[m.img].subject} loading="lazy" />
-            <div><h3>{t(m.h)}</h3><p>{t(m.p)}</p></div>
-          </li>
-        ))}
-      </ol>
-
-      <div className="bm-lower">
-        <div className="bm-table-wrap">
-          <table className="bm-table">
+        <ol className="bs-models">
+          {MODELS.map((m) => (
+            <li key={m.h.en}>
+              <img className="fs-mb" src={IMAGES[m.img].src} alt={IMAGES[m.img].subject} loading="lazy" />
+              <div><h3>{t(m.h)}</h3><p>{t(m.p)}</p></div>
+            </li>
+          ))}
+        </ol>
+        <div className="bs-table-wrap">
+          <table className="bm-table bs-table">
             <caption className="sr-only">{t(T.table)}</caption>
             <thead className="sr-only"><tr><th scope="col">{t(T.table)}</th>{MODELS.map((m) => <th key={m.h.en} scope="col">{t(m.h)}</th>)}</tr></thead>
             <tbody>
@@ -123,9 +124,8 @@ export default function ModelsModal({ onClose }: { onClose: () => void }) {
               ))}
             </tbody>
           </table>
-          <Link className="home-btn is-gold bm-action" to="/contact?intent=capability">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
         </div>
-        <blockquote className="bm-quote"><p>{t(T.quote)}</p></blockquote>
+        <blockquote className="bs-quote"><p>{t(T.quote)}</p><Link className="sm-action" to="/contact?intent=capability">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link></blockquote>
       </div>
     </div>
   );

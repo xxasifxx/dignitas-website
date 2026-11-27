@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, CalendarDays, Gem, Scissors, ShoppingBag, TrendingUp, User, Users, X } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES } from "./assets";
+import { aspect, pos } from "./modalLayers";
 import "./capability.css";
 
 const T = {
@@ -78,10 +79,10 @@ export default function OperationsModal({ onClose }: { onClose: () => void }) {
     }
   };
   const lines = T.title[locale === "ur" ? "ur" : "en"];
-  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
+  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} style={pos("ops", k)} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
   return (
     <div ref={box} className="cap sm om" role="dialog" aria-modal="true" aria-labelledby="om-title" onKeyDown={onKey}>
-      <div className="sm-stage om-stage">
+      <div className="sm-stage om-stage" style={aspect("ops")}>
         {I("opsMirror", "om-mirror")}
         {I("opsDesk", "om-desk")}
         {I("opsTablet", "om-tablet")}

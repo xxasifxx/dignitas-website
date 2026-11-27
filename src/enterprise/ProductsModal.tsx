@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, X } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES } from "./assets";
+import { aspect, pos } from "./modalLayers";
 import "./capability.css";
 
 const T = {
@@ -45,10 +46,10 @@ export default function ProductsModal({ onClose }: { onClose: () => void }) {
     }
   };
   const lines = T.title[locale === "ur" ? "ur" : "en"];
-  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
+  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} style={pos("prod", k)} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
   return (
     <div ref={box} className="cap sm pm" role="dialog" aria-modal="true" aria-labelledby="pm-title" onKeyDown={onKey}>
-      <div className="sm-stage pm-stage">
+      <div className="sm-stage pm-stage" style={aspect("prod")}>
         {I("proLine", "pm-line")}
         {I("proIngr", "pm-ingr")}
         {I("proNotes", "pm-notes")}

@@ -12,8 +12,8 @@ describe("sewing machine modal", () => {
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog");
     expect(dialog.textContent).toMatch(/Understanding\s*Productive\s*Capability/);
-    expect(dialog.querySelectorAll(".cap-evidence li")).toHaveLength(7);
-    expect(dialog.querySelectorAll(".cap-pillars li")).toHaveLength(5);
+    expect(dialog.querySelectorAll(".cs-evidence li")).toHaveLength(7);
+    expect(dialog.querySelectorAll(".cs-pillars li")).toHaveLength(5);
     expect(dialog.querySelector('a[href="/contact?intent=capability"]')).not.toBeNull();
     fireEvent.keyDown(dialog, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();

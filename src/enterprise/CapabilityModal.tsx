@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, ClipboardList, Cog, Layers, Users, BadgeCheck, X } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES } from "./assets";
+import { aspect, pos } from "./modalLayers";
 import "./capability.css";
 
 const T = {
@@ -57,41 +58,42 @@ export default function CapabilityModal({ onClose }: { onClose: () => void }) {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   };
-  const lines = (x: { en: string[]; ur: string[] }) => x[locale === "ur" ? "ur" : "en"];
+  const lines = T.title[locale === "ur" ? "ur" : "en"];
+  const ev = T.evidence[locale === "ur" ? "ur" : "en"];
   return (
-    <div ref={box} className="cap" role="dialog" aria-modal="true" aria-labelledby="cap-title" onKeyDown={onKey}>
-      <div className="cap-sheet">
-      <section className="cap-hero">
-        <img className="cap-hero-img" src={IMAGES.capHero.src} alt={IMAGES.capHero.subject} />
-        <div className="cap-top">
-          <p className="cap-crumb"><span className="cap-brand">Dignitas</span>{t(T.crumbA)} <i>/</i> {t(T.crumbB)}</p>
-          <button ref={closeBtn} type="button" className="cap-close" onClick={onClose} aria-label={t(T.close)}><X aria-hidden="true" /></button>
+    <div ref={box} className="cap sm st cs" role="dialog" aria-modal="true" aria-labelledby="cs-title" onKeyDown={onKey}>
+      <div className="sm-stage" style={aspect("cap")}>
+        <img className="sm-img st-hero" style={pos("cap", "capHero")} src={IMAGES.capHero.src} alt={IMAGES.capHero.subject} />
+        <img className="sm-img st-thumb fs-dk" style={pos("cap", "capNeedle")} src={IMAGES.capNeedle.src} alt={IMAGES.capNeedle.subject} />
+        <img className="sm-img st-thumb fs-dk" style={pos("cap", "capCutting")} src={IMAGES.capCutting.src} alt={IMAGES.capCutting.subject} />
+        <img className="sm-img st-thumb fs-dk" style={pos("cap", "capFolded")} src={IMAGES.capFolded.src} alt={IMAGES.capFolded.subject} />
+        <img className="sm-img st-thumb fs-dk" style={pos("cap", "capSeam")} src={IMAGES.capSeam.src} alt={IMAGES.capSeam.subject} />
+        <img className="sm-img st-thumb fs-dk" style={pos("cap", "capSwatches")} src={IMAGES.capSwatches.src} alt={IMAGES.capSwatches.subject} />
+        <div className="st-band" aria-hidden="true" />
+        <div className="sm-top">
+          <p className="sm-crumb"><span className="sm-brand">Dignitas</span><span>{t(T.crumbA)} / {t(T.crumbB)}</span></p>
+          <button ref={closeBtn} type="button" className="sm-close" onClick={onClose} aria-label={t(T.close)}><X aria-hidden="true" /></button>
         </div>
-        <div className="cap-intro">
-          <p className="u-kicker">{t(T.kicker)}</p>
-          <h2 id="cap-title">{lines(T.title).map((l) => <span key={l}>{l}</span>)}</h2>
-          <p className="cap-dek">{t(T.dek)}</p>
-          <p className="cap-body">{t(T.body)}</p>
+        <div className="sm-intro st-intro">
+          <p className="st-kicker">{t(T.kicker)}</p>
+          <h2 id="cs-title">{lines.map((l) => <span key={l}>{l}</span>)}</h2>
+          <p className="st-dek">{t(T.dek)}</p>
+          <p className="st-body">{t(T.body)}</p>
         </div>
-      </section>
-
-      <aside className="cap-evidence">
-        <h3>{lines(T.evidence).map((l) => <span key={l}>{l}</span>)}</h3>
-        <ul>{CHECKS.map((c) => <li key={c.en}><Check aria-hidden="true" />{t(c)}</li>)}</ul>
-        <Link className="home-btn is-gold" to="/contact?intent=capability">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
-      </aside>
-
-      <ol className="cap-pillars">
-        {PILLARS.map(({ icon: Icon, h, p, img }) => (
-          <li key={h.en}>
-            <div className="cap-pillar-text">
-              <Icon aria-hidden="true" strokeWidth={1.2} />
-              <div><h4>{t(h)}</h4><p>{t(p)}</p></div>
-            </div>
-            <img src={IMAGES[img].src} alt={IMAGES[img].subject} loading="lazy" />
-          </li>
-        ))}
-      </ol>
+        <ol className="cs-pillars">
+          {PILLARS.map(({ icon: Icon, h, p, img }) => (
+            <li key={h.en}>
+              <div className="cs-ph"><Icon aria-hidden="true" strokeWidth={1.1} /><h3>{t(h)}</h3></div>
+              <p>{t(p)}</p>
+              <img className="fs-mb" src={IMAGES[img].src} alt={IMAGES[img].subject} loading="lazy" />
+            </li>
+          ))}
+        </ol>
+        <aside className="cs-evidence" aria-labelledby="cs-ev">
+          <h3 id="cs-ev">{ev.map((l) => <span key={l}>{l}</span>)}</h3>
+          <ul>{CHECKS.map((c) => <li key={c.en}><Check aria-hidden="true" /><span>{t(c)}</span></li>)}</ul>
+          <Link className="sm-action" to="/contact?intent=capability">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
+        </aside>
       </div>
     </div>
   );

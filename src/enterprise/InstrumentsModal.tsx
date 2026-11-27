@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, X } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES } from "./assets";
+import { aspect, pos } from "./modalLayers";
 import "./capability.css";
 
 const T = {
@@ -49,14 +50,17 @@ export default function InstrumentsModal({ onClose }: { onClose: () => void }) {
     }
   };
   const lines = T.title[locale === "ur" ? "ur" : "en"];
-  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
+  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} style={pos("ins", k)} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
   return (
     <div ref={box} className="cap sm im" role="dialog" aria-modal="true" aria-labelledby="im-title" onKeyDown={onKey}>
-      <div className="sm-stage im-stage">
+      <div className="sm-stage im-stage" style={aspect("ins")}>
         {I("insHero", "im-hero")}
         {I("insMaker", "im-maker")}
         {I("insSet", "im-set")}
         {I("insDrawing", "im-drawing")}
+        <img className="sm-img fs-dk" style={pos("ins", "insStylist")} src={IMAGES.insStylist.src} alt="" aria-hidden="true" />
+        <img className="sm-img fs-dk" style={pos("ins", "insBlade")} src={IMAGES.insBlade.src} alt="" aria-hidden="true" />
+        <img className="sm-img fs-dk" style={pos("ins", "insGrind")} src={IMAGES.insGrind.src} alt="" aria-hidden="true" />
         <div className="sm-top">
           <p className="sm-crumb"><span className="sm-brand">Dignitas</span><span>{t(T.crumb)}</span></p>
           <button ref={closeBtn} type="button" className="sm-close" onClick={onClose} aria-label={t(T.close)}><X aria-hidden="true" /></button>
@@ -73,7 +77,7 @@ export default function InstrumentsModal({ onClose }: { onClose: () => void }) {
               <h3 className="sm-k">{t(s.k)}</h3>
               <h4>{t(s.h)}</h4>
               <p>{t(s.p)}</p>
-              <img src={IMAGES[s.img].src} alt={IMAGES[s.img].subject} loading="lazy" />
+              <img src={IMAGES[s.img].src} alt={IMAGES[s.img].subject} className="fs-mb" loading="lazy" />
             </li>
           ))}
         </ol>

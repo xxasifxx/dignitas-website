@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, Package, Scissors, X } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES } from "./assets";
+import { aspect, pos } from "./modalLayers";
 import "./capability.css";
 
 const T = {
@@ -61,10 +62,10 @@ export default function SalonModal({ onClose }: { onClose: () => void }) {
     }
   };
   const lines = T.title[locale === "ur" ? "ur" : "en"];
-  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
+  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} style={pos("salon", k)} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
   return (
     <div ref={box} className="cap sm" role="dialog" aria-modal="true" aria-labelledby="sm-title" onKeyDown={onKey}>
-      <div className="sm-stage">
+      <div className="sm-stage" style={aspect("salon")}>
         {I("salPortrait", "sm-portrait")}
         {I("salFlowers", "sm-flowers")}
         {I("salTexture", "sm-texture")}

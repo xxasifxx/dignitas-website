@@ -12,7 +12,7 @@ describe("blazer modal", () => {
     const dialog = screen.getByRole("dialog");
     expect(dialog.textContent).toMatch(/The Same Product\.\s*A Different Business\./);
     expect(dialog.querySelectorAll(".bm-table tbody tr")).toHaveLength(6);
-    expect(dialog.querySelectorAll(".bm-models li")).toHaveLength(4);
+    expect(dialog.querySelectorAll(".bs-models li")).toHaveLength(4);
     fireEvent.keyDown(dialog, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
   });

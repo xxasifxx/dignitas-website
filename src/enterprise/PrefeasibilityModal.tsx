@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, Code2, Coins, Layers, Network, Settings, X } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES } from "./assets";
+import { aspect, pos } from "./modalLayers";
 import "./capability.css";
 
 const T = {
@@ -55,12 +56,15 @@ export default function PrefeasibilityModal({ onClose }: { onClose: () => void }
   };
   const lines = T.title[locale === "ur" ? "ur" : "en"];
   const level = (v: number) => t(LEVEL[v < 40 ? 0 : v < 65 ? 1 : 2]);
-  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
+  const I = (k: keyof typeof IMAGES, c: string) => <img className={`sm-img ${c}`} style={pos("pf", k)} src={IMAGES[k].src} alt={IMAGES[k].subject} />;
   return (
     <div ref={box} className="cap sm og pf" role="dialog" aria-modal="true" aria-labelledby="pf-title" onKeyDown={onKey}>
-      <div className="sm-stage og-stage pf-stage">
+      <div className="sm-stage og-stage pf-stage" style={aspect("pf")}>
         {I("pfHouse", "pf-house")}
         {I("pfDossier", "pf-dossier")}
+        <img className="sm-img fs-dk" style={pos("pf", "pfBespoke")} src={IMAGES.pfBespoke.src} alt="" aria-hidden="true" />
+        <img className="sm-img fs-dk" style={pos("pf", "pfProduct")} src={IMAGES.pfProduct.src} alt="" aria-hidden="true" />
+        <img className="sm-img fs-dk" style={pos("pf", "pfPartner")} src={IMAGES.pfPartner.src} alt="" aria-hidden="true" />
         <div className="sm-top">
           <p className="sm-crumb"><span className="sm-brand">Dignitas</span><span>{t(T.crumb)}</span></p>
           <button ref={closeBtn} type="button" className="sm-close" onClick={onClose} aria-label={t(T.close)}><X aria-hidden="true" /></button>
@@ -72,7 +76,7 @@ export default function PrefeasibilityModal({ onClose }: { onClose: () => void }
         <ul className="pf-routes">
           {ROUTES.map(({ icon: Icon, h, p, img }) => (
             <li key={h.en}>
-              <img src={IMAGES[img].src} alt={IMAGES[img].subject} loading="lazy" />
+              <img src={IMAGES[img].src} alt={IMAGES[img].subject} className="fs-mb" loading="lazy" />
               <div><Icon aria-hidden="true" /><h3>{t(h)}</h3><p>{t(p)}</p></div>
             </li>
           ))}
