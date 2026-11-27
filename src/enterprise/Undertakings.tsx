@@ -94,7 +94,7 @@ export default function Undertakings() {
       <Head title="Undertakings — Dignitas" description="Selected commercial undertakings across manufacturing, salons, public procurement and photography." />
 
       <header className="u-mast">
-        <Frame className="u-mast-img" img={IMAGES.u_mastheadDressForm} ar={2.667} awaiting="" />
+        <Frame className="u-mast-img" img={IMAGES.u_mastheadDressForm} ar={3.048} awaiting="" />
         <div className="u-mast-text">
           <p className="u-kicker">{t(C.kicker)}</p>
           <h1>{t(C.title)}<br /><em>{t(C.titleEm)}</em></h1>
@@ -110,21 +110,21 @@ export default function Undertakings() {
           <Cta intent="capability" label={C.m.cta} />
         </div>
         <Frame className="u-a" img={IMAGES.u_manufacturingSewing} ar={1.960} awaiting="" />
-        <Frame className="u-b" img={IMAGES.u_manufacturingJacketDrawing} ar={0.919} awaiting="" />
-        <Frame className="u-c" img={IMAGES.u_manufacturingFinishedBlazer} ar={1.185} awaiting="" />
+        <Frame className="u-b" img={IMAGES.u_manufacturingJacketDrawing} ar={0.746} awaiting="" />
+        <Frame className="u-c" img={IMAGES.u_manufacturingFinishedBlazer} ar={0.750} awaiting="" />
       </section>
 
       <section className="u-spread u-salon" aria-labelledby="u-salon">
-        <Frame className="u-a" img={IMAGES.u_salonHairstyling} ar={2.368} awaiting="" />
+        <Frame className="u-a" img={IMAGES.u_salonHairstyling} ar={3.068} awaiting="" />
         <div className="u-text">
           <p className="u-kicker">{t(C.s.k)}</p>
           <h2 id="u-salon">{t(C.s.h)}<br /><em>{t(C.s.em)}</em></h2>
           <p>{t(C.s.p)}</p>
           <Cta intent="requirement" label={C.s.cta} />
         </div>
-        <Frame className="u-b" img={IMAGES.u_salonCosmetics} ar={1.047} awaiting="" />
-        <Frame className="u-c" img={IMAGES.u_salonShears} ar={0.600} awaiting="" />
-        <Frame className="u-d" img={IMAGES.u_salonSchedulingTablet} ar={3.766} awaiting="" />
+        <Frame className="u-b" img={IMAGES.u_salonCosmetics} ar={0.746} awaiting="" />
+        <Frame className="u-c" img={IMAGES.u_salonShears} ar={0.746} awaiting="" />
+        <Frame className="u-d" img={IMAGES.u_salonSchedulingTablet} ar={0.750} awaiting="" />
       </section>
 
       <section className="u-spread u-proc" aria-labelledby="u-proc">
@@ -135,7 +135,7 @@ export default function Undertakings() {
           <Cta intent="opportunity" label={C.p.cta} />
         </div>
         <Frame className="u-a" img={IMAGES.u_procurementStateHouse} ar={2.941} awaiting="" />
-        <Frame className="u-b" img={IMAGES.u_procurementWorkingDocument} ar={1.247} awaiting="" />
+        <Frame className="u-b" img={IMAGES.u_procurementWorkingDocument} ar={0.742} awaiting="" />
         <ol className="u-steps">
           {C.p.steps.map((s, i) => (
             <li key={s.en}><span>{String(i + 1).padStart(2, "0")}</span>{t(s)}</li>
