@@ -62,3 +62,21 @@ describe("founding capability strip modals", () => {
     expect(screen.getByRole("dialog").textContent).toContain("No independent engineering licence or product certification is asserted");
   });
 });
+
+describe("with sialkot historical precedent", () => {
+  it("hero link and Trade Infrastructure open the same precedent with sources", () => {
+    render(<MemoryRouter initialEntries={["/prospectus?tab=sialkot"]}><LocaleProvider><ProspectusTabs /></LocaleProvider></MemoryRouter>);
+    const triggers = [screen.getByRole("button", { name: /What Sialkot has built together/ }), screen.getByRole("button", { name: /Trade Infrastructure/ })];
+    for (const b of triggers) {
+      fireEvent.click(b);
+      const dialog = screen.getByRole("dialog");
+      expect(within(dialog).getByRole("heading", { level: 2 }).textContent).toMatch(/What Sialkot has already built together/);
+      expect(dialog.querySelectorAll(".sk-ms")).toHaveLength(3);
+      expect(dialog.querySelector('a[href="https://www.sial.com.pk/index.php/about"]')).not.toBeNull();
+      expect(dialog.textContent).toContain("not an endorsement of Dignitas");
+      fireEvent.keyDown(dialog, { key: "Escape" });
+      expect(screen.queryByRole("dialog")).toBeNull();
+    }
+    expect(document.querySelectorAll(".pt-strip-btn")).toHaveLength(0);
+  });
+});

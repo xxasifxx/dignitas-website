@@ -1,0 +1,40 @@
+/* Prospectus 04 — historical precedent modal */
+.sk-scrim{position:fixed;inset:0;z-index:80;background:rgba(6,20,22,.72);display:flex;justify-content:center;align-items:flex-start;padding:36px 80px;overflow:hidden}
+.sk{background:#f3f0e4;color:#1d3331;width:100%;max-width:1120px;max-height:calc(100vh - 72px);overflow-y:auto;overscroll-behavior:contain;font-family:ui-sans-serif,system-ui,sans-serif}
+.sk-top{position:sticky;top:0;z-index:2;background:#112c2e;display:flex;justify-content:space-between;align-items:center;padding:13px 28px;min-height:64px}
+.sk-top span{color:#e3c77c;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.sk-close{width:38px;height:38px;border:1px solid rgba(227,199,124,.5);color:#e3c77c;display:grid;place-items:center;background:none;cursor:pointer}
+.sk-close svg{width:18px;height:18px}
+.sk-spread{padding:44px 42px 36px}
+.sk-eyebrow{color:#9b7a3c;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;margin:0 0 18px}
+.sk-intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-bottom:26px;border-bottom:1px solid #9e9a8d}
+.sk-intro h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,4.3vw,56px);line-height:.98;letter-spacing:-.035em;margin:0;color:#173230;font-weight:400}
+.sk-intro>p{font-size:15px;line-height:1.66;color:#3e4a47;margin:0;padding-top:10px}
+.sk-chron{display:grid;grid-template-columns:repeat(3,1fr);gap:23px;margin-top:28px}
+.sk-ms{border-top:3px solid #c2a05f;display:flex;flex-direction:column;padding-top:8px}
+.sk-year{font-family:Georgia,serif;color:#a5803f;font-size:54px;letter-spacing:-.06em;line-height:1.05}
+.sk-ms h3{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:6px 0 0;padding-bottom:12px;border-bottom:1px solid #d6cdb4}
+.sk-fact{display:flex;align-items:center;gap:13px;padding:20px 0;border-bottom:1px solid #d6cdb4}
+.sk-fact b{font-family:Georgia,serif;font-weight:400;font-size:33px;color:#173230}
+.sk-fact>span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;color:#26302e}
+.sk-ms>p{font-size:14px;line-height:1.57;color:#3e4a47;margin:12px 0 18px}
+.sk-mech{margin-top:auto;color:#9b7a3c;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;line-height:1.5}
+.sk-src{margin-top:16px;font-size:11px;color:#3e4a47;text-decoration:underline}
+.sk-syn{margin-top:24px;background:#112c2e;color:#e9e3d0;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sk-syn h3{font-family:Georgia,serif;font-weight:400;color:#e3c77c;font-size:30px;line-height:1.1;margin:0 0 12px}
+.sk-syn p{font-size:14.5px;line-height:1.6;margin:0}
+.sk-syn .sk-eyebrow{color:#b0904f}
+.sk-diag{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;align-self:center}
+.sk-owners{display:grid;gap:7px}
+.sk-owners span,.sk-common{border:1px solid rgba(227,199,124,.45);text-align:center}
+.sk-owners span{font-size:11px;padding:11px 8px}
+.sk-diag i{color:#e3c77c;font-style:normal}
+.sk-common{font-family:Georgia,serif;color:#e3c77c;font-size:17px;padding:22px 14px;line-height:1.2}
+.sk-diag small{grid-column:1/-1;font-size:10px;color:#b9b4a4}
+.sk-concl{font-size:13.5px;line-height:1.6;margin:20px 0 0;padding-bottom:18px;border-bottom:1px solid #d6cdb4}
+.sk-ref{font-size:11px;color:#5d6460;margin:12px 0 0}
+.sk-ref a{color:inherit;text-decoration:underline}
+.pt-history{margin-top:26px;display:inline-flex;gap:10px;align-items:center;border:1px solid rgba(227,199,124,.55);color:#efe8d4;background:rgba(10,30,32,.5);padding:13px 18px;font-size:14px;cursor:pointer}
+.pt-history span{color:#e3c77c}
+@media (max-width:900px){.sk-scrim{padding:0}.sk{max-height:100vh;height:100vh}.sk-intro,.sk-syn{grid-template-columns:1fr;gap:20px}.sk-chron{grid-template-columns:1fr;gap:30px}}
+@media (max-width:500px){.sk-top{padding:10px 16px;min-height:56px}.sk-top span{font-size:9.5px;letter-spacing:.14em}.sk-spread{padding:28px 18px}.sk-syn{padding:22px 18px}.sk-diag{grid-template-columns:1fr;justify-items:stretch}.sk-diag i{transform:rotate(90deg);justify-self:center}.sk-year{font-size:44px}}

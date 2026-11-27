@@ -12,11 +12,12 @@ import { HERO_MODALS, ProspectusModal, STRIP_MODALS } from "./ProspectusModals";
 import { ArrangementTable, ComparisonPanel, DriverPanel, RiskModal, type Driver } from "./EconomicsInteractive";
 import "./prospectus.css";
 import "./economics.css";
+import { SialkotHistoryModal } from "./SialkotHistory";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
 
 type Detail = { title: Text; argument: Text; note: Text; caseTitle: Text; example: Text; decision: Text };
-type Pillar = { icon: LucideIcon; title: Text; body: Text; detail?: Detail; econ?: Driver | "risk" };
+type Pillar = { icon: LucideIcon; title: Text; body: Text; detail?: Detail; econ?: Driver | "risk"; history?: true };
 
 const LIFECYCLE: Detail[] = [
   {
@@ -145,7 +146,7 @@ export const STAGE_TABS: StageTab[] = [
       { icon: Trophy, title: T("Sports Goods", "کھیلوں کا سامان"), body: T("Balls, gloves and equipment made for export.", "برآمد کے لیے گیندیں، دستانے اور سامان۔") },
       { icon: Briefcase, title: T("Leather Goods", "چمڑے کی مصنوعات"), body: T("Apparel, accessories and travel goods.", "ملبوسات، لوازمات اور سفری سامان۔") },
       { icon: Shirt, title: T("Textiles & Apparel", "کپڑا اور ملبوسات"), body: T("Technical and finished garments.", "تکنیکی اور تیار ملبوسات۔") },
-      { icon: Plane, title: T("Trade Infrastructure", "تجارتی ڈھانچہ"), body: T("An international airport and export logistics.", "بین الاقوامی ہوائی اڈہ اور برآمدی ترسیل۔") },
+      { icon: Plane, history: true, title: T("Trade Infrastructure", "تجارتی ڈھانچہ"), body: T("An international airport and export logistics.", "بین الاقوامی ہوائی اڈہ اور برآمدی ترسیل۔") },
     ],
     cta: T("Build what's next with Sialkot", "سیالکوٹ کے ساتھ اگلا قدم"),
   },
@@ -168,6 +169,7 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
   const [lots, setLots] = useState(240);
   const [driver, setDriver] = useState<Driver | null>(null);
   const [risk, setRisk] = useState<HTMLElement | null>(null);
+  const [history, setHistory] = useState<HTMLElement | null>(null);
   const pickArr = (i: number) => setArr(arr === i ? null : i);
   return (
     <div className={`pt-stage pt-${tab.id}`}>
@@ -184,6 +186,11 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
             {t(tab.title[1])}
           </h2>
           <p className="pt-lead">{t(tab.lead)}</p>
+          {tab.id === "sialkot" && (
+            <button type="button" className="pt-history" aria-haspopup="dialog" onClick={(e) => setHistory(e.currentTarget)}>
+              What Sialkot has built together <span aria-hidden>↗</span>
+            </button>
+          )}
         </div>
         {tab.id === "economics" && <ArrangementTable selected={arr} onSelect={pickArr} />}
       </section>
@@ -205,9 +212,16 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
       <section className="pt-band">
         <p className="pt-tagline">{t(tab.tagline)}</p>
         <ul className={`pt-pillars n${tab.pillars.length}`}>
-          {tab.pillars.map(({ icon: I, title, body, detail, econ }, i) => (
-            <li key={title.en} className={detail || econ ? "has-detail" : undefined}>
-              {econ ? (
+          {tab.pillars.map(({ icon: I, title, body, detail, econ, history: hist }, i) => (
+            <li key={title.en} className={detail || econ || hist ? "has-detail" : undefined}>
+              {hist ? (
+                <button type="button" className="pt-pillar-btn" aria-haspopup="dialog" onClick={(e) => setHistory(e.currentTarget)}>
+                  <I aria-hidden />
+                  <h3>{t(title)}</h3>
+                  <p>{t(body)}</p>
+                  <span className="pt-econ-open">Explore the precedent ↗</span>
+                </button>
+              ) : econ ? (
                 <button
                   type="button"
                   className="pt-pillar-btn"
@@ -243,6 +257,7 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
       </section>
       {driver && <DriverPanel driver={driver} onClose={() => setDriver(null)} />}
       {risk && <RiskModal returnTo={risk} onClose={() => setRisk(null)} />}
+      {history && <SialkotHistoryModal returnTo={history} onClose={() => setHistory(null)} />}
       {d && open !== null && (
         <section className="pt-detail" id={`${tab.id}-detail`} aria-labelledby={`${tab.id}-detail-title`}>
           <header>
