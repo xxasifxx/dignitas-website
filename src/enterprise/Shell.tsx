@@ -86,6 +86,7 @@ const N = {
   begin: { en: "Begin an enquiry", ur: "استفسار شروع کریں" },
   prepare: { en: "Prepare an enquiry", ur: "استفسار تیار کریں" },
   preview: { en: "Website review preview · No enquiries stored here", ur: "جائزہ ورژن · یہاں کوئی استفسار محفوظ نہیں ہوتا" },
+  undertakings: { en: "Undertakings", ur: "منصوبے" },
   open: { en: "Open navigation", ur: "فہرست کھولیں" },
   close: { en: "Close navigation", ur: "فہرست بند کریں" },
 };
@@ -106,6 +107,7 @@ function ShellFrame() {
     lastPath.current = pathname;
   }, [pathname, hash, key]);
   const nav = [
+    [t(N.undertakings), "/undertakings"],
     [t(N.buy), "/?intent=requirement#desk"],
     [t(N.build), "/?intent=opportunity#desk"],
     [t(N.establish), "/?intent=professional#desk"],

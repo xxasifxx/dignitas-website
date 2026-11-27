@@ -1,3 +1,4 @@
+import Undertakings from "./enterprise/Undertakings";
 import { lazy, Suspense } from "react";
 import {
   BrowserRouter,
@@ -61,6 +62,7 @@ export default function App() {
             <Route element={<Shell />}>
               <Route index element={<Home />} />
               <Route path="enterprise" element={<Enterprise />} />
+              <Route path="undertakings" element={<Undertakings />} />
               <Route path="prospectus" element={<Prospectus />} />
               <Route path="programmes" element={<Programmes />} />
               <Route path="contact" element={<ContactEntry />} />

@@ -1,6 +1,7 @@
 export const PUBLIC_ROUTES = [
   "/",
   "/enterprise",
+  "/undertakings",
   "/prospectus",
   "/programmes",
   "/contact",
