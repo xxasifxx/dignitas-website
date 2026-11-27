@@ -10,8 +10,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Helmet } from "react-helmet-async";
 import Shell from "./enterprise/Shell";
+import { Home } from "./enterprise/Home";
 import {
-  Home,
   Enterprise,
   Prospectus,
   Programmes,
@@ -22,6 +22,7 @@ import {
 import Contact from "./enterprise/Contact";
 import { disposition } from "./enterprise/routes";
 import "./enterprise/site.css";
+import "./enterprise/atlas.css";
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const queryClient = new QueryClient();
 function ContactEntry() {

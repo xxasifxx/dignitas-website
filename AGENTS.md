@@ -33,3 +33,5 @@ When two sources conflict, the later approved source wins. Do not blend them sil
 - Public entry points use `src/enterprise/` and its route registry; historical pages are not imported by the public shell, so retired claims cannot return through route parity.
 - Enquiry preview validates and composes briefs in memory only; persistence requires separately authorised purpose-specific records and consent/reviewer controls, so legacy lead tables are never repurposed.
 - Administration is lazy-loaded behind the existing password guard; its authentication is unchanged and storefront fetching is retired, so public browsing loads neither admin data nor commerce code.
+- Public copy is bilingual via `{ en, ur }` text objects read through `useLocale`; locale lives in a session-scoped provider in the public shell, so language persists across routes without new storage of personal data.
+- Every displayed image is registered with provenance in `src/enterprise/assets.ts`, so illustration is never presented as operational evidence.

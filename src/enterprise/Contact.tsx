@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Head } from "./Shell";
+import { UrduSummary } from "./UrduSummary";
+import { useLocale } from "./locale";
 import { INTENTS, intentLabels, parseIntent, CONTACT } from "./routes";
 import {
   briefSchema,
@@ -55,7 +57,8 @@ export default function Contact() {
   useEffect(() => {
     if (stage !== "compose") stageHeading.current?.focus();
   }, [stage]);
-  const data = { ...draft, intent };
+  const { locale } = useLocale();
+  const data = { ...draft, intent, locale };
   const [label, help] = prompts[intent];
   const patch = (key: keyof Draft, value: string | boolean) =>
     setDraft((d) => ({ ...d, [key]: value }));
@@ -162,6 +165,7 @@ export default function Contact() {
         title="Prepare an enquiry"
         description="Prepare a requirement, capability or private participation brief locally, review it and choose an email or WhatsApp handoff. No enquiries are stored in this preview."
       />
+      <UrduSummary page="contact" />
       <div className="wrap contact-layout section-space">
         <aside>
           <p className="kicker">Direct enquiry / Working preview</p>

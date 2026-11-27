@@ -17,4 +17,6 @@ Authority: current founder build instruction, 26 November 2026. Historical page-
 | D10 Operations evaluation | Actual W05 requirements + founder choice | **Formation work, not website scope.** Evaluate existing ERP before custom platform. No operations platform commissioned. |
 | D11 Review release | Regression suite + preview + founder acceptance | Implemented and checked, not published. Exact checks and limitations in [acceptance](docs/implementation-acceptance.md). Production publish remains **blocked on separate approval**. |
 
+| D12 Editorial atlas iteration | Founder visual review | Implemented on review preview; see acceptance "Iteration 2". Pending: permissioned photography, full Urdu long-form translation and native review. |
+
 No active build task remains. External/authorisation gates above do not run automatically after this turn.

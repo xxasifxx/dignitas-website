@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/dignitas-logo.png";
 import { CONTACT } from "./routes";
+import { LocaleProvider, LocaleSwitch, useLocale } from "./locale";
 export function Head({
   title,
   description,
@@ -58,42 +59,73 @@ export function Action({
   );
 }
 export default function Shell() {
+  return (
+    <LocaleProvider>
+      <ShellFrame />
+    </LocaleProvider>
+  );
+}
+const N = {
+  buy: { en: "Buy", ur: "خریدیں" },
+  build: { en: "Build", ur: "تعمیر" },
+  establish: { en: "Establish", ur: "قیام" },
+  prospectus: { en: "Prospectus", ur: "پراسپیکٹس" },
+  enterprise: { en: "Enterprise", ur: "ادارہ" },
+  formation: { en: "Enterprise in formation", ur: "زیرِ تشکیل ادارہ" },
+  skip: { en: "Skip to content", ur: "مواد پر جائیں" },
+  tagline: { en: "Founder-led. Being formed to operate independently.", ur: "بانی کی قیادت میں۔ خود مختار ادارے کے طور پر تشکیل جاری۔" },
+  legal: { en: "Current engagements use existing contracting entities. The contracting party and obligations are confirmed for each engagement.", ur: "موجودہ کام موجودہ معاہداتی اداروں کے ذریعے ہوتے ہیں۔ ہر کام کے لیے فریق اور ذمہ داریاں الگ سے طے ہوتی ہیں۔" },
+  read: { en: "Read & engage", ur: "پڑھیں اور رابطہ کریں" },
+  programmes: { en: "Formation priorities", ur: "تشکیل کی ترجیحات" },
+  participate: { en: "Participate", ur: "شرکت" },
+  founding: { en: "Founding conversation", ur: "تشکیل پر گفتگو" },
+  contact: { en: "Contact", ur: "رابطہ" },
+  prepare: { en: "Prepare an enquiry", ur: "استفسار تیار کریں" },
+  preview: { en: "Website review preview · No enquiries stored here", ur: "جائزہ ورژن · یہاں کوئی استفسار محفوظ نہیں ہوتا" },
+  open: { en: "Open navigation", ur: "فہرست کھولیں" },
+  close: { en: "Close navigation", ur: "فہرست بند کریں" },
+};
+function ShellFrame() {
+  const { t, locale } = useLocale();
   const [open, setOpen] = useState(false);
-  const { pathname, hash, search } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const lastPath = useRef(pathname);
   useEffect(() => {
     setOpen(false);
     if (hash) {
       requestAnimationFrame(() =>
         document.getElementById(hash.slice(1))?.scrollIntoView(),
       );
-    } else {
+    } else if (lastPath.current !== pathname) {
       window.scrollTo(0, 0);
     }
-  }, [pathname, hash, search]);
+    lastPath.current = pathname;
+  }, [pathname, hash, key]);
   const nav = [
-    ["Enterprise", "/enterprise"],
-    ["Programmes", "/programmes"],
-    ["Commission work", "/contact?intent=requirement"],
-    ["Participate", "/participate"],
+    [t(N.buy), "/?seek=buy#desk"],
+    [t(N.build), "/?seek=build#desk"],
+    [t(N.establish), "/?seek=establish#desk"],
+    [t(N.prospectus), "/prospectus"],
+    [t(N.enterprise), "/enterprise"],
   ] as const;
   return (
-    <div className="enterprise-site">
+    <div className="enterprise-site" lang={locale} dir={locale === "ur" ? "rtl" : "ltr"}>
       <a className="skip-link" href="#main">
-        Skip to content
+        {t(N.skip)}
       </a>
       <header className="site-header">
         <div className="wrap header-inner">
           <Link to="/" className="brand" aria-label="Dignitas home">
             <img src={logo} alt="" />
             <span>
-              Dignitas<small>Enterprise in formation</small>
+              Dignitas<small>{t(N.formation)}</small>
             </span>
           </Link>
           <Button
             variant="ghost"
             size="icon"
             className="menu-toggle"
-            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-label={open ? t(N.close) : t(N.open)}
             aria-expanded={open}
             aria-controls="primary-nav"
             onClick={() => setOpen(!open)}
@@ -106,10 +138,17 @@ export default function Shell() {
             aria-label="Primary"
           >
             {nav.map(([label, to]) => (
-              <NavLink key={label} to={to}>
-                {label}
-              </NavLink>
+              to.startsWith("/?") ? (
+                <Link key={to} to={to}>
+                  {label}
+                </Link>
+              ) : (
+                <NavLink key={to} to={to}>
+                  {label}
+                </NavLink>
+              )
             ))}
+            <LocaleSwitch />
           </nav>
         </div>
       </header>
@@ -120,33 +159,30 @@ export default function Shell() {
         <div className="wrap footer-grid">
           <div>
             <p className="footer-name">Dignitas</p>
-            <p>Founder-led. Being formed to operate independently.</p>
+            <p>{t(N.tagline)}</p>
             <p className="footer-legal">
-              Current engagements use existing contracting entities. The
-              contracting party and obligations are confirmed for each
-              engagement.
+              {t(N.legal)}
             </p>
           </div>
           <div>
-            <p className="kicker">Read & engage</p>
-            <Link to="/prospectus">Enterprise prospectus</Link>
-            <Link to="/contact?intent=requirement">Discuss a requirement</Link>
-            <Link to="/contact?intent=founding">
-              Private founding conversation
-            </Link>
+            <p className="kicker">{t(N.read)}</p>
+            <Link to="/prospectus">{t(N.prospectus)}</Link>
+            <Link to="/programmes">{t(N.programmes)}</Link>
+            <Link to="/participate">{t(N.participate)}</Link>
+            <Link to="/founding">{t(N.founding)}</Link>
           </div>
           <div>
-            <p className="kicker">Contact</p>
+            <p className="kicker">{t(N.contact)}</p>
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
+            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" dir="ltr">
               {CONTACT.phone}
             </a>
-            <Link to="/contact">Prepare an enquiry</Link>
+            <Link to="/contact">{t(N.prepare)}</Link>
           </div>
         </div>
         <div className="wrap footer-bottom">
           <span>© 2026 Dignitas</span>
-          <span>Website review preview · No enquiries stored here</span>
+          <span>{t(N.preview)}</span>
         </div>
       </footer>
     </div>

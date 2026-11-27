@@ -3,6 +3,8 @@ import { ArrowRight, ArrowDown } from "lucide-react";
 import { Action, Head } from "./Shell";
 import { chapters, programmes } from "./content";
 import { disposition, intentLabels, type Intent } from "./routes";
+import { ContractTopology, Dossier } from "./Explainers";
+import { UrduSummary } from "./UrduSummary";
 import machinery from "@/assets/prosp-machinist.jpg";
 import camera from "@/assets/prosp-camera.jpg";
 import cad from "@/assets/prosp-cad.jpg";
@@ -47,112 +49,6 @@ function Entries() {
     </div>
   );
 }
-export function Home() {
-  return (
-    <>
-      <Head
-        title="Dignitas | Multidisciplinary enterprise in formation"
-        description="Founder-led work across engineering, software and commerce. Explore the enterprise prospectus or begin a concrete requirement or private conversation."
-      />
-      <section className="home-lead feature">
-        <div className="wrap">
-          <p className="kicker">Sialkot, Pakistan · Founder-led formation</p>
-          <div className="home-title-row">
-            <h1>
-              Dignitas
-              <span>
-                The business of
-                <br />
-                <em>building businesses.</em>
-              </span>
-            </h1>
-            <div className="home-intro">
-              <p>
-                Developing an enterprise that brings the right disciplines
-                together—and takes responsibility for the work it accepts.
-              </p>
-              <p className="formation-note">
-                Current work is founder-led. Independent governance and
-                operating capability are being formed.
-              </p>
-              <Action to="/contact?intent=requirement">
-                Discuss your requirement
-              </Action>
-              <Link className="text-link" to="/prospectus">
-                Read the prospectus <ArrowUpRightIcon />
-              </Link>
-            </div>
-          </div>
-          <Montage />
-        </div>
-      </section>
-      <section className="wrap home-argument section-space">
-        <div>
-          <p className="kicker">01 / The proposition</p>
-          <h2>
-            More capability.
-            <br />
-            Not more complexity.
-          </h2>
-        </div>
-        <div>
-          <p className="lead-copy">
-            Good specialists exist. The difficult part is deciding what to
-            build, how the disciplines fit, and who is responsible for the
-            result.
-          </p>
-          <p>
-            Dignitas is being formed to qualify, commission and integrate
-            productive work across industries. The commercial test is simple:
-            improve on the client’s competent alternatives, including using
-            their existing team.
-          </p>
-          <Link className="text-link" to="/enterprise">
-            Understand the enterprise <ArrowRight />
-          </Link>
-        </div>
-      </section>
-      <section className="action-band">
-        <div className="wrap section-space">
-          <div className="section-heading">
-            <div>
-              <p className="kicker">02 / Start with your purpose</p>
-              <h2>What brings you here?</h2>
-            </div>
-            <p>
-              A concrete need. A useful capability. A contribution to formation.
-            </p>
-          </div>
-          <Entries />
-          <p className="preview-note">
-            Prepare a brief locally, review it, then choose whether to send it
-            by email or WhatsApp. This preview does not store enquiries.
-          </p>
-        </div>
-      </section>
-      <section className="wrap section-space priority-teaser">
-        <div>
-          <p className="kicker">03 / The immediate work</p>
-          <h2>
-            Build the conditions
-            <br />
-            for dependable delivery.
-          </h2>
-        </div>
-        <div>
-          <p>
-            December 2026 priorities focus on formation, commercial controls and
-            testing productive capabilities—not a catalogue of promised
-            projects.
-          </p>
-          <Action quiet to="/programmes">
-            View formation priorities
-          </Action>
-        </div>
-      </section>
-    </>
-  );
-}
 function ArrowUpRightIcon() {
   return <ArrowRight aria-hidden="true" />;
 }
@@ -163,6 +59,7 @@ export function Enterprise() {
         title="The enterprise"
         description="The purpose, economic test and maturity of Dignitas, a founder-led multidisciplinary enterprise in formation."
       />
+      <UrduSummary page="enterprise" />
       <section className="feature">
         <div className="wrap section-space">
           <p className="kicker">Enterprise / Purpose & maturity</p>
@@ -344,6 +241,7 @@ export function Prospectus() {
         title="Enterprise prospectus"
         description="An ungated prospectus on Dignitas: commercial economics, founder experience, accountable capability, programme formation, capital and independent leadership."
       />
+      <UrduSummary page="prospectus" />
       <header className="prospectus-lead feature">
         <div className="wrap section-space">
           <p className="kicker">
@@ -422,6 +320,8 @@ export function Prospectus() {
                 </figure>
               )}
               {s.id === "formation" && <FormationDiagram />}
+              {s.id === "formation" && <Dossier />}
+              {s.id === "economics" && <ContractTopology />}
               {s.id === "responsibility" && (
                 <ol className="professional-ladder">
                   {["Junior", "Associate", "Senior", "Lead", "Master"].map(
@@ -460,6 +360,7 @@ export function Programmes() {
         title="Formation priorities"
         description="The eight tentative December 2026 work packages. Formation priorities, not funded projects, public RFIs, tenders or job offers."
       />
+      <UrduSummary page="programmes" />
       <section className="feature">
         <div className="wrap section-space">
           <p className="kicker">
@@ -531,6 +432,7 @@ export function Participate() {
         title="Participate"
         description="Begin a capability, opportunity, professional, leadership or private founding conversation with Dignitas."
       />
+      <UrduSummary page="participate" />
       <section className="wrap section-space">
         <p className="kicker">Participation / A concrete contribution</p>
         <h1 className="display">
@@ -641,6 +543,7 @@ export function Unavailable() {
         description="This page is unavailable. Explore the current enterprise or prepare an enquiry."
         noindex
       />
+      <UrduSummary page="unavailable" />
       <section className="wrap section-space unavailable">
         <p className="kicker">
           {archived ? "Archived public page" : "Page not found"}

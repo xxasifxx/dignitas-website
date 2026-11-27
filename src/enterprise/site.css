@@ -1,8 +1,8 @@
 .enterprise-site {
-  --background: 48 36% 94%;
-  --foreground: 185 30% 16%;
-  --primary: 184 49% 20%;
-  --primary-foreground: 48 36% 94%;
+  --background: 43 45% 92%;
+  --foreground: 170 44% 14%;
+  --primary: 180 53% 10%;
+  --primary-foreground: 43 45% 92%;
   --secondary: 44 25% 87%;
   --secondary-foreground: 185 30% 16%;
   --muted: 44 25% 87%;
@@ -12,16 +12,16 @@
   --border: 44 17% 75%;
   --input: 44 17% 75%;
   --ring: 184 49% 20%;
-  --feature: 184 49% 15%;
-  --feature-foreground: 48 36% 94%;
+  --feature: 180 53% 10%;
+  --feature-foreground: 43 45% 92%;
   --feature-muted: 47 20% 75%;
   --navy: 209 35% 18%;
-  --gold: 42 43% 58%;
-  --gold-rule: 42 30% 48%;
+  --gold: 39 34% 60%;
+  --gold-rule: 39 30% 42%;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
   min-height: 100vh;
-  font-family: "Work Sans", sans-serif;
+  font-family: "Inter", system-ui, sans-serif;
   letter-spacing: 0;
 }
 .enterprise-site * {
@@ -104,7 +104,7 @@
 }
 .brand span {
   font:
-    30px/1.1 "Instrument Serif",
+    30px/1.1 "Cormorant Garamond",
     Georgia,
     serif;
 }
@@ -308,7 +308,7 @@
 .entry-number,
 .programme-code {
   font:
-    22px "Instrument Serif",
+    22px "Cormorant Garamond",
     serif;
   color: hsl(var(--muted-foreground));
 }
@@ -449,7 +449,7 @@
   position: absolute;
   left: 0;
   font:
-    20px "Instrument Serif",
+    20px "Cormorant Garamond",
     serif;
 }
 .formation-diagram li strong,
@@ -495,7 +495,7 @@
   flex: 1;
   padding: 14px 10px;
   font:
-    21px "Instrument Serif",
+    21px "Cormorant Garamond",
     serif;
 }
 .programme-list > div {
@@ -597,7 +597,7 @@
   color: hsl(var(--muted-foreground));
 }
 .form-progress li span {
-  font-family: "Instrument Serif", serif;
+  font-family: "Cormorant Garamond", serif;
   margin-right: 8px;
   font-size: 19px;
 }
@@ -721,7 +721,7 @@
 }
 .footer-name {
   font:
-    42px "Instrument Serif",
+    42px "Cormorant Garamond",
     serif;
   margin-bottom: 16px !important;
 }

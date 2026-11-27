@@ -16,6 +16,9 @@ export const briefSchema = z
     evidence: z.string().trim().max(2000),
     terms: z.string().trim().max(1000),
     background: z.string().trim().max(2000),
+    market: z.string().trim().max(200).default(""),
+    sector: z.string().trim().max(120).default(""),
+    locale: z.enum(["en", "ur"]).default("en"),
     consent: z.literal(true, {
       errorMap: () => ({
         message: "Consent is required before preparing a handoff.",
@@ -48,7 +51,7 @@ export const briefSchema = z
   });
 export type Brief = z.infer<typeof briefSchema>;
 export type Draft = Omit<Brief, "consent"> & { consent: boolean };
-export function emptyDraft(intent: Intent): Draft {
+export function emptyDraft(intent: Intent, sector = ""): Draft {
   return {
     intent,
     name: "",
@@ -60,6 +63,9 @@ export function emptyDraft(intent: Intent): Draft {
     evidence: "",
     terms: "",
     background: "",
+    market: "",
+    sector,
+    locale: "en",
     consent: false,
   };
 }
@@ -74,6 +80,9 @@ export function composeBrief(input: unknown): string {
     `Email: ${b.email}`,
   ];
   if (b.organisation) lines.push(`Organisation: ${b.organisation}`);
+  if (b.sector) lines.push(`Context: ${b.sector}`);
+  if (b.market) lines.push(`Market / location: ${b.market}`);
+  lines.push(`Preferred language: ${b.locale === "ur" ? "Urdu" : "English"}`);
   lines.push("", "Purpose and desired outcome", b.summary);
   if (b.intent === "requirement")
     lines.push(

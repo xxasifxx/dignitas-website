@@ -63,3 +63,26 @@ The source exclusions are targeted assertions, not proof that every possible cla
 7. Authenticated admin workflow was not tested; its guard was preserved and checked signed-out only. No production bundle `dist` audit, full accessibility audit or all-device/browser certification is claimed.
 
 These are explicit boundaries, not tasks running after this turn.
+
+## Iteration 2 — editorial atlas (27 Nov 2026)
+
+Built on `4c58e7c`. Not published.
+
+**Decisions**
+- Home leads with "Business begins with an undertaking." and three direct purposes in the first viewport: Buy (requirement), Build (opportunity or capability), Establish (founding). Each opens a working brief in place; drafts are kept separately per purpose. Header navigation goes straight to those briefs.
+- The agreement is a typeset illustrative heads-of-terms document placed on a table scene. The same element expands into a dialog (FLIP motion) with readable clauses for parties, scope, acceptance, payment milestones and responsibility, switchable between direct discovery and managed engagement. It states that it is not an executed contract and implies no escrow or guarantee.
+- "Business in both directions" reverses emphasis and argument between Pakistan → international markets and International → Pakistan.
+- Five illustrative folios (creative production, textiles and sportswear, medical support, specialist goods, commerce and systems) recompose around the selected photograph, show both directions and the evidence required before commitment, and carry an in-context Buy/Build brief. The belt sequence appears in medical support as a conceptual case.
+- Prospectus gains two explainers: contract topology (direct vs managed) and a simulated pre-feasibility dossier with a non-compensatory gate (any adverse = STOP, any unverified = HOLD, all accepted = eligible for separate authorised review only).
+- English/Urdu switch persists across public routes for the session (`sessionStorage`), sets `lang`/`dir`, uses Nastaliq/Naskh fonts and logical CSS properties, and never uppercases Urdu.
+- Type direction: Cormorant Garamond display, Inter utility; ivory/petrol/ink/gold tokens.
+
+**Asset provenance** — register in `src/enterprise/assets.ts`. Every image shown is an AI-generated illustration already in the repository and is captioned as such. Gaps: no photographed Dignitas work, premises or Sialkot producers with publication permission; the boardroom scene shows generated people and should be replaced by a commissioned or permissioned photograph before publication.
+
+**Translation gaps** — Home, navigation, footer, briefs on Home, folios, trade, agreement and both explainers are fully bilingual. Enterprise, Prospectus, Programmes, Participate and Contact show an authored Urdu summary; their full long-form text and form validation messages remain English. Native Urdu editorial review has not been done.
+
+**Checks run**
+- Vitest: 4 files, 50 tests passed (new `src/test/atlas.test.tsx`: direction reversal, folio open/Escape/focus restore and same image, agreement dialog open/mode/Escape/focus restore, separate drafts, not-sent handoff with no fetch, locale persistence + RTL across routes, gate STOP/HOLD/REVIEW, confirmed contacts only, no legacy claims or Shopify/network writes in `src/enterprise`).
+- Typecheck clean.
+- Playwright at 1280, 390 and 320 wide: opening, desk, agreement closed/open, trade both directions, folio grid and open folio, Urdu home and dossier, prospectus topology; header "Build" link from /prospectus lands on the Build brief with focus; no horizontal overflow at 320. Console showed only pre-existing dev-wrapper ref warnings.
+- Not checked: real screen-reader pass, Safari/iOS, slow-device motion performance.
