@@ -35,6 +35,12 @@ import u_photographyCinemaCamera from "@/assets/und/photography-cinema-camera.jp
 import u_photographyDrone from "@/assets/und/photography-drone.jpg.asset.json";
 import u_photographyLighting from "@/assets/und/photography-lighting.jpg.asset.json";
 import u_photographyEditingWorkstation from "@/assets/und/photography-editing-workstation.jpg.asset.json";
+import capHero from "@/assets/und/cap-01-hero-sewing-operator.jpg.asset.json";
+import capNeedle from "@/assets/und/cap-02-machine-needle.png.asset.json";
+import capCutting from "@/assets/und/cap-03-cutting-cloth.png.asset.json";
+import capFolded from "@/assets/und/cap-04-folded-cloth.png.asset.json";
+import capSeam from "@/assets/und/cap-05-stitched-seam.png.asset.json";
+import capSwatches from "@/assets/und/cap-06-material-swatches.png.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -92,6 +98,12 @@ export const IMAGES = {
   u_photographyDrone: img(u_photographyDrone.url, "Drone at a wedding venue"),
   u_photographyLighting: img(u_photographyLighting.url, "Studio lighting"),
   u_photographyEditingWorkstation: img(u_photographyEditingWorkstation.url, "Editing workstation"),
+  capHero: img(capHero.url, "Sewing machine and operator guiding navy cloth", "60% 40%"),
+  capNeedle: img(capNeedle.url, "Sewing machine needle over denim", "50% 50%"),
+  capCutting: img(capCutting.url, "Shears cutting navy cloth", "50% 50%"),
+  capFolded: img(capFolded.url, "Folded stacks of navy cloth", "50% 50%"),
+  capSeam: img(capSeam.url, "Stitched seam and leather patch", "50% 50%"),
+  capSwatches: img(capSwatches.url, "Fabric swatches", "50% 50%"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",

@@ -8,6 +8,7 @@ import { IMAGES, type SiteImage } from "./assets";
 import type { Intent } from "./routes";
 import "./home.css";
 import "./undertakings.css";
+import CapabilityModal from "./CapabilityModal";
 
 /* ---------- Geometry ----------
  * Each panel is described by four x positions, in percent of its band:
@@ -326,7 +327,8 @@ export default function Undertakings() {
         <Photo {...P} story="photo" id="photo-workstation" img={IMAGES.u_photographyEditingWorkstation} ar={1.198} y={[58, 100]} pts={[85.3, 100, 100, 84]} />
       </section>
 
-      {open && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
+      {open?.photo === "mfg-sewing" && <CapabilityModal onClose={hide} />}
+      {open && open.photo !== "mfg-sewing" && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
     </div>
   );
 }
