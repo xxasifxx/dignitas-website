@@ -58,6 +58,13 @@ import salProducts from "@/assets/und/sal-02-product-still-life.png.asset.json";
 import salTexture from "@/assets/und/sal-03-burgundy-cosmetic-texture.png.asset.json";
 import salCard from "@/assets/und/sal-04-appointment-card.png.asset.json";
 import salFlowers from "@/assets/und/sal-05-foreground-flowers.png.asset.json";
+import insHero from "@/assets/und/ins-01-hero-professional-shears.png.asset.json";
+import insSet from "@/assets/und/ins-02-instrument-set.png.asset.json";
+import insMaker from "@/assets/und/ins-03-workshop-craftsperson.png.asset.json";
+import insDrawing from "@/assets/und/ins-04-shear-technical-drawing.png.asset.json";
+import insStylist from "@/assets/und/ins-05-stylist-at-work.png.asset.json";
+import insBlade from "@/assets/und/ins-06-blade-detail.png.asset.json";
+import insGrind from "@/assets/und/ins-07-grinding-and-finishing.png.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -138,6 +145,13 @@ export const IMAGES = {
   salTexture: img(salTexture.url, "Burgundy cosmetic texture", "50% 50%"),
   salCard: img(salCard.url, "Illustrative appointment card", "50% 50%"),
   salFlowers: img(salFlowers.url, "Lilies in soft focus", "50% 50%"),
+  insHero: img(insHero.url, "Illustration: cosmetology shears on burgundy cloth", "50% 50%"),
+  insSet: img(insSet.url, "Illustration: three cosmetology instruments in a case", "50% 50%"),
+  insMaker: img(insMaker.url, "Illustration: craftsperson at a workbench", "50% 50%"),
+  insDrawing: img(insDrawing.url, "Illustration: technical drawing of shears", "50% 50%"),
+  insStylist: img(insStylist.url, "Illustration: stylist cutting hair", "50% 50%"),
+  insBlade: img(insBlade.url, "Blade edge detail", "50% 50%"),
+  insGrind: img(insGrind.url, "Illustration: blade grinding with sparks", "50% 50%"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",

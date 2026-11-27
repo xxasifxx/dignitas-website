@@ -237,3 +237,50 @@
 .sm-intro { width: 27cqw; top: 8cqw; }
 .sm-opp li { padding: .6cqw 0; }
 @media (max-width: 900px) { .sm .sm-intro h2 { font-size: 3.2rem !important; } .sm-intro { width: auto; } }
+
+/* ---------- Professional Instruments ---------- */
+.im-stage { background: linear-gradient(100deg, hsl(36 40% 94%) 0 30%, hsl(34 30% 88%)); }
+.im-hero { left: 27%; top: 0; width: 73%; }
+.im-maker { left: 86.5%; top: 12.5%; width: 13.5%; z-index: 1; }
+.im-set { left: 67.5%; top: 26%; width: 23.5%; z-index: 1; filter: drop-shadow(0 .5cqw 1cqw rgb(40 10 10 / .35)); }
+.im-drawing { left: 0; top: 52%; width: 31.5%; }
+.im-intro { top: 7cqw; width: 26cqw; }
+.im .im-k { display: flex; align-items: center; gap: 1rem; }
+.im .im-k::after { content: ""; width: 5cqw; height: 1px; background: hsl(38 50% 50%); }
+.im .sm-intro h2 { font-size: 5cqw !important; line-height: .95 !important; font-style: italic; }
+.im-dek { margin: 1.2cqw 0; padding-bottom: 1.2cqw; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: max(1rem, 1.55cqw); line-height: 1.2; }
+.im-dek::after { content: ""; display: block; width: 3cqw; height: 2px; background: hsl(var(--c-wine)); margin-top: 1.2cqw; }
+.im-body { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: max(.8rem, 1.05cqw); line-height: 1.35; }
+.im-steps { position: absolute; z-index: 2; left: 31.5%; top: 54%; width: 45.5%; bottom: 3%; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 1cqw; }
+.im-steps li { display: flex; flex-direction: column; min-width: 0; }
+.im-steps .sm-k { display: flex; gap: .6rem; align-items: center; margin-bottom: .6cqw; }
+.im-steps .sm-k::after { content: ""; flex: 1; height: 1px; background: hsl(38 50% 50%); }
+.im-steps h4 { margin: 0 0 .6cqw; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: max(1rem, 2cqw); line-height: 1; color: hsl(var(--c-wine)); }
+.im-steps p { margin: 0 0 1cqw; font-size: max(.62rem, .8cqw); line-height: 1.35; }
+.im-steps img { margin-top: auto; width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.im-card { position: absolute; z-index: 2; left: 77%; top: 52%; right: 0; bottom: 0; padding: 3cqw 2cqw 2cqw 2.4cqw; background: hsl(38 40% 92%); box-shadow: -.4cqw 0 1.4cqw rgb(40 20 10 / .15); }
+.im-card::before { content: ""; display: block; width: 3cqw; height: 2px; background: hsl(var(--c-wine)); margin-bottom: 1.4cqw; }
+.im-card-h { margin: 0 0 1.4cqw; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 2.5cqw; line-height: 1.05; color: hsl(var(--c-wine)); }
+.im-card-p { margin: 0 0 1.6cqw; font-family: "Cormorant Garamond", Georgia, serif; font-size: max(.8rem, 1.05cqw); line-height: 1.35; }
+
+@media (max-width: 900px) {
+  .im-hero { order: 1; width: 100%; }
+  .im-intro { order: 0; }
+  .im .sm-intro h2 { font-size: 3rem !important; }
+  .im-dek { font-size: 1.2rem; margin: .8rem 0; } .im-dek::after { width: 2.5rem; margin-top: .8rem; } .im-body { font-size: 1.05rem; }
+  .im-set { order: 2; width: 62%; margin: -14% 0 0 1rem; z-index: 2; }
+  .im-maker { order: 2; width: 30%; margin: -40% 1.25rem 0 auto; }
+  .im-steps { position: relative; order: 3; inset: auto; width: auto; display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem 1.25rem 0; }
+  .im-steps li { display: grid; grid-template-columns: 1fr 7.5rem; column-gap: 1rem; }
+  .im-steps li > :not(img) { grid-column: 1; }
+  .im-steps img { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .im-steps h4 { font-size: 1.5rem; margin-bottom: .4rem; } .im-steps p { font-size: .85rem; } .im-steps .sm-k { margin-bottom: .4rem; }
+  .im-drawing { order: 5; width: 100%; margin-top: 1.5rem; }
+  .im-card { position: relative; order: 4; inset: auto; margin: 1.5rem 1.25rem 0; padding: 1.5rem; }
+  .im-card::before { width: 2.5rem; margin-bottom: 1rem; }
+  .im-card-h { font-size: 1.8rem; margin-bottom: .8rem; } .im-card-p { font-size: 1.05rem; margin-bottom: 1rem; }
+}
+@media (max-width: 900px) {
+  .im .im-intro, .im .im-hero, .im .im-set, .im .im-maker, .im .im-drawing { width: auto; left: auto; top: auto; }
+  .im .im-hero { width: 100%; } .im .im-set { width: 62%; } .im .im-maker { width: 30%; } .im .im-drawing { width: 100%; }
+}
