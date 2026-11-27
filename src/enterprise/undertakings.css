@@ -89,7 +89,10 @@ body:has(.und) .site-header { position: absolute; inset-inline: 0; top: 0; z-ind
 @media (max-width: 760px) { .u-story { grid-template-columns: 1fr; grid-template-rows: 42vh 1fr; } }
 .is-wine .u-copy { padding-inline: 21% 13%; }
 [dir="rtl"] .u-steps { padding: 0 24% 0 10px; }
-.u-mast-btn { all: unset; position: absolute; inset: 0; cursor: zoom-in; display: block; }
-.u-mast-btn:focus-visible { outline: 2px solid hsl(var(--gold, 42 60% 55%)); outline-offset: -4px; }
 .u-mast-text { pointer-events: none; }
-@media (max-width: 760px) { .u-mast-btn { position: relative; inset: auto; } }
+
+/* Scheduling tablet: show the device's top edge and first rows, as in the reference strip. */
+.u-tablet img { object-position: 50% 16% !important; }
+/* Masthead proportion from the reference (300 of 1199). */
+@media (min-width: 761px) { .u-mast { height: max(360px, calc(100vw * 300 / 1199)); } .u-mast-text { padding-top: 72px; } }
+@media (max-width: 760px) { .u-tablet { aspect-ratio: 3.2 !important; flex-basis: 100% !important; } .u-tablet img { object-position: 50% 14% !important; } }

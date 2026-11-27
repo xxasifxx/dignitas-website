@@ -47,7 +47,6 @@ type StoryKey = "mfg" | "salon" | "proc" | "photo";
  * Every photograph opens its own modal. Add a title and paragraphs here to give a
  * photo its own text; until then the modal shows its band's story. */
 export const PHOTO_IDS = [
-  "mast-dress-form",
   "mfg-sewing", "mfg-drawing", "mfg-blazer",
   "salon-hairstyling", "salon-cosmetics", "salon-shears", "salon-tablet",
   "proc-state-house", "proc-document",
@@ -288,10 +287,7 @@ export default function Undertakings() {
       <Head title="Undertakings — Dignitas" description="Selected commercial undertakings across manufacturing, salons, public procurement and photography." />
 
       <header className="u-band u-mast">
-        <button type="button" className="u-mast-btn" data-modal="mast-dress-form"
-          onClick={(e) => onOpen(null, e.currentTarget, "mast-dress-form")} aria-label={`${IMAGES.u_mastheadDressForm.subject}. ${t(L.open)}`}>
-          <img className="u-mast-img" src={IMAGES.u_mastheadDressForm.src} alt="" />
-        </button>
+        <img className="u-mast-img" src={IMAGES.u_mastheadDressForm.src} alt="" />
         <div className="u-mast-text">
           <p className="u-kicker">{t(C.kicker)}</p>
           <h1>{t(C.title)}<br /><em>{t(C.titleEm)}</em></h1>
