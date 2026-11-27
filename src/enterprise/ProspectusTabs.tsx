@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES, type SiteImage } from "./assets";
-import { ProspectusModal, STRIP_MODALS } from "./ProspectusModals";
+import { HERO_MODALS, ProspectusModal, STRIP_MODALS } from "./ProspectusModals";
 import "./prospectus.css";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
@@ -202,6 +202,9 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
     <div className={`pt-stage pt-${tab.id}`}>
       <section className="pt-hero">
         <img src={tab.hero.src} alt="" />
+        {HERO_MODALS[tab.id] && (
+          <button type="button" className="pt-hero-btn" onClick={() => setModal(HERO_MODALS[tab.id])} aria-haspopup="dialog" aria-label={tab.hero.subject} />
+        )}
         <div className="pt-hero-text">
           <p className="pt-kicker">{t(tab.kicker)}</p>
           <h2>

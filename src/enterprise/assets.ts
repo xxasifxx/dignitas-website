@@ -132,6 +132,7 @@ import pr_p1_hero from "@/assets/pros/p1-hero.jpg.asset.json";
 import pr_p2_commerce from "@/assets/pros/p2-commerce.jpg.asset.json";
 import pr_p2_governance from "@/assets/pros/p2-governance.jpg.asset.json";
 import pr_p2_hero from "@/assets/pros/p2-hero.jpg.asset.json";
+import pr_p2_systems from "@/assets/pros/p2-systems.jpg.asset.json";
 import pr_p2_probe from "@/assets/pros/p2-probe.jpg.asset.json";
 import pr_p3_caliper from "@/assets/pros/p3-caliper.jpg.asset.json";
 import pr_p3_hero from "@/assets/pros/p3-hero.jpg.asset.json";
@@ -286,6 +287,7 @@ export const IMAGES = {
   pr_p1_goods: img(pr_p1_goods.url, "Illustration: instruments, football, leather bag and cloth"),
   pr_p1_drafting: img(pr_p1_drafting.url, "Illustration: marking up engineering drawings"),
   pr_p2_hero: img(pr_p2_hero.url, "Illustration: CAD and schedule workstation"),
+  pr_p2_systems: img(pr_p2_systems.url, "Illustration: engineering and planning workstation", "50% 43%"),
   pr_p2_commerce: img(pr_p2_commerce.url, "Illustration: scanning shipping cartons"),
   pr_p2_probe: img(pr_p2_probe.url, "Illustration: measuring probe on machined part"),
   pr_p2_governance: img(pr_p2_governance.url, "Illustration: project planning desk"),

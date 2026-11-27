@@ -495,3 +495,62 @@
 .pxm-intro p + p { margin-top: 14px; }
 .pxm-card ol { list-style: decimal; }
 .pxm-card li::marker { color: hsl(var(--pt-gold)); }
+
+/* ---- Tab 02 hero → Enterprise systems story ---- */
+.pt-hero-btn { position: absolute; top: 0; bottom: 0; right: 0; width: 46%; z-index: 0; background: none; border: 0; cursor: zoom-in; }
+.pt-hero-btn:focus-visible { outline: 2px solid hsl(var(--pt-gold)); outline-offset: -6px; }
+[dir="rtl"] .pt-hero-btn { right: auto; left: 0; }
+.pxm-systems { --sx-ink: #172e2d; --sx-rule: #bcb3a1; --sx-bronze: #87642e; background: #f1ebde; }
+.pxm-systems .pxm-body { padding: 0; }
+.pxs-k { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #d7ba77; }
+.pxs-k::after { content: ""; width: 56px; height: 1px; background: currentColor; opacity: .5; }
+.pxs-hero { display: grid; grid-template-columns: 53% 47%; min-height: 370px; background: #0c2627; color: #f2ecdf; position: relative; overflow: hidden; }
+.pxs-lead { padding: 42px 0 36px 7.5%; align-self: center; position: relative; z-index: 1; }
+.pxs-lead h2 { font: italic 400 clamp(40px, 4.6vw, 58px)/1.01 "Cormorant Garamond", "EB Garamond", Georgia, serif; letter-spacing: -.02em; max-width: 620px; margin: 16px 0 22px; color: #f2ecdf; }
+.pxs-lead p:not(.pxs-k) { max-width: 525px; font-size: 15px; line-height: 1.6; color: #d9dcd1; margin: 0; }
+.pxs-photo { margin: 0; position: relative; min-height: 370px; }
+.pxs-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pxs-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0c2627 0%, transparent 37%); }
+[dir="rtl"] .pxs-photo::after { background: linear-gradient(270deg, #0c2627 0%, transparent 37%); }
+.pxs-photo figcaption { position: absolute; right: 18px; bottom: 12px; z-index: 1; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #ede8dfb0; }
+.pxs-phases { display: grid; grid-template-columns: 1fr 1fr 1.12fr; border-top: 1px solid #bfa774; }
+.pxs-phases article { padding: 24px 28px 26px; border-inline-end: 1px solid var(--sx-rule); }
+.pxs-phases article:first-child { padding-inline-start: 4.5%; }
+.pxs-phases article:last-child { border: 0; background: #e6decb; padding-inline-end: 4%; }
+.pxs-date { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--sx-bronze); }
+.pxs-phases h3 { font: 400 31px/1.08 "Cormorant Garamond", "EB Garamond", Georgia, serif; margin: 10px 0 12px; color: var(--sx-ink); }
+.pxs-phases p:not(.pxs-date) { margin: 0; font-size: 14px; line-height: 1.55; color: var(--sx-ink); }
+.pxs-exhibit { display: grid; grid-template-columns: 1fr 2.5fr; gap: 34px; align-items: center; padding: 24px 4% 28px; border-top: 1px solid var(--sx-rule); }
+.pxs-exhibit .pxs-k { color: var(--sx-bronze); }
+.pxs-exhibit h3 { font: italic 400 32px/1.07 "Cormorant Garamond", "EB Garamond", Georgia, serif; margin: 9px 0; color: var(--sx-ink); }
+.pxs-exhibit > div > p:last-child { margin: 0; font-size: 15px; line-height: 1.6; }
+.pxs-flows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--sx-rule); }
+.pxs-flows li { position: relative; padding: 15px 13px; border-inline-end: 1px solid var(--sx-rule); }
+.pxs-flows li:last-child { border: 0; }
+.pxs-flows li:not(:last-child)::after { content: "→"; position: absolute; right: -9px; top: 40%; z-index: 1; padding: 0 2px; background: #f1ebde; color: var(--sx-bronze); }
+[dir="rtl"] .pxs-flows li:not(:last-child)::after { content: "←"; right: auto; left: -9px; }
+.pxs-flows b { display: block; font: 400 23px/1.1 "Cormorant Garamond", "EB Garamond", Georgia, serif; margin: 4px 0 7px; color: var(--sx-ink); }
+.pxs-flows p { margin: 0; font-size: 12px; line-height: 1.4; }
+.pxs-foot { display: flex; gap: 24px; align-items: center; padding: 24px 4%; background: #0d2829; color: #e8e0ce; }
+.pxs-foot strong { flex: 1; font: italic 400 29px/1.1 "Cormorant Garamond", "EB Garamond", Georgia, serif; color: #d4b575; }
+.pxs-foot p { flex: 1.25; margin: 0; font-size: 13px; line-height: 1.55; }
+[lang="ur"] .pxs-lead h2, [lang="ur"] .pxs-phases h3, [lang="ur"] .pxs-exhibit h3, [lang="ur"] .pxs-flows b, [lang="ur"] .pxs-foot strong { font-family: "Noto Nastaliq Urdu", serif; font-style: normal; line-height: 1.8; letter-spacing: 0; }
+[lang="ur"] .pxs-lead h2 { font-size: clamp(30px, 3.4vw, 42px); }
+@media (max-width: 680px) {
+  .pxs-hero { display: flex; flex-direction: column; }
+  .pxs-lead { padding: 28px 22px 20px; }
+  .pxs-lead h2 { font-size: 43px; letter-spacing: -.01em; }
+  .pxs-photo { min-height: 245px; }
+  .pxs-photo img { object-position: 50% 45%; }
+  .pxs-photo::after, [dir="rtl"] .pxs-photo::after { background: linear-gradient(180deg, #0c2627 0%, transparent 35%); }
+  .pxs-phases { grid-template-columns: 1fr; }
+  .pxs-phases article, .pxs-phases article:first-child, .pxs-phases article:last-child { padding: 22px; border: 0; border-bottom: 1px solid var(--sx-rule); }
+  .pxs-phases h3 { font-size: 29px; }
+  .pxs-exhibit { display: block; padding: 24px 22px; }
+  .pxs-flows { grid-template-columns: 1fr 1fr; margin-top: 18px; }
+  .pxs-flows li:nth-child(2) { border-inline-end: 0; }
+  .pxs-flows li:nth-child(-n+2) { border-bottom: 1px solid var(--sx-rule); }
+  .pxs-flows li:nth-child(2)::after { display: none; }
+  .pxs-foot { display: block; padding: 22px; }
+  .pxs-foot p { margin-top: 12px; }
+}

@@ -24,3 +24,15 @@ describe("proposition strip modals", () => {
     });
   });
 });
+
+describe("founding capability hero modal", () => {
+  it("the tab 02 hero photo opens the enterprise systems story", () => {
+    render(<MemoryRouter initialEntries={["/prospectus?tab=capability"]}><LocaleProvider><ProspectusTabs /></LocaleProvider></MemoryRouter>);
+    fireEvent.click(document.querySelector<HTMLButtonElement>(".pt-hero-btn")!);
+    const d = screen.getByRole("dialog");
+    expect(within(d).getByRole("heading", { level: 2 }).textContent).toMatch(/defining how a business works/);
+    expect(within(d).getAllByRole("listitem")).toHaveLength(4);
+    fireEvent.keyDown(d, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});

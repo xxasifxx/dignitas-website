@@ -7,7 +7,7 @@ import { useLocale, type Text } from "./locale";
 import { IMAGES, type SiteImage } from "./assets";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
-type Kind = "machinery" | "products" | "planning";
+export type Kind = "machinery" | "products" | "planning" | "systems";
 
 /** Strip photo (by image) → modal kind, for tab 01. */
 export const STRIP_MODALS: Partial<Record<string, Kind>> = {
@@ -20,7 +20,11 @@ const CROSS: Record<Kind, Text> = {
   machinery: T("Commercial responsibility", "تجارتی ذمہ داری"),
   products: T("Cross-industry competence", "صنعتوں کے پار مہارت"),
   planning: T("The commercial mandate", "تجارتی مینڈیٹ"),
+  systems: T("Enterprise systems", "انٹرپرائز نظام"),
 };
+
+/** Hero photo (by tab) → modal kind. */
+export const HERO_MODALS: Partial<Record<string, Kind>> = { capability: "systems" };
 
 function Shell({ kind, onClose, children }: { kind: Kind; onClose: () => void; children: React.ReactNode }) {
   const { t } = useLocale();
@@ -45,7 +49,7 @@ function Shell({ kind, onClose, children }: { kind: Kind; onClose: () => void; c
     <div className="pxm-scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={box} className={`pxm pxm-${kind}`} role="dialog" aria-modal="true" aria-labelledby="pxm-title" onKeyDown={onKey}>
         <header className="pxm-bar">
-          <p>{t(T("Prospectus", "پراسپیکٹس"))} / 01 — {t(CROSS[kind])}</p>
+          <p>{t(T("Prospectus", "پراسپیکٹس"))} / {kind === "systems" ? "02" : "01"} — {t(CROSS[kind])}</p>
           <button ref={closeBtn} type="button" onClick={onClose} aria-label={t(T("Close", "بند کریں"))}><X aria-hidden /></button>
         </header>
         <div className="pxm-body">{children}</div>
@@ -205,10 +209,84 @@ function Planning() {
   );
 }
 
+const PHASES: { date: Text; title: Text; body: Text }[] = [
+  {
+    date: T("2023 / Professional delivery", "2023 / پیشہ ورانہ فراہمی"),
+    title: T("Working within an enterprise", "ایک ادارے کے اندر کام"),
+    body: T("Enterprise web application development in a North American industrial environment brought established business requirements, technical implementation and collaborative delivery together in a professional setting.", "شمالی امریکہ کے ایک صنعتی ماحول میں انٹرپرائز ویب ایپلیکیشن کی تیاری نے طے شدہ کاروباری تقاضوں، تکنیکی عمل درآمد اور مشترکہ فراہمی کو ایک پیشہ ورانہ ماحول میں یکجا کیا۔"),
+  },
+  {
+    date: T("2024 / Defining the work", "2024 / کام کی تعریف"),
+    title: T("Designing a professional mandate", "پیشہ ورانہ مینڈیٹ کی تشکیل"),
+    body: T("An enterprise resource planning proposal separated discovery, architecture, interface design, implementation, training and customisation into coordinated work packages. Defining the undertaking became a discipline in its own right.", "ایک ERP تجویز نے جائزہ، ساخت، انٹرفیس ڈیزائن، عمل درآمد، تربیت اور حسبِ ضرورت تبدیلی کو مربوط کام کے حصوں میں تقسیم کیا۔ منصوبے کی تعریف بذاتِ خود ایک شعبہ بن گئی۔"),
+  },
+  {
+    date: T("2025–26 / Operating architecture", "2025–26 / آپریٹنگ ساخت"),
+    title: T("Designing beyond the application", "ایپلیکیشن سے آگے کا ڈیزائن"),
+    body: T("Independent development work examined how professional services, transport and workforce systems could coordinate people, assets and obligations. The resulting specifications and prototypes explore different operating models, not simply different user interfaces.", "آزادانہ ترقیاتی کام نے جانچا کہ پیشہ ورانہ خدمات، نقل و حمل اور افرادی قوت کے نظام لوگوں، اثاثوں اور ذمہ داریوں کو کیسے مربوط کر سکتے ہیں۔ حاصل شدہ تفصیلات اور نمونے مختلف آپریٹنگ ماڈلز کا جائزہ لیتے ہیں، محض مختلف انٹرفیس کا نہیں۔"),
+  },
+];
+
+const FLOWS: { name: Text; q: Text }[] = [
+  { name: T("Requirement", "تقاضا"), q: T("What must the customer receive?", "گاہک کو کیا ملنا چاہیے؟") },
+  { name: T("Authority", "اختیار"), q: T("Who may decide and commit resources?", "کون فیصلہ کر کے وسائل مختص کر سکتا ہے؟") },
+  { name: T("Assignment", "تفویض"), q: T("Which specialist performs the work?", "کون سا ماہر کام انجام دیتا ہے؟") },
+  { name: T("Acceptance", "قبولیت"), q: T("What evidence establishes delivery?", "کون سا ثبوت فراہمی کو ثابت کرتا ہے؟") },
+];
+
+function Systems() {
+  const { t } = useLocale();
+  const im = IMAGES.pr_p2_systems;
+  return (
+    <>
+      <section className="pxs-hero">
+        <div className="pxs-lead">
+          <p className="pxs-k">{t(T("Enterprise systems", "انٹرپرائز نظام"))}</p>
+          <h2 id="pxm-title">{t(T("From writing software to defining how a business works.", "سافٹ ویئر لکھنے سے یہ طے کرنے تک کہ کاروبار کیسے چلتا ہے۔"))}</h2>
+          <p>{t(T("Professional software delivery takes place within an existing organisation. Establishing a new operating system demands a wider understanding of the work itself: the people performing it, the information they require, and the decisions for which they are responsible.", "پیشہ ورانہ سافٹ ویئر کی فراہمی ایک موجودہ ادارے کے اندر ہوتی ہے۔ نیا آپریٹنگ نظام قائم کرنے کے لیے خود کام کی وسیع تر سمجھ درکار ہے: اسے انجام دینے والے لوگ، انہیں درکار معلومات، اور وہ فیصلے جن کے وہ ذمہ دار ہیں۔"))}</p>
+        </div>
+        <figure className="pxs-photo">
+          <img src={im.src} alt={im.subject} style={{ objectPosition: im.focus }} />
+          <figcaption>{t(T("Editorial illustration", "ادارتی تصویر"))}</figcaption>
+        </figure>
+      </section>
+      <section className="pxs-phases" aria-label={t(T("Development of practice", "عمل کا ارتقا"))}>
+        {PHASES.map((p) => (
+          <article key={p.title.en}>
+            <p className="pxs-date">{t(p.date)}</p>
+            <h3>{t(p.title)}</h3>
+            <p>{t(p.body)}</p>
+          </article>
+        ))}
+      </section>
+      <section className="pxs-exhibit">
+        <div>
+          <p className="pxs-k">{t(T("An operating principle", "ایک آپریٹنگ اصول"))}</p>
+          <h3>{t(T("The business comes before the interface.", "کاروبار انٹرفیس سے پہلے آتا ہے۔"))}</h3>
+          <p>{t(T("Illustrative sequence for defining a service-delivery system.", "خدمات کی فراہمی کے نظام کی تعریف کا فرضی سلسلہ۔"))}</p>
+        </div>
+        <ol className="pxs-flows">
+          {FLOWS.map((f, i) => (
+            <li key={f.name.en}>
+              <span className="pxs-date">0{i + 1}</span>
+              <b>{t(f.name)}</b>
+              <p>{t(f.q)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <footer className="pxs-foot">
+        <strong>{t(T("Technology should make an enterprise less dependent on the person who conceived it.", "ٹیکنالوجی کو ادارے کا انحصار اس شخص پر کم کرنا چاہیے جس نے اسے سوچا۔"))}</strong>
+        <p>{t(T("For Dignitas, the practical objective is to make commercial obligations, professional authority and delivery information usable by the people entrusted with operating the enterprise.", "Dignitas کے لیے عملی مقصد یہ ہے کہ تجارتی ذمہ داریاں، پیشہ ورانہ اختیار اور فراہمی کی معلومات ان لوگوں کے لیے قابلِ استعمال ہوں جنہیں ادارہ چلانے کی ذمہ داری سونپی گئی ہے۔"))}</p>
+      </footer>
+    </>
+  );
+}
+
 export function ProspectusModal({ kind, onClose }: { kind: Kind; onClose: () => void }) {
   return (
     <Shell kind={kind} onClose={onClose}>
-      {kind === "machinery" ? <Machinery /> : kind === "products" ? <Products /> : <Planning />}
+      {kind === "machinery" ? <Machinery /> : kind === "products" ? <Products /> : kind === "systems" ? <Systems /> : <Planning />}
     </Shell>
   );
 }
