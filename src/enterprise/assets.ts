@@ -76,6 +76,13 @@ import opsMirror from "@/assets/und/ops-01-salon-mirror-and-chair.png.asset.json
 import opsTablet from "@/assets/und/ops-02-scheduling-tablet.png.asset.json";
 import opsDesk from "@/assets/und/ops-03-desk-perfume-and-fabric.png.asset.json";
 import opsSeal from "@/assets/und/ops-04-wax-seal-and-stationery.png.asset.json";
+import orgHouse from "@/assets/und/org-01-state-house-background.png.asset.json";
+import orgDossier from "@/assets/und/org-02-procurement-dossier.png.asset.json";
+import orgPen from "@/assets/und/org-03-foreground-pen.png.asset.json";
+import orgMeters from "@/assets/und/org-04-utility-meters.png.asset.json";
+import orgInvoice from "@/assets/und/org-05-utility-invoice.png.asset.json";
+import orgDash from "@/assets/und/org-06-enterprise-dashboard.png.asset.json";
+import orgRacks from "@/assets/und/org-07-server-racks.png.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -174,6 +181,13 @@ export const IMAGES = {
   opsTablet: img(opsTablet.url, "Illustration: salon schedule on a tablet", "50% 50%"),
   opsDesk: img(opsDesk.url, "Illustration: perfume bottle on marble", "50% 50%"),
   opsSeal: img(opsSeal.url, "Illustration: wax seal on stationery", "50% 50%"),
+  orgHouse: img(orgHouse.url, "Illustration: state house dome at dusk", "50% 50%"),
+  orgDossier: img(orgDossier.url, "Illustration: procurement document with marked requirements", "50% 50%"),
+  orgPen: img(orgPen.url, "Illustration: fountain pen", "50% 50%"),
+  orgMeters: img(orgMeters.url, "Illustration: utility meters", "50% 50%"),
+  orgInvoice: img(orgInvoice.url, "Illustration: utility invoices", "50% 50%"),
+  orgDash: img(orgDash.url, "Illustration: reporting dashboard", "50% 50%"),
+  orgRacks: img(orgRacks.url, "Illustration: server racks", "50% 50%"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",
