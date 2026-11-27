@@ -1,3 +1,4 @@
+import type React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Head } from "./Shell";
@@ -7,9 +8,9 @@ import type { Intent } from "./routes";
 import "./undertakings.css";
 
 /** A photographic region. Until its source photograph is supplied, the slot names the subject it awaits. */
-function Frame({ img, awaiting, className }: { img?: SiteImage; awaiting: string; className: string }) {
+function Frame({ img, awaiting, className, ar }: { img?: SiteImage; awaiting: string; className: string; ar?: number }) {
   return (
-    <figure className={`u-frame ${className}`}>
+    <figure className={`u-frame ${className}`} style={ar ? ({ "--ar": ar } as React.CSSProperties) : undefined}>
       {img ? (
         <img src={img.src} alt={img.subject} style={{ objectPosition: img.focus }} loading="lazy" />
       ) : (
@@ -93,7 +94,7 @@ export default function Undertakings() {
       <Head title="Undertakings — Dignitas" description="Selected commercial undertakings across manufacturing, salons, public procurement and photography." />
 
       <header className="u-mast">
-        <Frame className="u-mast-img" awaiting="Navy draped dress form with measuring tape" />
+        <Frame className="u-mast-img" img={IMAGES.u_mastheadDressForm} ar={2.667} awaiting="" />
         <div className="u-mast-text">
           <p className="u-kicker">{t(C.kicker)}</p>
           <h1>{t(C.title)}<br /><em>{t(C.titleEm)}</em></h1>
@@ -108,22 +109,22 @@ export default function Undertakings() {
           <p>{t(C.m.p)}</p>
           <Cta intent="capability" label={C.m.cta} />
         </div>
-        <Frame className="u-a" awaiting="Sewing machine, hand guiding navy cloth" />
-        <Frame className="u-b" awaiting="Tailored jacket drawing with fabric swatches" />
-        <Frame className="u-c" awaiting="Finished navy blazer on a mannequin" />
+        <Frame className="u-a" img={IMAGES.u_manufacturingSewing} ar={1.960} awaiting="" />
+        <Frame className="u-b" img={IMAGES.u_manufacturingJacketDrawing} ar={0.919} awaiting="" />
+        <Frame className="u-c" img={IMAGES.u_manufacturingFinishedBlazer} ar={1.185} awaiting="" />
       </section>
 
       <section className="u-spread u-salon" aria-labelledby="u-salon">
-        <Frame className="u-a" img={IMAGES.salonPortrait} awaiting="" />
+        <Frame className="u-a" img={IMAGES.u_salonHairstyling} ar={2.368} awaiting="" />
         <div className="u-text">
           <p className="u-kicker">{t(C.s.k)}</p>
           <h2 id="u-salon">{t(C.s.h)}<br /><em>{t(C.s.em)}</em></h2>
           <p>{t(C.s.p)}</p>
           <Cta intent="requirement" label={C.s.cta} />
         </div>
-        <Frame className="u-b" img={IMAGES.amberBottles} awaiting="" />
-        <Frame className="u-c" img={IMAGES.scissorsStone} awaiting="" />
-        <Frame className="u-d" awaiting="Salon scheduling on a tablet" />
+        <Frame className="u-b" img={IMAGES.u_salonCosmetics} ar={1.047} awaiting="" />
+        <Frame className="u-c" img={IMAGES.u_salonShears} ar={0.600} awaiting="" />
+        <Frame className="u-d" img={IMAGES.u_salonSchedulingTablet} ar={3.766} awaiting="" />
       </section>
 
       <section className="u-spread u-proc" aria-labelledby="u-proc">
@@ -133,8 +134,8 @@ export default function Undertakings() {
           <p>{t(C.p.p)}</p>
           <Cta intent="opportunity" label={C.p.cta} />
         </div>
-        <Frame className="u-a" awaiting="New Jersey State House" />
-        <Frame className="u-b" awaiting="Procurement working document" />
+        <Frame className="u-a" img={IMAGES.u_procurementStateHouse} ar={2.941} awaiting="" />
+        <Frame className="u-b" img={IMAGES.u_procurementWorkingDocument} ar={1.247} awaiting="" />
         <ol className="u-steps">
           {C.p.steps.map((s, i) => (
             <li key={s.en}><span>{String(i + 1).padStart(2, "0")}</span>{t(s)}</li>
@@ -149,11 +150,11 @@ export default function Undertakings() {
           <p>{t(C.ph.p)}</p>
           <Cta intent="requirement" label={C.ph.cta} />
         </div>
-        <Frame className="u-a" awaiting="Bridal portrait" />
-        <Frame className="u-b" img={IMAGES.camera} awaiting="" />
-        <Frame className="u-c" awaiting="Drone at the wedding venue" />
-        <Frame className="u-d" img={IMAGES.studioLight} awaiting="" />
-        <Frame className="u-e" awaiting="Editing workstation" />
+        <Frame className="u-a" img={IMAGES.u_photographyBridalPortrait} ar={1.458} awaiting="" />
+        <Frame className="u-b" img={IMAGES.u_photographyCinemaCamera} ar={1.511} awaiting="" />
+        <Frame className="u-c" img={IMAGES.u_photographyDrone} ar={2.612} awaiting="" />
+        <Frame className="u-d" img={IMAGES.u_photographyLighting} ar={2.422} awaiting="" />
+        <Frame className="u-e" img={IMAGES.u_photographyEditingWorkstation} ar={2.083} awaiting="" />
       </section>
     </div>
   );
