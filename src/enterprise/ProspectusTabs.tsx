@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES, type SiteImage } from "./assets";
+import { ProspectusModal, STRIP_MODALS } from "./ProspectusModals";
 import "./prospectus.css";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
@@ -190,10 +191,13 @@ function Arrangements() {
   );
 }
 
+const modalOf = (src: string) => STRIP_MODALS[src];
+
 function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
   const { t } = useLocale();
   const [open, setOpen] = useState<number | null>(null);
   const d = open !== null ? tab.pillars[open]?.detail : undefined;
+  const [modal, setModal] = useState<ReturnType<typeof modalOf>>();
   return (
     <div className={`pt-stage pt-${tab.id}`}>
       <section className="pt-hero">
@@ -212,10 +216,17 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
       <div className={`pt-strip n${tab.strip.length}`}>
         {tab.strip.map((im) => (
           <figure key={im.src}>
-            <img src={im.src} alt={im.subject} loading="lazy" style={{ objectPosition: im.focus }} />
+            {modalOf(im.src) ? (
+              <button type="button" className="pt-strip-btn" onClick={() => setModal(modalOf(im.src))} aria-haspopup="dialog">
+                <img src={im.src} alt={im.subject} loading="lazy" style={{ objectPosition: im.focus }} />
+              </button>
+            ) : (
+              <img src={im.src} alt={im.subject} loading="lazy" style={{ objectPosition: im.focus }} />
+            )}
           </figure>
         ))}
       </div>
+      {modal && <ProspectusModal kind={modal} onClose={() => setModal(undefined)} />}
       <section className="pt-band">
         <p className="pt-tagline">{t(tab.tagline)}</p>
         <ul className={`pt-pillars n${tab.pillars.length}`}>

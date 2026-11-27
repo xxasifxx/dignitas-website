@@ -1,5 +1,5 @@
 /* Prospectus tabs: editorial stage compositions after the five reference boards. */
-.pt {
+.pt, .pxm-scrim {
   --pt-gold: 45 51% 60%;
   --pt-gold-deep: 40 45% 42%;
   --pt-ivory: 43 38% 92%;
@@ -426,3 +426,72 @@
   .pt-dbody aside { border-inline-start: 0; border-top: 1px solid hsl(45 15% 65%); padding: 18px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .pt-detail { animation: none; } .pt-pillar-btn, .pt-plus { transition: none; } }
+
+/* Tab 01 strip-photo modals */
+.pt-strip-btn { all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.pt-strip-btn:focus-visible { outline: 3px solid hsl(var(--pt-gold)); outline-offset: -6px; }
+.pxm-scrim { position: fixed; inset: 0; z-index: 80; background: hsl(185 40% 6% / 0.78); display: grid; place-items: center; padding: 28px; animation: pxm-in .25s ease; }
+@keyframes pxm-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pxm-scrim { animation: none; } }
+.pxm { width: min(1160px, 100%); max-height: calc(100vh - 56px); overflow: auto; background: hsl(var(--pt-ivory)); color: hsl(186 38% 14%); box-shadow: 0 30px 80px hsl(0 0% 0% / .5); }
+.pxm-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 46px; background: hsl(186 45% 11%); border-bottom: 1px solid hsl(var(--pt-gold) / .5); }
+.pxm-bar p { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: hsl(var(--pt-gold)); }
+.pxm-bar button { display: grid; place-items: center; width: 40px; height: 34px; background: none; border: 1px solid hsl(var(--pt-gold) / .7); color: hsl(var(--pt-ivory)); cursor: pointer; }
+.pxm-bar svg { width: 18px; height: 18px; }
+.pxm-body { padding: 36px 46px 40px; }
+.pxm-k { margin: 0 0 10px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: hsl(36 55% 35%); }
+.pxm h2 { margin: 0 0 18px; font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; font-size: clamp(36px, 4.4vw, 54px); line-height: 1.02; color: hsl(186 38% 14%); }
+.pxm p { line-height: 1.6; }
+.pxm-intro { display: grid; grid-template-columns: 1.55fr 1fr; gap: 44px; align-items: center; padding-bottom: 26px; border-bottom: 1px solid hsl(36 25% 70%); }
+.pxm-intro.flip { grid-template-columns: 1fr 1.2fr; }
+.pxm-intro.flip > figure { order: -1; }
+.pxm-intro figure { margin: 0; height: 100%; min-height: 240px; background: hsl(186 45% 11%); }
+.pxm-intro img { width: 100%; height: 100%; object-fit: cover; display: block; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+.pxm-machinery .pxm-intro img { clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); }
+.pxm-intro.flip img { clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); }
+.pxm-intro.flip figure { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.pxm-sec { padding: 26px 0; }
+.pxm-h { margin: 0 0 20px; font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(22px, 2.2vw, 28px); }
+.pxm-two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.pxm-card { padding: 26px 22px 22px; background: hsl(38 30% 87%); border: 1px solid hsl(36 20% 66%); display: flex; flex-direction: column; }
+.pxm-card.ruled { border: 0; border-top: 3px solid hsl(var(--pt-gold)); }
+.pxm-card.dark { background: hsl(186 42% 14%); color: hsl(var(--pt-ivory)); border-color: hsl(186 42% 14%); }
+.pxm-card.dark.ruled { border-top-color: hsl(var(--pt-gold)); }
+.pxm-card.dark .pxm-k { color: hsl(var(--pt-gold)); }
+.pxm-card h4, .pxm-two.plain h4 { margin: 0 0 16px; font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 25px; line-height: 1.15; }
+.pxm-card ol { margin: 0 0 14px; padding-inline-start: 20px; }
+.pxm-card li { padding: 8px 0; border-bottom: 1px solid currentColor; border-color: hsl(36 20% 60% / .6); line-height: 1.45; }
+.pxm-card > p:last-of-type { flex: 1; }
+.pxm-flow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 18px; }
+.pxm-node { padding: 8px 10px; border: 1px solid currentColor; font-family: "Cormorant Garamond", serif; font-size: 18px; }
+.pxm-link { font-size: 13px; opacity: .85; }
+.pxm-note { margin: 14px 0 0; font-size: 14px; color: hsl(186 15% 38%); }
+.pxm-table { width: 100%; border-collapse: collapse; margin-bottom: 26px; }
+.pxm-table thead th { text-align: start; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: hsl(36 55% 35%); padding: 8px 10px; border-bottom: 1px solid hsl(36 25% 65%); }
+.pxm-table tbody th { text-align: start; font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 21px; padding: 10px; width: 24%; }
+.pxm-table td { padding: 10px; font-size: 14.5px; }
+.pxm-table tbody tr { border-bottom: 1px solid hsl(36 25% 70%); }
+.pxm-two.plain p { margin: 0; font-size: 15px; }
+.pxm-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 12px 16px; background: hsl(var(--pt-gold)); color: hsl(186 45% 11%); font-weight: 600; font-size: 14px; text-decoration: none; }
+.pxm-cta svg { width: 16px; height: 16px; }
+.pxm-cta:hover { background: hsl(45 60% 68%); }
+.pxm-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 22px; border-top: 1px solid hsl(36 25% 70%); }
+.pxm-foot p { margin: 0; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 22px; }
+[dir="rtl"] .pxm-intro img, [dir="rtl"] .pxm-intro.flip img { transform: scaleX(-1); }
+@media (max-width: 760px) {
+  .pxm-scrim { padding: 0; }
+  .pxm { max-height: 100vh; height: 100%; }
+  .pxm-bar { padding: 10px 18px; }
+  .pxm-body { padding: 0 18px 28px; }
+  .pxm-intro, .pxm-intro.flip { grid-template-columns: 1fr; gap: 20px; }
+  .pxm-intro > figure, .pxm-intro.flip > figure { order: -1; margin: 0 -18px; min-height: 0; height: 220px; }
+  .pxm-intro img, .pxm-machinery .pxm-intro img, .pxm-intro.flip img { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+  .pxm-two { grid-template-columns: 1fr; gap: 18px; }
+  .pxm-table thead { display: none; }
+  .pxm-table tr { display: block; padding: 10px 0; }
+  .pxm-table tbody th, .pxm-table td { display: block; width: auto; padding: 2px 0; }
+  .pxm-foot { flex-direction: column; align-items: flex-start; }
+}
+.pxm-intro p + p { margin-top: 14px; }
+.pxm-card ol { list-style: decimal; }
+.pxm-card li::marker { color: hsl(var(--pt-gold)); }
