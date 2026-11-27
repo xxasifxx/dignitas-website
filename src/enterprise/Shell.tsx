@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/dignitas-brand.svg";
+import logo from "@/assets/dignitas-brand.png.asset.json";
 import { CONTACT } from "./routes";
 import { LocaleProvider, LocaleSwitch, useLocale } from "./locale";
 import { BriefStoreProvider } from "./Workspace";
@@ -122,7 +122,7 @@ function ShellFrame() {
       <header className="site-header">
         <div className="wrap header-inner">
           <Link to="/" className="brand" aria-label="Dignitas home">
-            <img src={logo} alt="" />
+            <img src={logo.url} alt="" />
             <span>
               DIGNITAS<small>{t(N.formation)}</small>
             </span>
