@@ -9,7 +9,7 @@ export const PUBLIC_ROUTES = [
   "/founding",
 ] as const;
 export const CONTACT = {
-  email: "hello@dignitas.pk",
+  email: "dignitas@dignitas.pk",
   whatsapp: "https://wa.me/923091617191",
   phone: "+92 309 161 7191",
 };
