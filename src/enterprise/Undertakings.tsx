@@ -1,35 +1,64 @@
 import type React from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BarChart3, ClipboardList, Cog, Layers, X } from "lucide-react";
 import { Head } from "./Shell";
 import { useLocale, type Text } from "./locale";
 import { IMAGES, type SiteImage } from "./assets";
 import type { Intent } from "./routes";
+import "./home.css";
 import "./undertakings.css";
 
-/** A photographic region. Until its source photograph is supplied, the slot names the subject it awaits. */
-function Frame({ img, awaiting, className, ar }: { img?: SiteImage; awaiting: string; className: string; ar?: number }) {
+/* ---------- Geometry ----------
+ * Each panel is described by four x positions, in percent of its band:
+ * [top-left, top-right, bottom-right, bottom-left], optionally within a y range.
+ * Values are measured from the founder's reference composition. */
+type Pts = [number, number, number, number];
+const SEAM = 0.16; // half the ivory seam between panels, in percent of band width
+
+function geometry(pts: Pts, rtl: boolean, y?: [number, number]) {
+  let [tl, tr, br, bl] = pts;
+  if (rtl) [tl, tr, br, bl] = [100 - tr, 100 - tl, 100 - bl, 100 - br];
+  const pad = (v: number, side: -1 | 1) => (v <= 0 || v >= 100 ? v : v + side * SEAM);
+  tl = pad(tl, 1); bl = pad(bl, 1); tr = pad(tr, -1); br = pad(br, -1);
+  const left = Math.min(tl, bl), right = Math.max(tr, br), w = right - left;
+  const lx = (v: number) => `${(((v - left) / w) * 100).toFixed(2)}%`;
+  const style: React.CSSProperties = {
+    left: `${left}%`, width: `${w}%`,
+    top: y ? `${y[0]}%` : 0, height: y ? `${y[1] - y[0]}%` : "100%",
+    clipPath: `polygon(${lx(tl)} 0, ${lx(tr)} 0, ${lx(br)} 100%, ${lx(bl)} 100%)`,
+  };
+  return style;
+}
+
+type StoryKey = "mfg" | "salon" | "proc" | "photo";
+
+function Photo({ img, pts, y, ar, story, onOpen, className = "", lead }: {
+  img: SiteImage; pts: Pts; y?: [number, number]; ar: number; story: StoryKey;
+  onOpen: (k: StoryKey, el: HTMLElement) => void; className?: string; lead?: boolean;
+}) {
+  const { t, dir } = useLocale();
+  const style = { ...geometry(pts, dir === "rtl", y), "--ar": ar } as React.CSSProperties;
   return (
-    <figure className={`u-frame ${className}`} style={ar ? ({ "--ar": ar } as React.CSSProperties) : undefined}>
-      {img ? (
-        <img src={img.src} alt={img.subject} style={{ objectPosition: img.focus }} loading="lazy" />
-      ) : (
-        <div className="u-slot" role="img" aria-label={awaiting}>
-          <span>{awaiting}</span>
-        </div>
-      )}
-    </figure>
+    <button type="button" className={`u-p u-photo-btn ${lead ? "is-lead " : ""}${className}`} style={style}
+      onClick={(e) => onOpen(story, e.currentTarget)} aria-label={`${img.subject}. ${t(L.open)}`}>
+      <img src={img.src} alt="" style={{ objectPosition: img.focus }} loading="lazy" />
+    </button>
   );
 }
 
-function Cta({ intent, label }: { intent: Intent; label: Text }) {
-  const { t } = useLocale();
-  return (
-    <Link className="u-cta" to={`/contact?intent=${intent}`}>
-      {t(label)} <ArrowRight aria-hidden="true" />
-    </Link>
-  );
+function Surface({ pts, className, children }: { pts: Pts; className: string; children?: React.ReactNode }) {
+  const { dir } = useLocale();
+  return <div className={`u-p u-surface ${className}`} style={geometry(pts, dir === "rtl")}>{children}</div>;
 }
+
+/* ---------- Copy ---------- */
+const L = {
+  open: { en: "Open the story", ur: "کہانی کھولیں" },
+  close: { en: "Close story", ur: "کہانی بند کریں" },
+  done: { en: "Done so far", ur: "اب تک کیا ہوا" },
+  next: { en: "Still to establish", ur: "ابھی طے ہونا ہے" },
+};
 
 const C = {
   kicker: { en: "Our undertakings", ur: "ہمارے منصوبے" },
@@ -39,62 +68,184 @@ const C = {
     en: "Selected undertakings that show how market needs, industrial capability and commercial expertise can come together across industries.",
     ur: "منتخب منصوبے جو دکھاتے ہیں کہ منڈی کی ضرورت، صنعتی صلاحیت اور تجارتی مہارت مختلف صنعتوں میں کیسے یکجا ہو سکتی ہیں۔",
   },
-  m: {
-    k: { en: "Featured undertaking", ur: "نمایاں منصوبہ" },
-    h: { en: "What else could", ur: "ایک کارخانہ" },
-    em: { en: "a factory make?", ur: "اور کیا بنا سکتا ہے؟" },
-    p: {
-      en: "A proposed pre-feasibility mandate. It starts from existing capability and asks which new product lines are worth making: market demand, investment and the commercial case come first.",
-      ur: "ایک مجوزہ ابتدائی فزیبلٹی۔ موجودہ صلاحیت سے آغاز کر کے یہ دیکھا جاتا ہے کہ کون سی نئی مصنوعات بنانے کے لائق ہیں۔",
-    },
-    cta: { en: "Discuss a capability assessment", ur: "صلاحیت کے جائزے پر بات کریں" },
-  },
-  s: {
-    k: { en: "Commercial development", ur: "تجارتی ترقی" },
-    h: { en: "Beyond the", ur: "ملاقات سے" },
-    em: { en: "appointment.", ur: "آگے۔" },
-    p: {
-      en: "The salon relationship. Customer acquisition, the website and business analysis were done. Booking systems, operating economics, professional instruments and proprietary products are the next questions.",
-      ur: "سیلون کا تعلق۔ گاہک حاصل کرنا، ویب سائٹ اور کاروباری تجزیہ ہو چکا۔ بکنگ نظام، آپریٹنگ معاشیات، پیشہ ورانہ اوزار اور اپنی مصنوعات اگلے سوال ہیں۔",
-    },
-    cta: { en: "Discuss your salon business", ur: "اپنے سیلون کے کاروبار پر بات کریں" },
-  },
-  p: {
-    k: { en: "Commercial origination", ur: "تجارتی آغاز" },
-    h: { en: "When the buyer", ur: "جب خریدار" },
-    em: { en: "comes first.", ur: "پہلے آئے۔" },
-    p: {
-      en: "The New Jersey electronic bill-management procurement: an existing public requirement around which productive capability could be assembled. Its requirement analysis identified 23 bill-audit checks.",
-      ur: "نیو جرسی کی الیکٹرانک بل مینجمنٹ خریداری: ایک موجودہ سرکاری ضرورت جس کے گرد پیداواری صلاحیت جمع کی جا سکتی تھی۔ ضرورت کے تجزیے میں بل آڈٹ کی 23 جانچیں سامنے آئیں۔",
-    },
-    cta: { en: "Find new commercial opportunities", ur: "نئے تجارتی مواقع تلاش کریں" },
-    steps: [
-      { en: "Requirements & compliance", ur: "ضروریات اور تعمیل" },
-      { en: "Capability assembly", ur: "صلاحیت کی تشکیل" },
-      { en: "Costing & competitiveness", ur: "لاگت اور مسابقت" },
-      { en: "Path to a bid", ur: "بولی تک راستہ" },
+  steps: [
+    { icon: ClipboardList, t: { en: "Requirements & compliance", ur: "ضروریات اور تعمیل" } },
+    { icon: Cog, t: { en: "Capability assembly", ur: "صلاحیت کی تشکیل" } },
+    { icon: Layers, t: { en: "Costing & competitiveness", ur: "لاگت اور مسابقت" } },
+    { icon: BarChart3, t: { en: "Path to a bid", ur: "بولی تک راستہ" } },
+  ],
+};
+
+interface Story {
+  kicker: Text; h: Text; em: Text; p: Text; link: Text;
+  argument: Text[]; done: Text; next: Text; intent: Intent; action: Text;
+  images: SiteImage[];
+}
+const STORIES: Record<StoryKey, Story> = {
+  mfg: {
+    kicker: { en: "Featured undertaking", ur: "نمایاں منصوبہ" },
+    h: { en: "What else could", ur: "ایک کارخانہ" }, em: { en: "a factory make?", ur: "اور کیا بنا سکتا ہے؟" },
+    p: { en: "From existing capability to new product lines: market demand, investment and the commercial case for expansion.", ur: "موجودہ صلاحیت سے نئی مصنوعات تک: منڈی کی مانگ، سرمایہ کاری اور توسیع کا تجارتی جواز۔" },
+    link: { en: "Read the full study", ur: "مکمل مطالعہ پڑھیں" },
+    argument: [
+      { en: "A garment factory that already cuts and sews to export standard has more options than the orders it receives. It could add a product line, serve a new market, or keep doing what it does well.", ur: "جو کارخانہ پہلے ہی برآمدی معیار پر کٹائی اور سلائی کرتا ہے، اس کے پاس ملنے والے آرڈرز سے زیادہ راستے ہیں۔ وہ نئی مصنوعات شامل کر سکتا ہے، نئی منڈی تک جا سکتا ہے، یا جو اچھا کرتا ہے وہی جاری رکھ سکتا ہے۔" },
+      { en: "The study starts from what the factory can make now. It asks which new lines are worth making, what they would cost to establish, and whether they beat continuing as a capable OEM.", ur: "مطالعہ اس سے شروع ہوتا ہے جو کارخانہ ابھی بنا سکتا ہے۔ یہ پوچھتا ہے کہ کون سی نئی مصنوعات بنانے کے لائق ہیں، ان پر کتنی لاگت آئے گی، اور کیا یہ ایک قابل OEM کے طور پر کام جاری رکھنے سے بہتر ہیں۔" },
     ],
+    done: { en: "A proposed pre-feasibility mandate. No factory is engaged.", ur: "ایک مجوزہ ابتدائی فزیبلٹی۔ کوئی کارخانہ شامل نہیں۔" },
+    next: { en: "Existing capability, market demand, investment required and the commercial case.", ur: "موجودہ صلاحیت، منڈی کی مانگ، درکار سرمایہ اور تجارتی جواز۔" },
+    intent: "capability", action: { en: "Discuss a capability assessment", ur: "صلاحیت کے جائزے پر بات کریں" },
+    images: [IMAGES.u_manufacturingSewing, IMAGES.u_manufacturingJacketDrawing, IMAGES.u_manufacturingFinishedBlazer],
   },
-  ph: {
-    k: { en: "Operating development", ur: "عملی ترقی" },
-    h: { en: "An industry", ur: "اسٹوڈیو سے" },
-    em: { en: "beyond its studios.", ur: "آگے ایک صنعت۔" },
-    p: {
-      en: "Photography, independent professionals, shared resources, post-production and managed commissions.",
-      ur: "فوٹوگرافی، آزاد پیشہ ور، مشترکہ وسائل، پوسٹ پروڈکشن اور منظم کمیشن۔",
-    },
-    cta: { en: "Commission your production", ur: "اپنی پروڈکشن کا کمیشن دیں" },
+  salon: {
+    kicker: { en: "Commercial development", ur: "تجارتی ترقی" },
+    h: { en: "Beyond the", ur: "ملاقات سے" }, em: { en: "appointment.", ur: "آگے۔" },
+    p: { en: "The salon relationship: customer acquisition, booking systems, operating economics, professional instruments and possible proprietary products.", ur: "سیلون کا تعلق: گاہکوں کا حصول، بکنگ نظام، آپریٹنگ معاشیات، پیشہ ورانہ اوزار اور ممکنہ اپنی مصنوعات۔" },
+    link: { en: "Explore the opportunity", ur: "موقع دیکھیں" },
+    argument: [
+      { en: "The founder ran customer acquisition for a salon, built its website and analysed the business. That work is done.", ur: "بانی نے ایک سیلون کے لیے گاہک حاصل کیے، اس کی ویب سائٹ بنائی اور کاروبار کا تجزیہ کیا۔ یہ کام ہو چکا ہے۔" },
+      { en: "What could follow is separate. Booking and operating systems, purchasing, professional instruments or a product line led by practitioners would each stand on its own economics.", ur: "آگے جو ہو سکتا ہے وہ الگ ہے۔ بکنگ اور انتظامی نظام، خریداری، پیشہ ورانہ اوزار یا ماہرین کی اپنی مصنوعات، ہر ایک اپنی معاشیات پر کھڑا ہوگا۔" },
+    ],
+    done: { en: "Customer acquisition, the website and business analysis.", ur: "گاہکوں کا حصول، ویب سائٹ اور کاروباری تجزیہ۔" },
+    next: { en: "Booking systems, operating economics, instruments and proprietary products.", ur: "بکنگ نظام، آپریٹنگ معاشیات، اوزار اور اپنی مصنوعات۔" },
+    intent: "requirement", action: { en: "Discuss your salon business", ur: "اپنے سیلون کے کاروبار پر بات کریں" },
+    images: [IMAGES.u_salonHairstyling, IMAGES.u_salonCosmetics, IMAGES.u_salonShears, IMAGES.u_salonSchedulingTablet],
   },
-} satisfies Record<string, unknown>;
+  proc: {
+    kicker: { en: "Commercial origination", ur: "تجارتی آغاز" },
+    h: { en: "When the buyer", ur: "جب خریدار" }, em: { en: "comes first.", ur: "پہلے آئے۔" },
+    p: { en: "The New Jersey electronic bill-management procurement: an existing public requirement around which productive capability could be assembled.", ur: "نیو جرسی کی الیکٹرانک بل مینجمنٹ خریداری: ایک موجودہ سرکاری ضرورت جس کے گرد پیداواری صلاحیت جمع کی جا سکتی تھی۔" },
+    link: { en: "Read the case", ur: "کیس پڑھیں" },
+    argument: [
+      { en: "Sometimes the requirement exists before the supplier. A public buyer publishes what it needs, and the work is to assemble the capability to meet it.", ur: "کبھی ضرورت فراہم کنندہ سے پہلے موجود ہوتی ہے۔ سرکاری خریدار اپنی ضرورت شائع کرتا ہے، اور کام اسے پورا کرنے کی صلاحیت جمع کرنا ہے۔" },
+      { en: "The New Jersey electronic bill-management procurement is the precedent. Its requirement analysis identified 23 bill-audit checks. Capability, cost and competitiveness follow from that analysis.", ur: "نیو جرسی کی الیکٹرانک بل مینجمنٹ خریداری اس کی مثال ہے۔ ضرورت کے تجزیے میں بل آڈٹ کی 23 جانچیں سامنے آئیں۔ صلاحیت، لاگت اور مسابقت اسی تجزیے سے طے ہوتی ہیں۔" },
+    ],
+    done: { en: "Requirement analysis of the procurement, including 23 bill-audit checks.", ur: "خریداری کی ضرورت کا تجزیہ، بشمول بل آڈٹ کی 23 جانچیں۔" },
+    next: { en: "Capability assembly, costing and a path to a bid.", ur: "صلاحیت کی تشکیل، لاگت اور بولی تک راستہ۔" },
+    intent: "opportunity", action: { en: "Find new commercial opportunities", ur: "نئے تجارتی مواقع تلاش کریں" },
+    images: [IMAGES.u_procurementStateHouse, IMAGES.u_procurementWorkingDocument],
+  },
+  photo: {
+    kicker: { en: "Operating development", ur: "عملی ترقی" },
+    h: { en: "An industry", ur: "اسٹوڈیو سے" }, em: { en: "beyond its studios.", ur: "آگے ایک صنعت۔" },
+    p: { en: "Photography, independent professionals, shared resources, post-production and managed commissions.", ur: "فوٹوگرافی، آزاد پیشہ ور، مشترکہ وسائل، پوسٹ پروڈکشن اور منظم کمیشن۔" },
+    link: { en: "Explore the undertaking", ur: "منصوبہ دیکھیں" },
+    argument: [
+      { en: "Photography is where the founder's own work began, in shooting and post-production.", ur: "فوٹوگرافی وہ جگہ ہے جہاں بانی کا اپنا کام شروع ہوا، عکاسی اور پوسٹ پروڈکشن میں۔" },
+      { en: "The undertaking being developed is wider than one studio: independent professionals, resources they can share, post-production capacity, and commissions managed to an agreed result.", ur: "زیرِ ترقی منصوبہ ایک اسٹوڈیو سے وسیع ہے: آزاد پیشہ ور، مشترکہ وسائل، پوسٹ پروڈکشن کی گنجائش، اور طے شدہ نتیجے تک منظم کمیشن۔" },
+    ],
+    done: { en: "Founder-led photography and post-production work.", ur: "بانی کی قیادت میں فوٹوگرافی اور پوسٹ پروڈکشن کا کام۔" },
+    next: { en: "Shared resources, post-production capacity and managed commissions.", ur: "مشترکہ وسائل، پوسٹ پروڈکشن کی گنجائش اور منظم کمیشن۔" },
+    intent: "requirement", action: { en: "Commission your production", ur: "اپنی پروڈکشن کا کمیشن دیں" },
+    images: [IMAGES.u_photographyBridalPortrait, IMAGES.u_photographyCinemaCamera, IMAGES.u_photographyDrone, IMAGES.u_photographyLighting, IMAGES.u_photographyEditingWorkstation],
+  },
+};
+
+function Copy({ k, id, onOpen }: { k: StoryKey; id: string; onOpen: (k: StoryKey, el: HTMLElement) => void }) {
+  const { t } = useLocale();
+  const s = STORIES[k];
+  return (
+    <div className="u-copy">
+      <p className="u-kicker">{t(s.kicker)}</p>
+      <h2 id={id}>{t(s.h)}<br /><em>{t(s.em)}</em></h2>
+      <p>{t(s.p)}</p>
+      <button type="button" className="u-cta" onClick={(e) => onOpen(k, e.currentTarget)}>
+        {t(s.link)} <ArrowRight aria-hidden="true" className="flip-rtl" />
+      </button>
+    </div>
+  );
+}
+
+const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+function StoryView({ k, image, from, onClose }: { k: StoryKey; image: SiteImage; from: DOMRect | null; onClose: () => void }) {
+  const { t } = useLocale();
+  const st = STORIES[k];
+  const fig = useRef<HTMLImageElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const closing = useRef(false);
+  const flip = (reverse: boolean) => {
+    const el = fig.current;
+    if (!el || !from || reduced() || typeof el.animate !== "function") return null;
+    const to = el.getBoundingClientRect();
+    if (!to.width || !to.height) return null;
+    const start = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+    const frames = [{ transform: start }, { transform: "none" }];
+    return el.animate(reverse ? frames.reverse() : frames, { duration: 520, easing: "cubic-bezier(.2,.7,.1,1)", fill: "both" });
+  };
+  useLayoutEffect(() => {
+    flip(false);
+    closeBtn.current?.focus({ preventScroll: true });
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = ""; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const close = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    box.current?.classList.add("is-closing");
+    const a = flip(true);
+    if (a) a.onfinish = onClose; else onClose();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onClose]);
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    if (e.key === "Tab" && box.current) {
+      const f = box.current.querySelectorAll<HTMLElement>("a[href], button");
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  };
+  return (
+    <div ref={box} className="story u-story" role="dialog" aria-modal="true" aria-labelledby="u-story-title" onKeyDown={onKey}>
+      <div className="story-figure">
+        <img ref={fig} src={image.src} alt={image.subject} style={{ objectPosition: image.focus }} />
+      </div>
+      <article className="story-text">
+        <button ref={closeBtn} type="button" className="story-close" onClick={close} aria-label={t(L.close)}>
+          <X aria-hidden="true" />
+        </button>
+        <p className="u-kicker">{t(st.kicker)}</p>
+        <h2 id="u-story-title">{t(st.h)} <em>{t(st.em)}</em></h2>
+        {st.argument.map((a) => <p key={a.en} className="story-argument">{t(a)}</p>)}
+        <ul className="u-strip" aria-hidden="true">
+          {st.images.map((im) => <li key={im.src}><img src={im.src} alt="" /></li>)}
+        </ul>
+        <dl className="story-facts">
+          <div><dt>{t(L.done)}</dt><dd>{t(st.done)}</dd></div>
+          <div><dt>{t(L.next)}</dt><dd>{t(st.next)}</dd></div>
+        </dl>
+        <Link className="home-btn is-gold" to={`/contact?intent=${st.intent}`}>
+          {t(st.action)} <ArrowRight aria-hidden="true" className="flip-rtl" />
+        </Link>
+      </article>
+    </div>
+  );
+}
 
 export default function Undertakings() {
   const { t } = useLocale();
+  const [open, setOpen] = useState<{ k: StoryKey; image: SiteImage; from: DOMRect | null; trigger: HTMLElement } | null>(null);
+  const onOpen = (k: StoryKey, el: HTMLElement) => {
+    const img = el.querySelector("img");
+    const src = img?.getAttribute("src");
+    const image = STORIES[k].images.find((i) => i.src === src) ?? STORIES[k].images[0];
+    setOpen({ k, image, from: img ? img.getBoundingClientRect() : null, trigger: el });
+  };
+  const hide = () => {
+    const trig = open?.trigger;
+    setOpen(null);
+    requestAnimationFrame(() => trig?.focus({ preventScroll: true }));
+  };
+  const P = { onOpen };
+
   return (
     <div className="und">
       <Head title="Undertakings — Dignitas" description="Selected commercial undertakings across manufacturing, salons, public procurement and photography." />
 
-      <header className="u-mast">
-        <Frame className="u-mast-img" img={IMAGES.u_mastheadDressForm} ar={3.048} awaiting="" />
+      <header className="u-band u-mast">
+        <img className="u-mast-img" src={IMAGES.u_mastheadDressForm.src} alt={IMAGES.u_mastheadDressForm.subject} />
         <div className="u-mast-text">
           <p className="u-kicker">{t(C.kicker)}</p>
           <h1>{t(C.title)}<br /><em>{t(C.titleEm)}</em></h1>
@@ -102,60 +253,44 @@ export default function Undertakings() {
         </div>
       </header>
 
-      <section className="u-spread u-mfg" aria-labelledby="u-mfg">
-        <div className="u-text">
-          <p className="u-kicker">{t(C.m.k)}</p>
-          <h2 id="u-mfg">{t(C.m.h)}<br /><em>{t(C.m.em)}</em></h2>
-          <p>{t(C.m.p)}</p>
-          <Cta intent="capability" label={C.m.cta} />
-        </div>
-        <Frame className="u-a" img={IMAGES.u_manufacturingSewing} ar={1.777} awaiting="" />
-        <Frame className="u-b" img={IMAGES.u_manufacturingJacketDrawing} ar={0.746} awaiting="" />
-        <Frame className="u-c" img={IMAGES.u_manufacturingFinishedBlazer} ar={0.750} awaiting="" />
+      <section className="u-band u-mfg is-ivory" aria-labelledby="u-mfg">
+        <Photo {...P} story="mfg" lead img={IMAGES.u_manufacturingSewing} ar={1.777} pts={[27, 66.7, 63.4, 27]} className="u-fade" />
+        <Surface pts={[0, 36, 36, 0]} className="u-text-area is-clear"><Copy k="mfg" id="u-mfg" {...P} /></Surface>
+        <Photo {...P} story="mfg" img={IMAGES.u_manufacturingJacketDrawing} ar={0.746} pts={[66.7, 82.2, 79.2, 63.4]} />
+        <Photo {...P} story="mfg" img={IMAGES.u_manufacturingFinishedBlazer} ar={0.75} pts={[82.2, 100, 100, 79.2]} />
       </section>
 
-      <section className="u-spread u-salon" aria-labelledby="u-salon">
-        <Frame className="u-a" img={IMAGES.u_salonHairstyling} ar={3.068} awaiting="" />
-        <div className="u-text">
-          <p className="u-kicker">{t(C.s.k)}</p>
-          <h2 id="u-salon">{t(C.s.h)}<br /><em>{t(C.s.em)}</em></h2>
-          <p>{t(C.s.p)}</p>
-          <Cta intent="requirement" label={C.s.cta} />
-        </div>
-        <Frame className="u-b" img={IMAGES.u_salonCosmetics} ar={0.746} awaiting="" />
-        <Frame className="u-c" img={IMAGES.u_salonShears} ar={0.746} awaiting="" />
-        <Frame className="u-d" img={IMAGES.u_salonSchedulingTablet} ar={0.750} awaiting="" />
+      <section className="u-band u-salon" aria-labelledby="u-salon">
+        <Photo {...P} story="salon" lead img={IMAGES.u_salonHairstyling} ar={3.07} pts={[0, 49.4, 42.7, 0]} />
+        <Surface pts={[49.4, 76.5, 70, 42.7]} className="u-text-area is-wine"><Copy k="salon" id="u-salon" {...P} /></Surface>
+        <Photo {...P} story="salon" img={IMAGES.u_salonCosmetics} ar={0.746} y={[0, 70]} pts={[76.5, 88, 86.5, 73.4]} />
+        <Photo {...P} story="salon" img={IMAGES.u_salonShears} ar={0.746} y={[0, 70]} pts={[88, 100, 100, 86.5]} />
+        <Photo {...P} story="salon" img={IMAGES.u_salonSchedulingTablet} ar={0.75} y={[70, 100]} pts={[73.4, 100, 100, 70]} className="u-tablet" />
       </section>
 
-      <section className="u-spread u-proc" aria-labelledby="u-proc">
-        <div className="u-text">
-          <p className="u-kicker">{t(C.p.k)}</p>
-          <h2 id="u-proc">{t(C.p.h)}<br /><em>{t(C.p.em)}</em></h2>
-          <p>{t(C.p.p)}</p>
-          <Cta intent="opportunity" label={C.p.cta} />
-        </div>
-        <Frame className="u-a" img={IMAGES.u_procurementStateHouse} ar={1.777} awaiting="" />
-        <Frame className="u-b" img={IMAGES.u_procurementWorkingDocument} ar={0.742} awaiting="" />
-        <ol className="u-steps">
-          {C.p.steps.map((s, i) => (
-            <li key={s.en}><span>{String(i + 1).padStart(2, "0")}</span>{t(s)}</li>
-          ))}
-        </ol>
+      <section className="u-band u-proc is-ivory" aria-labelledby="u-proc">
+        <Surface pts={[0, 31, 26, 0]} className="u-text-area is-ivory"><Copy k="proc" id="u-proc" {...P} /></Surface>
+        <Photo {...P} story="proc" img={IMAGES.u_procurementStateHouse} ar={1.777} pts={[31, 66, 60, 26]} />
+        <Photo {...P} story="proc" img={IMAGES.u_procurementWorkingDocument} ar={0.742} pts={[66, 84, 80.5, 60]} className="u-doc" />
+        <Surface pts={[84, 100, 100, 80.5]} className="u-steps-area is-ivory">
+          <ol className="u-steps">
+            {C.steps.map(({ icon: Icon, t: s }) => (
+              <li key={s.en}><Icon aria-hidden="true" strokeWidth={1.3} /><span>{t(s)}</span></li>
+            ))}
+          </ol>
+        </Surface>
       </section>
 
-      <section className="u-spread u-photo" aria-labelledby="u-photo">
-        <div className="u-text">
-          <p className="u-kicker">{t(C.ph.k)}</p>
-          <h2 id="u-photo">{t(C.ph.h)}<br /><em>{t(C.ph.em)}</em></h2>
-          <p>{t(C.ph.p)}</p>
-          <Cta intent="requirement" label={C.ph.cta} />
-        </div>
-        <Frame className="u-a" img={IMAGES.u_photographyBridalPortrait} ar={1.284} awaiting="" />
-        <Frame className="u-b" img={IMAGES.u_photographyCinemaCamera} ar={1.282} awaiting="" />
-        <Frame className="u-c" img={IMAGES.u_photographyDrone} ar={1.198} awaiting="" />
-        <Frame className="u-d" img={IMAGES.u_photographyLighting} ar={1.219} awaiting="" />
-        <Frame className="u-e" img={IMAGES.u_photographyEditingWorkstation} ar={1.198} awaiting="" />
+      <section className="u-band u-photo" aria-labelledby="u-photo">
+        <Photo {...P} story="photo" lead img={IMAGES.u_photographyBridalPortrait} ar={1.284} pts={[0, 59.5, 55.5, 0]} className="u-shade" />
+        <Surface pts={[0, 34, 34, 0]} className="u-text-area is-clear is-dark"><Copy k="photo" id="u-photo" {...P} /></Surface>
+        <Photo {...P} story="photo" img={IMAGES.u_photographyCinemaCamera} ar={1.282} pts={[59.5, 87, 84, 55.5]} />
+        <Photo {...P} story="photo" img={IMAGES.u_photographyDrone} ar={1.198} y={[0, 27]} pts={[87, 100, 100, 86.2]} />
+        <Photo {...P} story="photo" img={IMAGES.u_photographyLighting} ar={1.219} y={[27, 58]} pts={[86.2, 100, 100, 85.3]} />
+        <Photo {...P} story="photo" img={IMAGES.u_photographyEditingWorkstation} ar={1.198} y={[58, 100]} pts={[85.3, 100, 100, 84]} />
       </section>
+
+      {open && <StoryView k={open.k} image={open.image} from={open.from} onClose={hide} />}
     </div>
   );
 }

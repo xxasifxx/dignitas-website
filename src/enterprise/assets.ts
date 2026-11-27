@@ -20,21 +20,21 @@ import salonPortrait from "@/assets/home/salon_portrait.webp.asset.json";
 import scissorSet from "@/assets/home/scissor_set.webp.asset.json";
 import amberBottles from "@/assets/home/amber_bottles.webp.asset.json";
 import studioLight from "@/assets/home/studio_light.webp.asset.json";
-import u_mastheadDressForm from "@/assets/und/masthead-dress-form.png.asset.json";
+import u_mastheadDressForm from "@/assets/und/masthead-dress-form.jpg.asset.json";
 import u_manufacturingSewing from "@/assets/und/manufacturing-sewing.png.asset.json";
-import u_manufacturingJacketDrawing from "@/assets/und/manufacturing-jacket-drawing.png.asset.json";
-import u_manufacturingFinishedBlazer from "@/assets/und/manufacturing-finished-blazer.png.asset.json";
-import u_salonHairstyling from "@/assets/und/salon-hairstyling.png.asset.json";
-import u_salonCosmetics from "@/assets/und/salon-cosmetics.png.asset.json";
-import u_salonShears from "@/assets/und/salon-shears.png.asset.json";
-import u_salonSchedulingTablet from "@/assets/und/salon-scheduling-tablet.png.asset.json";
+import u_manufacturingJacketDrawing from "@/assets/und/manufacturing-jacket-drawing.jpg.asset.json";
+import u_manufacturingFinishedBlazer from "@/assets/und/manufacturing-finished-blazer.jpg.asset.json";
+import u_salonHairstyling from "@/assets/und/salon-hairstyling.jpg.asset.json";
+import u_salonCosmetics from "@/assets/und/salon-cosmetics.jpg.asset.json";
+import u_salonShears from "@/assets/und/salon-shears.jpg.asset.json";
+import u_salonSchedulingTablet from "@/assets/und/salon-scheduling-tablet.jpg.asset.json";
 import u_procurementStateHouse from "@/assets/und/procurement-state-house.png.asset.json";
-import u_procurementWorkingDocument from "@/assets/und/procurement-working-document.png.asset.json";
-import u_photographyBridalPortrait from "@/assets/und/photography-bridal-portrait.png.asset.json";
-import u_photographyCinemaCamera from "@/assets/und/photography-cinema-camera.png.asset.json";
-import u_photographyDrone from "@/assets/und/photography-drone.png.asset.json";
-import u_photographyLighting from "@/assets/und/photography-lighting.png.asset.json";
-import u_photographyEditingWorkstation from "@/assets/und/photography-editing-workstation.png.asset.json";
+import u_procurementWorkingDocument from "@/assets/und/procurement-working-document.jpg.asset.json";
+import u_photographyBridalPortrait from "@/assets/und/photography-bridal-portrait.jpg.asset.json";
+import u_photographyCinemaCamera from "@/assets/und/photography-cinema-camera.jpg.asset.json";
+import u_photographyDrone from "@/assets/und/photography-drone.jpg.asset.json";
+import u_photographyLighting from "@/assets/und/photography-lighting.jpg.asset.json";
+import u_photographyEditingWorkstation from "@/assets/und/photography-editing-workstation.jpg.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None

@@ -1,0 +1,51 @@
+import { describe, it, expect, afterEach } from "vitest";
+import { render, screen, fireEvent, cleanup, act } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
+import Undertakings from "@/enterprise/Undertakings";
+import { LocaleProvider } from "@/enterprise/locale";
+
+afterEach(cleanup);
+const wrap = () =>
+  render(
+    <HelmetProvider>
+      <MemoryRouter initialEntries={["/undertakings"]}>
+        <LocaleProvider><Undertakings /></LocaleProvider>
+      </MemoryRouter>
+    </HelmetProvider>,
+  );
+const raf = () => act(() => new Promise((r) => requestAnimationFrame(() => r(null))));
+
+describe("undertakings stories", () => {
+  const cases: [RegExp, RegExp, string][] = [
+    [/Read the full study/, /a factory make\?/, "capability"],
+    [/Explore the opportunity/, /appointment\./, "requirement"],
+    [/Read the case/, /comes first\./, "opportunity"],
+    [/Explore the undertaking/, /beyond its studios\./, "requirement"],
+  ];
+  it.each(cases)("%s opens its own story with the matching enquiry", (link, title, intent) => {
+    wrap();
+    fireEvent.click(screen.getByRole("button", { name: link }));
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent(title);
+    expect(dialog.querySelector(`a[href="/contact?intent=${intent}"]`)).not.toBeNull();
+  });
+
+  it("a photograph opens its story and Escape returns focus to it", async () => {
+    wrap();
+    const photo = screen.getByRole("button", { name: /Cosmetology shears/ });
+    photo.focus();
+    fireEvent.click(photo);
+    expect(screen.getByRole("dialog")).toHaveTextContent(/appointment\./);
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    await raf();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(photo);
+  });
+
+  it("the buyer case never claims an award", () => {
+    wrap();
+    fireEvent.click(screen.getByRole("button", { name: /Read the case/ }));
+    expect(document.body.textContent).not.toMatch(/Path to award|awarded|won the/i);
+  });
+});
