@@ -12,6 +12,7 @@ import belt3 from "@/assets/belt-3-prototype.jpg";
 import belt4 from "@/assets/belt-4-production.jpg";
 import belt5 from "@/assets/belt-5-finished.jpg";
 import machinist from "@/assets/prosp-machinist.jpg";
+import studio from "@/assets/social-studio.jpg";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -40,6 +41,7 @@ export const IMAGES = {
   knit: img(knit, "Knitted technical fabric", "40% 50%"),
   shears: img(shears, "Steel shears on leather", "50% 50%"),
   software: img(software, "Team reviewing a system diagram", "50% 40%"),
+  studio: img(studio, "Product on a studio set with ring light", "50% 50%"),
   belt1: img(belt1, "Concept sketch of a lumbar support belt"),
   belt2: img(belt2, "Material selection"),
   belt3: img(belt3, "Sample stitching"),

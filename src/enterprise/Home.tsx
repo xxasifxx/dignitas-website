@@ -4,14 +4,15 @@ import { ArrowRight } from "lucide-react";
 import { Head } from "./Shell";
 import { IMAGES, ILLUSTRATION_NOTE } from "./assets";
 import { useLocale } from "./locale";
-import { Desk, DeskProvider, SEEKS, type Seek } from "./Desk";
+import { BriefWorkspace, GROUPS, type Group } from "./Workspace";
+import { parseIntent } from "./routes";
 import { Agreement } from "./Agreement";
 import { Trade, Folios } from "./Atlas";
 
 const H = {
   place: { en: "Sialkot · Founder-led · In formation", ur: "سیالکوٹ · بانی کی قیادت میں · زیرِ تشکیل" },
   title1: { en: "Business begins", ur: "کاروبار کا آغاز" },
-  title2: { en: "with an undertaking.", ur: "ایک ذمہ داری سے ہوتا ہے۔" },
+  title2: { en: "with an undertaking.", ur: "ایک کاروباری منصوبے سے ہوتا ہے۔" },
   sub: {
     en: "Dignitas is a founder-led, cross-industry commercial enterprise being established to originate, qualify, commission, integrate and govern productive undertakings. Photography and post-production are where the work begins — not a claim to operate every capability.",
     ur: "Dignitas بانی کی قیادت میں ایک کثیر صنعتی تجارتی ادارہ ہے جو پیداواری منصوبوں کی شروعات، جانچ، تکمیل، انضمام اور نگرانی کے لیے قائم کیا جا رہا ہے۔ کام کا آغاز فوٹوگرافی اور پوسٹ پروڈکشن سے ہے — یہ ہر صلاحیت چلانے کا دعویٰ نہیں۔",
@@ -30,37 +31,35 @@ const H = {
   closeDek: { en: "The prospectus sets out the economics, the formation work and what remains unproven. Nothing on this site is an offer of shares or a public tender.", ur: "پراسپیکٹس میں معاشیات، تشکیل کا کام اور جو ابھی ثابت نہیں، سب درج ہے۔ اس سائٹ پر کچھ بھی حصص کی پیشکش یا عوامی ٹینڈر نہیں۔" },
   prospectus: { en: "Read the prospectus", ur: "پراسپیکٹس پڑھیں" },
   founding: { en: "Formation and governance", ur: "تشکیل اور نظم و نسق" },
-  buy: { en: "Buy — commission an outcome", ur: "خریدیں — نتیجے کا آرڈر دیں" },
-  build: { en: "Build — propose an opportunity", ur: "تعمیر — موقع تجویز کریں" },
-  establish: { en: "Establish — discuss founding", ur: "قیام — تشکیل پر گفتگو" },
+  buy: { en: "Buy — commission an outcome", ur: "خریداری — نتیجے کا آرڈر دیں" },
+  build: { en: "Build — propose an opportunity or capability", ur: "پیشکش — موقع یا صلاحیت پیش کریں" },
+  establish: { en: "Establish — professional, leadership or founding", ur: "تشکیل — پیشہ ورانہ، قیادت یا بانی شرکت" },
 };
-function parseSeek(v: string | null): Seek {
-  return SEEKS.find((s) => s === v) ?? "buy";
-}
 export function Home() {
   const { t } = useLocale();
   const [params, setParams] = useSearchParams();
-  const seek = parseSeek(params.get("seek"));
-  const choose = (s: Seek, focus = false) => {
-    setParams({ seek: s }, { replace: true, preventScrollReset: true });
+  const intent = parseIntent(params.get("intent"));
+  const group = (Object.keys(GROUPS) as Group[]).find((g) => GROUPS[g].includes(intent))!;
+  const choose = (g: Group, focus = false) => {
+    setParams({ intent: GROUPS[g][0] }, { replace: true, preventScrollReset: true });
     if (focus)
       requestAnimationFrame(() => {
         document.getElementById("desk")?.scrollIntoView({ block: "start" });
-        document.getElementById(`desk-tab-${s}`)?.focus({ preventScroll: true });
+        document.getElementById(`desk-tab-${g}`)?.focus({ preventScroll: true });
       });
   };
   const { hash, key } = useLocation();
   useEffect(() => {
     if (hash === "#desk")
       requestAnimationFrame(() =>
-        document.getElementById(`desk-tab-${seek}`)?.focus({ preventScroll: true }),
+        document.getElementById(`desk-tab-${group}`)?.focus({ preventScroll: true }),
       );
     // focus the chosen purpose whenever navigation targets the desk
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   const hero = IMAGES.hands;
   return (
-    <DeskProvider>
+    <>
       <Head
         title="Business begins with an undertaking"
         description="Dignitas is a founder-led cross-industry commercial enterprise in formation in Sialkot. Commission an outcome, propose an opportunity or discuss founding participation."
@@ -73,7 +72,7 @@ export function Home() {
           </h1>
           <p className="opening-sub">{t(H.sub)}</p>
           <div className="opening-actions">
-            {SEEKS.map((s) => (
+            {(Object.keys(GROUPS) as Group[]).map((s) => (
               <button key={s} type="button" className="opening-action" onClick={() => choose(s, true)}>
                 {t(H[s])} <ArrowRight aria-hidden="true" className="flip-rtl" />
               </button>
@@ -93,7 +92,7 @@ export function Home() {
             <h2 id="seek-title">{t(H.seekTitle)}</h2>
             <p>{t(H.seekDek)}</p>
           </div>
-          <Desk seek={seek} onSeek={(s) => choose(s)} />
+          <BriefWorkspace id="desk" intent={intent} onIntent={(i) => setParams({ intent: i }, { replace: true, preventScrollReset: true })} />
         </div>
       </section>
 
@@ -122,6 +121,6 @@ export function Home() {
           <Link className="text-link" to="/founding">{t(H.founding)} <ArrowRight className="flip-rtl" /></Link>
         </div>
       </section>
-    </DeskProvider>
+    </>
   );
 }

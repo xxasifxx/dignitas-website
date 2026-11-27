@@ -67,6 +67,7 @@ export function ContractTopology() {
 const DS = {
   kicker: { en: "Pre-feasibility dossier · Simulated example", ur: "ابتدائی جائزہ فائل · فرضی مثال" },
   title: { en: "One adverse finding stops the work.", ur: "ایک منفی نتیجہ کام روک دیتا ہے۔" },
+  illus: { en: "Illustrative decision only. An actual review needs separate authorisation and real evidence.", ur: "صرف مثالی فیصلہ۔ حقیقی جائزے کے لیے الگ منظوری اور حقیقی ثبوت درکار ہیں۔" },
   case: { en: "Example: an overseas distributor asks for a knitted support product. Every finding below is yours to set; none is real data.", ur: "مثال: ایک غیر ملکی تقسیم کار بُنی ہوئی سپورٹ پروڈکٹ مانگتا ہے۔ نیچے ہر نتیجہ آپ خود طے کریں؛ کوئی بھی حقیقی ڈیٹا نہیں۔" },
   demand: { en: "Demand", ur: "طلب" },
   capability: { en: "Capability", ur: "صلاحیت" },
@@ -112,6 +113,7 @@ export function Dossier() {
           </fieldset>
         ))}
         <p className="dossier-outcome" role="status"><strong>{outcome === "ELIGIBLE_FOR_REVIEW" ? "REVIEW" : outcome}</strong> {t(DS[outcome])}</p>
+        <p className="provenance">{t(DS.illus)}</p>
       </div>
     </figure>
   );

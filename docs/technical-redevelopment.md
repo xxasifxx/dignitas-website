@@ -57,3 +57,6 @@ Existing tests: `bun run test` runs `src/test/*.test.ts`. Gates 2, 3, 7 and 11 s
 Separately authorise purpose-specific requirements, capability/opportunity declarations and professional/leadership/founding interests (or an evaluated ERP equivalent). Each needs consent scope and time, status, reviewer authority, audit trail, retention and deletion policy. Validate input at the receiving service, enforce reviewer-only access, and test receipt/readback with a real authorised session. Legacy leads do not model these domains. RFI records additionally need scope and independently recorded circulation approval before any public response path.
 
 This local-handoff review can be evaluated without those records. It cannot claim submission, storage, delivery, reviewer receipt or tracking. Production publishing and any backend implementation remain separate approvals.
+
+## Enquiry handling (27 Nov 2026)
+The public site prepares briefs in memory and hands them off only by the visitor's own email or WhatsApp action. It keeps no shadow CRM. Work package W05 evaluates existing open-source ERP as the future operational system for receiving and reviewing enquiries; any persistence needs separate authorisation, consent records and reviewer controls.

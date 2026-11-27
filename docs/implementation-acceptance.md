@@ -86,3 +86,26 @@ Built on `4c58e7c`. Not published.
 - Typecheck clean.
 - Playwright at 1280, 390 and 320 wide: opening, desk, agreement closed/open, trade both directions, folio grid and open folio, Urdu home and dossier, prospectus topology; header "Build" link from /prospectus lands on the Build brief with focus; no horizontal overflow at 320. Console showed only pre-existing dev-wrapper ref warnings.
 - Not checked: real screen-reader pass, Safari/iOS, slow-device motion performance.
+
+## Iteration 3 — brief workspace, Urdu journey, case treatments (27 Nov 2026)
+
+Built on `9fc20d5`. Not published.
+
+**Decisions**
+- One brief workspace (`src/enterprise/Workspace.tsx`) serves Home, each folio and `/contact?intent=…`. Buy, Build and Establish are display groups. All six intents are selectable at once: Build holds opportunity and capability; Establish holds professional, leadership and founding.
+- Drafts live in memory in a store in the public shell, keyed by scope and intent. Each draft carries a version. Review stores a snapshot tied to that version; any edit on any surface returns it to compose, so a stale brief cannot be handed off.
+- A folio never relabels an existing brief. If a general brief exists for the purpose, the visitor chooses to continue it (context is added only on an explicit click) or to start a separate brief for that folio.
+- `INTENT_FIELDS` in `brief.ts` is the single map of fields per intent. The form, the plain-text brief and the optional JSON file all read it. Timing for opportunity and capability is now exported.
+- Optional JSON file `dignitas.brief/1` (state `prepared`, consent purpose/text version, `acceptedAt` captured when the box is ticked). It is not a database record, receipt or verified status. No import UI.
+- The pre-feasibility gate fails closed: missing, unknown or invalid findings give HOLD; any adverse finding gives STOP. Its result is marked as illustrative, not an authorisation.
+- Case treatments: creative production (contact sheet showing scope and acceptance, direct vs managed responsibility); commerce and systems (anonymous salon: performed work vs conditional undertakings not commenced); medical support (requirement stages, no sample, order or manufacturer); Programmes W04 (contracted / shared / owned capacity, no figures, links only to a capability enquiry).
+- Enquiry operations: W05 evaluates existing open-source ERP as the future system for handling enquiries. The website keeps no shadow CRM.
+
+**Translation** — the brief journey is fully bilingual: labels, help text, validation messages, stage headings, handoff buttons and the brief itself. Contact page is bilingual. Typed text uses `dir="auto"`; email fields are LTR; the brief preview uses plain-text bidi per line. Long-form Enterprise, Prospectus, Programmes and Participate text stays English with Urdu summaries. Native Urdu review still pending.
+
+**Checks run**
+- Vitest: 5 files, 63 tests passed. New `src/test/brief-workspace.test.tsx` covers: review on Home then edit from a folio with no stale review; explicit context choice; separate contextual draft not touching the general one; all six intents and their required fields; direct contact links per intent; all entered fields in text and JSON; cross-intent fields omitted; Urdu labels/errors with RTL and LTR email; no personal data in storage; gate fail-closed; no network/storage writes; no automatic handoff.
+- Earlier tests kept; three assertions updated to the new controls (capability radio instead of a select, summary label, Urdu brief text).
+- Typecheck clean.
+- Playwright at 1280, 390 and 320 wide: Buy brief filled and reviewed with focus on the review heading; folio choice prompt; Urdu leadership brief on Contact with Urdu validation; Programmes W04 table in Urdu. No page errors and no horizontal page overflow. The W04 table scrolls sideways on phones by design.
+- Not checked: screen reader, Safari/iOS, actual email/WhatsApp app opening.

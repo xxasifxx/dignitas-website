@@ -18,5 +18,6 @@ Authority: current founder build instruction, 26 November 2026. Historical page-
 | D11 Review release | Regression suite + preview + founder acceptance | Implemented and checked, not published. Exact checks and limitations in [acceptance](docs/implementation-acceptance.md). Production publish remains **blocked on separate approval**. |
 
 | D12 Editorial atlas iteration | Founder visual review | Implemented on review preview; see acceptance "Iteration 2". Pending: permissioned photography, full Urdu long-form translation and native review. |
+| D13 Brief workspace + Urdu journey + case treatments | Founder review | Implemented; see acceptance "Iteration 3". Pending: native Urdu review, permissioned photography. |
 
 No active build task remains. External/authorisation gates above do not run automatically after this turn.

@@ -34,4 +34,5 @@ When two sources conflict, the later approved source wins. Do not blend them sil
 - Enquiry preview validates and composes briefs in memory only; persistence requires separately authorised purpose-specific records and consent/reviewer controls, so legacy lead tables are never repurposed.
 - Administration is lazy-loaded behind the existing password guard; its authentication is unchanged and storefront fetching is retired, so public browsing loads neither admin data nor commerce code.
 - Public copy is bilingual via `{ en, ur }` text objects read through `useLocale`; locale lives in a session-scoped provider in the public shell, so language persists across routes without new storage of personal data.
+- All enquiry surfaces use the one `BriefWorkspace` with a shell-level in-memory store keyed by scope and intent, and `INTENT_FIELDS` drives form and export, so drafts never leak across purposes or go stale between surfaces.
 - Every displayed image is registered with provenance in `src/enterprise/assets.ts`, so illustration is never presented as operational evidence.

@@ -3,7 +3,9 @@ import { ArrowLeftRight, X } from "lucide-react";
 import { IMAGES, ILLUSTRATION_NOTE, type SiteImage } from "./assets";
 import { useFlip } from "./flip";
 import { useLocale, type Text } from "./locale";
-import { Desk, type Seek } from "./Desk";
+import { BriefWorkspace } from "./Workspace";
+import { CreativeCase, SystemsCase, MedicalCase } from "./Cases";
+import type { Intent } from "./routes";
 
 /* ---------- Business in both directions ---------- */
 export type Direction = "outward" | "inward";
@@ -88,7 +90,6 @@ export interface Folio {
   outward: Text;
   inward: Text;
   evidence: Text;
-  seeks: Seek[];
 }
 export const FOLIOS: Folio[] = [
   {
@@ -99,7 +100,6 @@ export const FOLIOS: Folio[] = [
     outward: { en: "Photography and post-production for overseas clients, priced against what they would pay locally.", ur: "بیرونِ ملک گاہکوں کے لیے فوٹوگرافی اور پوسٹ پروڈکشن، ان کی مقامی قیمت کے مقابلے میں۔" },
     inward: { en: "Cameras, lighting, software and grading standards brought in where utilisation justifies them.", ur: "کیمرے، روشنی، سافٹ ویئر اور معیار وہاں لائے جاتے ہیں جہاں استعمال انہیں جائز ثابت کرے۔" },
     evidence: { en: "Portfolio, usage rights, acceptance against the brief.", ur: "پورٹ فولیو، استعمال کے حقوق، بریف کے مطابق قبولیت۔" },
-    seeks: ["buy", "build"],
   },
   {
     id: "textiles",
@@ -109,7 +109,6 @@ export const FOLIOS: Folio[] = [
     outward: { en: "A buyer requirement turned into a specification that a qualified knitting or stitching unit can price and meet.", ur: "خریدار کی ضرورت کو ایسی تفصیل میں بدلنا جسے کوئی اہل بنائی یا سلائی یونٹ قیمت دے اور پورا کرے۔" },
     inward: { en: "Machinery, yarns, trims and pattern software judged against order volume and landed cost.", ur: "مشینری، دھاگے، لوازمات اور پیٹرن سافٹ ویئر، آرڈر کی مقدار اور درآمدی لاگت کے لحاظ سے۔" },
     evidence: { en: "Sampling, tolerances, a costed bill of materials.", ur: "نمونے، رواداری کی حدیں، لاگت کے ساتھ مواد کی فہرست۔" },
-    seeks: ["buy", "build"],
   },
   {
     id: "medical",
@@ -119,7 +118,6 @@ export const FOLIOS: Folio[] = [
     outward: { en: "Support products made for a stated intended use, through a qualified factory and the destination market's classification route.", ur: "واضح مقصدِ استعمال کے لیے معاون مصنوعات، اہل فیکٹری اور منزل کی منڈی کے درجہ بندی کے طریقے کے ذریعے۔" },
     inward: { en: "Test methods, materials and regulatory knowledge sourced where the factory lacks them.", ur: "جانچ کے طریقے، مواد اور ضابطہ جاتی علم وہاں سے جہاں فیکٹری کے پاس نہ ہوں۔" },
     evidence: { en: "Intended use, classification, applicable regulation, a qualified factory.", ur: "مقصدِ استعمال، درجہ بندی، متعلقہ ضابطے، اہل فیکٹری۔" },
-    seeks: ["buy", "build"],
   },
   {
     id: "specialist",
@@ -129,7 +127,6 @@ export const FOLIOS: Folio[] = [
     outward: { en: "Instruments, leather and steel goods where demand, safety and logistics are tested before inventory is made.", ur: "آلات، چمڑے اور اسٹیل کی اشیا جہاں ذخیرہ بنانے سے پہلے طلب، حفاظت اور ترسیل جانچی جائے۔" },
     inward: { en: "Tooling, steel grades and finishing methods chosen for the order in hand.", ur: "اوزار، اسٹیل کے درجے اور فنشنگ کے طریقے موجودہ آرڈر کے مطابق۔" },
     evidence: { en: "Demand, safety, logistics, commercial impact.", ur: "طلب، حفاظت، ترسیل، تجارتی اثر۔" },
-    seeks: ["buy", "build"],
   },
   {
     id: "systems",
@@ -139,7 +136,6 @@ export const FOLIOS: Folio[] = [
     outward: { en: "Catalogues, order systems and integrations for producers selling abroad.", ur: "بیرونِ ملک فروخت کرنے والے پیداکنندگان کے لیے کیٹلاگ، آرڈر سسٹم اور انضمام۔" },
     inward: { en: "Platforms adopted where they integrate securely with what exists and add measurable value.", ur: "پلیٹ فارم وہاں اپنائے جاتے ہیں جہاں وہ موجودہ نظام سے محفوظ طور پر جڑیں اور قابلِ پیمائش فائدہ دیں۔" },
     evidence: { en: "Integration, security, measurable value.", ur: "انضمام، سلامتی، قابلِ پیمائش فائدہ۔" },
-    seeks: ["buy", "build"],
   },
 ];
 const FL = {
@@ -152,19 +148,11 @@ const FL = {
   in: { en: "Inward", ur: "اندر کی طرف" },
   evidence: { en: "Evidence before commitment", ur: "وعدے سے پہلے ثبوت" },
   brief: { en: "Start a brief in this context", ur: "اسی سیاق میں خلاصہ شروع کریں" },
-  belt: { en: "Case sequence · lumbar support belt (conceptual, not a verified capability)", ur: "مرحلہ وار مثال · کمر کی سپورٹ بیلٹ (تصوراتی، مصدقہ صلاحیت نہیں)" },
 };
-const BELT: [SiteImage, Text][] = [
-  [IMAGES.belt1, { en: "Specification", ur: "تفصیلات" }],
-  [IMAGES.belt2, { en: "Materials", ur: "مواد" }],
-  [IMAGES.belt3, { en: "Sample", ur: "نمونہ" }],
-  [IMAGES.belt4, { en: "Production", ur: "پیداوار" }],
-  [IMAGES.belt5, { en: "Finished product", ur: "تیار مصنوعات" }],
-];
 export function Folios() {
   const { t } = useLocale();
   const [active, setActive] = useState<string | null>(null);
-  const [seek, setSeek] = useState<Seek>("buy");
+  const [intent, setIntent] = useState<Intent>("requirement");
   const { root, capture } = useFlip(active);
   const lastTrigger = useRef<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -224,21 +212,11 @@ export function Folios() {
                 <div><dt>{t(FL.in)}</dt><dd>{t(f.inward)}</dd></div>
                 <div><dt>{t(FL.evidence)}</dt><dd>{t(f.evidence)}</dd></div>
               </dl>
-              {f.id === "medical" && (
-                <figure className="belt-sequence">
-                  <ol>
-                    {BELT.map(([im, label], i) => (
-                      <li key={i}>
-                        <img src={im.src} alt={im.subject} loading="lazy" />
-                        <span>{t(label)}</span>
-                      </li>
-                    ))}
-                  </ol>
-                  <figcaption>{t(FL.belt)}</figcaption>
-                </figure>
-              )}
+              {f.id === "creative" && <CreativeCase />}
+              {f.id === "systems" && <SystemsCase onAct={() => { setIntent("requirement"); requestAnimationFrame(() => document.getElementById(`desk-${f.id}-requirement-summary`)?.focus()); }} />}
+              {f.id === "medical" && <MedicalCase />}
               <p className="provenance">{t(ILLUSTRATION_NOTE)}</p>
-              <Desk id={`desk-${f.id}`} seek={seek} onSeek={setSeek} only={f.seeks} sector={f.title.en} title={t(FL.brief)} />
+              <BriefWorkspace id={`desk-${f.id}`} intent={intent} onIntent={setIntent} scope={`folio:${f.id}`} context={{ key: `folio:${f.id}`, label: f.title }} groups={["buy", "build"]} title={t(FL.brief)} />
             </article>
           )}
         </div>

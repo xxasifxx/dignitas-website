@@ -5,6 +5,7 @@ import { chapters, programmes } from "./content";
 import { disposition, intentLabels, type Intent } from "./routes";
 import { ContractTopology, Dossier } from "./Explainers";
 import { UrduSummary } from "./UrduSummary";
+import { PostProductionAlternatives } from "./Cases";
 import machinery from "@/assets/prosp-machinist.jpg";
 import camera from "@/assets/prosp-camera.jpg";
 import cad from "@/assets/prosp-cad.jpg";
@@ -389,6 +390,7 @@ export function Programmes() {
           ))}
         </div>
       </section>
+      <PostProductionAlternatives />
       <section className="comparison-band">
         <div className="wrap section-space">
           <p className="kicker">How a priority becomes a programme</p>

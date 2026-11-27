@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import logo from "@/assets/dignitas-logo.png";
 import { CONTACT } from "./routes";
 import { LocaleProvider, LocaleSwitch, useLocale } from "./locale";
+import { BriefStoreProvider } from "./Workspace";
 export function Head({
   title,
   description,
@@ -61,14 +62,16 @@ export function Action({
 export default function Shell() {
   return (
     <LocaleProvider>
-      <ShellFrame />
+      <BriefStoreProvider>
+        <ShellFrame />
+      </BriefStoreProvider>
     </LocaleProvider>
   );
 }
 const N = {
-  buy: { en: "Buy", ur: "خریدیں" },
-  build: { en: "Build", ur: "تعمیر" },
-  establish: { en: "Establish", ur: "قیام" },
+  buy: { en: "Buy", ur: "خریداری" },
+  build: { en: "Build", ur: "پیشکش" },
+  establish: { en: "Establish", ur: "تشکیل" },
   prospectus: { en: "Prospectus", ur: "پراسپیکٹس" },
   enterprise: { en: "Enterprise", ur: "ادارہ" },
   formation: { en: "Enterprise in formation", ur: "زیرِ تشکیل ادارہ" },
@@ -102,9 +105,9 @@ function ShellFrame() {
     lastPath.current = pathname;
   }, [pathname, hash, key]);
   const nav = [
-    [t(N.buy), "/?seek=buy#desk"],
-    [t(N.build), "/?seek=build#desk"],
-    [t(N.establish), "/?seek=establish#desk"],
+    [t(N.buy), "/?intent=requirement#desk"],
+    [t(N.build), "/?intent=opportunity#desk"],
+    [t(N.establish), "/?intent=professional#desk"],
     [t(N.prospectus), "/prospectus"],
     [t(N.enterprise), "/enterprise"],
   ] as const;

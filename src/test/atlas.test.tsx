@@ -48,7 +48,7 @@ describe("industry folios", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("button", { name: /Medical support/ }).querySelector("img")).toBe(img);
     expect(screen.getByText("Intended use, classification, applicable regulation, a qualified factory.")).toBeInTheDocument();
-    expect(screen.getByText(/conceptual, not a verified capability/)).toBeInTheDocument();
+    expect(screen.getByText(/No sample, order or manufacturer exists/)).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /Buy/ })).toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: /Establish/ })).not.toBeInTheDocument();
     fireEvent.keyDown(screen.getByRole("button", { name: "Close folio" }), { key: "Escape" });
@@ -78,26 +78,25 @@ describe("agreement document", () => {
 
 describe("home intent desk", () => {
   it("keeps Buy and Establish drafts separate across switching", () => {
-    wrap(<Home />, "/?seek=buy");
-    const summary = () => screen.getAllByRole("textbox")[0] as HTMLTextAreaElement;
-    fireEvent.change(summary(), { target: { value: "Product photography for 40 items" } });
+    wrap(<Home />, "/?intent=requirement");
+    fireEvent.change(screen.getByLabelText(/Purpose and desired outcome/), { target: { value: "Product photography for 40 items" } });
     fireEvent.click(screen.getAllByRole("tab", { name: /Establish/ })[0]);
-    expect(screen.getByLabelText(/What would you like to discuss/)).toHaveValue("");
+    expect(screen.getByLabelText(/Purpose and desired outcome/)).toHaveValue("");
     expect(screen.getByLabelText(/Relevant background/)).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("tab", { name: /Buy/ })[0]);
-    expect(screen.getByLabelText(/What do you need delivered/)).toHaveValue("Product photography for 40 items");
+    expect(screen.getByLabelText(/Purpose and desired outcome/)).toHaveValue("Product photography for 40 items");
   });
   it("reaches a not-sent handoff without any network call", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
-    wrap(<Home />, "/?seek=buy");
-    fireEvent.change(screen.getByLabelText(/What do you need delivered/), { target: { value: "Post-production for a catalogue shoot." } });
+    wrap(<Home />, "/?intent=requirement");
+    fireEvent.change(screen.getByLabelText(/Purpose and desired outcome/), { target: { value: "Post-production for a catalogue shoot." } });
     fireEvent.change(screen.getByLabelText(/Market or location/), { target: { value: "Germany" } });
     fireEvent.change(screen.getByLabelText("Your name"), { target: { value: "A Buyer" } });
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "a@example.org" } });
     fireEvent.click(screen.getByLabelText(/I agree to share/));
     fireEvent.click(screen.getByRole("button", { name: /Review brief/ }));
-    expect(screen.getByText(/Market \/ location: Germany/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Choose how to send/ }));
+    expect(screen.getByTestId("brief-text").textContent).toMatch(/Market \/ location: Germany/);
+    fireEvent.click(screen.getByRole("button", { name: /Choose handoff/ }));
     expect(screen.getByText(/not sent/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Open email draft/ }).getAttribute("href")).toMatch(/^mailto:hello@dignitas\.pk\?/);
     expect(fetchSpy).not.toHaveBeenCalled();
@@ -145,8 +144,8 @@ describe("pre-feasibility gate", () => {
 
 describe("truthful surface", () => {
   it("briefs record locale and hand off only to confirmed contacts", () => {
-    const b = { intent: "requirement", name: "N", email: "n@example.org", organisation: "", summary: "A scoped requirement of enough length.", timing: "", budget: "", evidence: "", terms: "", background: "", market: "UK", sector: "Textiles and sportswear", locale: "ur", consent: true };
-    expect(composeBrief(b)).toMatch(/Preferred language: Urdu/);
+    const b = { intent: "requirement", name: "N", email: "n@example.org", organisation: "", summary: "A scoped requirement of enough length.", timing: "", budget: "", evidence: "", terms: "", background: "", market: "UK", context: "folio:textiles", locale: "ur", consent: true };
+    expect(composeBrief(b)).toMatch(/پسندیدہ زبان: اردو/);
     const l = handoffLinks(b);
     expect(l.email.startsWith("mailto:hello@dignitas.pk?")).toBe(true);
     expect(l.whatsapp.startsWith("https://wa.me/923091617191?")).toBe(true);

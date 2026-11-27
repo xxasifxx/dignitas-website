@@ -19,7 +19,7 @@ function mount(path = "/contact?intent=requirement") {
 describe("accessible local enquiry", () => {
   it("honours a direct capability entry and exposes relevant accessible fields", () => {
     mount("/contact?intent=capability");
-    expect(screen.getByLabelText("Purpose")).toHaveValue("capability");
+    expect(screen.getByRole("radio", { name: "Offer a capability" })).toBeChecked();
     expect(
       screen.getByLabelText("Relevant experience or evidence"),
     ).toBeRequired();
