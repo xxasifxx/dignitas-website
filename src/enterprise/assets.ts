@@ -65,6 +65,13 @@ import insDrawing from "@/assets/und/ins-04-shear-technical-drawing.png.asset.js
 import insStylist from "@/assets/und/ins-05-stylist-at-work.png.asset.json";
 import insBlade from "@/assets/und/ins-06-blade-detail.png.asset.json";
 import insGrind from "@/assets/und/ins-07-grinding-and-finishing.png.asset.json";
+import proLine from "@/assets/und/pro-01-product-line-hero.png.asset.json";
+import proIngr from "@/assets/und/pro-02-formulation-ingredients.png.asset.json";
+import proNotes from "@/assets/und/pro-03-prototype-notes.png.asset.json";
+import proPack from "@/assets/und/pro-04-packaging-and-materials.png.asset.json";
+import proSwatch from "@/assets/und/pro-05-colour-swatches.png.asset.json";
+import proCream from "@/assets/und/pro-06-cream-swatch.png.asset.json";
+import proShelf from "@/assets/und/pro-07-salon-retail-shelf.png.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -152,6 +159,13 @@ export const IMAGES = {
   insStylist: img(insStylist.url, "Illustration: stylist cutting hair", "50% 50%"),
   insBlade: img(insBlade.url, "Blade edge detail", "50% 50%"),
   insGrind: img(insGrind.url, "Illustration: blade grinding with sparks", "50% 50%"),
+  proLine: img(proLine.url, "Illustration: salon product line on marble", "50% 50%"),
+  proIngr: img(proIngr.url, "Illustration: formulation ingredients in dishes", "50% 50%"),
+  proNotes: img(proNotes.url, "Illustration: prototype formulation notes", "50% 50%"),
+  proPack: img(proPack.url, "Illustration: product packaging", "50% 50%"),
+  proSwatch: img(proSwatch.url, "Illustration: colour swatches", "50% 50%"),
+  proCream: img(proCream.url, "Illustration: cream texture swatch", "50% 50%"),
+  proShelf: img(proShelf.url, "Illustration: salon retail shelf", "50% 50%"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",
