@@ -124,7 +124,7 @@ function ShellFrame() {
           <Link to="/" className="brand" aria-label="Dignitas home">
             <img src={logo} alt="" />
             <span>
-              Dignitas<small>{t(N.formation)}</small>
+              DIGNITAS<small>{t(N.formation)}</small>
             </span>
           </Link>
           <Button
