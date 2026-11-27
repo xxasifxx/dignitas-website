@@ -125,6 +125,24 @@ import ph14_retouch from "@/assets/und/ph14-04-retouch.png.asset.json";
 import ph14_colourGrade from "@/assets/und/ph14-05-colour-grade.png.asset.json";
 import ph14_finalDelivery from "@/assets/und/ph14-06-final-delivery.png.asset.json";
 import ph14_editingWorkstation from "@/assets/und/ph14-07-editing-workstation.png.asset.json";
+import pr_p1_cnc from "@/assets/pros/p1-cnc.jpg.asset.json";
+import pr_p1_drafting from "@/assets/pros/p1-drafting.jpg.asset.json";
+import pr_p1_goods from "@/assets/pros/p1-goods.jpg.asset.json";
+import pr_p1_hero from "@/assets/pros/p1-hero.jpg.asset.json";
+import pr_p2_commerce from "@/assets/pros/p2-commerce.jpg.asset.json";
+import pr_p2_governance from "@/assets/pros/p2-governance.jpg.asset.json";
+import pr_p2_hero from "@/assets/pros/p2-hero.jpg.asset.json";
+import pr_p2_probe from "@/assets/pros/p2-probe.jpg.asset.json";
+import pr_p3_caliper from "@/assets/pros/p3-caliper.jpg.asset.json";
+import pr_p3_hero from "@/assets/pros/p3-hero.jpg.asset.json";
+import pr_p3_port from "@/assets/pros/p3-port.jpg.asset.json";
+import pr_p3_warehouse from "@/assets/pros/p3-warehouse.jpg.asset.json";
+import pr_p4_football from "@/assets/pros/p4-football.jpg.asset.json";
+import pr_p4_hero from "@/assets/pros/p4-hero.jpg.asset.json";
+import pr_p4_leather from "@/assets/pros/p4-leather.jpg.asset.json";
+import pr_p4_sewing from "@/assets/pros/p4-sewing.jpg.asset.json";
+import pr_p4_surgical from "@/assets/pros/p4-surgical.jpg.asset.json";
+import pr_p5_boardroom from "@/assets/pros/p5-boardroom.jpg.asset.json";
 
 export type Provenance = "generated-illustration";
 export interface SiteImage {
@@ -263,6 +281,24 @@ export const IMAGES = {
   ph14_colourGrade: img(ph14_colourGrade.url, "Illustration: colour grade"),
   ph14_finalDelivery: img(ph14_finalDelivery.url, "Illustration: final delivery"),
   ph14_editingWorkstation: img(ph14_editingWorkstation.url, "Illustration: editing workstation"),
+  pr_p1_hero: img(pr_p1_hero.url, "Illustration: industrial city at sunrise"),
+  pr_p1_cnc: img(pr_p1_cnc.url, "Illustration: CNC milling"),
+  pr_p1_goods: img(pr_p1_goods.url, "Illustration: instruments, football, leather bag and cloth"),
+  pr_p1_drafting: img(pr_p1_drafting.url, "Illustration: marking up engineering drawings"),
+  pr_p2_hero: img(pr_p2_hero.url, "Illustration: CAD and schedule workstation"),
+  pr_p2_commerce: img(pr_p2_commerce.url, "Illustration: scanning shipping cartons"),
+  pr_p2_probe: img(pr_p2_probe.url, "Illustration: measuring probe on machined part"),
+  pr_p2_governance: img(pr_p2_governance.url, "Illustration: project planning desk"),
+  pr_p3_hero: img(pr_p3_hero.url, "Illustration: CNC machining hall"),
+  pr_p3_port: img(pr_p3_port.url, "Illustration: container handling at a dry port"),
+  pr_p3_caliper: img(pr_p3_caliper.url, "Illustration: caliper inspection"),
+  pr_p3_warehouse: img(pr_p3_warehouse.url, "Illustration: warehouse racking"),
+  pr_p4_hero: img(pr_p4_hero.url, "Illustration: airport apron at golden hour"),
+  pr_p4_surgical: img(pr_p4_surgical.url, "Illustration: surgical instruments in a tray"),
+  pr_p4_football: img(pr_p4_football.url, "Illustration: hand-stitching a football"),
+  pr_p4_leather: img(pr_p4_leather.url, "Illustration: leather travel bag on a bench"),
+  pr_p4_sewing: img(pr_p4_sewing.url, "Illustration: sewing machine operator"),
+  pr_p5_boardroom: img(pr_p5_boardroom.url, "Illustration: a founding conversation"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",

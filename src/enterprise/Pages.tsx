@@ -5,6 +5,7 @@ import { chapters, programmes } from "./content";
 import { disposition, intentLabels, type Intent } from "./routes";
 import { ContractTopology, Dossier } from "./Explainers";
 import { UrduSummary } from "./UrduSummary";
+import { ProspectusTabs } from "./ProspectusTabs";
 import { PostProductionAlternatives } from "./Cases";
 import machinery from "@/assets/prosp-machinist.jpg";
 import camera from "@/assets/prosp-camera.jpg";
@@ -243,27 +244,8 @@ export function Prospectus() {
         description="An ungated prospectus on Dignitas: commercial economics, founder experience, accountable capability, programme formation, capital and independent leadership."
       />
       <UrduSummary page="prospectus" />
-      <header className="prospectus-lead feature">
-        <div className="wrap section-space">
-          <p className="kicker">
-            Dignitas / Enterprise prospectus / November 2026
-          </p>
-          <h1 className="display">
-            The business of
-            <br />
-            <em>building businesses.</em>
-          </h1>
-          <div className="feature-bottom">
-            <p className="lead-copy">
-              The case for a multidisciplinary enterprise—and the work required
-              to make it independent.
-            </p>
-            <Action to="/contact?intent=requirement">
-              Bring a requirement
-            </Action>
-          </div>
-        </div>
-      </header>
+      <h1 className="sr-only">Dignitas enterprise prospectus</h1>
+      <ProspectusTabs />
       <div className="wrap manuscript-layout">
         <aside className="contents">
           <p className="kicker">In this prospectus</p>

@@ -1,0 +1,304 @@
+import { Link, useSearchParams } from "react-router-dom";
+import {
+  ArrowRight, Target, Layers, Settings, BarChart3, LineChart, Database, Wrench,
+  ClipboardCheck, Globe, TrendingUp, Coins, RefreshCw, ShieldCheck, Stethoscope,
+  Trophy, Briefcase, Shirt, Plane, Handshake, Cog, Share2, FileText, Building2,
+  type LucideIcon,
+} from "lucide-react";
+import { useLocale, type Text } from "./locale";
+import { IMAGES, type SiteImage } from "./assets";
+import "./prospectus.css";
+
+type Pillar = { icon: LucideIcon; title: Text; body: Text };
+type StageTab = {
+  id: string;
+  label: Text;
+  kicker: Text;
+  title: [Text, Text];
+  lead: Text;
+  hero: SiteImage;
+  strip: SiteImage[];
+  tagline: Text;
+  pillars: Pillar[];
+  cta: Text;
+};
+
+const T = (en: string, ur: string): Text => ({ en, ur });
+
+export const STAGE_TABS: StageTab[] = [
+  {
+    id: "proposition",
+    label: T("Proposition", "تجویز"),
+    kicker: T("The enterprise proposition", "ادارے کی تجویز"),
+    title: [T("The business of", "کاروبار"), T("building businesses.", "بنانے کا کاروبار۔")],
+    lead: T(
+      "Dignitas establishes, develops and governs commercial undertakings by bringing together market demand, industrial capability and the expertise needed to deliver real outcomes.",
+      "Dignitas منڈی کی طلب، صنعتی صلاحیت اور مطلوبہ مہارت کو یکجا کر کے تجارتی منصوبے قائم کرتا، بڑھاتا اور ان کی نگرانی کرتا ہے۔",
+    ),
+    hero: IMAGES.pr_p1_hero,
+    strip: [IMAGES.pr_p1_cnc, IMAGES.pr_p1_goods, IMAGES.pr_p1_drafting],
+    tagline: T("From opportunity to operating capability.", "موقع سے چلتی ہوئی صلاحیت تک۔"),
+    pillars: [
+      { icon: Target, title: T("Identify", "شناخت"), body: T("Understand market needs and commercial potential.", "منڈی کی ضرورت اور تجارتی امکان کو سمجھنا۔") },
+      { icon: Layers, title: T("Establish", "قیام"), body: T("Assemble the right capabilities, partners and resources.", "درست صلاحیتیں، شراکت دار اور وسائل جمع کرنا۔") },
+      { icon: Settings, title: T("Execute", "عمل درآمد"), body: T("Govern delivery to the required commercial and quality standards.", "مطلوبہ تجارتی اور معیاری تقاضوں کے مطابق کام کی نگرانی۔") },
+      { icon: BarChart3, title: T("Build", "تعمیر"), body: T("Create reusable assets, relationships and value for the next undertaking.", "اگلے منصوبے کے لیے قابلِ استعمال اثاثے اور تعلقات بنانا۔") },
+    ],
+    cta: T("Explore the founding capability", "بنیادی صلاحیت دیکھیں"),
+  },
+  {
+    id: "capability",
+    label: T("Founding Capability", "بنیادی صلاحیت"),
+    kicker: T("The founding capability", "بنیادی صلاحیت"),
+    title: [T("The ability to bring", "شعبوں کو"), T("disciplines together.", "یکجا کرنے کی صلاحیت۔")],
+    lead: T(
+      "Commercial, technical and operational work rarely fails for lack of one skill. It fails at the joins. The founding capability is coordinating those disciplines toward one result.",
+      "تجارتی، تکنیکی اور عملی کام اکثر کسی ایک مہارت کی کمی سے نہیں بلکہ جوڑوں پر ناکام ہوتا ہے۔ بنیادی صلاحیت ان شعبوں کو ایک نتیجے کی طرف مربوط کرنا ہے۔",
+    ),
+    hero: IMAGES.pr_p2_hero,
+    strip: [IMAGES.pr_p2_commerce, IMAGES.pr_p2_probe, IMAGES.pr_p2_governance],
+    tagline: T("One accountable thread through every discipline.", "ہر شعبے میں ایک جواب دہ تسلسل۔"),
+    pillars: [
+      { icon: LineChart, title: T("Commercial Development", "تجارتی ترقی"), body: T("Market analysis, business case and route to market.", "منڈی کا جائزہ، کاروباری جواز اور فروخت کا راستہ۔") },
+      { icon: Database, title: T("Enterprise Systems", "ادارہ جاتی نظام"), body: T("Process, data and technology that hold at scale.", "عمل، ڈیٹا اور ٹیکنالوجی جو وسعت میں قائم رہیں۔") },
+      { icon: Wrench, title: T("Technical Execution", "تکنیکی عمل"), body: T("Product engineering, manufacturing and quality.", "مصنوعات کی انجینئرنگ، تیاری اور معیار۔") },
+      { icon: ClipboardCheck, title: T("Project Governance", "منصوبے کی نگرانی"), body: T("Structured delivery, controls and risk.", "منظم ترسیل، کنٹرول اور خطرہ۔") },
+      { icon: Globe, title: T("Global Commerce", "عالمی تجارت"), body: T("Marketplaces, sourcing and cross-border operations.", "مارکیٹ پلیس، خریداری اور سرحد پار کام۔") },
+    ],
+    cta: T("Explore the economics", "معاشیات دیکھیں"),
+  },
+  {
+    id: "economics",
+    label: T("Economics", "معاشیات"),
+    kicker: T("The economics of enterprise", "ادارے کی معاشیات"),
+    title: [T("Better arrangements.", "بہتر انتظامات۔"), T("More productive capital.", "زیادہ پیداواری سرمایہ۔")],
+    lead: T(
+      "Dignitas improves commercial outcomes by finding viable undertakings, choosing the right arrangement for each capability and governing its execution against a measured return.",
+      "Dignitas قابلِ عمل منصوبے تلاش کر کے، ہر صلاحیت کے لیے درست انتظام چن کر اور ناپے گئے منافع کے مطابق عمل کی نگرانی کر کے تجارتی نتائج بہتر بناتا ہے۔",
+    ),
+    hero: IMAGES.pr_p3_hero,
+    strip: [IMAGES.pr_p3_port, IMAGES.pr_p3_caliper, IMAGES.pr_p3_warehouse],
+    tagline: T("Commercial judgment that compounds value.", "تجارتی فیصلہ جو قدر بڑھاتا جائے۔"),
+    pillars: [
+      { icon: TrendingUp, title: T("Higher Utilisation", "بہتر استعمال"), body: T("More output from every invested asset.", "ہر لگائے گئے اثاثے سے زیادہ پیداوار۔") },
+      { icon: Coins, title: T("Incremental Return", "اضافی منافع"), body: T("Layer capabilities to widen margin and scale.", "صلاحیتوں کو جوڑ کر منافع اور وسعت بڑھانا۔") },
+      { icon: RefreshCw, title: T("Reusable Capability", "دوبارہ قابلِ استعمال صلاحیت"), body: T("Build once, deploy across undertakings.", "ایک بار بنائیں، کئی منصوبوں میں لگائیں۔") },
+      { icon: ShieldCheck, title: T("Controlled Risk", "محدود خطرہ"), body: T("Validate, pilot and scale through defined gates.", "طے شدہ مراحل سے جانچ، آزمائش اور وسعت۔") },
+    ],
+    cta: T("Explore Dignitas with Sialkot", "سیالکوٹ کے ساتھ دیکھیں"),
+  },
+  {
+    id: "sialkot",
+    label: T("With Sialkot", "سیالکوٹ کے ساتھ"),
+    kicker: T("An enterprise built with Sialkot", "سیالکوٹ کے ساتھ بنتا ادارہ"),
+    title: [T("Industrial strength is", "صنعتی طاقت"), T("our starting point.", "ہمارا نقطۂ آغاز ہے۔")],
+    lead: T(
+      "Sialkot's manufacturing base, skilled trades and long export history are where Dignitas begins. The work is to build further on what the city already does well.",
+      "سیالکوٹ کی صنعتی بنیاد، ہنر مند کاریگر اور طویل برآمدی تاریخ Dignitas کا آغاز ہیں۔ کام یہ ہے کہ شہر جو پہلے سے اچھا کرتا ہے اس پر مزید تعمیر ہو۔",
+    ),
+    hero: IMAGES.pr_p4_hero,
+    strip: [IMAGES.pr_p4_surgical, IMAGES.pr_p4_football, IMAGES.pr_p4_leather, IMAGES.pr_p4_sewing],
+    tagline: T("Build on what already works.", "جو چل رہا ہے اس پر تعمیر۔"),
+    pillars: [
+      { icon: Stethoscope, title: T("Surgical Instruments", "جراحی آلات"), body: T("Precision instruments and medical devices.", "باریک آلات اور طبی سامان۔") },
+      { icon: Trophy, title: T("Sports Goods", "کھیلوں کا سامان"), body: T("Balls, gloves and equipment made for export.", "برآمد کے لیے گیندیں، دستانے اور سامان۔") },
+      { icon: Briefcase, title: T("Leather Goods", "چمڑے کی مصنوعات"), body: T("Apparel, accessories and travel goods.", "ملبوسات، لوازمات اور سفری سامان۔") },
+      { icon: Shirt, title: T("Textiles & Apparel", "کپڑا اور ملبوسات"), body: T("Technical and finished garments.", "تکنیکی اور تیار ملبوسات۔") },
+      { icon: Plane, title: T("Trade Infrastructure", "تجارتی ڈھانچہ"), body: T("An international airport and export logistics.", "بین الاقوامی ہوائی اڈہ اور برآمدی ترسیل۔") },
+    ],
+    cta: T("Build what's next with Sialkot", "سیالکوٹ کے ساتھ اگلا قدم"),
+  },
+];
+
+const ARRANGEMENTS: { icon: LucideIcon; name: Text; capital: Text; time: Text }[] = [
+  { icon: Handshake, name: T("Commission", "کمیشن"), capital: T("Low", "کم"), time: T("Fast", "جلد") },
+  { icon: Cog, name: T("Develop", "ترقی"), capital: T("Moderate", "درمیانہ"), time: T("Medium", "درمیانہ") },
+  { icon: Share2, name: T("Share", "شراکت"), capital: T("Lower", "کم تر"), time: T("Fast", "جلد") },
+  { icon: FileText, name: T("License", "لائسنس"), capital: T("Moderate", "درمیانہ"), time: T("Fast", "جلد") },
+  { icon: Building2, name: T("Acquire", "حصول"), capital: T("Higher", "زیادہ"), time: T("Longer", "طویل") },
+];
+
+export const TAB_IDS = [...STAGE_TABS.map((t) => t.id), "founding"];
+const FOUNDING_LABEL = T("Founding Proposition", "بانی تجویز");
+const pad = (i: number) => String(i + 1).padStart(2, "0");
+
+function Arrangements() {
+  const { t } = useLocale();
+  return (
+    <figure className="pt-arr">
+      <figcaption>
+        <em>{t(T("The right arrangement for each capability", "ہر صلاحیت کے لیے درست انتظام"))}</em>
+      </figcaption>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t(T("Arrangement", "انتظام"))}</th>
+            <th scope="col">{t(T("Capital required", "درکار سرمایہ"))}</th>
+            <th scope="col">{t(T("Time to operate", "شروع ہونے کا وقت"))}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ARRANGEMENTS.map(({ icon: I, name, capital, time }) => (
+            <tr key={name.en}>
+              <th scope="row"><I aria-hidden /> {t(name)}</th>
+              <td>{t(capital)}</td>
+              <td>{t(time)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>{t(T("Returns are assessed undertaking by undertaking.", "منافع کا اندازہ ہر منصوبے کے لحاظ سے لگایا جاتا ہے۔"))}</p>
+    </figure>
+  );
+}
+
+function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
+  const { t } = useLocale();
+  return (
+    <div className={`pt-stage pt-${tab.id}`}>
+      <section className="pt-hero">
+        <img src={tab.hero.src} alt="" />
+        <div className="pt-hero-text">
+          <p className="pt-kicker">{t(tab.kicker)}</p>
+          <h2>
+            {t(tab.title[0])}
+            <br />
+            {t(tab.title[1])}
+          </h2>
+          <p className="pt-lead">{t(tab.lead)}</p>
+        </div>
+        {tab.id === "economics" && <Arrangements />}
+      </section>
+      <div className={`pt-strip n${tab.strip.length}`}>
+        {tab.strip.map((im) => (
+          <figure key={im.src}>
+            <img src={im.src} alt={im.subject} loading="lazy" style={{ objectPosition: im.focus }} />
+          </figure>
+        ))}
+      </div>
+      <section className="pt-band">
+        <p className="pt-tagline">{t(tab.tagline)}</p>
+        <ul className={`pt-pillars n${tab.pillars.length}`}>
+          {tab.pillars.map(({ icon: I, title, body }) => (
+            <li key={title.en}>
+              <I aria-hidden />
+              <h3>{t(title)}</h3>
+              <p>{t(body)}</p>
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="pt-cta" onClick={next}>
+          <span>{t(tab.cta)}</span>
+          <ArrowRight aria-hidden />
+        </button>
+      </section>
+    </div>
+  );
+}
+
+function Founding() {
+  const { t } = useLocale();
+  const im = IMAGES.pr_p5_boardroom;
+  const contributions = [
+    [T("Capital with purpose", "مقصد کے ساتھ سرمایہ"), T("Commit resources to defined undertakings, not an undifferentiated pool of ambition.", "وسائل طے شدہ منصوبوں کے لیے، کسی مبہم عزائم کے ذخیرے کے لیے نہیں۔")],
+    [T("Operating leadership", "عملی قیادت"), T("Establish decision rights and delegated authority with experienced people.", "تجربہ کار افراد کے ساتھ فیصلے کے حقوق اور تفویض شدہ اختیار۔")],
+    [T("Productive capability", "پیداواری صلاحیت"), T("Bring expertise, industrial relationships and access to resources into viable arrangements.", "مہارت، صنعتی تعلقات اور وسائل تک رسائی کو قابلِ عمل انتظامات میں لانا۔")],
+  ];
+  return (
+    <div className="pt-founding">
+      <section className="pf-split">
+        <div className="pf-copy">
+          <p className="pt-kicker dark">05 / {t(T("The founding proposition", "بانی تجویز"))}</p>
+          <h2>
+            {t(T("Build something that", "ایسا کچھ بنائیں جو"))}
+            <br />
+            {t(T("can outlast its founder.", "اپنے بانی سے آگے چلے۔"))}
+          </h2>
+          <p className="pf-lead">
+            {t(T("Dignitas is being formed for people who want to establish productive undertakings together, with the authority, resources and independent leadership to deliver them.", "Dignitas ان لوگوں کے لیے بن رہا ہے جو مل کر پیداواری منصوبے قائم کرنا چاہتے ہیں، اختیار، وسائل اور خود مختار قیادت کے ساتھ۔"))}
+          </p>
+          <p className="pf-note">
+            {t(T("Founding arrangements are negotiated. Non-foundational work is commissioned on merit through impartial competitive processes, where appropriate.", "بانی انتظامات باہمی گفت و شنید سے طے ہوتے ہیں۔ غیر بنیادی کام، جہاں موزوں ہو، غیر جانبدار مسابقتی عمل سے میرٹ پر دیا جاتا ہے۔"))}
+          </p>
+        </div>
+        <figure className="pf-photo">
+          <img src={im.src} alt={im.subject} />
+          <figcaption>{t(T("Illustration / A founding conversation", "تصویری خاکہ / ایک بانی گفتگو"))}</figcaption>
+        </figure>
+      </section>
+      <section className="pf-band">
+        <div>
+          <p className="pt-kicker">{t(T("The contributions that matter", "اہم شراکتیں"))}</p>
+          <ul>
+            {contributions.map(([h, b]) => (
+              <li key={h.en}>
+                <h3>{t(h)}</h3>
+                <p>{t(b)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Link className="pf-card" to="/contact?intent=founding">
+          <em>{t(T("A private invitation", "ایک نجی دعوت"))}</em>
+          <span>{t(T("Discuss a founding contribution.", "بانی شراکت پر بات کریں۔"))}</span>
+          <strong>
+            {t(T("Begin a conversation", "گفتگو شروع کریں"))} <ArrowRight aria-hidden />
+          </strong>
+        </Link>
+        <p className="pf-foot">
+          {t(T("An enterprise in formation. Founding terms are negotiated privately; this is not a public offering.", "زیرِ تشکیل ادارہ۔ بانی شرائط نجی طور پر طے ہوتی ہیں؛ یہ عوامی پیشکش نہیں۔"))}
+        </p>
+      </section>
+    </div>
+  );
+}
+
+export function ProspectusTabs() {
+  const { t } = useLocale();
+  const [params, setParams] = useSearchParams();
+  const raw = params.get("tab");
+  const active = raw && TAB_IDS.includes(raw) ? raw : TAB_IDS[0];
+  const go = (id: string) => {
+    setParams((p) => { const n = new URLSearchParams(p); n.set("tab", id); return n; }, { replace: false });
+    document.getElementById("prospectus-tabs")?.scrollIntoView?.({ block: "start" });
+  };
+  const labels = [...STAGE_TABS.map((s) => s.label), FOUNDING_LABEL];
+  const idx = TAB_IDS.indexOf(active);
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const d = (e.key === "ArrowRight") !== (document.documentElement.dir === "rtl") ? 1 : -1;
+    const n = (idx + d + TAB_IDS.length) % TAB_IDS.length;
+    go(TAB_IDS[n]);
+    requestAnimationFrame(() => document.getElementById(`pt-tab-${TAB_IDS[n]}`)?.focus());
+  };
+  return (
+    <div className="pt" id="prospectus-tabs">
+      <nav className="pt-nav" aria-label={t(T("Prospectus sections", "پراسپیکٹس کے حصے"))}>
+        <span className="pt-mark"><em>{t(T("Prospectus", "پراسپیکٹس"))}</em></span>
+        <div role="tablist" onKeyDown={onKey}>
+          {TAB_IDS.map((id, i) => (
+            <button
+              key={id}
+              id={`pt-tab-${id}`}
+              role="tab"
+              type="button"
+              aria-selected={id === active}
+              aria-controls="pt-panel"
+              tabIndex={id === active ? 0 : -1}
+              onClick={() => go(id)}
+            >
+              <span>{pad(i)}</span> {t(labels[i])}
+            </button>
+          ))}
+        </div>
+      </nav>
+      <div id="pt-panel" role="tabpanel" aria-labelledby={`pt-tab-${active}`} key={active} className="pt-panel">
+        {idx < STAGE_TABS.length ? (
+          <Stage tab={STAGE_TABS[idx]} next={() => go(TAB_IDS[idx + 1])} />
+        ) : (
+          <Founding />
+        )}
+      </div>
+    </div>
+  );
+}
