@@ -53,6 +53,11 @@ import bizContract from "@/assets/und/biz-02-contract-manufacturing.png.asset.js
 import bizWholesale from "@/assets/und/biz-03-wholesale-showroom.png.asset.json";
 import bizRetail from "@/assets/und/biz-04-specialist-retail.png.asset.json";
 import bizBrand from "@/assets/und/biz-05-branded-consumer.png.asset.json";
+import salPortrait from "@/assets/und/sal-01-portrait-and-salon.png.asset.json";
+import salProducts from "@/assets/und/sal-02-product-still-life.png.asset.json";
+import salTexture from "@/assets/und/sal-03-burgundy-cosmetic-texture.png.asset.json";
+import salCard from "@/assets/und/sal-04-appointment-card.png.asset.json";
+import salFlowers from "@/assets/und/sal-05-foreground-flowers.png.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -128,6 +133,11 @@ export const IMAGES = {
   bizWholesale: img(bizWholesale.url, "Illustration: blazer before a rail of jackets", "50% 50%"),
   bizRetail: img(bizRetail.url, "Illustration: blazer in a retail shop", "50% 50%"),
   bizBrand: img(bizBrand.url, "Illustration: branded garment box", "50% 50%"),
+  salPortrait: img(salPortrait.url, "Illustration: woman with styled hair in a salon", "50% 50%"),
+  salProducts: img(salProducts.url, "Illustration: cosmetic jar, serum and tube", "50% 50%"),
+  salTexture: img(salTexture.url, "Burgundy cosmetic texture", "50% 50%"),
+  salCard: img(salCard.url, "Illustrative appointment card", "50% 50%"),
+  salFlowers: img(salFlowers.url, "Lilies in soft focus", "50% 50%"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",
