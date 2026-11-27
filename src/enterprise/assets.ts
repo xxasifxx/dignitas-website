@@ -72,6 +72,10 @@ import proPack from "@/assets/und/pro-04-packaging-and-materials.png.asset.json"
 import proSwatch from "@/assets/und/pro-05-colour-swatches.png.asset.json";
 import proCream from "@/assets/und/pro-06-cream-swatch.png.asset.json";
 import proShelf from "@/assets/und/pro-07-salon-retail-shelf.png.asset.json";
+import opsMirror from "@/assets/und/ops-01-salon-mirror-and-chair.png.asset.json";
+import opsTablet from "@/assets/und/ops-02-scheduling-tablet.png.asset.json";
+import opsDesk from "@/assets/und/ops-03-desk-perfume-and-fabric.png.asset.json";
+import opsSeal from "@/assets/und/ops-04-wax-seal-and-stationery.png.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -166,6 +170,10 @@ export const IMAGES = {
   proSwatch: img(proSwatch.url, "Illustration: colour swatches", "50% 50%"),
   proCream: img(proCream.url, "Illustration: cream texture swatch", "50% 50%"),
   proShelf: img(proShelf.url, "Illustration: salon retail shelf", "50% 50%"),
+  opsMirror: img(opsMirror.url, "Illustration: salon mirror, lilies and chair", "50% 50%"),
+  opsTablet: img(opsTablet.url, "Illustration: salon schedule on a tablet", "50% 50%"),
+  opsDesk: img(opsDesk.url, "Illustration: perfume bottle on marble", "50% 50%"),
+  opsSeal: img(opsSeal.url, "Illustration: wax seal on stationery", "50% 50%"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",

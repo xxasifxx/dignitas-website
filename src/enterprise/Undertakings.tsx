@@ -14,6 +14,7 @@ import ModelsModal from "./ModelsModal";
 import SalonModal from "./SalonModal";
 import InstrumentsModal from "./InstrumentsModal";
 import ProductsModal from "./ProductsModal";
+import OperationsModal from "./OperationsModal";
 
 /* ---------- Geometry ----------
  * Each panel is described by four x positions, in percent of its band:
@@ -338,7 +339,8 @@ export default function Undertakings() {
       {open?.photo === "salon-hairstyling" && <SalonModal onClose={hide} />}
       {open?.photo === "salon-shears" && <InstrumentsModal onClose={hide} />}
       {open?.photo === "salon-cosmetics" && <ProductsModal onClose={hide} />}
-      {open && !["mfg-sewing", "mfg-drawing", "mfg-blazer", "salon-hairstyling", "salon-shears", "salon-cosmetics"].includes(open.photo ?? "") && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
+      {open?.photo === "salon-tablet" && <OperationsModal onClose={hide} />}
+      {open && !["mfg-sewing", "mfg-drawing", "mfg-blazer", "salon-hairstyling", "salon-shears", "salon-cosmetics", "salon-tablet"].includes(open.photo ?? "") && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
     </div>
   );
 }
