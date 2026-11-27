@@ -80,3 +80,10 @@
   .u-steps { grid-column: 1 / -1; padding: 8px 22px 28px; }
   [dir="rtl"] .u-mast-img { inset: 0; }
 }
+@media (max-width: 760px) {
+  /* A lone trailing image fills the row instead of leaving an empty cell. */
+  .u-spread figure.u-frame:nth-of-type(even):last-of-type { grid-column: 1 / -1 !important; min-height: 200px; }
+  .u-spread .u-a { min-height: 240px; }
+  .u-spread .u-frame { min-height: 160px; }
+  .u-mast { min-height: 480px; }
+}
