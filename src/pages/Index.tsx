@@ -14,7 +14,7 @@ const fadeUp = {
   visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.09, duration: 0.5 } }),
 };
 
-const DESCRIPTION = "Dignitas is the clearing house behind Pakistani trade. Agreed terms, verified delivery, and a record that lasts.";
+const DESCRIPTION = "Dignitas is a founder-led multidisciplinary enterprise in formation. Agreed terms, verified delivery, and a record that lasts.";
 
 export default function Index() {
   const { trackEvent } = useAnalytics("/");
@@ -30,10 +30,10 @@ export default function Index() {
   return (
     <div className="dark min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>Dignitas — The clearing house behind Pakistani trade</title>
+        <title>Dignitas — A multidisciplinary enterprise in formation</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://dignitas.pk/" />
-        <meta property="og:title" content="Dignitas — The clearing house behind Pakistani trade" />
+        <meta property="og:title" content="Dignitas — A multidisciplinary enterprise in formation" />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:url" content="https://dignitas.pk/" />
         <script type="application/ld+json">{JSON.stringify(organizationLd)}</script>
@@ -47,7 +47,7 @@ export default function Index() {
           <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/35 to-transparent" />
           <div className="relative mx-auto w-full max-w-6xl">
             <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={0} className="type-display max-w-4xl">
-              The clearing house behind <span className="text-gold-gradient">Pakistani trade.</span>
+              A multidisciplinary <span className="text-gold-gradient">enterprise in formation.</span>
             </motion.h1>
             <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={1} className="type-lead mt-6 max-w-2xl text-foreground/80">
               Agreed terms, verified delivery, and a record that lasts. For events at home and products sold abroad.

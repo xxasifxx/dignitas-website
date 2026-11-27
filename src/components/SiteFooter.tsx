@@ -25,7 +25,7 @@ export function SiteFooter() {
           <div>
             <p className="font-serif text-3xl">Dignitas&trade;</p>
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              The clearing house behind Pakistani trade. Agreed terms, verified delivery, and a record that lasts.
+              A multidisciplinary enterprise in formation. Agreed terms, verified delivery, and a record that lasts.
             </p>
             <Link to="/network" className="link-quiet mt-6">Explore the network <ArrowUpRight className="h-4 w-4" /></Link>
           </div>
