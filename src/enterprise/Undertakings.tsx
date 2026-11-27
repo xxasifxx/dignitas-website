@@ -17,6 +17,7 @@ import ProductsModal from "./ProductsModal";
 import OperationsModal from "./OperationsModal";
 import OriginationModal from "./OriginationModal";
 import PrefeasibilityModal from "./PrefeasibilityModal";
+import PhotoModal, { PHOTO_CONFIGS } from "./PhotoModals";
 
 /* ---------- Geometry ----------
  * Each panel is described by four x positions, in percent of its band:
@@ -344,7 +345,8 @@ export default function Undertakings() {
       {open?.photo === "salon-tablet" && <OperationsModal onClose={hide} />}
       {open?.photo === "proc-state-house" && <OriginationModal onClose={hide} />}
       {open?.photo === "proc-document" && <PrefeasibilityModal onClose={hide} />}
-      {open && !["mfg-sewing", "mfg-drawing", "mfg-blazer", "salon-hairstyling", "salon-shears", "salon-cosmetics", "salon-tablet", "proc-state-house", "proc-document"].includes(open.photo ?? "") && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
+      {open?.photo && PHOTO_CONFIGS[open.photo] && <PhotoModal photo={open.photo} onClose={hide} />}
+      {open && !["mfg-sewing", "mfg-drawing", "mfg-blazer", "salon-hairstyling", "salon-shears", "salon-cosmetics", "salon-tablet", "proc-state-house", "proc-document"].includes(open.photo ?? "") && !PHOTO_CONFIGS[open.photo ?? ""] && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
     </div>
   );
 }

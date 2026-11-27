@@ -93,6 +93,39 @@ import pfPartner from "@/assets/und/pf-05-commercial-partnership.png.asset.json"
  * are AI-generated illustrations previously added to this repository. None
  * depicts Dignitas staff, premises, clients, suppliers or delivered work.
  */
+import ph10_bridalHero from "@/assets/und/ph10-01-bridal-hero.png.asset.json";
+import ph10_documentary from "@/assets/und/ph10-02-documentary.png.asset.json";
+import ph10_cinematic from "@/assets/und/ph10-03-cinematic.png.asset.json";
+import ph10_familyCoverage from "@/assets/und/ph10-04-family-coverage.png.asset.json";
+import ph10_creativeDetail from "@/assets/und/ph10-05-creative-detail.png.asset.json";
+import ph11_cameraAndProductionScene from "@/assets/und/ph11-01-camera-and-production-scene.png.asset.json";
+import ph11_specialistPhotography from "@/assets/und/ph11-02-specialist-photography.png.asset.json";
+import ph11_cinematography from "@/assets/und/ph11-03-cinematography.png.asset.json";
+import ph11_aerialSpecialist from "@/assets/und/ph11-04-aerial-specialist.png.asset.json";
+import ph11_lightingGrip from "@/assets/und/ph11-05-lighting-grip.png.asset.json";
+import ph11_postProduction from "@/assets/und/ph11-06-post-production.png.asset.json";
+import ph12_droneAndWeddingVenue from "@/assets/und/ph12-01-drone-and-wedding-venue.png.asset.json";
+import ph12_industrialFacility from "@/assets/und/ph12-02-industrial-facility.png.asset.json";
+import ph12_realEstate from "@/assets/und/ph12-03-real-estate.png.asset.json";
+import ph12_sportingEvent from "@/assets/und/ph12-04-sporting-event.png.asset.json";
+import ph12_destination from "@/assets/und/ph12-05-destination.png.asset.json";
+import ph12_weddingEvent from "@/assets/und/ph12-06-wedding-event.png.asset.json";
+import ph13_bridalHero from "@/assets/und/ph13-01-bridal-hero.png.asset.json";
+import ph13_softRomantic from "@/assets/und/ph13-02-soft-romantic.png.asset.json";
+import ph13_sculptural from "@/assets/und/ph13-03-sculptural.png.asset.json";
+import ph13_cinematic from "@/assets/und/ph13-04-cinematic.png.asset.json";
+import ph13_lightingOperator from "@/assets/und/ph13-05-lighting-operator.png.asset.json";
+import ph13_lightingStudyDark from "@/assets/und/ph13-06-lighting-study-dark.png.asset.json";
+import ph13_lightingStudyMid from "@/assets/und/ph13-07-lighting-study-mid.png.asset.json";
+import ph13_lightingStudyBright from "@/assets/und/ph13-08-lighting-study-bright.png.asset.json";
+import ph14_captureAndBridalHero from "@/assets/und/ph14-01-capture-and-bridal-hero.png.asset.json";
+import ph14_cameraOriginal from "@/assets/und/ph14-02-camera-original.png.asset.json";
+import ph14_selectAndCut from "@/assets/und/ph14-03-select-and-cut.png.asset.json";
+import ph14_retouch from "@/assets/und/ph14-04-retouch.png.asset.json";
+import ph14_colourGrade from "@/assets/und/ph14-05-colour-grade.png.asset.json";
+import ph14_finalDelivery from "@/assets/und/ph14-06-final-delivery.png.asset.json";
+import ph14_editingWorkstation from "@/assets/und/ph14-07-editing-workstation.png.asset.json";
+
 export type Provenance = "generated-illustration";
 export interface SiteImage {
   src: string;
@@ -198,6 +231,38 @@ export const IMAGES = {
   pfBespoke: img(pfBespoke.url, "Illustration: developer at work", "50% 50%"),
   pfProduct: img(pfProduct.url, "Illustration: software product dashboard", "50% 50%"),
   pfPartner: img(pfPartner.url, "Illustration: handshake", "50% 50%"),
+  ph10_bridalHero: img(ph10_bridalHero.url, "Illustration: bridal hero"),
+  ph10_documentary: img(ph10_documentary.url, "Illustration: documentary"),
+  ph10_cinematic: img(ph10_cinematic.url, "Illustration: cinematic"),
+  ph10_familyCoverage: img(ph10_familyCoverage.url, "Illustration: family coverage"),
+  ph10_creativeDetail: img(ph10_creativeDetail.url, "Illustration: creative detail"),
+  ph11_cameraAndProductionScene: img(ph11_cameraAndProductionScene.url, "Illustration: camera and production scene"),
+  ph11_specialistPhotography: img(ph11_specialistPhotography.url, "Illustration: specialist photography"),
+  ph11_cinematography: img(ph11_cinematography.url, "Illustration: cinematography"),
+  ph11_aerialSpecialist: img(ph11_aerialSpecialist.url, "Illustration: aerial specialist"),
+  ph11_lightingGrip: img(ph11_lightingGrip.url, "Illustration: lighting grip"),
+  ph11_postProduction: img(ph11_postProduction.url, "Illustration: post production"),
+  ph12_droneAndWeddingVenue: img(ph12_droneAndWeddingVenue.url, "Illustration: drone and wedding venue"),
+  ph12_industrialFacility: img(ph12_industrialFacility.url, "Illustration: industrial facility"),
+  ph12_realEstate: img(ph12_realEstate.url, "Illustration: real estate"),
+  ph12_sportingEvent: img(ph12_sportingEvent.url, "Illustration: sporting event"),
+  ph12_destination: img(ph12_destination.url, "Illustration: destination"),
+  ph12_weddingEvent: img(ph12_weddingEvent.url, "Illustration: wedding event"),
+  ph13_bridalHero: img(ph13_bridalHero.url, "Illustration: bridal hero"),
+  ph13_softRomantic: img(ph13_softRomantic.url, "Illustration: soft romantic"),
+  ph13_sculptural: img(ph13_sculptural.url, "Illustration: sculptural"),
+  ph13_cinematic: img(ph13_cinematic.url, "Illustration: cinematic"),
+  ph13_lightingOperator: img(ph13_lightingOperator.url, "Illustration: lighting operator"),
+  ph13_lightingStudyDark: img(ph13_lightingStudyDark.url, "Illustration: lighting study dark"),
+  ph13_lightingStudyMid: img(ph13_lightingStudyMid.url, "Illustration: lighting study mid"),
+  ph13_lightingStudyBright: img(ph13_lightingStudyBright.url, "Illustration: lighting study bright"),
+  ph14_captureAndBridalHero: img(ph14_captureAndBridalHero.url, "Illustration: capture and bridal hero"),
+  ph14_cameraOriginal: img(ph14_cameraOriginal.url, "Illustration: camera original"),
+  ph14_selectAndCut: img(ph14_selectAndCut.url, "Illustration: select and cut"),
+  ph14_retouch: img(ph14_retouch.url, "Illustration: retouch"),
+  ph14_colourGrade: img(ph14_colourGrade.url, "Illustration: colour grade"),
+  ph14_finalDelivery: img(ph14_finalDelivery.url, "Illustration: final delivery"),
+  ph14_editingWorkstation: img(ph14_editingWorkstation.url, "Illustration: editing workstation"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",
