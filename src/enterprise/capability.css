@@ -60,3 +60,43 @@
   .cap-crumb { font-size: .8rem; white-space: nowrap; }
   .cap-crumb > :not(.cap-brand), .cap-crumb { overflow: hidden; }
 }
+
+/* ---------- What Deserves to Be Made ---------- */
+.mk .cap-hero { min-height: min(70vh, 720px); }
+.mk .cap-hero-img { object-position: 45% 50%; }
+.mk-crumb { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; }
+.mk-title { font-style: italic; font-size: clamp(2.8rem, 4.8vw, 4.8rem) !important; padding-top: 1rem; border-top: 2px solid hsl(var(--gold)); width: fit-content; }
+.mk .cap-intro { max-width: 31rem; }
+.mk-quote { position: absolute; z-index: 2; inset-inline-end: 0; bottom: 0; width: min(22rem, 28%); margin: 0; padding: 2rem 1.6rem 2rem 2.4rem;
+  background: hsl(var(--c-ivory)); clip-path: polygon(0 6%, 100% 0, 100% 100%, 4% 100%); }
+.mk-quote::before { content: ""; display: block; width: 3rem; height: 2px; background: hsl(var(--gold)); margin-bottom: 1rem; }
+.mk-quote p { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(1.5rem, 2.3vw, 2.2rem); line-height: 1.05; color: hsl(var(--c-wine)); }
+.mk-lower { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr min(22rem, 28%); background: hsl(var(--c-ivory)); }
+.mk-main { padding: 0 0 2rem 1.6rem; }
+[dir=rtl] .mk-main { padding: 0 1.6rem 2rem 0; }
+.mk-details { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; transform: translateY(-1px); }
+.mk-details img { width: 100%; aspect-ratio: 23 / 16; object-fit: cover; display: block; }
+.mk-questions { list-style: none; margin: 1.6rem 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.mk-questions li { display: flex; gap: .9rem; padding: .2rem 1.2rem; border-inline-end: 1px solid hsl(var(--c-ink) / .18); }
+.mk-questions li:last-child { border: 0; }
+.mk-questions svg { width: 36px; height: 36px; flex: none; }
+.mk-questions h4 { font-family: inherit; margin: 0 0 .4rem; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--c-wine)); font-weight: 700; }
+.mk-questions p { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.15rem; line-height: 1.2; }
+.mk-action { margin-inline-start: 1.2rem; }
+.mk-sleeve { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block; }
+
+@media (max-width: 900px) {
+  .mk .cap-hero-img { height: 62vw; }
+  .mk-quote { position: relative; order: 3; width: auto; clip-path: none; padding: 1.6rem 1.25rem; }
+  .mk-lower { grid-template-columns: 1fr; }
+  .mk-main { padding: 1.25rem; }
+  .mk-details { grid-template-columns: repeat(6, 1fr); }
+  .mk-details li { grid-column: span 2; }
+  .mk-details li:nth-child(n+4) { grid-column: span 3; }
+  .mk-questions { grid-template-columns: 1fr 1fr; row-gap: 1.2rem; }
+  .mk-questions li { padding: .2rem .8rem; border: 0; }
+  .mk-action { margin: 0; }
+  .mk-sleeve { height: 44vw; }
+}
+.mk-lower > *, .mk-details li, .mk-questions li { min-width: 0; }
+.cap { overflow-x: hidden; }

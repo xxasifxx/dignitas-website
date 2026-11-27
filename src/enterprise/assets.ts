@@ -41,6 +41,13 @@ import capCutting from "@/assets/und/cap-03-cutting-cloth.png.asset.json";
 import capFolded from "@/assets/und/cap-04-folded-cloth.png.asset.json";
 import capSeam from "@/assets/und/cap-05-stitched-seam.png.asset.json";
 import capSwatches from "@/assets/und/cap-06-material-swatches.png.asset.json";
+import artHero from "@/assets/und/art-01-atelier-design-table.jpg.asset.json";
+import artFabric from "@/assets/und/art-02-fabric-texture.png.asset.json";
+import artSeam from "@/assets/und/art-03-seam-stitching.png.asset.json";
+import artZip from "@/assets/und/art-04-zipper.png.asset.json";
+import artButton from "@/assets/und/art-05-button-fastening.png.asset.json";
+import artCuff from "@/assets/und/art-06-ribbed-cuff.png.asset.json";
+import artSleeve from "@/assets/und/art-07-sleeve-pattern-and-compass.png.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -104,6 +111,13 @@ export const IMAGES = {
   capFolded: img(capFolded.url, "Folded stacks of navy cloth", "50% 50%"),
   capSeam: img(capSeam.url, "Stitched seam and leather patch", "50% 50%"),
   capSwatches: img(capSwatches.url, "Fabric swatches", "50% 50%"),
+  artHero: img(artHero.url, "Tailor's table with a jacket technical drawing, swatches and dress form", "45% 50%"),
+  artFabric: img(artFabric.url, "Navy fabric texture", "50% 50%"),
+  artSeam: img(artSeam.url, "Topstitched seam", "50% 50%"),
+  artZip: img(artZip.url, "Metal zipper", "50% 50%"),
+  artButton: img(artButton.url, "Snap button fastening", "50% 50%"),
+  artCuff: img(artCuff.url, "Ribbed knit cuff", "50% 50%"),
+  artSleeve: img(artSleeve.url, "Sleeve pattern with drafting compass", "50% 50%"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",

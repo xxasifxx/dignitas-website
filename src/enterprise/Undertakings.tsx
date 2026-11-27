@@ -9,6 +9,7 @@ import type { Intent } from "./routes";
 import "./home.css";
 import "./undertakings.css";
 import CapabilityModal from "./CapabilityModal";
+import MakingModal from "./MakingModal";
 
 /* ---------- Geometry ----------
  * Each panel is described by four x positions, in percent of its band:
@@ -328,7 +329,8 @@ export default function Undertakings() {
       </section>
 
       {open?.photo === "mfg-sewing" && <CapabilityModal onClose={hide} />}
-      {open && open.photo !== "mfg-sewing" && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
+      {open?.photo === "mfg-drawing" && <MakingModal onClose={hide} />}
+      {open && open.photo !== "mfg-sewing" && open.photo !== "mfg-drawing" && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
     </div>
   );
 }
