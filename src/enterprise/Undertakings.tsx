@@ -10,6 +10,7 @@ import "./home.css";
 import "./undertakings.css";
 import CapabilityModal from "./CapabilityModal";
 import MakingModal from "./MakingModal";
+import ModelsModal from "./ModelsModal";
 
 /* ---------- Geometry ----------
  * Each panel is described by four x positions, in percent of its band:
@@ -330,7 +331,8 @@ export default function Undertakings() {
 
       {open?.photo === "mfg-sewing" && <CapabilityModal onClose={hide} />}
       {open?.photo === "mfg-drawing" && <MakingModal onClose={hide} />}
-      {open && open.photo !== "mfg-sewing" && open.photo !== "mfg-drawing" && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
+      {open?.photo === "mfg-blazer" && <ModelsModal onClose={hide} />}
+      {open && !["mfg-sewing", "mfg-drawing", "mfg-blazer"].includes(open.photo ?? "") && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
     </div>
   );
 }

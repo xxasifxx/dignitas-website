@@ -48,6 +48,11 @@ import artZip from "@/assets/und/art-04-zipper.png.asset.json";
 import artButton from "@/assets/und/art-05-button-fastening.png.asset.json";
 import artCuff from "@/assets/und/art-06-ribbed-cuff.png.asset.json";
 import artSleeve from "@/assets/und/art-07-sleeve-pattern-and-compass.png.asset.json";
+import bizHero from "@/assets/und/biz-01-hero-navy-blazer.png.asset.json";
+import bizContract from "@/assets/und/biz-02-contract-manufacturing.png.asset.json";
+import bizWholesale from "@/assets/und/biz-03-wholesale-showroom.png.asset.json";
+import bizRetail from "@/assets/und/biz-04-specialist-retail.png.asset.json";
+import bizBrand from "@/assets/und/biz-05-branded-consumer.png.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -118,6 +123,11 @@ export const IMAGES = {
   artButton: img(artButton.url, "Snap button fastening", "50% 50%"),
   artCuff: img(artCuff.url, "Ribbed knit cuff", "50% 50%"),
   artSleeve: img(artSleeve.url, "Sleeve pattern with drafting compass", "50% 50%"),
+  bizHero: img(bizHero.url, "Navy blazer on a dress form in a tailoring shop", "60% 40%"),
+  bizContract: img(bizContract.url, "Illustration: blazer beside a sewing machine", "50% 50%"),
+  bizWholesale: img(bizWholesale.url, "Illustration: blazer before a rail of jackets", "50% 50%"),
+  bizRetail: img(bizRetail.url, "Illustration: blazer in a retail shop", "50% 50%"),
+  bizBrand: img(bizBrand.url, "Illustration: branded garment box", "50% 50%"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",
