@@ -109,7 +109,7 @@ export default function Undertakings() {
           <p>{t(C.m.p)}</p>
           <Cta intent="capability" label={C.m.cta} />
         </div>
-        <Frame className="u-a" img={IMAGES.u_manufacturingSewing} ar={1.960} awaiting="" />
+        <Frame className="u-a" img={IMAGES.u_manufacturingSewing} ar={1.777} awaiting="" />
         <Frame className="u-b" img={IMAGES.u_manufacturingJacketDrawing} ar={0.746} awaiting="" />
         <Frame className="u-c" img={IMAGES.u_manufacturingFinishedBlazer} ar={0.750} awaiting="" />
       </section>
@@ -134,7 +134,7 @@ export default function Undertakings() {
           <p>{t(C.p.p)}</p>
           <Cta intent="opportunity" label={C.p.cta} />
         </div>
-        <Frame className="u-a" img={IMAGES.u_procurementStateHouse} ar={2.941} awaiting="" />
+        <Frame className="u-a" img={IMAGES.u_procurementStateHouse} ar={1.777} awaiting="" />
         <Frame className="u-b" img={IMAGES.u_procurementWorkingDocument} ar={0.742} awaiting="" />
         <ol className="u-steps">
           {C.p.steps.map((s, i) => (
