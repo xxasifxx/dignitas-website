@@ -3,18 +3,20 @@ import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowRight, Target, Layers, Settings, BarChart3, LineChart, Database, Wrench,
   ClipboardCheck, Globe, TrendingUp, Coins, RefreshCw, ShieldCheck, Stethoscope,
-  Trophy, Briefcase, Shirt, Plane, Handshake, Cog, Share2, FileText, Building2,
+  Trophy, Briefcase, Shirt, Plane,
   type LucideIcon,
 } from "lucide-react";
 import { useLocale, type Text } from "./locale";
 import { IMAGES, type SiteImage } from "./assets";
 import { HERO_MODALS, ProspectusModal, STRIP_MODALS } from "./ProspectusModals";
+import { ArrangementTable, ComparisonPanel, DriverPanel, RiskModal, type Driver } from "./EconomicsInteractive";
 import "./prospectus.css";
+import "./economics.css";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
 
 type Detail = { title: Text; argument: Text; note: Text; caseTitle: Text; example: Text; decision: Text };
-type Pillar = { icon: LucideIcon; title: Text; body: Text; detail?: Detail };
+type Pillar = { icon: LucideIcon; title: Text; body: Text; detail?: Detail; econ?: Driver | "risk" };
 
 const LIFECYCLE: Detail[] = [
   {
@@ -119,10 +121,10 @@ export const STAGE_TABS: StageTab[] = [
     strip: [IMAGES.pr_p3_port, IMAGES.pr_p3_caliper, IMAGES.pr_p3_warehouse],
     tagline: T("Commercial judgment that compounds value.", "تجارتی فیصلہ جو قدر بڑھاتا جائے۔"),
     pillars: [
-      { icon: TrendingUp, title: T("Higher Utilisation", "بہتر استعمال"), body: T("More output from every invested asset.", "ہر لگائے گئے اثاثے سے زیادہ پیداوار۔") },
-      { icon: Coins, title: T("Incremental Return", "اضافی منافع"), body: T("Layer capabilities to widen margin and scale.", "صلاحیتوں کو جوڑ کر منافع اور وسعت بڑھانا۔") },
-      { icon: RefreshCw, title: T("Reusable Capability", "دوبارہ قابلِ استعمال صلاحیت"), body: T("Build once, deploy across undertakings.", "ایک بار بنائیں، کئی منصوبوں میں لگائیں۔") },
-      { icon: ShieldCheck, title: T("Controlled Risk", "محدود خطرہ"), body: T("Validate, pilot and scale through defined gates.", "طے شدہ مراحل سے جانچ، آزمائش اور وسعت۔") },
+      { icon: TrendingUp, econ: "util", title: T("Higher Utilisation", "بہتر استعمال"), body: T("More output from every invested asset.", "ہر لگائے گئے اثاثے سے زیادہ پیداوار۔") },
+      { icon: Coins, econ: "increment", title: T("Incremental Return", "اضافی منافع"), body: T("Layer capabilities to widen margin and scale.", "صلاحیتوں کو جوڑ کر منافع اور وسعت بڑھانا۔") },
+      { icon: RefreshCw, econ: "reuse", title: T("Reusable Capability", "دوبارہ قابلِ استعمال صلاحیت"), body: T("Build once, adapt across undertakings.", "ایک بار بنائیں، کئی منصوبوں کے مطابق ڈھالیں۔") },
+      { icon: ShieldCheck, econ: "risk", title: T("Controlled Risk", "محدود خطرہ"), body: T("Validate, pilot and scale through defined gates.", "طے شدہ مراحل سے جانچ، آزمائش اور وسعت۔") },
     ],
     cta: T("Explore Dignitas with Sialkot", "سیالکوٹ کے ساتھ دیکھیں"),
   },
@@ -149,47 +151,11 @@ export const STAGE_TABS: StageTab[] = [
   },
 ];
 
-const ARRANGEMENTS: { icon: LucideIcon; name: Text; capital: Text; time: Text }[] = [
-  { icon: Handshake, name: T("Commission", "کمیشن"), capital: T("Low", "کم"), time: T("Fast", "جلد") },
-  { icon: Cog, name: T("Develop", "ترقی"), capital: T("Moderate", "درمیانہ"), time: T("Medium", "درمیانہ") },
-  { icon: Share2, name: T("Share", "شراکت"), capital: T("Lower", "کم تر"), time: T("Fast", "جلد") },
-  { icon: FileText, name: T("License", "لائسنس"), capital: T("Moderate", "درمیانہ"), time: T("Fast", "جلد") },
-  { icon: Building2, name: T("Acquire", "حصول"), capital: T("Higher", "زیادہ"), time: T("Longer", "طویل") },
-];
 
 export const TAB_IDS = [...STAGE_TABS.map((t) => t.id), "founding"];
 const FOUNDING_LABEL = T("Founding Proposition", "بانی تجویز");
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 
-function Arrangements() {
-  const { t } = useLocale();
-  return (
-    <figure className="pt-arr">
-      <figcaption>
-        <em>{t(T("The right arrangement for each capability", "ہر صلاحیت کے لیے درست انتظام"))}</em>
-      </figcaption>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{t(T("Arrangement", "انتظام"))}</th>
-            <th scope="col">{t(T("Capital required", "درکار سرمایہ"))}</th>
-            <th scope="col">{t(T("Time to operate", "شروع ہونے کا وقت"))}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {ARRANGEMENTS.map(({ icon: I, name, capital, time }) => (
-            <tr key={name.en}>
-              <th scope="row"><I aria-hidden /> {t(name)}</th>
-              <td>{t(capital)}</td>
-              <td>{t(time)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p>{t(T("Returns are assessed undertaking by undertaking.", "منافع کا اندازہ ہر منصوبے کے لحاظ سے لگایا جاتا ہے۔"))}</p>
-    </figure>
-  );
-}
 
 const modalOf = (src: string) => STRIP_MODALS[src];
 
@@ -198,6 +164,11 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
   const [open, setOpen] = useState<number | null>(null);
   const d = open !== null ? tab.pillars[open]?.detail : undefined;
   const [modal, setModal] = useState<ReturnType<typeof modalOf>>();
+  const [arr, setArr] = useState<number | null>(null);
+  const [lots, setLots] = useState(240);
+  const [driver, setDriver] = useState<Driver | null>(null);
+  const [risk, setRisk] = useState<HTMLElement | null>(null);
+  const pickArr = (i: number) => setArr(arr === i ? null : i);
   return (
     <div className={`pt-stage pt-${tab.id}`}>
       <section className="pt-hero">
@@ -214,7 +185,7 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
           </h2>
           <p className="pt-lead">{t(tab.lead)}</p>
         </div>
-        {tab.id === "economics" && <Arrangements />}
+        {tab.id === "economics" && <ArrangementTable selected={arr} onSelect={pickArr} />}
       </section>
       <div className={`pt-strip n${tab.strip.length}`}>
         {tab.strip.map((im) => (
@@ -229,13 +200,26 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
           </figure>
         ))}
       </div>
+      {arr !== null && <ComparisonPanel selected={arr} lots={lots} setLots={setLots} onClose={() => setArr(null)} />}
       {modal && <ProspectusModal kind={modal} onClose={() => setModal(undefined)} />}
       <section className="pt-band">
         <p className="pt-tagline">{t(tab.tagline)}</p>
         <ul className={`pt-pillars n${tab.pillars.length}`}>
-          {tab.pillars.map(({ icon: I, title, body, detail }, i) => (
-            <li key={title.en} className={detail ? "has-detail" : undefined}>
-              {detail ? (
+          {tab.pillars.map(({ icon: I, title, body, detail, econ }, i) => (
+            <li key={title.en} className={detail || econ ? "has-detail" : undefined}>
+              {econ ? (
+                <button
+                  type="button"
+                  className="pt-pillar-btn"
+                  {...(econ === "risk" ? { "aria-haspopup": "dialog" as const } : { "aria-expanded": driver === econ, "aria-controls": "econ-drivers" })}
+                  onClick={(e) => (econ === "risk" ? setRisk(e.currentTarget) : setDriver(driver === econ ? null : econ))}
+                >
+                  <I aria-hidden />
+                  <h3>{t(title)}</h3>
+                  <p>{t(body)}</p>
+                  <span className="pt-econ-open">{econ === "risk" ? "Explore the decision process +" : "Examine the economics +"}</span>
+                </button>
+              ) : detail ? (
                 <button type="button" className="pt-pillar-btn" aria-expanded={open === i} aria-controls={`${tab.id}-detail`} onClick={() => setOpen(open === i ? null : i)}>
                   <I aria-hidden />
                   <h3>{t(title)}</h3>
@@ -257,6 +241,8 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
           <ArrowRight aria-hidden />
         </button>
       </section>
+      {driver && <DriverPanel driver={driver} onClose={() => setDriver(null)} />}
+      {risk && <RiskModal returnTo={risk} onClose={() => setRisk(null)} />}
       {d && open !== null && (
         <section className="pt-detail" id={`${tab.id}-detail`} aria-labelledby={`${tab.id}-detail-title`}>
           <header>

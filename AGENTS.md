@@ -36,3 +36,4 @@ When two sources conflict, the later approved source wins. Do not blend them sil
 - Public copy is bilingual via `{ en, ur }` text objects read through `useLocale`; locale lives in a session-scoped provider in the public shell, so language persists across routes without new storage of personal data.
 - All enquiry surfaces use the one `BriefWorkspace` with a shell-level in-memory store keyed by scope and intent, and `INTENT_FIELDS` drives form and export, so drafts never leak across purposes or go stale between surfaces.
 - Every displayed image is registered with provenance in `src/enterprise/assets.ts`, so illustration is never presented as operational evidence.
+- Prospectus 03 economics interactions live in `src/enterprise/EconomicsInteractive.tsx` with invented, labelled-illustrative figures and a tested cost formula, so the comparison is never presented as ROI/IRR or a company projection.
