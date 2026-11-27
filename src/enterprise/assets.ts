@@ -13,6 +13,13 @@ import belt4 from "@/assets/belt-4-production.jpg";
 import belt5 from "@/assets/belt-5-finished.jpg";
 import machinist from "@/assets/prosp-machinist.jpg";
 import studio from "@/assets/social-studio.jpg";
+import salonCut from "@/assets/home/salon_cut.webp.asset.json";
+import scissorsStone from "@/assets/home/scissors_stone.webp.asset.json";
+import bottlesDrawing from "@/assets/home/bottles_drawing.webp.asset.json";
+import salonPortrait from "@/assets/home/salon_portrait.webp.asset.json";
+import scissorSet from "@/assets/home/scissor_set.webp.asset.json";
+import amberBottles from "@/assets/home/amber_bottles.webp.asset.json";
+import studioLight from "@/assets/home/studio_light.webp.asset.json";
 /**
  * Provenance register for every image the public site shows. All current files
  * are AI-generated illustrations previously added to this repository. None
@@ -47,6 +54,14 @@ export const IMAGES = {
   belt3: img(belt3, "Sample stitching"),
   belt4: img(belt4, "Sewing production line", "50% 45%"),
   belt5: img(belt5, "Finished belt and packaging"),
+  // Home photographs supplied by the founder, 27 Nov 2026 (generated imagery).
+  salonCut: img(salonCut.url, "A stylist cutting a seated client's hair in a salon", "62% 30%"),
+  scissorsStone: img(scissorsStone.url, "Hair-cutting scissors on dark stone", "50% 50%"),
+  bottlesDrawing: img(bottlesDrawing.url, "Cosmetic bottles beside a technical drawing and magnolia", "60% 50%"),
+  salonPortrait: img(salonPortrait.url, "Portrait of a salon client", "55% 35%"),
+  scissorSet: img(scissorSet.url, "Set of cosmetology scissors on stone", "50% 50%"),
+  amberBottles: img(amberBottles.url, "Amber salon product bottles and jars", "50% 55%"),
+  studioLight: img(studioLight.url, "Photography studio with light and camera", "50% 50%"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",

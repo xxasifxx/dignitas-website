@@ -160,3 +160,23 @@ describe("truthful surface", () => {
     }
   });
 });
+
+describe("home stories", () => {
+  it("opens a photograph's story and returns focus on Escape", () => {
+    wrap(<Home />, "/");
+    const trigger = screen.getByRole("button", { name: "Open story: A requirement without a source" });
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent("What would have to be true");
+    expect(screen.getByRole("link", { name: /Commission work/ }).getAttribute("href")).toBe("/contact?intent=requirement");
+    fireEvent.keyDown(dialog, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+  it("labels possibilities without maturity or wrong-category claims", () => {
+    wrap(<Home />, "/");
+    expect(screen.getByRole("heading", { name: "Commercial possibilities" })).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/Current Undertakings|Surgical/i);
+    expect(screen.getByText("Cosmetology instruments")).toBeInTheDocument();
+  });
+});

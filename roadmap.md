@@ -21,3 +21,6 @@ Authority: current founder build instruction, 26 November 2026. Historical page-
 | D13 Brief workspace + Urdu journey + case treatments | Founder review | Implemented; see acceptance "Iteration 3". Pending: native Urdu review, permissioned photography. |
 
 No active build task remains. External/authorisation gates above do not run automatically after this turn.
+
+## Home rebuilt from founder mockup (27 Nov 2026)
+- [x] Photographic home: opening spread, diagonal band, "Commercial possibilities" tiles, stories that expand from the selected photo, separate phone composition, Urdu.

@@ -83,6 +83,7 @@ const N = {
   participate: { en: "Participate", ur: "شرکت" },
   founding: { en: "Founding conversation", ur: "تشکیل پر گفتگو" },
   contact: { en: "Contact", ur: "رابطہ" },
+  begin: { en: "Begin an enquiry", ur: "استفسار شروع کریں" },
   prepare: { en: "Prepare an enquiry", ur: "استفسار تیار کریں" },
   preview: { en: "Website review preview · No enquiries stored here", ur: "جائزہ ورژن · یہاں کوئی استفسار محفوظ نہیں ہوتا" },
   open: { en: "Open navigation", ur: "فہرست کھولیں" },
@@ -152,6 +153,7 @@ function ShellFrame() {
               )
             ))}
             <LocaleSwitch />
+            <Link to="/contact" className="header-enquiry">{t(N.begin)}</Link>
           </nav>
         </div>
       </header>
