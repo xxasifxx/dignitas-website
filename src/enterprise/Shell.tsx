@@ -74,7 +74,7 @@ const N = {
   establish: { en: "Establish", ur: "تشکیل" },
   prospectus: { en: "Prospectus", ur: "پراسپیکٹس" },
   enterprise: { en: "Enterprise", ur: "ادارہ" },
-  formation: { en: "Enterprise in formation", ur: "زیرِ تشکیل ادارہ" },
+  formation: { en: "", ur: "" },
   skip: { en: "Skip to content", ur: "مواد پر جائیں" },
   tagline: { en: "Founder-led. Being formed to operate independently.", ur: "بانی کی قیادت میں۔ خود مختار ادارے کے طور پر تشکیل جاری۔" },
   legal: { en: "Current engagements use existing contracting entities. The contracting party and obligations are confirmed for each engagement.", ur: "موجودہ کام موجودہ معاہداتی اداروں کے ذریعے ہوتے ہیں۔ ہر کام کے لیے فریق اور ذمہ داریاں الگ سے طے ہوتی ہیں۔" },
