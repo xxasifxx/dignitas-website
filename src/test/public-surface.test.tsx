@@ -57,7 +57,7 @@ describe("accessible local enquiry", () => {
       screen
         .getByRole("link", { name: "Open email draft" })
         .getAttribute("href"),
-    ).toMatch(/^mailto:hello@dignitas.pk\?/);
+    ).toMatch(/^mailto:dignitas@dignitas.pk\?/);
     expect(
       screen.getByRole("button", { name: "Download brief" }),
     ).toBeInTheDocument();

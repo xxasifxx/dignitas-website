@@ -98,7 +98,7 @@ describe("home intent desk", () => {
     expect(screen.getByTestId("brief-text").textContent).toMatch(/Market \/ location: Germany/);
     fireEvent.click(screen.getByRole("button", { name: /Choose handoff/ }));
     expect(screen.getByText(/not sent/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Open email draft/ }).getAttribute("href")).toMatch(/^mailto:hello@dignitas\.pk\?/);
+    expect(screen.getByRole("link", { name: /Open email draft/ }).getAttribute("href")).toMatch(/^mailto:dignitas@dignitas\.pk\?/);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
@@ -147,7 +147,7 @@ describe("truthful surface", () => {
     const b = { intent: "requirement", name: "N", email: "n@example.org", organisation: "", summary: "A scoped requirement of enough length.", timing: "", budget: "", evidence: "", terms: "", background: "", market: "UK", context: "folio:textiles", locale: "ur", consent: true };
     expect(composeBrief(b)).toMatch(/پسندیدہ زبان: اردو/);
     const l = handoffLinks(b);
-    expect(l.email.startsWith("mailto:hello@dignitas.pk?")).toBe(true);
+    expect(l.email.startsWith("mailto:dignitas@dignitas.pk?")).toBe(true);
     expect(l.whatsapp.startsWith("https://wa.me/923091617191?")).toBe(true);
   });
   it("new public modules carry no legacy claims, passports, Shopify or network writes", () => {

@@ -33,15 +33,31 @@ function geometry(pts: Pts, rtl: boolean, y?: [number, number]) {
 
 type StoryKey = "mfg" | "salon" | "proc" | "photo";
 
-function Photo({ img, pts, y, ar, story, onOpen, className = "", lead }: {
-  img: SiteImage; pts: Pts; y?: [number, number]; ar: number; story: StoryKey;
-  onOpen: (k: StoryKey, el: HTMLElement) => void; className?: string; lead?: boolean;
+/* ---------- Per-photo modals ----------
+ * Every photograph opens its own modal. Add a title and paragraphs here to give a
+ * photo its own text; until then the modal shows its band's story. */
+export const PHOTO_IDS = [
+  "mast-dress-form",
+  "mfg-sewing", "mfg-drawing", "mfg-blazer",
+  "salon-hairstyling", "salon-cosmetics", "salon-shears", "salon-tablet",
+  "proc-state-house", "proc-document",
+  "photo-bridal", "photo-camera", "photo-drone", "photo-lighting", "photo-workstation",
+] as const;
+export type PhotoId = (typeof PHOTO_IDS)[number];
+type PhotoNote = { title?: Text; body?: Text[] };
+export const PHOTO_MODALS: Record<PhotoId, PhotoNote> = Object.fromEntries(
+  PHOTO_IDS.map((id) => [id, {}]),
+) as Record<PhotoId, PhotoNote>;
+
+function Photo({ id, img, pts, y, ar, story, onOpen, className = "", lead }: {
+  id: PhotoId; img: SiteImage; pts: Pts; y?: [number, number]; ar: number; story: StoryKey;
+  onOpen: (k: StoryKey | null, el: HTMLElement, id?: PhotoId) => void; className?: string; lead?: boolean;
 }) {
   const { t, dir } = useLocale();
   const style = { ...geometry(pts, dir === "rtl", y), "--ar": ar } as React.CSSProperties;
   return (
     <button type="button" className={`u-p u-photo-btn ${lead ? "is-lead " : ""}${className}`} style={style}
-      onClick={(e) => onOpen(story, e.currentTarget)} aria-label={`${img.subject}. ${t(L.open)}`}>
+      data-modal={id} onClick={(e) => onOpen(story, e.currentTarget, id)} aria-label={`${img.subject}. ${t(L.open)}`}>
       <img src={img.src} alt="" style={{ objectPosition: img.focus }} loading="lazy" />
     </button>
   );
@@ -140,7 +156,7 @@ const STORIES: Record<StoryKey, Story> = {
   },
 };
 
-function Copy({ k, id, onOpen }: { k: StoryKey; id: string; onOpen: (k: StoryKey, el: HTMLElement) => void }) {
+function Copy({ k, id, onOpen }: { k: StoryKey; id: string; onOpen: (k: StoryKey | null, el: HTMLElement, id?: PhotoId) => void }) {
   const { t } = useLocale();
   const s = STORIES[k];
   return (
@@ -157,9 +173,10 @@ function Copy({ k, id, onOpen }: { k: StoryKey; id: string; onOpen: (k: StoryKey
 
 const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-function StoryView({ k, image, from, onClose }: { k: StoryKey; image: SiteImage; from: DOMRect | null; onClose: () => void }) {
+function StoryView({ k, photo, image, from, onClose }: { k: StoryKey | null; photo?: PhotoId; image: SiteImage; from: DOMRect | null; onClose: () => void }) {
   const { t } = useLocale();
-  const st = STORIES[k];
+  const st = k ? STORIES[k] : null;
+  const note = photo ? PHOTO_MODALS[photo] : undefined;
   const fig = useRef<HTMLImageElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -206,19 +223,34 @@ function StoryView({ k, image, from, onClose }: { k: StoryKey; image: SiteImage;
         <button ref={closeBtn} type="button" className="story-close" onClick={close} aria-label={t(L.close)}>
           <X aria-hidden="true" />
         </button>
-        <p className="u-kicker">{t(st.kicker)}</p>
-        <h2 id="u-story-title">{t(st.h)} <em>{t(st.em)}</em></h2>
-        {st.argument.map((a) => <p key={a.en} className="story-argument">{t(a)}</p>)}
-        <ul className="u-strip" aria-hidden="true">
-          {st.images.map((im) => <li key={im.src}><img src={im.src} alt="" /></li>)}
-        </ul>
-        <dl className="story-facts">
-          <div><dt>{t(L.done)}</dt><dd>{t(st.done)}</dd></div>
-          <div><dt>{t(L.next)}</dt><dd>{t(st.next)}</dd></div>
-        </dl>
-        <Link className="home-btn is-gold" to={`/contact?intent=${st.intent}`}>
-          {t(st.action)} <ArrowRight aria-hidden="true" className="flip-rtl" />
-        </Link>
+        {note?.title ? (
+          <>
+            <h2 id="u-story-title">{t(note.title)}</h2>
+            {note.body?.map((a) => <p key={a.en} className="story-argument">{t(a)}</p>)}
+          </>
+        ) : st ? (
+          <>
+            <p className="u-kicker">{t(st.kicker)}</p>
+            <h2 id="u-story-title">{t(st.h)} <em>{t(st.em)}</em></h2>
+            {st.argument.map((a) => <p key={a.en} className="story-argument">{t(a)}</p>)}
+          </>
+        ) : (
+          <h2 id="u-story-title">{t(C.title)} <em>{t(C.titleEm)}</em></h2>
+        )}
+        {st && (
+          <>
+            <ul className="u-strip" aria-hidden="true">
+              {st.images.map((im) => <li key={im.src}><img src={im.src} alt="" /></li>)}
+            </ul>
+            <dl className="story-facts">
+              <div><dt>{t(L.done)}</dt><dd>{t(st.done)}</dd></div>
+              <div><dt>{t(L.next)}</dt><dd>{t(st.next)}</dd></div>
+            </dl>
+            <Link className="home-btn is-gold" to={`/contact?intent=${st.intent}`}>
+              {t(st.action)} <ArrowRight aria-hidden="true" className="flip-rtl" />
+            </Link>
+          </>
+        )}
       </article>
     </div>
   );
@@ -226,12 +258,13 @@ function StoryView({ k, image, from, onClose }: { k: StoryKey; image: SiteImage;
 
 export default function Undertakings() {
   const { t } = useLocale();
-  const [open, setOpen] = useState<{ k: StoryKey; image: SiteImage; from: DOMRect | null; trigger: HTMLElement } | null>(null);
-  const onOpen = (k: StoryKey, el: HTMLElement) => {
+  const [open, setOpen] = useState<{ k: StoryKey | null; photo?: PhotoId; image: SiteImage; from: DOMRect | null; trigger: HTMLElement } | null>(null);
+  const onOpen = (k: StoryKey | null, el: HTMLElement, photo?: PhotoId) => {
     const img = el.querySelector("img");
     const src = img?.getAttribute("src");
-    const image = STORIES[k].images.find((i) => i.src === src) ?? STORIES[k].images[0];
-    setOpen({ k, image, from: img ? img.getBoundingClientRect() : null, trigger: el });
+    const pool = k ? STORIES[k].images : [IMAGES.u_mastheadDressForm];
+    const image = pool.find((i) => i.src === src) ?? (k ? pool[0] : IMAGES.u_mastheadDressForm);
+    setOpen({ k, photo, image, from: img ? img.getBoundingClientRect() : null, trigger: el });
   };
   const hide = () => {
     const trig = open?.trigger;
@@ -245,7 +278,10 @@ export default function Undertakings() {
       <Head title="Undertakings — Dignitas" description="Selected commercial undertakings across manufacturing, salons, public procurement and photography." />
 
       <header className="u-band u-mast">
-        <img className="u-mast-img" src={IMAGES.u_mastheadDressForm.src} alt={IMAGES.u_mastheadDressForm.subject} />
+        <button type="button" className="u-mast-btn" data-modal="mast-dress-form"
+          onClick={(e) => onOpen(null, e.currentTarget, "mast-dress-form")} aria-label={`${IMAGES.u_mastheadDressForm.subject}. ${t(L.open)}`}>
+          <img className="u-mast-img" src={IMAGES.u_mastheadDressForm.src} alt="" />
+        </button>
         <div className="u-mast-text">
           <p className="u-kicker">{t(C.kicker)}</p>
           <h1>{t(C.title)}<br /><em>{t(C.titleEm)}</em></h1>
@@ -254,24 +290,24 @@ export default function Undertakings() {
       </header>
 
       <section className="u-band u-mfg is-ivory" aria-labelledby="u-mfg">
-        <Photo {...P} story="mfg" lead img={IMAGES.u_manufacturingSewing} ar={1.777} pts={[27, 66.7, 63.4, 27]} className="u-fade" />
+        <Photo {...P} story="mfg" lead id="mfg-sewing" img={IMAGES.u_manufacturingSewing} ar={1.777} pts={[27, 66.7, 63.4, 27]} className="u-fade" />
         <Surface pts={[0, 36, 36, 0]} className="u-text-area is-clear"><Copy k="mfg" id="u-mfg" {...P} /></Surface>
-        <Photo {...P} story="mfg" img={IMAGES.u_manufacturingJacketDrawing} ar={0.746} pts={[66.7, 82.2, 79.2, 63.4]} />
-        <Photo {...P} story="mfg" img={IMAGES.u_manufacturingFinishedBlazer} ar={0.75} pts={[82.2, 100, 100, 79.2]} />
+        <Photo {...P} story="mfg" id="mfg-drawing" img={IMAGES.u_manufacturingJacketDrawing} ar={0.746} pts={[66.7, 82.2, 79.2, 63.4]} />
+        <Photo {...P} story="mfg" id="mfg-blazer" img={IMAGES.u_manufacturingFinishedBlazer} ar={0.75} pts={[82.2, 100, 100, 79.2]} />
       </section>
 
       <section className="u-band u-salon" aria-labelledby="u-salon">
-        <Photo {...P} story="salon" lead img={IMAGES.u_salonHairstyling} ar={3.07} pts={[0, 49.4, 42.7, 0]} />
+        <Photo {...P} story="salon" lead id="salon-hairstyling" img={IMAGES.u_salonHairstyling} ar={3.07} pts={[0, 49.4, 42.7, 0]} />
         <Surface pts={[49.4, 76.5, 70, 42.7]} className="u-text-area is-wine"><Copy k="salon" id="u-salon" {...P} /></Surface>
-        <Photo {...P} story="salon" img={IMAGES.u_salonCosmetics} ar={0.746} y={[0, 70]} pts={[76.5, 88, 86.5, 73.4]} />
-        <Photo {...P} story="salon" img={IMAGES.u_salonShears} ar={0.746} y={[0, 70]} pts={[88, 100, 100, 86.5]} />
-        <Photo {...P} story="salon" img={IMAGES.u_salonSchedulingTablet} ar={0.75} y={[70, 100]} pts={[73.4, 100, 100, 70]} className="u-tablet" />
+        <Photo {...P} story="salon" id="salon-cosmetics" img={IMAGES.u_salonCosmetics} ar={0.746} y={[0, 70]} pts={[76.5, 88, 86.5, 73.4]} />
+        <Photo {...P} story="salon" id="salon-shears" img={IMAGES.u_salonShears} ar={0.746} y={[0, 70]} pts={[88, 100, 100, 86.5]} />
+        <Photo {...P} story="salon" id="salon-tablet" img={IMAGES.u_salonSchedulingTablet} ar={0.75} y={[70, 100]} pts={[73.4, 100, 100, 70]} className="u-tablet" />
       </section>
 
       <section className="u-band u-proc is-ivory" aria-labelledby="u-proc">
         <Surface pts={[0, 31, 26, 0]} className="u-text-area is-ivory"><Copy k="proc" id="u-proc" {...P} /></Surface>
-        <Photo {...P} story="proc" img={IMAGES.u_procurementStateHouse} ar={1.777} pts={[31, 66, 60, 26]} />
-        <Photo {...P} story="proc" img={IMAGES.u_procurementWorkingDocument} ar={0.742} pts={[66, 84, 80.5, 60]} className="u-doc" />
+        <Photo {...P} story="proc" id="proc-state-house" img={IMAGES.u_procurementStateHouse} ar={1.777} pts={[31, 66, 60, 26]} />
+        <Photo {...P} story="proc" id="proc-document" img={IMAGES.u_procurementWorkingDocument} ar={0.742} pts={[66, 84, 80.5, 60]} className="u-doc" />
         <Surface pts={[84, 100, 100, 80.5]} className="u-steps-area is-ivory">
           <ol className="u-steps">
             {C.steps.map(({ icon: Icon, t: s }) => (
@@ -282,15 +318,15 @@ export default function Undertakings() {
       </section>
 
       <section className="u-band u-photo" aria-labelledby="u-photo">
-        <Photo {...P} story="photo" lead img={IMAGES.u_photographyBridalPortrait} ar={1.284} pts={[0, 59.5, 55.5, 0]} className="u-shade" />
+        <Photo {...P} story="photo" lead id="photo-bridal" img={IMAGES.u_photographyBridalPortrait} ar={1.284} pts={[0, 59.5, 55.5, 0]} className="u-shade" />
         <Surface pts={[0, 34, 34, 0]} className="u-text-area is-clear is-dark"><Copy k="photo" id="u-photo" {...P} /></Surface>
-        <Photo {...P} story="photo" img={IMAGES.u_photographyCinemaCamera} ar={1.282} pts={[59.5, 87, 84, 55.5]} />
-        <Photo {...P} story="photo" img={IMAGES.u_photographyDrone} ar={1.198} y={[0, 27]} pts={[87, 100, 100, 86.2]} />
-        <Photo {...P} story="photo" img={IMAGES.u_photographyLighting} ar={1.219} y={[27, 58]} pts={[86.2, 100, 100, 85.3]} />
-        <Photo {...P} story="photo" img={IMAGES.u_photographyEditingWorkstation} ar={1.198} y={[58, 100]} pts={[85.3, 100, 100, 84]} />
+        <Photo {...P} story="photo" id="photo-camera" img={IMAGES.u_photographyCinemaCamera} ar={1.282} pts={[59.5, 87, 84, 55.5]} />
+        <Photo {...P} story="photo" id="photo-drone" img={IMAGES.u_photographyDrone} ar={1.198} y={[0, 27]} pts={[87, 100, 100, 86.2]} />
+        <Photo {...P} story="photo" id="photo-lighting" img={IMAGES.u_photographyLighting} ar={1.219} y={[27, 58]} pts={[86.2, 100, 100, 85.3]} />
+        <Photo {...P} story="photo" id="photo-workstation" img={IMAGES.u_photographyEditingWorkstation} ar={1.198} y={[58, 100]} pts={[85.3, 100, 100, 84]} />
       </section>
 
-      {open && <StoryView k={open.k} image={open.image} from={open.from} onClose={hide} />}
+      {open && <StoryView k={open.k} photo={open.photo} image={open.image} from={open.from} onClose={hide} />}
     </div>
   );
 }
