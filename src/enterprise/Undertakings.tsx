@@ -86,7 +86,7 @@ const L = {
 };
 
 const C = {
-  kicker: { en: "Our undertakings", ur: "ہمارے منصوبے" },
+  kicker: { en: "Our Work", ur: "ہمارا کام" },
   title: { en: "Commercial possibilities", ur: "تجارتی امکانات" },
   titleEm: { en: "in practice.", ur: "عمل میں۔" },
   dek: {
@@ -284,7 +284,7 @@ export default function Undertakings() {
 
   return (
     <div className="und">
-      <Head title="Undertakings — Dignitas" description="Selected commercial undertakings across manufacturing, salons, public procurement and photography." />
+      <Head title="Our Work" description="Completed work and possibilities under study across manufacturing, salons, public procurement and photography." />
 
       <header className="u-band u-mast">
         <img className="u-mast-img" src={IMAGES.u_mastheadDressForm.src} alt="" />

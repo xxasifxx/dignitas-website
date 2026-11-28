@@ -22,5 +22,11 @@ Authority: current founder build instruction, 26 November 2026. Historical page-
 
 No active build task remains. External/authorisation gates above do not run automatically after this turn.
 
+## Reading and navigation cleanup — 28 November 2026
+- [x] Replace the three editorial page labels with Our Work, Our Approach and Founding Plans; remove header intent verbs and retain direct enquiry paths.
+- [x] End Home at the brief workspace and make the five tabs the sole Founding Plans presentation.
+- [x] Retarget legacy chapter links and consolidate page-level illustration notes without removing material proposal or responsibility limits.
+- [x] Run regression tests and desktop/mobile navigation checks; save in a reviewable commit without publishing. See [verification](docs/reading-cleanup-verification.md).
+
 ## Home rebuilt from founder mockup (27 Nov 2026)
 - [x] Photographic home: opening spread, diagonal band, "Commercial possibilities" tiles, stories that expand from the selected photo, separate phone composition, Urdu.

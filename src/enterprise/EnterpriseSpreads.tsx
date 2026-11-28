@@ -57,14 +57,14 @@ export function EnterpriseSpreads() {
 
   return (
     <div className="ent">
-      <nav aria-label="Explore Enterprise" className="ent-nav">
+      <nav aria-label="Explore Our Approach" className="ent-nav">
         {([["possibility", "01", "Possibility"], ["practice", "02", "How we work"], ["participation", "03", "How we participate"]] as const).map(([id, n, label]) => (
           <a key={id} href={`#${id}`} onClick={go(id)} aria-current={active === id ? "page" : undefined}><span>{n}</span>{label}</a>
         ))}
       </nav>
       <main className="ent-main">
         <section aria-labelledby="possibility-title" className="spread" id="possibility" hidden={active !== "possibility"}>
-          <div className="intro"><div><div className="kicker">Enterprise / Possibility</div><h1 id="possibility-title" tabIndex={-1}>Look at what people have made possible.</h1></div><p>Better tools let us do things that were once too difficult or too expensive. Their inventors open doors for people they may never meet.</p></div>
+          <div className="intro"><div><div className="kicker">Our Approach / Possibility</div><h1 id="possibility-title" tabIndex={-1}>Look at what people have made possible.</h1></div><p>Better tools let us do things that were once too difficult or too expensive. Their inventors open doors for people they may never meet.</p></div>
           <div className="achievement">
             <figure className="invention"><Img k="04" eager alt="Technician working on a camera body" /><figcaption><span className="kicker">One achievement</span><h2>A better camera.</h2><p>Engineers put years of knowledge into a tool we can hold in our hands.</p><button type="button" className="linkbtn" onClick={show("camera")}>Discover the engineering <span aria-hidden="true">↗</span></button></figcaption></figure>
             <div className="consequences"><div className="branch-label">More ways to use it</div>
@@ -74,11 +74,10 @@ export function EnterpriseSpreads() {
           </div>
           <div className="insight"><div><span className="kicker">The opportunity</span><h2>What could you do with the achievements of others?</h2></div><div><p>You need not own every tool, employ every specialist or build every capability yourself.</p><SpreadLink to="practice" className="linkbtn">See how an idea becomes an undertaking →</SpreadLink></div></div>
           <div className="reveal"><p><strong>Dignitas is being built to make those connections.</strong> We start with what people want to accomplish and find the right way to bring existing or new capabilities together.</p><SpreadLink to="practice" className="next">How we work →</SpreadLink></div>
-          <p className="note">Illustrative scenes. No affiliation, completed commission or guaranteed technical result is implied.</p>
         </section>
 
         <section aria-labelledby="practice-title" className="spread work" id="practice" hidden={active !== "practice"}>
-          <div className="intro"><div><div className="kicker">Enterprise / Commercial practice</div><h1 id="practice-title" tabIndex={-1}>Start with what you want to do.</h1></div><p>We look for the right answer, not the most work to sell. Buy what exists. Bring people together. Create something new only when it makes sense.</p></div>
+          <div className="intro"><div><div className="kicker">Our Approach / How we work</div><h1 id="practice-title" tabIndex={-1}>Start with what you want to do.</h1></div><p>We look for the right answer, not the most work to sell. Buy what exists. Bring people together. Create something new only when it makes sense.</p></div>
           <div className="casehead"><h2>Suppose you want a better pair of shears.</h2><button type="button" className="linkbtn" onClick={show("process")}>Explore the decision ↗</button></div>
           <div className="case">
             <figure className="case-photo"><Img k="39" alt="Two specialists examining cutting instruments at a worktable" /><figcaption>Start with the need: a comfortable grip, the right cut and an acceptable price.</figcaption></figure>
@@ -95,11 +94,10 @@ export function EnterpriseSpreads() {
             <div><h3>Build only what is needed.</h3><p>Buy, commission, share, license or develop. Stop when the case does not hold.</p><button type="button" className="linkbtn" onClick={show("programmes")}>How new programmes begin ↗</button></div>
           </div>
           <div className="reveal"><p>Have something you want to accomplish, or a capability others could use?</p><div className="actions"><Link className="next" to="/contact?intent=requirement">Discuss a requirement ↗</Link><Link className="linkbtn" to="/contact?intent=capability">Offer a capability ↗</Link><SpreadLink to="participation" className="linkbtn">How we participate →</SpreadLink></div></div>
-          <p className="note">Illustrative example, not an awarded contract or a claim of existing manufacturing capacity.</p>
         </section>
 
         <section aria-labelledby="participation-title" className="spread ownership" id="participation" hidden={active !== "participation"}>
-          <div className="intro"><div><div className="kicker">Enterprise / Participation</div><h1 id="participation-title" tabIndex={-1}>Your business stays yours.<br />Our enterprise can be yours too.</h1></div><p>We intend Dignitas to be owned by its members. You can benefit from a stronger institution without handing over your own business.</p></div>
+          <div className="intro"><div><div className="kicker">Our Approach / Participation</div><h1 id="participation-title" tabIndex={-1}>Your business stays yours.<br />Our enterprise can be yours too.</h1></div><p>We intend Dignitas to be owned by its members. You can benefit from a stronger institution without handing over your own business.</p></div>
           <div className="own-layout">
             <figure className="own-photo"><Img k="09" alt="Independent professionals discussing materials and plans at a shared table" /><figcaption>Different businesses. More possibilities together.</figcaption></figure>
             <div className="rights">
@@ -115,9 +113,9 @@ export function EnterpriseSpreads() {
           </div>
           <div className="reinvestment-caption"><p>Work today can help fund what we are able to do tomorrow.</p><button type="button" className="linkbtn" onClick={show("credits")}>Follow the value ↗</button></div>
           <div className="reveal"><div className="endline">We earn our standing by advancing the standing of others.</div><div className="actions"><Link className="next" to="/contact?intent=founding">Discuss founding participation ↗</Link><Link className="linkbtn" to="/contact?intent=professional">Discuss professional participation ↗</Link></div></div>
-          <p className="note">Proposed credits, ownership and governance arrangements remain subject to formation, approved terms and applicable law. Not an offer of securities.</p>
         </section>
       </main>
+      <footer className="spread"><p className="note">Scenes and examples are illustrative. Credits, ownership and governance are proposals subject to agreed terms and law; no securities are offered.</p></footer>
 
       <dialog ref={dialog} aria-labelledby="ent-detail-title" className="ent-modal"
         onClose={() => { setOpen(null); opener.current?.focus(); }}
@@ -125,7 +123,7 @@ export function EnterpriseSpreads() {
         {d && (<>
           <div className="modal-head"><span className="kicker">A closer look</span><button type="button" aria-label="Close investigation" autoFocus onClick={() => setOpen(null)}>×</button></div>
           <div className="modal-body">
-            <div><span className="kicker">Enterprise / Investigation</span><h2 id="ent-detail-title">{d.title}</h2>{d.text.map((p) => <p key={p}>{p}</p>)}{d.note && <p className="fine">{d.note}</p>}</div>
+            <div><span className="kicker">Our Approach / Investigation</span><h2 id="ent-detail-title">{d.title}</h2>{d.text.map((p) => <p key={p}>{p}</p>)}{d.note && <p className="fine">{d.note}</p>}</div>
             <div>{d.images.map((i) => <img key={i} src={src(i)} alt="Illustrative scene for this investigation" />)}</div>
           </div>
         </>)}

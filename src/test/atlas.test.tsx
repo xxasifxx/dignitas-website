@@ -123,7 +123,7 @@ describe("locale", () => {
     act(() => fireEvent.click(screen.getByText("next")));
     expect(screen.getByText("founding")).toBeInTheDocument();
     expect(document.documentElement.dir).toBe("rtl");
-    expect(screen.getAllByRole("link", { name: "پراسپیکٹس" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "تشکیلی منصوبے" }).length).toBeGreaterThan(0);
     expect(window.sessionStorage.getItem("dignitas.locale")).toBe("ur");
   });
 });

@@ -1,13 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { Action, Head } from "./Shell";
-import { chapters, programmes } from "./content";
+import { programmes } from "./content";
 import { disposition, intentLabels, type Intent } from "./routes";
-import { ContractTopology, Dossier } from "./Explainers";
 import { UrduSummary } from "./UrduSummary";
 import { ProspectusTabs } from "./ProspectusTabs";
 import { PostProductionAlternatives } from "./Cases";
 import { EnterpriseSpreads } from "./EnterpriseSpreads";
+import { useLocale } from "./locale";
 import machinery from "@/assets/prosp-machinist.jpg";
 import camera from "@/assets/prosp-camera.jpg";
 import cad from "@/assets/prosp-cad.jpg";
@@ -59,7 +59,7 @@ export function Enterprise() {
   return (
     <>
       <Head
-        title="The enterprise"
+        title="Our Approach"
         description="How Dignitas intends to bring independent productive capabilities together and build a member-owned enterprise."
       />
       <EnterpriseSpreads />
@@ -162,102 +162,16 @@ export function FormationDiagram() {
   );
 }
 export function Prospectus() {
+  const { t } = useLocale();
   return (
     <>
       <Head
-        title="Enterprise prospectus"
-        description="An ungated prospectus on Dignitas: commercial economics, founder experience, accountable capability, programme formation, capital and independent leadership."
+        title="Founding Plans"
+        description="Why Dignitas is being formed, the capabilities it brings together, its commercial economics, Sialkot's industrial base and possible founding contributions."
       />
-      <UrduSummary page="prospectus" />
-      <h1 className="sr-only">Dignitas enterprise prospectus</h1>
+      <h1 className="sr-only">{t({ en: "Founding Plans", ur: "تشکیلی منصوبے" })}</h1>
       <ProspectusTabs />
-      <div className="wrap manuscript-layout">
-        <aside className="contents">
-          <p className="kicker">In this prospectus</p>
-          <nav aria-label="Prospectus contents">
-            {chapters.map((s, i) => (
-              <a key={s.id} href={`#${s.id}`}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                {s.title}
-              </a>
-            ))}
-          </nav>
-          <Link className="text-link" to="/contact?intent=founding">
-            Private founding conversation <ArrowRight />
-          </Link>
-        </aside>
-        <article className="manuscript">
-          {chapters.map((s, i) => (
-            <section
-              id={s.id}
-              className={`article-section article-${s.id}`}
-              key={s.id}
-            >
-              <p className="kicker">
-                {String(i + 1).padStart(2, "0")} / {s.note}
-              </p>
-              <h2>{s.title}</h2>
-              {s.paragraphs.map((p, j) => (
-                <p key={j}>{p}</p>
-              ))}
-              {s.id === "economics" && <EconomicTable />}
-              {s.id === "casework" && (
-                <figure className="article-photo">
-                  <img
-                    src={camera}
-                    alt="Conceptual camera and lighting equipment"
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    Conceptual production image. The examples above distinguish
-                    historical work from possible arrangements.
-                  </figcaption>
-                </figure>
-              )}
-              {s.id === "product" && (
-                <figure className="article-photo angled-photo">
-                  <img
-                    src={cad}
-                    alt="Conceptual engineering design screen"
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    Conceptual illustration · Design is not evidence of
-                    manufactured performance.
-                  </figcaption>
-                </figure>
-              )}
-              {s.id === "formation" && <FormationDiagram />}
-              {s.id === "formation" && <Dossier />}
-              {s.id === "economics" && <ContractTopology />}
-              {s.id === "responsibility" && (
-                <ol className="professional-ladder">
-                  {["Junior", "Associate", "Senior", "Lead", "Master"].map(
-                    (level) => (
-                      <li key={level}>{level}</li>
-                    ),
-                  )}
-                </ol>
-              )}
-              {s.id === "priorities" && (
-                <Link className="text-link" to="/programmes">
-                  See the eight formation priorities <ArrowRight />
-                </Link>
-              )}
-              {s.id === "leadership" && (
-                <div className="article-actions">
-                  <Action to="/contact?intent=founding">
-                    Begin a private conversation
-                  </Action>
-                  <Action quiet to="/contact?intent=capability">
-                    Offer a capability
-                  </Action>
-                </div>
-              )}
-            </section>
-          ))}
-        </article>
-      </div>
+      <p className="wrap margin-note">{t({ en: "Images are illustrations, not evidence of Dignitas facilities or completed work.", ur: "تصاویر تمثیلی ہیں، Dignitas کی سہولیات یا مکمل شدہ کام کا ثبوت نہیں۔" })}</p>
     </>
   );
 }
@@ -424,7 +338,7 @@ export function Founding() {
             Current founder activity and future institutional arrangements
             remain distinct.
           </p>
-          <Link className="text-link" to="/prospectus#leadership">
+          <Link className="text-link" to="/prospectus?tab=founding">
             Read the founding argument <ArrowRight />
           </Link>
         </div>

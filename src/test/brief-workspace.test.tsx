@@ -5,6 +5,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { readFileSync, readdirSync } from "node:fs";
 import Shell from "@/enterprise/Shell";
 import { Home } from "@/enterprise/Home";
+import { Folios } from "@/enterprise/Atlas";
 import Contact from "@/enterprise/Contact";
 import { evaluateGate } from "@/enterprise/gate";
 import { composeBrief, emptyDraft, exportBriefJson, INTENT_FIELDS } from "@/enterprise/brief";
@@ -15,14 +16,14 @@ Element.prototype.scrollIntoView = () => {};
 beforeEach(() => window.sessionStorage.clear());
 afterEach(() => { cleanup(); document.documentElement.dir = "ltr"; document.documentElement.lang = "en"; });
 
-/** Full public shell so Home, folio and Contact share the real in-memory store. */
+/** Isolated cross-surface fixture; archived folios are not mounted on the public Home. */
 function site(path = "/?intent=requirement") {
   return render(
     <HelmetProvider>
       <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route element={<Shell />}>
-            <Route index element={<Home />} />
+            <Route index element={<><Home /><Folios /></>} />
             <Route path="contact" element={<Contact />} />
           </Route>
         </Routes>

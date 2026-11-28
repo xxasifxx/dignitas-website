@@ -71,6 +71,11 @@
 .ex-risk-foot { border-top: 1px solid hsl(40 20% 58%); margin-top: 30px; padding-top: 16px; font-size: 13px; color: hsl(150 7% 36%); }
 
 @media (max-width: 700px) {
+  .pt-arr table { table-layout: fixed; }
+  .pt-arr thead th, .pt-arr tbody th, .pt-arr td { overflow-wrap: anywhere; padding: 8px 4px; }
+  .pt-arr tbody th { display: table-cell; white-space: normal; }
+  .pt-arr tbody th button { max-width: 100%; gap: 4px; }
+  .pt-arr tbody th button span { flex: none; }
   .ex-panel { padding: 26px 5%; }
   .ex-scenario, .ex-metrics, .ex-risk-layout, .ex-gates { grid-template-columns: 1fr; gap: 20px; }
   .ex-bars li { grid-template-columns: 70px 1fr 64px; gap: 7px; font-size: 12px; }

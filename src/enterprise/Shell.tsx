@@ -69,11 +69,8 @@ export default function Shell() {
   );
 }
 const N = {
-  buy: { en: "Buy", ur: "خریداری" },
-  build: { en: "Build", ur: "پیشکش" },
-  establish: { en: "Establish", ur: "تشکیل" },
-  prospectus: { en: "Prospectus", ur: "پراسپیکٹس" },
-  enterprise: { en: "Enterprise", ur: "ادارہ" },
+  prospectus: { en: "Founding Plans", ur: "تشکیلی منصوبے" },
+  enterprise: { en: "Our Approach", ur: "ہمارا طریقہ" },
   formation: { en: "", ur: "" },
   skip: { en: "Skip to content", ur: "مواد پر جائیں" },
   tagline: { en: "Founder-led. Being formed to operate independently.", ur: "بانی کی قیادت میں۔ خود مختار ادارے کے طور پر تشکیل جاری۔" },
@@ -86,7 +83,7 @@ const N = {
   begin: { en: "Begin an enquiry", ur: "استفسار شروع کریں" },
   prepare: { en: "Prepare an enquiry", ur: "استفسار تیار کریں" },
   preview: { en: "Website review preview · No enquiries stored here", ur: "جائزہ ورژن · یہاں کوئی استفسار محفوظ نہیں ہوتا" },
-  undertakings: { en: "Undertakings", ur: "منصوبے" },
+  undertakings: { en: "Our Work", ur: "ہمارا کام" },
   open: { en: "Open navigation", ur: "فہرست کھولیں" },
   close: { en: "Close navigation", ur: "فہرست بند کریں" },
 };
@@ -108,11 +105,9 @@ function ShellFrame() {
   }, [pathname, hash, key]);
   const nav = [
     [t(N.undertakings), "/undertakings"],
-    [t(N.buy), "/?intent=requirement#desk"],
-    [t(N.build), "/?intent=opportunity#desk"],
-    [t(N.establish), "/?intent=professional#desk"],
-    [t(N.prospectus), "/prospectus"],
     [t(N.enterprise), "/enterprise"],
+    [t(N.prospectus), "/prospectus"],
+    [t(N.contact), "/contact"],
   ] as const;
   return (
     <div className="enterprise-site" lang={locale} dir={locale === "ur" ? "rtl" : "ltr"}>
@@ -144,15 +139,7 @@ function ShellFrame() {
             aria-label="Primary"
           >
             {nav.map(([label, to]) => (
-              to.startsWith("/?") ? (
-                <Link key={to} to={to}>
-                  {label}
-                </Link>
-              ) : (
-                <NavLink key={to} to={to}>
-                  {label}
-                </NavLink>
-              )
+              <NavLink key={to} to={to}>{label}</NavLink>
             ))}
             <LocaleSwitch />
             <Link to="/contact" className="header-enquiry">{t(N.begin)}</Link>

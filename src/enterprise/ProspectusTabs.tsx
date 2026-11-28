@@ -326,7 +326,6 @@ function Founding() {
             <small>{t(T("Founding arrangements", "بانی انتظامات"))}</small>
             <span>{t(T("How authority is established", "اختیار کیسے قائم ہوتا ہے"))} ↗</span>
           </button>
-          <figcaption>{t(T("Illustration / A founding conversation", "تصویری خاکہ / ایک بانی گفتگو"))}</figcaption>
         </figure>
       </section>
       <section className="pf-band">
@@ -381,8 +380,8 @@ export function ProspectusTabs() {
   };
   return (
     <div className="pt" id="prospectus-tabs">
-      <nav className="pt-nav" aria-label={t(T("Prospectus sections", "پراسپیکٹس کے حصے"))}>
-        <span className="pt-mark"><em>{t(T("Prospectus", "پراسپیکٹس"))}</em></span>
+      <nav className="pt-nav" aria-label={t(T("Founding Plans sections", "تشکیلی منصوبوں کے حصے"))}>
+        <span className="pt-mark"><em>{t(T("Founding Plans", "تشکیلی منصوبے"))}</em></span>
         <div role="tablist" onKeyDown={onKey}>
           {TAB_IDS.map((id, i) => (
             <button

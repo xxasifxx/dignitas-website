@@ -5,7 +5,6 @@ import { Head } from "./Shell";
 import { useLocale } from "./locale";
 import { BriefWorkspace, GROUPS, type Group } from "./Workspace";
 import { parseIntent } from "./routes";
-import { Folios } from "./Atlas";
 import { STORIES, POSSIBILITIES, type StoryKey } from "./stories";
 import "./home.css";
 
@@ -97,7 +96,7 @@ export function Home() {
   const { t } = useLocale();
   const [params, setParams] = useSearchParams();
   const intent = parseIntent(params.get("intent"));
-  const group = (Object.keys(GROUPS) as Group[]).find((g) => GROUPS[g].includes(intent))!;
+  const group = (Object.keys(GROUPS) as Group[]).find((g) => GROUPS[g].includes(intent)) ?? "buy";
   const { hash, key } = useLocation();
   useEffect(() => {
     if (hash === "#desk")
@@ -189,7 +188,6 @@ export function Home() {
           </div>
         </section>
       </div>
-      <Folios />
       {open && <StoryView k={open.k} from={open.from} onClose={hide} />}
     </>
   );

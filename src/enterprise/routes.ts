@@ -33,25 +33,26 @@ export const intentLabels: Record<Intent, string> = {
 export function parseIntent(value: string | null): Intent {
   return INTENTS.find((i) => i === value) ?? "requirement";
 }
-export const CHAPTER_ANCHORS: Record<string, string> = {
+// Historical chapters resolve to the closest current editorial tab.
+export const CHAPTER_TABS: Record<string, string> = {
   sialkot: "sialkot",
-  technology: "technology",
-  institution: "overview",
-  "impressions-salon": "casework",
+  technology: "capability",
+  institution: "proposition",
+  "impressions-salon": "capability",
   "beyond-export": "economics",
-  photography: "casework",
-  photographers: "responsibility",
-  "technology-asset": "technology",
-  discovery: "formation",
-  "product-development": "product",
-  merit: "formation",
-  capital: "capital",
+  photography: "capability",
+  photographers: "capability",
+  "technology-asset": "capability",
+  discovery: "proposition",
+  "product-development": "proposition",
+  merit: "founding",
+  capital: "founding",
   "shared-capabilities": "economics",
-  "professional-standard": "responsibility",
-  leadership: "leadership",
-  founding: "leadership",
-  programme: "priorities",
-  prosperity: "overview",
+  "professional-standard": "capability",
+  leadership: "founding",
+  founding: "founding",
+  programme: "proposition",
+  prosperity: "proposition",
 };
 export function disposition(path: string): {
   kind: "public" | "admin" | "redirect" | "archived" | "missing";
@@ -63,8 +64,8 @@ export function disposition(path: string): {
   if (path === "/inquire" || path === "/custom")
     return { kind: "redirect", to: "/contact?intent=requirement" };
   const chapter = path.match(/^\/prospectus\/([^/]+)$/)?.[1];
-  if (chapter && CHAPTER_ANCHORS[chapter])
-    return { kind: "redirect", to: `/prospectus#${CHAPTER_ANCHORS[chapter]}` };
+  if (chapter && CHAPTER_TABS[chapter])
+    return { kind: "redirect", to: `/prospectus?tab=${CHAPTER_TABS[chapter]}` };
   if (
     /^\/(services|solutions|bundles|scope|offers|pathways|store|shop|product|template|m|manufacturers|get-customers|network|how-it-works|infrastructure|export|find|provide|operate|build-with-dignitas|ventures|pakistan|dignitas|find-your-fit)(\/|$)/.test(
       path,

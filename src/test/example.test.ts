@@ -5,7 +5,7 @@ import {
   INTENTS,
   parseIntent,
   CONTACT,
-  CHAPTER_ANCHORS,
+  CHAPTER_TABS,
 } from "@/enterprise/routes";
 import {
   briefSchema,
@@ -13,7 +13,7 @@ import {
   emptyDraft,
   handoffLinks,
 } from "@/enterprise/brief";
-import { chapters, programmes } from "@/enterprise/content";
+import { programmes } from "@/enterprise/content";
 describe("public institutional release rules", () => {
   it("only indexes the eight current public pages", () => {
     expect([...PUBLIC_ROUTES]).toEqual([
@@ -49,11 +49,18 @@ describe("public institutional release rules", () => {
   it("redirects matching editorial and requirement intents", () => {
     expect(disposition("/about").to).toBe("/enterprise");
     expect(disposition("/inquire").to).toBe("/contact?intent=requirement");
-    expect(disposition("/prospectus/capital").to).toBe("/prospectus#capital");
+    expect(disposition("/prospectus/capital").to).toBe("/prospectus?tab=founding");
   });
-  it("every historical chapter redirect resolves to a manuscript section", () => {
-    for (const anchor of Object.values(CHAPTER_ANCHORS))
-      expect(chapters.some((s) => s.id === anchor)).toBe(true);
+  it.each(Object.entries({
+    sialkot: "sialkot", technology: "capability", institution: "proposition",
+    "impressions-salon": "capability", "beyond-export": "economics", photography: "capability",
+    photographers: "capability", "technology-asset": "capability", discovery: "proposition",
+    "product-development": "proposition", merit: "founding", capital: "founding",
+    "shared-capabilities": "economics", "professional-standard": "capability",
+    leadership: "founding", founding: "founding", programme: "proposition", prosperity: "proposition",
+  }))("historical chapter %s opens the matching current tab %s", (chapter, tab) => {
+    expect(CHAPTER_TABS[chapter]).toBe(tab);
+    expect(disposition(`/prospectus/${chapter}`)).toEqual({ kind: "redirect", to: `/prospectus?tab=${tab}` });
   });
   it("distinguishes six enquiry purposes without offering an RFI response", () => {
     expect(INTENTS).toEqual([
