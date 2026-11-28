@@ -147,6 +147,7 @@ import pr_p4_leather from "@/assets/pros/p4-leather.jpg.asset.json";
 import pr_p4_sewing from "@/assets/pros/p4-sewing.jpg.asset.json";
 import pr_p4_surgical from "@/assets/pros/p4-surgical.jpg.asset.json";
 import pr_p5_boardroom from "@/assets/pros/p5-boardroom.jpg.asset.json";
+import pr_p5_document from "@/assets/pros/p5-document-detail.jpg.asset.json";
 
 export type Provenance = "generated-illustration";
 export interface SiteImage {
@@ -307,6 +308,7 @@ export const IMAGES = {
   pr_p4_leather: img(pr_p4_leather.url, "Illustration: leather travel bag on a bench"),
   pr_p4_sewing: img(pr_p4_sewing.url, "Illustration: sewing machine operator"),
   pr_p5_boardroom: img(pr_p5_boardroom.url, "Illustration: a founding conversation"),
+  pr_p5_document: img(pr_p5_document.url, "Illustrative pen and blank papers on a boardroom table"),
 } satisfies Record<string, SiteImage>;
 export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",

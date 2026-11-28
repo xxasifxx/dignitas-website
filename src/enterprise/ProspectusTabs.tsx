@@ -13,6 +13,7 @@ import { ArrangementTable, ComparisonPanel, DriverPanel, RiskModal, type Driver 
 import "./prospectus.css";
 import "./economics.css";
 import { SialkotHistoryModal } from "./SialkotHistory";
+import { ContributionDetail, FoundingGovernanceModal, type Contribution } from "./FoundingGovernance";
 
 const T = (en: string, ur: string): Text => ({ en, ur });
 
@@ -293,6 +294,10 @@ function Stage({ tab, next }: { tab: StageTab; next: () => void }) {
 function Founding() {
   const { t } = useLocale();
   const im = IMAGES.pr_p5_boardroom;
+  const [active, setActive] = useState<Contribution | null>(null);
+  const [gov, setGov] = useState<HTMLElement | null>(null);
+  const ids: Contribution[] = ["capital", "leadership", "capability"];
+  const more = [T("Explore commitment", "عزم دیکھیں"), T("Explore responsibility", "ذمہ داری دیکھیں"), T("Explore contribution", "شراکت دیکھیں")];
   const contributions = [
     [T("Capital with purpose", "مقصد کے ساتھ سرمایہ"), T("Commit resources to defined undertakings, not an undifferentiated pool of ambition.", "وسائل طے شدہ منصوبوں کے لیے، کسی مبہم عزائم کے ذخیرے کے لیے نہیں۔")],
     [T("Operating leadership", "عملی قیادت"), T("Establish decision rights and delegated authority with experienced people.", "تجربہ کار افراد کے ساتھ فیصلے کے حقوق اور تفویض شدہ اختیار۔")],
@@ -317,6 +322,10 @@ function Founding() {
         </div>
         <figure className="pf-photo">
           <img src={im.src} alt={im.subject} />
+          <button type="button" className="pf-doc" aria-haspopup="dialog" onClick={(e) => setGov(e.currentTarget)}>
+            <small>{t(T("Founding arrangements", "بانی انتظامات"))}</small>
+            <span>{t(T("How authority is established", "اختیار کیسے قائم ہوتا ہے"))} ↗</span>
+          </button>
           <figcaption>{t(T("Illustration / A founding conversation", "تصویری خاکہ / ایک بانی گفتگو"))}</figcaption>
         </figure>
       </section>
@@ -324,10 +333,13 @@ function Founding() {
         <div>
           <p className="pt-kicker">{t(T("The contributions that matter", "اہم شراکتیں"))}</p>
           <ul>
-            {contributions.map(([h, b]) => (
+            {contributions.map(([h, b], i) => (
               <li key={h.en}>
-                <h3>{t(h)}</h3>
-                <p>{t(b)}</p>
+                <button type="button" className="pf-tile" aria-expanded={active === ids[i]} aria-controls="fg-detail" onClick={() => setActive(active === ids[i] ? null : ids[i])}>
+                  <h3>{t(h)}</h3>
+                  <p>{t(b)}</p>
+                  <span className="pf-more">{t(more[i])} {active === ids[i] ? "−" : "+"}</span>
+                </button>
               </li>
             ))}
           </ul>
@@ -339,10 +351,12 @@ function Founding() {
             {t(T("Begin a conversation", "گفتگو شروع کریں"))} <ArrowRight aria-hidden />
           </strong>
         </Link>
+        {active && <ContributionDetail id={active} />}
         <p className="pf-foot">
           {t(T("An enterprise in formation. Founding terms are negotiated privately; this is not a public offering.", "زیرِ تشکیل ادارہ۔ بانی شرائط نجی طور پر طے ہوتی ہیں؛ یہ عوامی پیشکش نہیں۔"))}
         </p>
       </section>
+      {gov && <FoundingGovernanceModal returnTo={gov} onClose={() => setGov(null)} />}
     </div>
   );
 }
