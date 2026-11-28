@@ -37,3 +37,4 @@ When two sources conflict, the later approved source wins. Do not blend them sil
 - All enquiry surfaces use the one `BriefWorkspace` with a shell-level in-memory store keyed by scope and intent, and `INTENT_FIELDS` drives form and export, so drafts never leak across purposes or go stale between surfaces.
 - Every displayed image is registered with provenance in `src/enterprise/assets.ts`, so illustration is never presented as operational evidence.
 - Prospectus 03 economics interactions live in `src/enterprise/EconomicsInteractive.tsx` with invented, labelled-illustrative figures and a tested cost formula, so the comparison is never presented as ROI/IRR or a company projection.
+- The /enterprise page is `src/enterprise/EnterpriseSpreads.tsx` with hash-addressed spreads (possibility, practice, participation) and CSS scoped under `.ent`, so its MVP styling cannot leak into other pages.

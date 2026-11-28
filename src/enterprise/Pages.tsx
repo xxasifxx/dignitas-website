@@ -7,6 +7,7 @@ import { ContractTopology, Dossier } from "./Explainers";
 import { UrduSummary } from "./UrduSummary";
 import { ProspectusTabs } from "./ProspectusTabs";
 import { PostProductionAlternatives } from "./Cases";
+import { EnterpriseSpreads } from "./EnterpriseSpreads";
 import machinery from "@/assets/prosp-machinist.jpg";
 import camera from "@/assets/prosp-camera.jpg";
 import cad from "@/assets/prosp-cad.jpg";
@@ -59,89 +60,13 @@ export function Enterprise() {
     <>
       <Head
         title="The enterprise"
-        description="The purpose, economic test and maturity of Dignitas, a founder-led multidisciplinary enterprise in formation."
+        description="How Dignitas intends to bring independent productive capabilities together and build a member-owned enterprise."
       />
-      <UrduSummary page="enterprise" />
-      <section className="feature">
-        <div className="wrap section-space">
-          <p className="kicker">Enterprise / Purpose & maturity</p>
-          <h1 className="display">
-            An enterprise built around
-            <br />
-            <em>productive capability.</em>
-          </h1>
-          <div className="feature-bottom">
-            <p className="lead-copy">
-              Originate worthwhile work. Acquire or commission what it needs.
-              Establish the authority to deliver it independently.
-            </p>
-            <Action to="/prospectus">Read the full argument</Action>
-          </div>
-          <Montage compact />
-        </div>
-      </section>
-      <section className="wrap section-space editorial-pair">
-        <div>
-          <p className="kicker">The founding thesis</p>
-          <h2>
-            Integration is a discipline
-            <br />
-            in its own right.
-          </h2>
-        </div>
-        <div>
-          <p>
-            Dignitas is founder-led commercial activity undergoing institutional
-            formation. Engineering verification, enterprise software and
-            commercial project experience inform the founder’s approach: define
-            the requirement, compare viable alternatives and make responsibility
-            explicit.
-          </p>
-          <p>
-            Capabilities can be employed, commissioned, licensed, acquired or
-            accessed through agreements. Owning every function is neither
-            necessary nor automatically economical. Photography, trade,
-            technology and industrial development are applications—not fixed
-            divisions.
-          </p>
-          <p>
-            Existing activity continues through existing entities. An
-            independent institution, funded programmes and an accredited
-            professional roster are not being claimed.
-          </p>
-        </div>
-      </section>
-      <section className="comparison-band">
-        <div className="wrap section-space">
-          <p className="kicker">Commercial judgement</p>
-          <h2>When does integration earn its place?</h2>
-          <EconomicTable />
-        </div>
-      </section>
-      <section className="wrap section-space editorial-pair">
-        <div>
-          <p className="kicker">Formation</p>
-          <h2>
-            The founder cannot be
-            <br />
-            the operating system.
-          </h2>
-        </div>
-        <div>
-          <p>
-            Leadership, decision rights and professional accountability must
-            allow work to continue without the founder at each interface.
-            Founding contributions and terms are discussed privately. This
-            website is not a share offer or an invitation to invest.
-          </p>
-          <Action to="/contact?intent=founding">
-            Begin a private conversation
-          </Action>
-        </div>
-      </section>
+      <EnterpriseSpreads />
     </>
   );
 }
+
 export function EconomicTable() {
   return (
     <div

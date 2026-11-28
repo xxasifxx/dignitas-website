@@ -314,3 +314,12 @@ export const ILLUSTRATION_NOTE = {
   en: "Illustration · Not Dignitas premises, people or delivered work",
   ur: "تصویری خاکہ · یہ Dignitas کے مقامات، افراد یا مکمل شدہ کام نہیں",
 };
+
+const entPointers = import.meta.glob<{ url: string }>("@/assets/ent/*.webp.asset.json", { eager: true, import: "default" });
+/** Enterprise page (MVP package) images: all generated illustration, keyed by file stem. */
+export const ENT_IMAGES: Record<string, SiteImage> = Object.fromEntries(
+  Object.entries(entPointers).map(([path, p]) => {
+    const key = path.split("/").pop()!.replace(".webp.asset.json", "");
+    return [key, img(p.url, "Illustrative scene")];
+  }),
+);
