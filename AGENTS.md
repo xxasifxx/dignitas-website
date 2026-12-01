@@ -39,4 +39,7 @@ When two sources conflict, the later approved source wins. Do not blend them sil
 - Prospectus 03 economics interactions live in `src/enterprise/EconomicsInteractive.tsx` with invented, labelled-illustrative figures and a tested cost formula, so the comparison is never presented as ROI/IRR or a company projection.
 - The /enterprise page is `src/enterprise/EnterpriseSpreads.tsx` with hash-addressed spreads (possibility, practice, participation) and CSS scoped under `.ent`, so its MVP styling cannot leak into other pages.
 
+- Customer-facing actions go through `src/enterprise/Direct.tsx` (`TalkLink`, `DirectContact`): customer intents open WhatsApp with an editable opening line and nothing is auto-sent, while professional, leadership and founding intents open their optional brief, so no customer is forced through a form.
+- Founder decision 1 Dec 2026: the present business is cross-industry commercial consultancy (docs/commercial-operating-model.md); institutional pages stay public but secondary, so the prospectus is never a step before contact.
+- `/newsletter` publishes only verified material; unpublished pieces are labelled in development and interest is registered by mailto, so no article, figure or subscription is invented.
 - The five URL-selected prospectus tabs are the sole public reading surface; historical chapter URLs resolve through `CHAPTER_TABS`, so retired manuscript sections cannot compete with the current presentation.

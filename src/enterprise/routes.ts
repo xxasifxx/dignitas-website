@@ -2,6 +2,7 @@ export const PUBLIC_ROUTES = [
   "/",
   "/enterprise",
   "/undertakings",
+  "/newsletter",
   "/prospectus",
   "/programmes",
   "/contact",
@@ -12,6 +13,7 @@ export const CONTACT = {
   email: "dignitas@dignitas.pk",
   whatsapp: "https://wa.me/923091617191",
   phone: "+92 309 161 7191",
+  tel: "tel:+923091617191",
 };
 export const INTENTS = [
   "requirement",

@@ -1,4 +1,5 @@
 import type React from "react";
+import { TalkLink } from "./Direct";
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, X } from "lucide-react";
@@ -64,7 +65,7 @@ export default function ProductsModal({ onClose }: { onClose: () => void }) {
         <div className="sm-intro pm-intro">
           <h2 id="pm-title">{lines.map((l) => <span key={l}>{l}</span>)}</h2>
           <p className="pm-body">{t(T.body)}</p>
-          <Link className="sm-action" to="/contact?intent=requirement">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
+          <TalkLink className="sm-action" intent="requirement" topic={{ en: "developing salon products", ur: "سیلون مصنوعات کی تیاری" }}>{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></TalkLink>
         </div>
         {GROUPS.map((g) => (
           <div key={g.k.en} className={`pm-group ${g.cls}`}>

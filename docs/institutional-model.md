@@ -1,6 +1,9 @@
 # Institutional model
 
-Status: canonical. Source: founder decisions to 26 Nov 2026 and the supplied summaries of the Commercial BATNA Study and Existing Work & Precedent Audit (see [register](source-and-claims-register.md)).
+Status: canonical. Source: founder decisions to 1 Dec 2026 and the supplied summaries of the Commercial BATNA Study and Existing Work & Precedent Audit (see [register](source-and-claims-register.md)).
+
+## Present commercial activity — founder decision, 1 Dec 2026
+What Dignitas does today is cross-industry commercial consultancy: helping people and businesses obtain the resources a commercial ambition needs, and coordinating contracted execution when warranted. See [commercial-operating-model.md](commercial-operating-model.md). The thesis below describes the institution being formed around that activity. It is not a condition a customer must meet or understand to engage.
 
 ## Thesis
 Dignitas is being formed to originate, qualify, commission, acquire, integrate and govern productive activities across disciplines. The test of the institution is whether that work continues to run, to standard, without the founder present each day. The founder's mandate is capability integration. It is not technical mastery of every vertical.
@@ -8,7 +11,7 @@ Dignitas is being formed to originate, qualify, commission, acquire, integrate a
 Capabilities can come from employment, acquisition, commissioning, supplier agreements, contributed resources, licences, alliances or existing businesses. The choice between them is economic, made case by case. Dignitas may develop its own products and ventures, operate businesses, undertake specialist work, act as prime contractor coordinating others, or establish shared productive capabilities such as facilities or systems.
 
 ## What it is not
-Dignitas is not a clearing house, broker, marketplace, export help desk, agency or product-passport platform. It is not a photography company expanding into other sectors. Photography, trade, industrial development, technology and consumer products are applications of the thesis, not fixed divisions.
+Dignitas is not a clearing house, broker, marketplace, export help desk, agency or product-passport platform. A marketplace, directory or shared infrastructure may later arise from permissioned engagement data and repeated validated demand; none is a starting point or a mandate. It is not a photography company expanding into other sectors. Photography, trade, industrial development, technology and consumer products are applications of the thesis, not fixed divisions.
 
 Not every business it works with is a member. Not every transaction needs Dignitas as a counterparty or intermediary. A programme is not a business category and not a website. Participants may stay independent and keep their customers, brand, intellectual property and margin on terms agreed per arrangement.
 

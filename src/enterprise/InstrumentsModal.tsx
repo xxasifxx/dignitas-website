@@ -1,4 +1,5 @@
 import type React from "react";
+import { TalkLink } from "./Direct";
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, X } from "lucide-react";
@@ -84,7 +85,7 @@ export default function InstrumentsModal({ onClose }: { onClose: () => void }) {
         <aside className="im-card">
           <p className="im-card-h">{t(T.cardH)}</p>
           <p className="im-card-p">{t(T.cardP)}</p>
-          <Link className="sm-action" to="/contact?intent=requirement">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
+          <TalkLink className="sm-action" intent="requirement" topic={{ en: "professional instruments", ur: "پیشہ ورانہ اوزاروں" }}>{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></TalkLink>
         </aside>
       </div>
     </div>

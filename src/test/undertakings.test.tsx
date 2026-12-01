@@ -17,18 +17,22 @@ const wrap = () =>
 const raf = () => act(() => new Promise((r) => requestAnimationFrame(() => r(null))));
 
 describe("undertakings stories", () => {
+  // Customer stories open WhatsApp with a relevant opening line; nothing is sent for the visitor.
   const cases: [RegExp, RegExp, string][] = [
-    [/Read the full study/, /a factory make\?/, "capability"],
-    [/Explore the opportunity/, /appointment\./, "requirement"],
-    [/Read the case/, /comes first\./, "opportunity"],
-    [/Explore the undertaking/, /beyond its studios\./, "requirement"],
+    [/Read the full study/, /a factory make\?/, "factory or workshop"],
+    [/Explore the opportunity/, /appointment\./, "salon business"],
+    [/Read the case/, /comes first\./, "commercial opportunity"],
+    [/Explore the undertaking/, /beyond its studios\./, "photography or production"],
   ];
-  it.each(cases)("%s opens its own story with the matching enquiry", (link, title, intent) => {
+  it.each(cases)("%s opens its own story with a direct WhatsApp action", (link, title, topic) => {
     wrap();
     fireEvent.click(screen.getByRole("button", { name: link }));
     const dialog = screen.getByRole("dialog");
     expect(dialog).toHaveTextContent(title);
-    expect(dialog.querySelector(`a[href="/contact?intent=${intent}"]`)).not.toBeNull();
+    const a = dialog.querySelector('a[data-direct="whatsapp"]') as HTMLAnchorElement;
+    expect(a.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/923091617191\?text=/);
+    expect(decodeURIComponent(a.getAttribute("href")!)).toContain(topic);
+    expect(dialog.querySelector('a[href^="/contact"]')).toBeNull();
   });
 
   it("a photograph opens its story and Escape returns focus to it", async () => {

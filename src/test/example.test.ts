@@ -15,11 +15,12 @@ import {
 } from "@/enterprise/brief";
 import { programmes } from "@/enterprise/content";
 describe("public institutional release rules", () => {
-  it("only indexes the eight current public pages", () => {
+  it("only indexes the nine current public pages", () => {
     expect([...PUBLIC_ROUTES]).toEqual([
       "/",
       "/enterprise",
       "/undertakings",
+      "/newsletter",
       "/prospectus",
       "/programmes",
       "/contact",

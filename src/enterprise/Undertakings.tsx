@@ -3,6 +3,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, ClipboardList, Cog, Layers, X } from "lucide-react";
 import { Head } from "./Shell";
+import { TalkLink, useTalkHref } from "./Direct";
 import { useLocale, type Text } from "./locale";
 import { IMAGES, type SiteImage } from "./assets";
 import type { Intent } from "./routes";
@@ -87,11 +88,12 @@ const L = {
 
 const C = {
   kicker: { en: "Our Work", ur: "ہمارا کام" },
-  title: { en: "Commercial possibilities", ur: "تجارتی امکانات" },
+  title: { en: "Commercial examples", ur: "کاروباری مثالیں" },
   titleEm: { en: "in practice.", ur: "عمل میں۔" },
+  talk: { en: "Talk to us about yours", ur: "اپنے کام پر ہم سے بات کریں" },
   dek: {
-    en: "Selected undertakings that show how market needs, industrial capability and commercial expertise can come together across industries.",
-    ur: "منتخب منصوبے جو دکھاتے ہیں کہ منڈی کی ضرورت، صنعتی صلاحیت اور تجارتی مہارت مختلف صنعتوں میں کیسے یکجا ہو سکتی ہیں۔",
+    en: "Work performed, proposals and worked examples from manufacturing, salons, public procurement and photography. Each shows a kind of need we can help with.",
+    ur: "مینوفیکچرنگ، سیلون، سرکاری خریداری اور فوٹوگرافی سے مکمل شدہ کام، تجاویز اور عملی مثالیں۔ ہر ایک ایسی ضرورت دکھاتی ہے جس میں ہم مدد کر سکتے ہیں۔",
   },
   steps: [
     { icon: ClipboardList, t: { en: "Requirements & compliance", ur: "ضروریات اور تعمیل" } },
@@ -103,7 +105,7 @@ const C = {
 
 interface Story {
   kicker: Text; h: Text; em: Text; p: Text; link: Text;
-  argument: Text[]; done: Text; next: Text; intent: Intent; action: Text;
+  argument: Text[]; done: Text; next: Text; intent: Intent; action: Text; topic: Text;
   images: SiteImage[];
 }
 const STORIES: Record<StoryKey, Story> = {
@@ -118,7 +120,7 @@ const STORIES: Record<StoryKey, Story> = {
     ],
     done: { en: "A proposed pre-feasibility mandate. No factory is engaged.", ur: "ایک مجوزہ ابتدائی فزیبلٹی۔ کوئی کارخانہ شامل نہیں۔" },
     next: { en: "Existing capability, market demand, investment required and the commercial case.", ur: "موجودہ صلاحیت، منڈی کی مانگ، درکار سرمایہ اور تجارتی جواز۔" },
-    intent: "capability", action: { en: "Discuss a capability assessment", ur: "صلاحیت کے جائزے پر بات کریں" },
+    intent: "capability", topic: { en: "what my factory or workshop could make", ur: "اپنے کارخانے یا ورکشاپ کی پیداواری صلاحیت" }, action: { en: "Discuss a capability assessment", ur: "صلاحیت کے جائزے پر بات کریں" },
     images: [IMAGES.u_manufacturingSewing, IMAGES.u_manufacturingJacketDrawing, IMAGES.u_manufacturingFinishedBlazer],
   },
   salon: {
@@ -132,7 +134,7 @@ const STORIES: Record<StoryKey, Story> = {
     ],
     done: { en: "Customer acquisition, the website and business analysis.", ur: "گاہکوں کا حصول، ویب سائٹ اور کاروباری تجزیہ۔" },
     next: { en: "Booking systems, operating economics, instruments and proprietary products.", ur: "بکنگ نظام، آپریٹنگ معاشیات، اوزار اور اپنی مصنوعات۔" },
-    intent: "requirement", action: { en: "Discuss your salon business", ur: "اپنے سیلون کے کاروبار پر بات کریں" },
+    intent: "requirement", topic: { en: "my salon business", ur: "اپنے سیلون کے کاروبار" }, action: { en: "Discuss your salon business", ur: "اپنے سیلون کے کاروبار پر بات کریں" },
     images: [IMAGES.u_salonHairstyling, IMAGES.u_salonCosmetics, IMAGES.u_salonShears, IMAGES.u_salonSchedulingTablet],
   },
   proc: {
@@ -146,7 +148,7 @@ const STORIES: Record<StoryKey, Story> = {
     ],
     done: { en: "Requirement analysis of the procurement, including 23 bill-audit checks.", ur: "خریداری کی ضرورت کا تجزیہ، بشمول بل آڈٹ کی 23 جانچیں۔" },
     next: { en: "Capability assembly, costing and a path to a bid.", ur: "صلاحیت کی تشکیل، لاگت اور بولی تک راستہ۔" },
-    intent: "opportunity", action: { en: "Find new commercial opportunities", ur: "نئے تجارتی مواقع تلاش کریں" },
+    intent: "opportunity", topic: { en: "pursuing a commercial opportunity", ur: "ایک تجارتی موقع" }, action: { en: "Find new commercial opportunities", ur: "نئے تجارتی مواقع تلاش کریں" },
     images: [IMAGES.u_procurementStateHouse, IMAGES.u_procurementWorkingDocument],
   },
   photo: {
@@ -160,7 +162,7 @@ const STORIES: Record<StoryKey, Story> = {
     ],
     done: { en: "Founder-led photography and post-production work.", ur: "بانی کی قیادت میں فوٹوگرافی اور پوسٹ پروڈکشن کا کام۔" },
     next: { en: "Shared resources, post-production capacity and managed commissions.", ur: "مشترکہ وسائل، پوسٹ پروڈکشن کی گنجائش اور منظم کمیشن۔" },
-    intent: "requirement", action: { en: "Commission your production", ur: "اپنی پروڈکشن کا کمیشن دیں" },
+    intent: "requirement", topic: { en: "photography or production work", ur: "فوٹوگرافی یا پروڈکشن کے کام" }, action: { en: "Commission your production", ur: "اپنی پروڈکشن کا کمیشن دیں" },
     images: [IMAGES.u_photographyBridalPortrait, IMAGES.u_photographyCinemaCamera, IMAGES.u_photographyDrone, IMAGES.u_photographyLighting, IMAGES.u_photographyEditingWorkstation],
   },
 };
@@ -255,9 +257,9 @@ function StoryView({ k, photo, image, from, onClose }: { k: StoryKey | null; pho
               <div><dt>{t(L.done)}</dt><dd>{t(st.done)}</dd></div>
               <div><dt>{t(L.next)}</dt><dd>{t(st.next)}</dd></div>
             </dl>
-            <Link className="home-btn is-gold" to={`/contact?intent=${st.intent}`}>
+            <TalkLink className="home-btn is-gold" intent={st.intent} topic={st.topic}>
               {t(st.action)} <ArrowRight aria-hidden="true" className="flip-rtl" />
-            </Link>
+            </TalkLink>
           </>
         )}
       </article>
@@ -267,6 +269,7 @@ function StoryView({ k, photo, image, from, onClose }: { k: StoryKey | null; pho
 
 export default function Undertakings() {
   const { t } = useLocale();
+  const talk = useTalkHref();
   const [open, setOpen] = useState<{ k: StoryKey | null; photo?: PhotoId; image: SiteImage; from: DOMRect | null; trigger: HTMLElement } | null>(null);
   const onOpen = (k: StoryKey | null, el: HTMLElement, photo?: PhotoId) => {
     const img = el.querySelector("img");
@@ -284,7 +287,7 @@ export default function Undertakings() {
 
   return (
     <div className="und">
-      <Head title="Our Work" description="Completed work and possibilities under study across manufacturing, salons, public procurement and photography." />
+      <Head title="Our Work" description="Commercial examples from manufacturing, salons, public procurement and photography: work performed, proposals and worked examples, each labelled for what it is." />
 
       <header className="u-band u-mast">
         <img className="u-mast-img" src={IMAGES.u_mastheadDressForm.src} alt="" />
@@ -292,6 +295,7 @@ export default function Undertakings() {
           <p className="u-kicker">{t(C.kicker)}</p>
           <h1>{t(C.title)}<br /><em>{t(C.titleEm)}</em></h1>
           <p className="u-dek">{t(C.dek)}</p>
+          <a className="u-cta u-mast-cta" href={talk("need")} target="_blank" rel="noreferrer" data-direct="whatsapp">{t(C.talk)} <ArrowRight aria-hidden="true" className="flip-rtl" /></a>
         </div>
       </header>
 

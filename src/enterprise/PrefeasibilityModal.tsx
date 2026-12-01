@@ -1,4 +1,5 @@
 import type React from "react";
+import { TalkLink } from "./Direct";
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, Code2, Coins, Layers, Network, Settings, X } from "lucide-react";
@@ -85,7 +86,7 @@ export default function PrefeasibilityModal({ onClose }: { onClose: () => void }
           <div className="pf-econ-intro">
             <h3>{t(T.econH)}</h3>
             <p>{t(T.econP)}</p>
-            <Link className="sm-action" to="/contact?intent=requirement">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
+            <TalkLink className="sm-action" intent="requirement" topic={{ en: "a pre-feasibility study", ur: "ابتدائی فزیبلٹی جائزے" }}>{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></TalkLink>
           </div>
           <table className="pf-table">
             <thead><tr><td /><>{ROUTES.map((r) => <th key={r.col.en} scope="col">{t(r.col)}</th>)}</></tr></thead>

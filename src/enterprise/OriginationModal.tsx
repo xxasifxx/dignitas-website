@@ -1,4 +1,5 @@
 import type React from "react";
+import { TalkLink } from "./Direct";
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, FileSearch, Layers, BarChart3, Network, X } from "lucide-react";
@@ -86,7 +87,7 @@ export default function OriginationModal({ onClose }: { onClose: () => void }) {
           <ol>
             {STEPS.map(({ icon: Icon, k, p }) => <li key={k.en}><Icon aria-hidden="true" /><h3>{t(k)}</h3><p>{t(p)}</p></li>)}
           </ol>
-          <Link className="og-cta" to="/contact?intent=requirement">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
+          <TalkLink className="og-cta" intent="requirement" topic={{ en: "pursuing a procurement opportunity", ur: "سرکاری خریداری کے ایک موقع" }}>{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></TalkLink>
         </div>
       </div>
     </div>

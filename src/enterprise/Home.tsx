@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { ArrowRight, X } from "lucide-react";
 import { Head } from "./Shell";
+import { DirectContact, TalkLink, useTalkHref } from "./Direct";
 import { useLocale } from "./locale";
 import { BriefWorkspace, GROUPS, type Group } from "./Workspace";
 import { parseIntent } from "./routes";
@@ -9,19 +10,22 @@ import { STORIES, POSSIBILITIES, type StoryKey } from "./stories";
 import "./home.css";
 
 const H = {
-  sub: { en: "Dignitas takes part in commercial undertakings that bring market needs, productive capability and professional skill together in new and more valuable ways.", ur: "Dignitas ایسے تجارتی منصوبوں میں شریک ہوتا ہے جو منڈی کی ضرورت، پیداواری صلاحیت اور پیشہ ورانہ مہارت کو نئے اور زیادہ قیمتی طریقوں سے یکجا کرتے ہیں۔" },
-  explore: { en: "Explore possibilities", ur: "امکانات دیکھیں" },
-  discuss: { en: "Discuss an opportunity", ur: "موقع پر بات کریں" },
+  sub: { en: "Starting a business, expanding one or getting a particular job done? We help you find the right people, equipment, technology and commercial partners — and put them to work.", ur: "نیا کاروبار شروع کرنا ہے، موجودہ کو بڑھانا ہے، یا کوئی خاص کام کروانا ہے؟ ہم آپ کے لیے موزوں لوگ، مشینری، ٹیکنالوجی اور کاروباری شراکت دار تلاش کرتے ہیں، اور انہیں کام پر لگاتے ہیں۔" },
+  tell: { en: "Tell us what you need", ur: "بتائیں آپ کو کیا چاہیے" },
+  how: { en: "See how we can help", ur: "دیکھیں ہم کیسے مدد کر سکتے ہیں" },
+  talkA: { en: "A message", ur: "ایک پیغام" },
+  talkB: { en: "is enough.", ur: "کافی ہے۔" },
+  talkLead: { en: "Say it in your own words, in English or Urdu. No form and no account. We reply as people, not as a process.", ur: "اپنے الفاظ میں بتائیں، اردو یا انگریزی میں۔ نہ کوئی فارم، نہ اکاؤنٹ۔ جواب آپ کو ایک انسان دیتا ہے، کوئی نظام نہیں۔" },
+  optional: { en: "Optional", ur: "اختیاری" },
   story: { en: "Read the story", ur: "کہانی پڑھیں" },
   open: { en: "Open story", ur: "کہانی کھولیں" },
-  possTitle: { en: "Commercial possibilities", ur: "تجارتی امکانات" },
-  possDek: { en: "Work already done, alongside undertakings worth examining.", ur: "مکمل شدہ کام، اور ایسے منصوبے جو جانچ کے لائق ہیں۔" },
-  begin: { en: "Begin an enquiry", ur: "استفسار شروع کریں" },
+  possTitle: { en: "What can we help you accomplish?", ur: "ہم کس کام میں آپ کی مدد کر سکتے ہیں؟" },
+  possDek: { en: "Four kinds of need, each with an example. One was performed; the others are possibilities. Select a photograph for the detail.", ur: "چار طرح کی ضرورتیں، ہر ایک کی مثال کے ساتھ۔ ایک کام ہو چکا ہے؛ باقی امکانات ہیں۔ تفصیل کے لیے تصویر منتخب کریں۔" },
   now: { en: "Where it stands", ur: "موجودہ صورت" },
   needs: { en: "What would have to be true", ur: "کیا درست ہونا ضروری ہے" },
   close: { en: "Close story", ur: "کہانی بند کریں" },
-  seekTitle: { en: "What are you seeking?", ur: "آپ کیا چاہتے ہیں؟" },
-  seekDek: { en: "Each purpose has its own brief. Nothing is sent until you send it.", ur: "ہر مقصد کا اپنا خلاصہ ہے۔ جب تک آپ نہ بھیجیں، کچھ نہیں جاتا۔" },
+  seekTitle: { en: "Prefer to write it down?", ur: "لکھ کر بتانا چاہتے ہیں؟" },
+  seekDek: { en: "You do not have to. If you would rather set out the details first, prepare a brief here. Nothing is sent until you send it.", ur: "یہ لازمی نہیں۔ اگر آپ پہلے تفصیل لکھنا چاہیں تو یہاں خلاصہ تیار کریں۔ جب تک آپ نہ بھیجیں، کچھ نہیں جاتا۔" },
 };
 
 const reduced = () =>
@@ -84,9 +88,9 @@ function StoryView({ k, from, onClose }: { k: StoryKey; from: DOMRect | null; on
           <div><dt>{t(H.now)}</dt><dd>{t(st.now)}</dd></div>
           <div><dt>{t(H.needs)}</dt><dd>{t(st.needs)}</dd></div>
         </dl>
-        <Link className="home-btn is-gold" to={`/contact?intent=${st.intent}`}>
+        <TalkLink className="home-btn is-gold" intent={st.intent} topic={st.topic}>
           {t(st.action)} <ArrowRight aria-hidden="true" className="flip-rtl" />
-        </Link>
+        </TalkLink>
       </article>
     </div>
   );
@@ -114,12 +118,13 @@ export function Home() {
     setOpen((o) => { o?.trigger?.focus({ preventScroll: true }); return null; });
   }, []);
 
+  const talk = useTalkHref();
   const op = STORIES.opening, rq = STORIES.requirement, cp = STORIES.capability;
   return (
     <>
       <Head
-        title="Where opportunity meets capability"
-        description="Dignitas brings market needs, productive capability and professional skill together. Commission work, propose an opportunity or offer a capability."
+        title="Get the resources you need"
+        description="Dignitas is a cross-industry commercial consultancy. Tell us what you want done; we help find and qualify the right people, equipment, technology, suppliers and commercial partners."
       />
       <div className="home">
         <section className="h-open" data-photo>
@@ -131,8 +136,8 @@ export function Home() {
             <h1>{t(op.title)}</h1>
             <p className="h-open-sub">{t(H.sub)}</p>
             <div className="h-actions">
-              <a className="home-btn is-gold" href="#possibilities">{t(H.explore)} <ArrowRight aria-hidden="true" className="flip-rtl" /></a>
-              <Link className="home-btn is-line" to="/contact?intent=opportunity">{t(H.discuss)}</Link>
+              <a className="home-btn is-gold" href={talk("need")} target="_blank" rel="noreferrer" data-direct="whatsapp">{t(H.tell)} <ArrowRight aria-hidden="true" className="flip-rtl" /></a>
+              <a className="home-btn is-line" href="#possibilities">{t(H.how)}</a>
             </div>
           </div>
         </section>
@@ -147,9 +152,9 @@ export function Home() {
                 <p className="home-kicker">{t(st.kicker)}</p>
                 <h2>{t(st.title)}</h2>
                 <p>{t(st.line)}</p>
-                <button type="button" className="h-more" onClick={show(st.key)}>
-                  {t(H.story)} <ArrowRight aria-hidden="true" className="flip-rtl" />
-                </button>
+                <a className="h-more h-go" href={talk(i === 0 ? "need" : "offer")} target="_blank" rel="noreferrer" data-direct="whatsapp">
+                  {t(st.action)} <ArrowRight aria-hidden="true" className="flip-rtl" />
+                </a>
               </div>
             </div>
           ))}
@@ -159,7 +164,7 @@ export function Home() {
           <div className="h-poss-intro">
             <h2 id="poss-title">{t(H.possTitle)}</h2>
             <p>{t(H.possDek)}</p>
-            <a className="h-more" href="#desk">{t(H.begin)} <ArrowRight aria-hidden="true" className="flip-rtl" /></a>
+            <a className="h-more" href={talk("need")} target="_blank" rel="noreferrer" data-direct="whatsapp">{t(H.tell)} <ArrowRight aria-hidden="true" className="flip-rtl" /></a>
           </div>
           <ul className="h-tiles">
             {POSSIBILITIES.map((k) => {
@@ -178,9 +183,20 @@ export function Home() {
           </ul>
         </section>
 
-        <section className="h-desk" aria-labelledby="seek-title">
+        <section className="h-talk" aria-labelledby="talk-title">
+          <div className="wrap h-talk-grid">
+            <h2 id="talk-title">{t(H.talkA)} <em>{t(H.talkB)}</em></h2>
+            <div>
+              <p className="h-talk-lead">{t(H.talkLead)}</p>
+              <DirectContact />
+            </div>
+          </div>
+        </section>
+
+        <section className="h-desk is-optional" aria-labelledby="seek-title">
           <div className="wrap seek-grid">
             <div className="seek-intro">
+              <p className="kicker">{t(H.optional)}</p>
               <h2 id="seek-title">{t(H.seekTitle)}</h2>
               <p>{t(H.seekDek)}</p>
             </div>

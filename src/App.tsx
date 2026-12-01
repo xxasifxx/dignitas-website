@@ -21,6 +21,7 @@ import {
   Unavailable,
 } from "./enterprise/Pages";
 import Contact from "./enterprise/Contact";
+import Newsletter from "./enterprise/Newsletter";
 import { disposition } from "./enterprise/routes";
 import "./enterprise/site.css";
 import "./enterprise/atlas.css";
@@ -63,6 +64,7 @@ export default function App() {
               <Route index element={<Home />} />
               <Route path="enterprise" element={<Enterprise />} />
               <Route path="undertakings" element={<Undertakings />} />
+              <Route path="newsletter" element={<Newsletter />} />
               <Route path="prospectus" element={<Prospectus />} />
               <Route path="programmes" element={<Programmes />} />
               <Route path="contact" element={<ContactEntry />} />

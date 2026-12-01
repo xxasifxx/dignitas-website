@@ -1,4 +1,5 @@
 import type React from "react";
+import { TalkLink } from "./Direct";
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, Package, Scissors, X } from "lucide-react";
@@ -92,7 +93,7 @@ export default function SalonModal({ onClose }: { onClose: () => void }) {
           <p className="sm-scale-h">{t(T.scaleH)}</p>
           <p className="sm-scale-p">{t(T.scaleP)}</p>
           <ul className="sm-paths">{PATHS.map((p) => <li key={p.en}>{t(p)}</li>)}</ul>
-          <Link className="sm-action" to="/contact?intent=requirement">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
+          <TalkLink className="sm-action" intent="requirement" topic={{ en: "my salon business", ur: "اپنے سیلون کے کاروبار" }}>{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></TalkLink>
         </div>
       </div>
     </div>

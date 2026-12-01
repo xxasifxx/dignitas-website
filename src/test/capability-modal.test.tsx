@@ -14,7 +14,7 @@ describe("sewing machine modal", () => {
     expect(dialog.textContent).toMatch(/Understanding\s*Productive\s*Capability/);
     expect(dialog.querySelectorAll(".cs-evidence li")).toHaveLength(7);
     expect(dialog.querySelectorAll(".cs-pillars li")).toHaveLength(5);
-    expect(dialog.querySelector('a[href="/contact?intent=capability"]')).not.toBeNull();
+    expect(dialog.querySelector('a[data-direct="whatsapp"]')!.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/923091617191\?text=/);
     fireEvent.keyDown(dialog, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
   });

@@ -8,6 +8,7 @@ import { ProspectusTabs } from "./ProspectusTabs";
 import { PostProductionAlternatives } from "./Cases";
 import { EnterpriseSpreads } from "./EnterpriseSpreads";
 import { useLocale } from "./locale";
+import { useTalkHref } from "./Direct";
 import machinery from "@/assets/prosp-machinist.jpg";
 import camera from "@/assets/prosp-camera.jpg";
 import cad from "@/assets/prosp-cad.jpg";
@@ -55,13 +56,66 @@ function Entries() {
 function ArrowUpRightIcon() {
   return <ArrowRight aria-hidden="true" />;
 }
+const EX = {
+  kicker: { en: "How We Work", ur: "طریقۂ کار" },
+  h1a: { en: "What to expect", ur: "ہم سے بات کریں" },
+  h1b: { en: "when you talk to us.", ur: "تو کیا ہوتا ہے۔" },
+  lead: {
+    en: "You tell us what you want to get done. We help you obtain what the job needs, and coordinate the contracted work where that is warranted. You do not need to learn our method first.",
+    ur: "آپ بتاتے ہیں کہ کون سا کام کروانا ہے۔ کام کے لیے جو درکار ہو، ہم اسے حاصل کرنے میں مدد کرتے ہیں، اور ضرورت ہو تو طے شدہ کام کی نگرانی بھی کرتے ہیں۔ آپ کو پہلے ہمارا طریقہ سمجھنے کی ضرورت نہیں۔",
+  },
+  steps: [
+    { h: { en: "Talk to us", ur: "بات کریں" }, p: { en: "Tell us in plain words what you need. WhatsApp, email or a call. Starting the conversation is free.", ur: "سادہ الفاظ میں بتائیں کہ کیا چاہیے۔ واٹس ایپ، ای میل یا فون۔ بات شروع کرنے کی کوئی فیس نہیں۔" } },
+    { h: { en: "Agree scope and fee", ur: "دائرہ کار اور فیس طے کریں" }, p: { en: "If the job is clear, we quote it. If it needs investigation first, we propose a paid pre-feasibility study. Diagnosis is not given free, and nothing substantive starts before scope and fee are agreed.", ur: "کام واضح ہو تو ہم قیمت بتاتے ہیں۔ پہلے جانچ ضروری ہو تو معاوضے پر ابتدائی جائزہ تجویز کرتے ہیں۔ تشخیص مفت نہیں ہوتی، اور دائرہ کار اور فیس طے ہونے سے پہلے اصل کام شروع نہیں ہوتا۔" } },
+    { h: { en: "We investigate or carry it out", ur: "ہم جانچتے یا کام کرواتے ہیں" }, p: { en: "We identify and qualify what the job needs: people, equipment, technology, premises, suppliers, customers or capital relationships. Where it is warranted, we coordinate the contracted work.", ur: "کام کے لیے جو درکار ہو ہم اس کی نشاندہی کرتے اور اسے پرکھتے ہیں: لوگ، مشینری، ٹیکنالوجی، جگہ، سپلائر، گاہک یا سرمائے کے تعلقات۔ جہاں ضرورت ہو، طے شدہ کام کی نگرانی کرتے ہیں۔" } },
+    { h: { en: "You get an outcome", ur: "آپ کو نتیجہ ملتا ہے" }, p: { en: "The agreed result. After a study, a plain recommendation: stop, pilot or proceed in full. We may also decline, and say so.", ur: "طے شدہ نتیجہ۔ جائزے کے بعد صاف مشورہ: روک دیں، آزمائشی طور پر کریں یا مکمل کریں۔ ہم معذرت بھی کر سکتے ہیں، اور صاف بتا دیتے ہیں۔" } },
+  ],
+  limits: {
+    en: "We do not necessarily own the resources we find, and we do not promise financing, availability, customer volume or returns. Both sides qualify each other, and each engagement has its own contract.",
+    ur: "ضروری نہیں کہ جو وسائل ہم ڈھونڈیں وہ ہماری ملکیت ہوں، اور ہم سرمائے، دستیابی، گاہکوں کی تعداد یا منافع کا وعدہ نہیں کرتے۔ دونوں فریق ایک دوسرے کو پرکھتے ہیں، اور ہر کام کا اپنا معاہدہ ہوتا ہے۔",
+  },
+  talk: { en: "Talk to us", ur: "ہم سے بات کریں" },
+  work: { en: "See examples of our work", ur: "ہمارے کام کی مثالیں دیکھیں" },
+};
+function Expect() {
+  const { t } = useLocale();
+  const talk = useTalkHref();
+  return (
+    <section className="feature expect" aria-labelledby="expect-title">
+      <div className="wrap">
+        <div className="expect-head">
+          <div>
+            <p className="kicker">{t(EX.kicker)}</p>
+            <h1 id="expect-title">{t(EX.h1a)} <em>{t(EX.h1b)}</em></h1>
+          </div>
+          <p>{t(EX.lead)}</p>
+        </div>
+        <ol className="expect-steps">
+          {EX.steps.map((s, i) => (
+            <li key={s.h.en}>
+              <span className="expect-n" aria-hidden="true">{`0${i + 1}`}</span>
+              <h2>{t(s.h)}</h2>
+              <p>{t(s.p)}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="expect-foot">
+          <p>{t(EX.limits)}</p>
+          <a className="home-btn is-gold" href={talk("need")} target="_blank" rel="noreferrer" data-direct="whatsapp">{t(EX.talk)}</a>
+          <Link className="direct-alt" to="/undertakings">{t(EX.work)}</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 export function Enterprise() {
   return (
     <>
       <Head
-        title="Our Approach"
-        description="How Dignitas intends to bring independent productive capabilities together and build a member-owned enterprise."
+        title="How We Work"
+        description="What to expect when you talk to Dignitas: a first conversation, an agreed scope and fee, commissioned investigation or execution, and an outcome."
       />
+      <Expect />
       <EnterpriseSpreads />
     </>
   );

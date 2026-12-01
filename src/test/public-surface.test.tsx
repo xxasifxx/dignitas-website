@@ -124,7 +124,7 @@ describe("public claim exclusions and search surface", () => {
   it("indexes exactly active routes and never infers modification dates", () => {
     const xml = readFileSync("public/sitemap.xml", "utf8");
     const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-    expect(locations).toEqual(["/", "/enterprise", "/undertakings", "/prospectus", "/programmes", "/contact", "/participate", "/founding"].map(path => `https://dignitas.pk${path}`));
+    expect(locations).toEqual(["/", "/enterprise", "/undertakings", "/newsletter", "/prospectus", "/programmes", "/contact", "/participate", "/founding"].map(path => `https://dignitas.pk${path}`));
     expect(xml).not.toContain("<lastmod>");
   });
 });

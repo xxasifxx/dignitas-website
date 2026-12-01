@@ -1,4 +1,5 @@
 import type React from "react";
+import { TalkLink } from "./Direct";
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, ClipboardList, Cog, Layers, Users, BadgeCheck, X } from "lucide-react";
@@ -92,7 +93,7 @@ export default function CapabilityModal({ onClose }: { onClose: () => void }) {
         <aside className="cs-evidence" aria-labelledby="cs-ev">
           <h3 id="cs-ev">{ev.map((l) => <span key={l}>{l}</span>)}</h3>
           <ul>{CHECKS.map((c) => <li key={c.en}><Check aria-hidden="true" /><span>{t(c)}</span></li>)}</ul>
-          <Link className="sm-action" to="/contact?intent=capability">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
+          <TalkLink className="sm-action" intent="capability" topic={{ en: "assessing what a factory can make", ur: "کارخانے کی پیداواری صلاحیت کے جائزے" }}>{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></TalkLink>
         </aside>
       </div>
     </div>

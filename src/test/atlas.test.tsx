@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
-import { render, screen, fireEvent, cleanup, act } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup, act, within } from "@testing-library/react";
 import { MemoryRouter, Routes, Route, Link } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { readFileSync, readdirSync } from "node:fs";
@@ -164,19 +164,19 @@ describe("truthful surface", () => {
 describe("home stories", () => {
   it("opens a photograph's story and returns focus on Escape", () => {
     wrap(<Home />, "/");
-    const trigger = screen.getByRole("button", { name: "Open story: A requirement without a source" });
+    const trigger = screen.getByRole("button", { name: "Open story: You need something done" });
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog");
     expect(dialog).toHaveTextContent("What would have to be true");
-    expect(screen.getByRole("link", { name: /Commission work/ }).getAttribute("href")).toBe("/contact?intent=requirement");
+    expect(within(dialog).getByRole("link", { name: /Tell us what you need/ }).getAttribute("href")).toMatch(/^https:\/\/wa\.me\/923091617191\?text=/);
     fireEvent.keyDown(dialog, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(trigger);
   });
   it("labels possibilities without maturity or wrong-category claims", () => {
     wrap(<Home />, "/");
-    expect(screen.getByRole("heading", { name: "Commercial possibilities" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "What can we help you accomplish?" })).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/Current Undertakings|Surgical/i);
-    expect(screen.getByText("Cosmetology instruments")).toBeInTheDocument();
+    expect(screen.getByText(/cosmetology instruments/)).toBeInTheDocument();
   });
 });

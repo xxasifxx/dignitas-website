@@ -30,3 +30,10 @@ No active build task remains. External/authorisation gates above do not run auto
 
 ## Home rebuilt from founder mockup (27 Nov 2026)
 - [x] Photographic home: opening spread, diagonal band, "Commercial possibilities" tiles, stories that expand from the selected photo, separate phone composition, Urdu.
+
+## Commercial repositioning — 1 Dec 2026
+- [x] Direct WhatsApp/email/phone contact; brief optional
+- [x] Home, Contact, Our Work, How We Work copy and actions
+- [x] Newsletter page, route, sitemap, navigation
+- [x] Canonical docs updated; verification in docs/commercial-repositioning-verification.md
+- [ ] Waits on founder: verified source for the schools feature before any article is published; native review of Urdu copy; publishing approval

@@ -7,6 +7,7 @@ import logo from "@/assets/dignitas-brand.png.asset.json";
 import { CONTACT } from "./routes";
 import { LocaleProvider, LocaleSwitch, useLocale } from "./locale";
 import { BriefStoreProvider } from "./Workspace";
+import { useTalkHref } from "./Direct";
 export function Head({
   title,
   description,
@@ -70,18 +71,21 @@ export default function Shell() {
 }
 const N = {
   prospectus: { en: "Founding Plans", ur: "تشکیلی منصوبے" },
-  enterprise: { en: "Our Approach", ur: "ہمارا طریقہ" },
+  enterprise: { en: "How We Work", ur: "طریقۂ کار" },
+  newsletter: { en: "Newsletter", ur: "نیوز لیٹر" },
+  talk: { en: "Talk to us", ur: "ہم سے بات کریں" },
+  whatsapp: { en: "WhatsApp", ur: "واٹس ایپ" },
+  institution: { en: "The institution", ur: "ادارہ" },
   formation: { en: "", ur: "" },
   skip: { en: "Skip to content", ur: "مواد پر جائیں" },
-  tagline: { en: "Founder-led. Being formed to operate independently.", ur: "بانی کی قیادت میں۔ خود مختار ادارے کے طور پر تشکیل جاری۔" },
+  tagline: { en: "Cross-industry commercial consultancy. Founder-led, and being formed to operate independently.", ur: "مختلف صنعتوں کے لیے کاروباری مشاورت۔ بانی کی قیادت میں، خود مختار ادارے کے طور پر تشکیل جاری۔" },
   legal: { en: "Current engagements use existing contracting entities. The contracting party and obligations are confirmed for each engagement.", ur: "موجودہ کام موجودہ معاہداتی اداروں کے ذریعے ہوتے ہیں۔ ہر کام کے لیے فریق اور ذمہ داریاں الگ سے طے ہوتی ہیں۔" },
   read: { en: "Read & engage", ur: "پڑھیں اور رابطہ کریں" },
   programmes: { en: "Formation priorities", ur: "تشکیل کی ترجیحات" },
   participate: { en: "Participate", ur: "شرکت" },
   founding: { en: "Founding conversation", ur: "تشکیل پر گفتگو" },
   contact: { en: "Contact", ur: "رابطہ" },
-  begin: { en: "Begin an enquiry", ur: "استفسار شروع کریں" },
-  prepare: { en: "Prepare an enquiry", ur: "استفسار تیار کریں" },
+  prepare: { en: "Write a brief (optional)", ur: "خلاصہ لکھیں (اختیاری)" },
   preview: { en: "Website review preview · No enquiries stored here", ur: "جائزہ ورژن · یہاں کوئی استفسار محفوظ نہیں ہوتا" },
   undertakings: { en: "Our Work", ur: "ہمارا کام" },
   open: { en: "Open navigation", ur: "فہرست کھولیں" },
@@ -89,6 +93,7 @@ const N = {
 };
 function ShellFrame() {
   const { t, locale } = useLocale();
+  const talk = useTalkHref();
   const [open, setOpen] = useState(false);
   const { pathname, hash, key } = useLocation();
   const lastPath = useRef(pathname);
@@ -106,7 +111,7 @@ function ShellFrame() {
   const nav = [
     [t(N.undertakings), "/undertakings"],
     [t(N.enterprise), "/enterprise"],
-    [t(N.prospectus), "/prospectus"],
+    [t(N.newsletter), "/newsletter"],
     [t(N.contact), "/contact"],
   ] as const;
   return (
@@ -142,7 +147,7 @@ function ShellFrame() {
               <NavLink key={to} to={to}>{label}</NavLink>
             ))}
             <LocaleSwitch />
-            <Link to="/contact" className="header-enquiry">{t(N.begin)}</Link>
+            <a href={talk("need")} target="_blank" rel="noreferrer" className="header-enquiry" data-direct="whatsapp">{t(N.talk)}</a>
           </nav>
         </div>
       </header>
@@ -159,18 +164,17 @@ function ShellFrame() {
             </p>
           </div>
           <div>
-            <p className="kicker">{t(N.read)}</p>
+            <p className="kicker">{t(N.institution)}</p>
             <Link to="/prospectus">{t(N.prospectus)}</Link>
             <Link to="/programmes">{t(N.programmes)}</Link>
             <Link to="/participate">{t(N.participate)}</Link>
             <Link to="/founding">{t(N.founding)}</Link>
           </div>
           <div>
-            <p className="kicker">{t(N.contact)}</p>
+            <p className="kicker">{t(N.talk)}</p>
+            <a href={talk("need")} target="_blank" rel="noreferrer" data-direct="whatsapp">{t(N.whatsapp)}</a>
+            <a href={CONTACT.tel} dir="ltr">{CONTACT.phone}</a>
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" dir="ltr">
-              {CONTACT.phone}
-            </a>
             <Link to="/contact">{t(N.prepare)}</Link>
           </div>
         </div>

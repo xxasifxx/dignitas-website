@@ -1,0 +1,114 @@
+/* Direct contact: WhatsApp first, email and phone beside it */
+.direct { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
+.direct .home-btn { font-size: 17px; }
+.direct-alt { display: inline-flex; align-items: center; gap: 9px; padding: 6px 0; color: inherit; text-decoration: none; font: 17px "Cormorant Garamond", Georgia, serif; border-bottom: 1px solid hsl(var(--gold) / .6); }
+.direct-alt svg { width: 15px; height: 15px; color: hsl(var(--gold)); flex-shrink: 0; }
+.direct-alt:hover { border-color: currentColor; }
+.enterprise-site p.direct-note { font-size: 13px; line-height: 1.65; max-width: 44em; margin: 20px 0 0; opacity: .78; }
+.enterprise-site[lang="ur"] p.direct-note { font-size: 14px; line-height: 2.1; }
+
+/* Home: conversation band above the optional brief */
+.h-talk { background: hsl(var(--night-2)); border-top: 1px solid hsl(var(--gold) / .3); padding-block: 76px; }
+.h-talk-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: end; }
+.home .h-talk h2 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1; margin: 0; }
+.h-talk h2 em { font-style: italic; color: hsl(var(--gold)); }
+.h-talk-lead { font: 20px/1.45 "Cormorant Garamond", Georgia, serif; margin: 0 0 26px; max-width: 30em; }
+.enterprise-site[lang="ur"] .h-talk-lead { font-family: "Noto Nastaliq Urdu", serif; font-size: 17px; line-height: 2.1; }
+.h-desk.is-optional { padding-block: 56px 72px; }
+.h-desk.is-optional .seek-intro h2 { font-size: 30px; }
+.h-desk.is-optional .seek-intro .kicker { color: hsl(var(--gold-rule)); margin: 0 0 10px; }
+.h-half-text .h-go { pointer-events: auto; }
+
+/* Contact: conversation first */
+.talk-lead { padding-block: 84px 76px; }
+.talk-lead-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px; align-items: end; }
+.talk-lead h1 { margin: 18px 0 0; }
+.talk-lead-p { font: 21px/1.45 "Cormorant Garamond", Georgia, serif; max-width: 30em; margin: 0 0 28px; }
+.enterprise-site[lang="ur"] .talk-lead-p { font-family: "Noto Nastaliq Urdu", serif; font-size: 17px; line-height: 2.1; }
+.talk-brief aside h2 { font-size: 32px; margin: 12px 0 18px; }
+.talk-brief aside .kicker { color: hsl(var(--gold-rule)); }
+.talk-brief-paths { display: grid; gap: 2px; margin-top: 22px; padding-top: 18px; border-top: 1px solid hsl(var(--border)); }
+.talk-brief-paths .text-link { margin-top: 8px; }
+
+/* How We Work: what to expect */
+.expect { padding-block: 72px 64px; }
+.expect-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: end; margin-bottom: 44px; }
+.enterprise-site .expect h1 { font-size: clamp(40px, 4.6vw, 62px); margin: 16px 0 0; }
+.expect-head > p { font: 20px/1.45 "Cormorant Garamond", Georgia, serif; margin: 0; max-width: 30em; }
+.expect-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid hsl(var(--gold) / .55); }
+.expect-steps li { padding: 22px 26px 8px 0; }
+.expect-steps li + li { padding-inline-start: 26px; border-inline-start: 1px solid hsl(var(--gold) / .25); }
+[dir="rtl"] .expect-steps li { padding: 22px 0 8px 26px; }
+.expect-n { font: italic 30px/1 "Cormorant Garamond", Georgia, serif; color: hsl(var(--gold)); display: block; margin-bottom: 14px; }
+.enterprise-site .expect-steps h2 { font-size: 24px; line-height: 1.15; margin: 0 0 10px; }
+.enterprise-site .expect-steps p { font-size: 14px; line-height: 1.6; opacity: .86; margin: 0; }
+.expect-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: 40px; padding-top: 24px; border-top: 1px solid hsl(var(--gold) / .25); }
+.expect-foot > p { flex: 1 1 320px; font-size: 13px; line-height: 1.65; opacity: .78; margin: 0; }
+.enterprise-site[lang="ur"] .expect-head > p, .enterprise-site[lang="ur"] .expect-steps p, .enterprise-site[lang="ur"] .expect-foot > p { font-family: "Noto Nastaliq Urdu", serif; font-size: 15px; line-height: 2.1; }
+
+/* Newsletter */
+.nl-mast { padding-block: 96px 72px; border-bottom: 1px solid hsl(var(--gold-rule) / .5); }
+.nl-mast-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 72px; align-items: end; }
+.enterprise-site .nl-mast h1 { font-size: clamp(46px, 6vw, 88px); line-height: .98; margin: 18px 0 0; }
+.nl-dek { font: 21px/1.45 "Cormorant Garamond", Georgia, serif; margin: 0 0 18px; }
+.nl-status { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--gold)); margin: 0; }
+.nl-feature { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; }
+.nl-rail { border-top: 2px solid hsl(var(--foreground)); padding-top: 14px; font-size: 12px; line-height: 1.7; }
+.nl-tag { display: inline-block; font: italic 22px/1 "Cormorant Garamond", Georgia, serif; color: hsl(var(--gold-rule)); margin: 0 0 12px; }
+.nl-rail dl { margin: 0; }
+.nl-rail dt { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; color: hsl(var(--muted-foreground)); margin-top: 12px; }
+.nl-rail dd { margin: 0; }
+.enterprise-site .nl-feature h2 { font-size: clamp(34px, 4.2vw, 58px); line-height: 1.04; margin: 0 0 28px; max-width: 16em; }
+.nl-cols { columns: 2; column-gap: 48px; max-width: 880px; }
+.nl-cols p { font: 19px/1.55 "Cormorant Garamond", Georgia, serif; break-inside: avoid; }
+.nl-cols p:first-child::first-letter { font-size: 3.1em; line-height: .8; float: inline-start; padding-inline-end: 8px; padding-top: 6px; color: hsl(var(--gold-rule)); }
+[lang="ur"] .nl-cols p:first-child::first-letter { font-size: inherit; float: none; padding: 0; color: inherit; }
+.nl-subjects { padding-bottom: 80px; }
+.nl-subjects-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; border-top: 1px solid hsl(var(--foreground)); padding-top: 16px; margin-bottom: 8px; }
+.enterprise-site .nl-subjects h2 { font-size: 30px; margin: 0; }
+.nl-subjects ol { list-style: none; margin: 0; padding: 0; }
+.nl-subjects li { display: grid; grid-template-columns: 56px minmax(0, 320px) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid hsl(var(--border)); }
+.nl-subjects li > span { font: italic 22px "Cormorant Garamond", Georgia, serif; color: hsl(var(--gold-rule)); }
+.enterprise-site .nl-subjects h3 { font-size: 24px; margin: 0; }
+.enterprise-site .nl-subjects li p { font-size: 14px; line-height: 1.6; margin: 0; color: hsl(var(--muted-foreground)); }
+.nl-register { padding-block: 72px; }
+.nl-register-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.enterprise-site .nl-register h2 { font-size: clamp(34px, 3.6vw, 50px); margin: 14px 0 0; }
+.nl-register p.nl-explain { font-size: 14px; line-height: 1.65; opacity: .85; margin: 0 0 22px; max-width: 34em; }
+.enterprise-site[lang="ur"] .nl-dek, .enterprise-site[lang="ur"] .nl-cols p { font-family: "Noto Nastaliq Urdu", serif; font-size: 17px; line-height: 2.2; }
+.enterprise-site[lang="ur"] .nl-status, .enterprise-site[lang="ur"] .nl-rail dt { letter-spacing: 0; }
+.enterprise-site[lang="ur"] .nl-subjects li p, .enterprise-site[lang="ur"] .nl-register p.nl-explain { font-size: 15px; line-height: 2.1; }
+
+@media (max-width: 900px) {
+  .h-talk-grid, .talk-lead-grid, .expect-head, .nl-mast-grid, .nl-register-grid { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+  .expect-steps { grid-template-columns: 1fr 1fr; }
+  .expect-steps li:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; }
+  .expect-steps li:nth-child(n + 3) { border-top: 1px solid hsl(var(--gold) / .25); }
+  .nl-feature { grid-template-columns: 1fr; gap: 28px; }
+  .nl-rail dl { display: flex; flex-wrap: wrap; gap: 0 32px; }
+}
+@media (max-width: 640px) {
+  .h-talk { padding-block: 52px; }
+  .talk-lead { padding-block: 48px; }
+  .direct { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .direct .home-btn { width: 100%; justify-content: center; }
+  .expect { padding-block: 48px; }
+  .expect-steps { grid-template-columns: 1fr; }
+  .expect-steps li, [dir="rtl"] .expect-steps li { padding: 20px 0 18px; }
+  .expect-steps li + li { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid hsl(var(--gold) / .25); }
+  .nl-mast { padding-block: 56px 44px; }
+  .nl-cols { columns: 1; }
+  .nl-subjects li { grid-template-columns: 36px minmax(0, 1fr); gap: 4px 12px; }
+  .nl-subjects li p { grid-column: 2; }
+  .nl-subjects-head { flex-direction: column; gap: 4px; }
+  .nl-register { padding-block: 52px; }
+}
+
+/* Our Work masthead action */
+.u-mast-text .u-mast-cta { pointer-events: auto; margin-top: 20px; text-decoration: none; padding-bottom: 5px; border-bottom: 1px solid hsl(var(--gold) / .6); }
+
+/* Italic emphasis on dark bands stays legible */
+.enterprise-site .talk-lead h1 em, .enterprise-site .expect h1 em, .enterprise-site .nl-mast h1 em { color: hsl(var(--gold)); }
+.enterprise-site[lang="ur"] .expect-steps h2 { line-height: 1.9; margin-bottom: 4px; }
+.enterprise-site[lang="ur"] .nl-rail { font-size: 14px; line-height: 2.2; }
+.enterprise-site[lang="ur"] .nl-rail dt { font-size: 12px; }

@@ -1,4 +1,5 @@
 import type React from "react";
+import { TalkLink } from "./Direct";
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Boxes, RefreshCw, ShieldCheck, Truck, Users, Wallet, X } from "lucide-react";
@@ -125,7 +126,7 @@ export default function ModelsModal({ onClose }: { onClose: () => void }) {
             </tbody>
           </table>
         </div>
-        <blockquote className="bs-quote"><p>{t(T.quote)}</p><Link className="sm-action" to="/contact?intent=capability">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link></blockquote>
+        <blockquote className="bs-quote"><p>{t(T.quote)}</p><TalkLink className="sm-action" intent="capability" topic={{ en: "commercial models for a product", ur: "کسی مصنوع کے تجارتی ماڈلز" }}>{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></TalkLink></blockquote>
       </div>
     </div>
   );

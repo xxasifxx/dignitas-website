@@ -1,4 +1,5 @@
 import type React from "react";
+import { TalkLink } from "./Direct";
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, CalendarDays, Gem, Scissors, ShoppingBag, TrendingUp, User, Users, X } from "lucide-react";
@@ -94,7 +95,7 @@ export default function OperationsModal({ onClose }: { onClose: () => void }) {
         <div className="sm-intro om-intro">
           <h2 id="om-title">{lines.map((l) => <span key={l}>{l}</span>)}</h2>
           <p className="om-dek">{t(T.dek)}</p>
-            <Link className="sm-action" to="/contact?intent=requirement">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
+            <TalkLink className="sm-action" intent="requirement" topic={{ en: "salon operations and systems", ur: "سیلون کے انتظام اور نظام" }}>{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></TalkLink>
         </div>
         <ul className="om-nav">
           {NAV.map(({ icon: Icon, l }) => <li key={l.en}><Icon aria-hidden="true" />{t(l)}</li>)}

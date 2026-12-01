@@ -1,4 +1,5 @@
 import type React from "react";
+import { TalkLink } from "./Direct";
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, Layers, Shirt, Triangle, X } from "lucide-react";
@@ -73,7 +74,7 @@ export default function MakingModal({ onClose }: { onClose: () => void }) {
             <li key={h.en}><Icon aria-hidden="true" strokeWidth={1.1} /><div><h3>{t(h)}</h3><p>{t(p)}</p></div></li>
           ))}
         </ol>
-        <Link className="sm-action ms-action" to="/contact?intent=capability">{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
+        <TalkLink className="sm-action ms-action" intent="capability" topic={{ en: "whether a product is worth making", ur: "کسی مصنوع کو بنانے کے جواز" }}>{t(T.action)} <ArrowRight aria-hidden="true" className="flip-rtl" /></TalkLink>
       </div>
     </div>
   );

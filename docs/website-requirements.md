@@ -1,9 +1,9 @@
 # Website requirements
 
-Status: canonical requirements. First review preview implemented on 26 November 2026; not published. The previously published site remains unchanged. See [implementation acceptance](implementation-acceptance.md).
+Status: canonical requirements. First review preview implemented on 26 November 2026; commercial repositioning implemented in preview on 1 December 2026 (see the last section, which governs where earlier sections differ); not published. The previously published site remains unchanged. See [implementation acceptance](implementation-acceptance.md).
 
 ## Purpose
-dignitas.pk is the site of the enterprise. It is not a catalogue, a marketplace for every vertical, a passport showcase or an educational funnel. It makes one coherent proposition that holds for NIC Sialkot, experienced industrialists, customers and professionals alike. There is no separate NIC pitch with a different identity.
+dignitas.pk is the site of the enterprise. Its commercial entry is the consultancy described in [commercial-operating-model.md](commercial-operating-model.md): a visitor can say what they need and reach a person directly. It is not a catalogue, a marketplace for every vertical, a passport showcase or an educational funnel. It makes one coherent proposition that holds for NIC Sialkot, experienced industrialists, customers and professionals alike. There is no separate NIC pitch with a different identity.
 
 ## Prospectus manuscript outline
 Ungated: no email or forced sequence is needed to read it. Each section states its argument, its evidence and its open gaps.
@@ -23,7 +23,8 @@ Primary calls to action start a task; they do not lead to another explanation pa
 | Journey | Required input | Output | Follow-up | Record |
 |---|---|---|---|---|
 | Understand the enterprise | none | prospectus, ungated | optional contact | none |
-| Submit a customer requirement | contact, organisation, need, timing, budget range, consent | acknowledgement with reference | quote, paid pre-feasibility or decline | requirement |
+| Talk to Dignitas about a need or an offer (primary) | none; the visitor writes in their own words | WhatsApp, email or phone opened on the visitor's device with an editable opening line; nothing is sent for them | conversation, then quote, paid pre-feasibility or decline | none on the site |
+| Prepare a written customer brief (optional) | contact, need, consent; organisation, timing and budget optional | local brief the visitor sends themselves | quote, paid pre-feasibility or decline | none on the site in this release |
 | Respond to an authorised RFI | contact, organisation, RFI reference, response, attachments, consent | submission receipt | evaluation under that RFI's rules | RFI response |
 | Propose a capability or opportunity | contact, capability or opportunity, evidence, terms sought, consent | acknowledgement | qualification review | participant declaration |
 | Express leadership, professional or founding interest | contact, interest type, background, consent | acknowledgement | private conversation | interest record |
@@ -50,3 +51,24 @@ Responsive desktop and mobile, RTL for Urdu, WCAG 2.2 AA keyboard and screen-rea
 The founder's explicit build instruction authorises local brief preparation instead of persistence for this release. The six intents are requirement, capability, opportunity, professional, leadership and private founding conversation. No RFI response interface is exposed. Budget, organisation and timing can be unknown or omitted; consent, name, email and a meaningful purpose are required. Evidence, arrangement sought or relevant background is requested according to purpose.
 
 The manuscript is a single ungated page with contents and anchors, not role-dependent chapter claims. Primary actions open `/contact?intent=…` directly. `/enterprise`, `/programmes`, `/participate` and `/founding` complete the public surface. Historical chapter URLs redirect only to matching manuscript sections; allocation is archived. Other retired commercial and prototype families display an unavailable page with useful navigation and noindex. No claim of server-side HTTP 410 is made by this static preview.
+
+## Commercial repositioning — founder decision, 1 December 2026
+This section records a later founder decision and governs where earlier sections differ. It is an in-place editorial change. Design, imagery, routes and institutional content are kept.
+
+**Navigation.** Header: Our Work (`/undertakings`), How We Work (`/enterprise`), Newsletter (`/newsletter`), Contact (`/contact`), and a "Talk to us" action that opens WhatsApp. Founding Plans (`/prospectus`), formation priorities, participation and the founding conversation stay public and are reached from the footer and contextual links. The prospectus is secondary; it is never a step a customer must take.
+
+**Direct contact.** Every primary customer action opens WhatsApp at the verified number with a short, plain, editable opening line in the visitor's language. Nothing is sent automatically. Email and the existing phone number are offered beside it. Image stories remain optional exploration; their action opens WhatsApp with the story's subject as context. Professional, leadership and founding actions continue to open their optional brief.
+
+**Home.** Kicker "Commercial consultancy"; headline "Get the resources you need."; primary action "Tell us what you need" (WhatsApp); secondary "See how we can help" (anchor to the examples). The two-band composition distinguishes "You need something done" from "You have something to offer", each with a direct action. The examples section is "What can we help you accomplish?" and states needs with the action available. Performed work and possibilities keep their labels. The brief workspace follows a conversation band and is marked optional.
+
+**Contact.** Leads with conversation: WhatsApp, email, phone, and the statement that starting a conversation is free while investigation is a paid study with scope and fee agreed first. The brief workspace is below, marked optional. A link that names an intent lands on the brief.
+
+**Our Work.** Commercial examples. Each is labelled as performed work, a proposal or a worked example. No research overload.
+
+**How We Work.** Opens with what a customer can expect: first conversation, agreed scope and fee, commissioned investigation or execution, outcome (including stop, pilot, full or decline). The earlier participation and ownership material follows unchanged in substance.
+
+**Newsletter (`/newsletter`).** An editorial publication for business studies, feasibility research, productive investment ideas, industry insight and education reform. It is not a service catalogue and not evidence of completed mandates. No article, figure, archive or subscriber count is invented. At launch one feature is shown as in development: "Investing in existing schools rather than starting from scratch" (Gujranwala case investigation; economics of financing improvements and aligning incentives for reform; no verified results, no return promise). No article is published until a verified source supports it. No consent-based subscription mechanism exists in the project, so the page offers "Register interest by email": a mailto link, with a plain statement that it opens the visitor's email and is not an automatic subscription.
+
+**Data.** The site stores no enquiry, message or subscription. Engagement data held outside the site is retained with permission and confidentiality as set out in the commercial operating model. No marketplace or directory is a requirement of this site.
+
+**Limits kept.** No claim of an established network, guaranteed access, financing, availability, customer volume or returns. No named client. photo-studio.online is a separate preview, not proof of operation.

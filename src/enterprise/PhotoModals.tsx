@@ -1,4 +1,5 @@
 import type React from "react";
+import { TalkLink } from "./Direct";
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -283,7 +284,7 @@ export default function PhotoModal({ photo, onClose }: { photo: string; onClose:
               </li>
             ))}
           </ul>
-          <Link className="ph-cta" to={`/contact?intent=${c.intent}`}>{t(c.cta)} <ArrowRight aria-hidden="true" className="flip-rtl" /></Link>
+          <TalkLink className="ph-cta" intent={c.intent} topic={{ en: "photography or production work", ur: "فوٹوگرافی یا پروڈکشن کے کام" }}>{t(c.cta)} <ArrowRight aria-hidden="true" className="flip-rtl" /></TalkLink>
         </div>
       </div>
     </div>
