@@ -5,6 +5,13 @@
 .u-kicker { white-space: nowrap; font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: hsl(var(--gold)); margin: 0 0 14px; display: flex; align-items: center; gap: 14px; }
 .u-kicker::after { content: ""; width: 90px; height: 1px; background: currentColor; opacity: .65; }
 .u-cta { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; font: 500 16px "Cormorant Garamond", Georgia, serif; }
+/* The kicker states each example's standing; the fuller sentence shows where the phone composition has room. */
+.u-copy > p.u-standing { display: none; font-size: 13px; line-height: 1.5; margin: 0 0 16px; padding-top: 12px; border-top: 1px solid hsl(var(--gold) / .4); opacity: .9; }
+.u-standing span { font-weight: 600; }
+.u-copy .u-cta { margin-inline-end: 22px; margin-bottom: 2px; }
+.u-talk { text-decoration: none; border-bottom: 1px solid hsl(var(--gold) / .6); padding-bottom: 2px; }
+.u-copy .u-talk { margin-inline-end: 0; }
+.enterprise-site[lang="ur"] .u-copy > p.u-standing { font-size: 14px; line-height: 2; }
 .u-cta svg { width: 16px; height: 16px; color: hsl(var(--gold)); transition: transform .25s; }
 .u-cta:hover svg { transform: translateX(4px); }
 .u-cta:focus-visible, .u-photo-btn:focus-visible { outline: 2px solid hsl(var(--gold)); outline-offset: -4px; }
@@ -80,6 +87,7 @@ body:has(.und) .site-header { position: absolute; inset-inline: 0; top: 0; z-ind
   .u-copy { padding: 22px 20px 30px; }
   .u-copy h2 { font-size: 38px; }
   .u-copy > p:not(.u-kicker) { font-size: 15px; }
+  .u-copy > p.u-standing { display: block; font-size: 13px; }
   .u-fade img { -webkit-mask-image: none; mask-image: none; }
   .u-shade::after { display: none; }
   .u-steps { display: grid; grid-template-columns: 1fr 1fr; padding: 18px 20px 26px; gap: 0 18px; }
@@ -96,3 +104,19 @@ body:has(.und) .site-header { position: absolute; inset-inline: 0; top: 0; z-ind
 /* Masthead proportion from the reference (300 of 1199). */
 @media (min-width: 761px) { .u-mast { height: max(360px, calc(100vw * 300 / 1199)); } .u-mast-text { padding-top: 72px; } }
 @media (max-width: 760px) { .u-tablet { aspect-ratio: 3.2 !important; flex-basis: 100% !important; } .u-tablet img { object-position: 50% 14% !important; } }
+/* Desktop bands have a fixed height: keep both actions inside them, in English and Urdu. */
+@media (min-width: 761px) {
+  .u-copy .u-kicker { margin-bottom: 8px; }
+  .u-copy > p:not(.u-kicker) { margin-bottom: 10px; }
+  .enterprise-site[lang="ur"] .u-copy .u-kicker { letter-spacing: 0; font-size: 12px; margin-bottom: 0; }
+  .enterprise-site[lang="ur"] .u-copy h2 { font-size: clamp(24px, 2.7vw, 36px); line-height: 1.7; margin-bottom: 8px; }
+  .enterprise-site[lang="ur"] .u-copy > p:not(.u-kicker) { font-size: 13px; line-height: 1.85; margin-bottom: 2px; }
+  .enterprise-site[lang="ur"] .u-copy .u-cta { font-size: 14px; line-height: 1.7; margin-bottom: 0; }
+  .enterprise-site[lang="ur"] .u-mast h1 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.75; margin-bottom: 14px; }
+  .enterprise-site[lang="ur"] .u-mast .u-dek { font-size: 15px; line-height: 1.9; }
+}
+@media (min-width: 761px) {
+  /* Urdu reads from the right: move the masthead photograph to the left so the text sits on the dark side. */
+  .enterprise-site[lang="ur"] .u-mast-img { inset: 0 auto 0 0; object-position: 45% 40%; }
+  .enterprise-site[lang="ur"] .u-mast::before { background: linear-gradient(270deg, hsl(var(--u-night)) 30%, hsl(var(--u-night) / .6) 48%, hsl(var(--u-night) / 0) 70%); }
+}

@@ -1,16 +1,16 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent, within } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, within, waitFor } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { readFileSync } from "node:fs";
 import Shell from "@/enterprise/Shell";
 import { Home } from "@/enterprise/Home";
 import Contact from "@/enterprise/Contact";
-import Newsletter from "@/enterprise/Newsletter";
+import Newsletter, { NewsletterDraft } from "@/enterprise/Newsletter";
 import { Enterprise } from "@/enterprise/Pages";
 import { TalkLink, talkMessage, whatsappHref } from "@/enterprise/Direct";
 import { LocaleProvider } from "@/enterprise/locale";
-import { CONTACT, PUBLIC_ROUTES } from "@/enterprise/routes";
+import { CONTACT, PUBLIC_ROUTES, PREVIEW_ROUTES } from "@/enterprise/routes";
 
 afterEach(() => { cleanup(); window.sessionStorage.clear(); });
 const WA = /^https:\/\/wa\.me\/923091617191\?text=/;
@@ -23,6 +23,7 @@ const site = (path: string) =>
             <Route index element={<Home />} />
             <Route path="contact" element={<Contact />} />
             <Route path="newsletter" element={<Newsletter />} />
+            <Route path="newsletter/why-build-another-school" element={<NewsletterDraft />} />
             <Route path="enterprise" element={<Enterprise />} />
           </Route>
         </Routes>
@@ -63,14 +64,14 @@ describe("direct contact", () => {
     const header = screen.getByRole("navigation", { name: "Primary" });
     expect(within(header).getByRole("link", { name: "Talk to us" }).getAttribute("href")).toMatch(WA);
     expect(within(header).getAllByRole("link").map((a) => a.textContent)).toEqual(["Our Work", "How We Work", "Newsletter", "Contact", "Talk to us"]);
-    expect(screen.getByRole("heading", { level: 1, name: "Get the resources you need." })).toBeInTheDocument();
-    const tell = screen.getAllByRole("link", { name: /Tell us what you need/ });
+    expect(screen.getByRole("heading", { level: 1, name: "What would you like to accomplish?" })).toBeInTheDocument();
+    const tell = screen.getAllByRole("link", { name: /Tell us what you want to do/ });
     expect(tell.length).toBeGreaterThanOrEqual(2);
     tell.forEach((a) => expect(a.getAttribute("href")).toMatch(WA));
-    expect(screen.getByRole("link", { name: /Tell us what you offer/ }).getAttribute("href")).toMatch(/something%20to%20offer/);
-    expect(screen.getByRole("link", { name: "See how we can help" }).getAttribute("href")).toBe("#possibilities");
+    expect(screen.getByRole("link", { name: /Tell us what you have/ }).getAttribute("href")).toMatch(/something%20to%20offer/);
+    expect(screen.getByRole("link", { name: "See what you can commission" }).getAttribute("href")).toBe("#possibilities");
     expect(screen.getByRole("heading", { name: "You need something done" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "You have something to offer" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "You have something to put to use" })).toBeInTheDocument();
   });
 
   it("keeps founding plans reachable from the footer, not the header", () => {
@@ -112,7 +113,50 @@ describe("direct contact", () => {
     fireEvent.click(screen.getByRole("button", { name: "اردو" }));
     const a = within(screen.getByRole("navigation", { name: "Primary" })).getByRole("link", { name: "ہم سے بات کریں" });
     expect(decodeURIComponent(a.getAttribute("href")!)).toContain("السلام علیکم");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("کاروبار کے لیے ضروری وسائل حاصل کریں۔");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("آپ اپنے کاروبار میں کیا کرنا چاہتے ہیں؟");
+  });
+});
+
+describe("what can be commissioned", () => {
+  it("each home tile has its own WhatsApp link outside the story button", () => {
+    site("/");
+    const tiles = [...document.querySelectorAll(".h-tile")];
+    expect(tiles.map((li) => li.querySelector(".h-tile-title")!.textContent!.trim())).toEqual([
+      "Grow your clientele", "Have your product made", "Bring a product idea to life", "Assemble your production team",
+    ]);
+    const topics = ["more customers", "product made", "product idea", "production crew"];
+    tiles.forEach((li, i) => {
+      const a = li.querySelector("a")!;
+      expect(a.getAttribute("href")).toMatch(WA);
+      expect(decodeURIComponent(a.getAttribute("href")!)).toContain(topics[i]);
+      expect(a.closest("button")).toBeNull();
+      expect(li.querySelector("button a, a button")).toBeNull();
+    });
+    expect(document.querySelectorAll(".h-starts li")).toHaveLength(3);
+  });
+  it("the resource-owner invitation promises no work, customers or funding", () => {
+    site("/");
+    const band = screen.getByRole("heading", { name: "You have something to put to use" }).closest(".h-half")!;
+    expect(band).toHaveTextContent(/commissioned engagement with its own scope and fee/);
+    expect(band.textContent).not.toMatch(/free|guarantee/i);
+  });
+  it("How We Work names six kinds of work with deliverables and no prices", () => {
+    site("/enterprise");
+    const sec = screen.getByRole("heading", { level: 2, name: /What you can\s*commission\./ }).closest("section")!;
+    expect([...sec.querySelectorAll("dt")].map((d) => d.textContent)).toEqual([
+      "Resource search and qualification", "Commercial investigation", "Procurement", "Market development", "Managed execution", "Venture development",
+    ]);
+    expect(sec).toHaveTextContent(/even when that decision is to stop/);
+    expect(sec).toHaveTextContent(/No number of customers is promised/);
+    expect(sec).toHaveTextContent(/Financing is not promised/);
+    expect(sec).toHaveTextContent(/not departments, stock or fixed packages/);
+    expect(sec).toHaveTextContent(/We do not sell from a standing list of suppliers/);
+    expect(sec.textContent).not.toMatch(/PKR|Rs\.?\s?\d|\$\s?\d|\d+\s*%/);
+    expect(within(sec as HTMLElement).getByRole("link", { name: "Ask about your case" }).getAttribute("href")).toMatch(WA);
+    const bg = document.getElementById("background")!;
+    expect(sec.compareDocumentPosition(bg) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(bg).toHaveTextContent(/You do not need them to commission work/);
+    expect(bg).toHaveTextContent(/English only/);
   });
 });
 
@@ -121,14 +165,16 @@ describe("newsletter", () => {
     expect(PUBLIC_ROUTES).toContain("/newsletter");
     expect(readFileSync("public/sitemap.xml", "utf8")).toContain("<loc>https://dignitas.pk/newsletter</loc>");
   });
-  it("marks the schools feature as in development and publishes no issue", () => {
+  it("has its own masthead and departments and publishes no issue", () => {
     site("/newsletter");
-    expect(screen.getByRole("heading", { name: "Investing in existing schools rather than starting from scratch" })).toBeInTheDocument();
-    expect(screen.getByText("In development")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Dignitas\s*A publication on productive enterprise\./);
+    expect([...document.querySelectorAll(".nl-subjects h3")].map((h) => h.textContent)).toEqual(["Enterprise", "Capital", "Technology", "Institutions"]);
     expect(screen.getByText("No issue has been published yet")).toBeInTheDocument();
+    expect(screen.getByText("Editorial preview")).toBeInTheDocument();
+    expect(screen.getByText("Draft under review. Not a published issue.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Why build another school?" }).getAttribute("href")).toBe("/newsletter/why-build-another-school");
     const page = document.querySelector(".nl")!;
-    expect(page).toHaveTextContent(/no verified results and promises no return/);
-    expect(page.textContent).not.toMatch(/\d+\s*%|subscribers|subscribe now|read more/i);
+    expect(page.textContent).not.toMatch(/\d+\s*%|subscribers|subscribe now|Gujranwala/i);
   });
   it("registers interest through the visitor's own email, with no form", () => {
     site("/newsletter");
@@ -137,5 +183,25 @@ describe("newsletter", () => {
     const page = document.querySelector(".nl")!;
     expect(page.querySelector("form, input")).toBeNull();
     expect(page).toHaveTextContent(/not an automatic subscription and there is no mailing list yet/);
+  });
+  it("keeps the draft essay out of the sitemap and marks it noindex", async () => {
+    expect(PREVIEW_ROUTES).toEqual(["/newsletter/why-build-another-school"]);
+    expect(PUBLIC_ROUTES).not.toContain(PREVIEW_ROUTES[0]);
+    expect(readFileSync("public/sitemap.xml", "utf8")).not.toContain("why-build-another-school");
+    site(PREVIEW_ROUTES[0]);
+    await waitFor(() => expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, follow"));
+  });
+  it("the draft is a flagged general argument with no figures, names or fake subscription", () => {
+    site(PREVIEW_ROUTES[0]);
+    expect(screen.getByRole("heading", { level: 1, name: "Why build another school?" })).toBeInTheDocument();
+    const page = document.querySelector(".nl-essay")!;
+    expect(page).toHaveTextContent(/Editorial preview — Draft under review\. Not a published issue\./);
+    expect(page.querySelectorAll(".nl-prose section")).toHaveLength(8);
+    expect(document.getElementById("delayed-reform")).not.toBeNull();
+    expect(page).toHaveTextContent(/Neither outcome is guaranteed/);
+    expect(page).toHaveTextContent(/describes no particular school, reports no study or result, and contains no figures/);
+    expect(page.textContent).not.toMatch(/\d|Gujranwala|subscribe now|guaranteed return/i);
+    expect(page.querySelector("form, input")).toBeNull();
+    expect(within(page as HTMLElement).getByRole("link", { name: "Have this examined for a particular school" }).getAttribute("href")).toMatch(WA);
   });
 });

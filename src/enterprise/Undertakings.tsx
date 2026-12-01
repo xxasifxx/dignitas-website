@@ -91,9 +91,10 @@ const C = {
   title: { en: "Commercial examples", ur: "کاروباری مثالیں" },
   titleEm: { en: "in practice.", ur: "عمل میں۔" },
   talk: { en: "Talk to us about yours", ur: "اپنے کام پر ہم سے بات کریں" },
+  can: { en: "You can commission:", ur: "آپ کروا سکتے ہیں:" },
   dek: {
-    en: "Work performed, proposals and worked examples from manufacturing, salons, public procurement and photography. Each shows a kind of need we can help with.",
-    ur: "مینوفیکچرنگ، سیلون، سرکاری خریداری اور فوٹوگرافی سے مکمل شدہ کام، تجاویز اور عملی مثالیں۔ ہر ایک ایسی ضرورت دکھاتی ہے جس میں ہم مدد کر سکتے ہیں۔",
+    en: "Work performed and worked examples from manufacturing, salons, procurement and photography, each marked for what it is. Message us from any of them.",
+    ur: "مینوفیکچرنگ، سیلون، خریداری اور فوٹوگرافی سے مکمل شدہ کام اور عملی مثالیں، ہر ایک اپنی حیثیت کے ساتھ۔ کسی بھی مثال سے ہمیں پیغام بھیجیں۔",
   },
   steps: [
     { icon: ClipboardList, t: { en: "Requirements & compliance", ur: "ضروریات اور تعمیل" } },
@@ -105,14 +106,17 @@ const C = {
 
 interface Story {
   kicker: Text; h: Text; em: Text; p: Text; link: Text;
+  /** What this example is, and what a visitor can commission from it. */
+  standing: Text; offer: Text;
   argument: Text[]; done: Text; next: Text; intent: Intent; action: Text; topic: Text;
   images: SiteImage[];
 }
 const STORIES: Record<StoryKey, Story> = {
   mfg: {
-    kicker: { en: "Featured undertaking", ur: "نمایاں منصوبہ" },
+    standing: { en: "Worked example. No factory is engaged.", ur: "عملی مثال۔ کوئی کارخانہ شامل نہیں۔" }, offer: { en: "a capability assessment of your own factory or workshop.", ur: "اپنے کارخانے یا ورکشاپ کی صلاحیت کا جائزہ۔" },
+    kicker: { en: "Worked example", ur: "عملی مثال" },
     h: { en: "What else could", ur: "ایک کارخانہ" }, em: { en: "a factory make?", ur: "اور کیا بنا سکتا ہے؟" },
-    p: { en: "From existing capability to new product lines: market demand, investment and the commercial case for expansion.", ur: "موجودہ صلاحیت سے نئی مصنوعات تک: منڈی کی مانگ، سرمایہ کاری اور توسیع کا تجارتی جواز۔" },
+    p: { en: "What a factory makes now, what else it could make, and whether expanding would pay.", ur: "کارخانہ ابھی کیا بناتا ہے، اور کیا بنا سکتا ہے، اور کیا توسیع فائدہ مند ہوگی۔" },
     link: { en: "Read the full study", ur: "مکمل مطالعہ پڑھیں" },
     argument: [
       { en: "A garment factory that already cuts and sews to export standard has more options than the orders it receives. It could add a product line, serve a new market, or keep doing what it does well.", ur: "جو کارخانہ پہلے ہی برآمدی معیار پر کٹائی اور سلائی کرتا ہے، اس کے پاس ملنے والے آرڈرز سے زیادہ راستے ہیں۔ وہ نئی مصنوعات شامل کر سکتا ہے، نئی منڈی تک جا سکتا ہے، یا جو اچھا کرتا ہے وہی جاری رکھ سکتا ہے۔" },
@@ -124,9 +128,10 @@ const STORIES: Record<StoryKey, Story> = {
     images: [IMAGES.u_manufacturingSewing, IMAGES.u_manufacturingJacketDrawing, IMAGES.u_manufacturingFinishedBlazer],
   },
   salon: {
-    kicker: { en: "Commercial development", ur: "تجارتی ترقی" },
+    standing: { en: "Performed: client acquisition, website and analysis for one salon.", ur: "مکمل: ایک سیلون کے لیے گاہکوں کا حصول، ویب سائٹ اور تجزیہ۔" }, offer: { en: "the same for your business. The extensions are possibilities.", ur: "یہی کام اپنے کاروبار کے لیے۔ آگے کی باتیں امکانات ہیں۔" },
+    kicker: { en: "Work performed", ur: "مکمل شدہ کام" },
     h: { en: "Beyond the", ur: "ملاقات سے" }, em: { en: "appointment.", ur: "آگے۔" },
-    p: { en: "The salon relationship: customer acquisition, booking systems, operating economics, professional instruments and possible proprietary products.", ur: "سیلون کا تعلق: گاہکوں کا حصول، بکنگ نظام، آپریٹنگ معاشیات، پیشہ ورانہ اوزار اور ممکنہ اپنی مصنوعات۔" },
+    p: { en: "Client acquisition and a website for one salon. Systems, instruments and products could follow.", ur: "ایک سیلون کے لیے گاہکوں کا حصول اور ویب سائٹ۔ نظام، اوزار اور مصنوعات آگے آ سکتے ہیں۔" },
     link: { en: "Explore the opportunity", ur: "موقع دیکھیں" },
     argument: [
       { en: "The founder ran customer acquisition for a salon, built its website and analysed the business. That work is done.", ur: "بانی نے ایک سیلون کے لیے گاہک حاصل کیے، اس کی ویب سائٹ بنائی اور کاروبار کا تجزیہ کیا۔ یہ کام ہو چکا ہے۔" },
@@ -138,9 +143,10 @@ const STORIES: Record<StoryKey, Story> = {
     images: [IMAGES.u_salonHairstyling, IMAGES.u_salonCosmetics, IMAGES.u_salonShears, IMAGES.u_salonSchedulingTablet],
   },
   proc: {
-    kicker: { en: "Commercial origination", ur: "تجارتی آغاز" },
+    standing: { en: "Performed: requirement analysis. No bid has been made.", ur: "مکمل: ضرورت کا تجزیہ۔ کوئی بولی نہیں دی گئی۔" }, offer: { en: "an assessment of an opportunity you want to pursue.", ur: "جس موقع کے پیچھے آپ جانا چاہیں اس کا جائزہ۔" },
+    kicker: { en: "Analysis performed", ur: "تجزیہ مکمل" },
     h: { en: "When the buyer", ur: "جب خریدار" }, em: { en: "comes first.", ur: "پہلے آئے۔" },
-    p: { en: "The New Jersey electronic bill-management procurement: an existing public requirement around which productive capability could be assembled.", ur: "نیو جرسی کی الیکٹرانک بل مینجمنٹ خریداری: ایک موجودہ سرکاری ضرورت جس کے گرد پیداواری صلاحیت جمع کی جا سکتی تھی۔" },
+    p: { en: "A New Jersey public requirement for electronic bill management, and what it would take to meet it.", ur: "نیو جرسی کی الیکٹرانک بل مینجمنٹ کی سرکاری ضرورت، اور اسے پورا کرنے کے لیے کیا درکار ہے۔" },
     link: { en: "Read the case", ur: "کیس پڑھیں" },
     argument: [
       { en: "Sometimes the requirement exists before the supplier. A public buyer publishes what it needs, and the work is to assemble the capability to meet it.", ur: "کبھی ضرورت فراہم کنندہ سے پہلے موجود ہوتی ہے۔ سرکاری خریدار اپنی ضرورت شائع کرتا ہے، اور کام اسے پورا کرنے کی صلاحیت جمع کرنا ہے۔" },
@@ -152,7 +158,8 @@ const STORIES: Record<StoryKey, Story> = {
     images: [IMAGES.u_procurementStateHouse, IMAGES.u_procurementWorkingDocument],
   },
   photo: {
-    kicker: { en: "Operating development", ur: "عملی ترقی" },
+    standing: { en: "The founder's own photography and post-production. The wider undertaking is proposed.", ur: "بانی کی اپنی فوٹوگرافی اور پوسٹ پروڈکشن۔ وسیع تر منصوبہ ایک تجویز ہے۔" }, offer: { en: "a shoot, post-production or a managed production.", ur: "شوٹ، پوسٹ پروڈکشن یا منظم پروڈکشن۔" },
+    kicker: { en: "The founder's field", ur: "بانی کا شعبہ" },
     h: { en: "An industry", ur: "اسٹوڈیو سے" }, em: { en: "beyond its studios.", ur: "آگے ایک صنعت۔" },
     p: { en: "Photography, independent professionals, shared resources, post-production and managed commissions.", ur: "فوٹوگرافی، آزاد پیشہ ور، مشترکہ وسائل، پوسٹ پروڈکشن اور منظم کمیشن۔" },
     link: { en: "Explore the undertaking", ur: "منصوبہ دیکھیں" },
@@ -175,9 +182,13 @@ function Copy({ k, id, onOpen }: { k: StoryKey; id: string; onOpen: (k: StoryKey
       <p className="u-kicker">{t(s.kicker)}</p>
       <h2 id={id}>{t(s.h)}<br /><em>{t(s.em)}</em></h2>
       <p>{t(s.p)}</p>
+      <p className="u-standing">{t(s.standing)} <span>{t(C.can)}</span> {t(s.offer)}</p>
       <button type="button" className="u-cta" onClick={(e) => onOpen(k, e.currentTarget)}>
         {t(s.link)} <ArrowRight aria-hidden="true" className="flip-rtl" />
       </button>
+      <TalkLink className="u-cta u-talk" intent={s.intent} topic={s.topic}>
+        {t(s.action)} <ArrowRight aria-hidden="true" className="flip-rtl" />
+      </TalkLink>
     </div>
   );
 }

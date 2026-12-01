@@ -52,4 +52,17 @@ describe("undertakings stories", () => {
     fireEvent.click(screen.getByRole("button", { name: /Read the case/ }));
     expect(document.body.textContent).not.toMatch(/Path to award|awarded|won the/i);
   });
+  it("each example states its standing and has its own WhatsApp link on the page", () => {
+    const { container } = wrap();
+    const copies = [...container.querySelectorAll(".u-copy")];
+    expect(copies).toHaveLength(4);
+    const standing = [/Worked example\. No factory is engaged/, /Performed: client acquisition/, /No bid has been made/, /wider undertaking is proposed/];
+    copies.forEach((c, i) => {
+      expect(c.querySelector(".u-standing")!.textContent).toMatch(standing[i]);
+      expect(c.querySelector(".u-standing")!.textContent).toContain("You can commission:");
+      const a = c.querySelector("a.u-talk")!;
+      expect(a.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/923091617191\?text=/);
+      expect(a.closest("button")).toBeNull();
+    });
+  });
 });

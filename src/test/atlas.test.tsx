@@ -175,7 +175,7 @@ describe("home stories", () => {
   });
   it("labels possibilities without maturity or wrong-category claims", () => {
     wrap(<Home />, "/");
-    expect(screen.getByRole("heading", { name: "What can we help you accomplish?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "What you can commission" })).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/Current Undertakings|Surgical/i);
     expect(screen.getByText(/cosmetology instruments/)).toBeInTheDocument();
   });

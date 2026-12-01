@@ -46,6 +46,33 @@
 .expect-foot > p { flex: 1 1 320px; font-size: 13px; line-height: 1.65; opacity: .78; margin: 0; }
 .enterprise-site[lang="ur"] .expect-head > p, .enterprise-site[lang="ur"] .expect-steps p, .enterprise-site[lang="ur"] .expect-foot > p { font-family: "Noto Nastaliq Urdu", serif; font-size: 15px; line-height: 2.1; }
 
+/* How We Work: what can be commissioned */
+.commission { padding-block: 76px 64px; }
+.commission-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: end; margin-bottom: 36px; }
+.enterprise-site .commission h2 { font-size: clamp(36px, 4.2vw, 56px); line-height: 1.02; margin: 14px 0 0; }
+.enterprise-site .commission h2 em { font-style: italic; color: hsl(var(--gold-rule)); }
+.commission-head > p { font: 20px/1.45 "Cormorant Garamond", Georgia, serif; margin: 0; max-width: 30em; }
+.commission-list { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; border-top: 2px solid hsl(var(--foreground)); counter-reset: cm; }
+.commission-list > div { display: grid; align-content: start; grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; padding: 22px 0 20px; border-bottom: 1px solid hsl(var(--border)); counter-increment: cm; }
+.commission-list > div::before { content: counter(cm, lower-alpha); grid-row: 1 / span 3; font: italic 26px/1.1 "Cormorant Garamond", Georgia, serif; color: hsl(var(--gold-rule)); }
+.commission-list dt { grid-column: 2; font: 500 25px/1.15 "Cormorant Garamond", Georgia, serif; margin: 0 0 8px; }
+.commission-list dd { grid-column: 2; margin: 0; font-size: 14px; line-height: 1.6; color: hsl(var(--muted-foreground)); }
+.commission-list dd.commission-get { margin-top: 8px; color: hsl(var(--foreground)); }
+.commission-get span { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: hsl(var(--gold-rule)); margin-bottom: 2px; }
+.commission-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; margin-top: 28px; }
+.commission-foot > p { flex: 1 1 380px; font-size: 13px; line-height: 1.7; margin: 0; max-width: 62em; color: hsl(var(--muted-foreground)); }
+.background-head { border-top: 1px solid hsl(var(--border)); padding-block: 40px 28px; background: hsl(var(--muted) / .5); }
+.enterprise-site .background-head h2 { font-size: 30px; margin: 10px 0 10px; }
+.enterprise-site .background-head p:not(.kicker) { font-size: 14px; line-height: 1.65; margin: 0; max-width: 62em; color: hsl(var(--muted-foreground)); }
+.background-only { font-style: italic; }
+.background-head .text-link { margin-inline-start: 8px; }
+.enterprise-site[lang="ur"] .commission-list dt { font-family: "Noto Nastaliq Urdu", serif; font-size: 20px; line-height: 2; margin-bottom: 2px; }
+.enterprise-site[lang="ur"] .commission-list > div::before { content: counter(cm); font-style: normal; }
+.enterprise-site[lang="ur"] .commission-head > p { font-family: "Noto Nastaliq Urdu", serif; font-size: 16px; line-height: 2.1; }
+.enterprise-site[lang="ur"] .commission-list dd, .enterprise-site[lang="ur"] .commission-foot > p, .enterprise-site[lang="ur"] .background-head p:not(.kicker) { font-size: 15px; line-height: 2.1; }
+.enterprise-site[lang="ur"] .commission-get span { letter-spacing: 0; font-size: 12px; }
+.enterprise-site[lang="ur"] .background-only { font-style: normal; }
+
 /* Newsletter */
 .nl-mast { padding-block: 96px 72px; border-bottom: 1px solid hsl(var(--gold-rule) / .5); }
 .nl-mast-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 72px; align-items: end; }
@@ -63,6 +90,46 @@
 .nl-cols p { font: 19px/1.55 "Cormorant Garamond", Georgia, serif; break-inside: avoid; }
 .nl-cols p:first-child::first-letter { font-size: 3.1em; line-height: .8; float: inline-start; padding-inline-end: 8px; padding-top: 6px; color: hsl(var(--gold-rule)); }
 [lang="ur"] .nl-cols p:first-child::first-letter { font-size: inherit; float: none; padding: 0; color: inherit; }
+.nl-mast h1 span { display: block; }
+.enterprise-site .nl-mast h1 em { display: block; font-size: .46em; line-height: 1.15; margin-top: 14px; }
+.enterprise-site .nl-feature h2 a { color: inherit; text-decoration: none; }
+.enterprise-site .nl-feature h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.enterprise-site .nl-feature h2 { margin-bottom: 10px; }
+.nl-feature-dek { font: italic 24px/1.25 "Cormorant Garamond", Georgia, serif; color: hsl(var(--gold-rule)); margin: 0 0 24px; }
+.nl-cols.is-single { columns: 1; max-width: 640px; }
+.nl-read { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; }
+.nl-read svg { width: 15px; height: 15px; }
+/* Editorial draft */
+.nl-essay-mast { padding-block: 72px 60px; }
+.nl-essay-mast .kicker a { color: inherit; }
+.nl-flag { display: inline-block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: hsl(var(--feature)); background: hsl(var(--gold)); padding: 5px 12px; margin: 20px 0 0; }
+.enterprise-site .nl-essay-mast h1 { font-size: clamp(44px, 6.4vw, 92px); max-width: 12em; }
+.nl-essay-dek { font: italic clamp(22px, 2.4vw, 32px)/1.2 "Cormorant Garamond", Georgia, serif; color: hsl(var(--gold)); margin: 18px 0 0; }
+.nl-essay-body { padding-block: 64px 88px; align-items: start; }
+.nl-essay-body .nl-rail { position: sticky; top: 76px; }
+.nl-toc { margin-top: 22px; padding-top: 14px; border-top: 1px solid hsl(var(--border)); }
+.nl-toc > p { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; color: hsl(var(--muted-foreground)); margin: 0 0 6px; }
+.nl-toc ol { margin: 0; padding-inline-start: 18px; }
+.nl-toc li { margin: 5px 0; line-height: 1.4; }
+.nl-toc a { color: inherit; text-decoration: none; border-bottom: 1px solid hsl(var(--gold-rule) / .45); }
+.nl-toc a:hover { border-color: currentColor; }
+.nl-prose { max-width: 680px; }
+.nl-prose section { scroll-margin-top: 80px; }
+.nl-prose p { font: 20px/1.6 "Cormorant Garamond", Georgia, serif; margin: 0 0 18px; }
+.nl-prose p.nl-standfirst { font-size: 25px; line-height: 1.4; margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid hsl(var(--foreground)); }
+.enterprise-site .nl-prose h2 { font-size: 31px; line-height: 1.12; margin: 40px 0 14px; }
+.nl-pull { margin: 34px 0 6px; padding: 22px 0 22px 26px; border-inline-start: 2px solid hsl(var(--gold-rule)); font: italic 28px/1.3 "Cormorant Garamond", Georgia, serif; }
+[dir="rtl"] .nl-pull { padding: 22px 26px 22px 0; }
+.nl-essay-foot { margin-top: 56px; padding-top: 22px; border-top: 2px solid hsl(var(--foreground)); }
+.enterprise-site .nl-essay-foot h2 { font-size: 22px; margin: 0 0 10px; }
+.nl-essay-foot p { font: 14px/1.65 Inter, system-ui, sans-serif; color: hsl(var(--muted-foreground)); }
+.nl-essay-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 26px; }
+.nl-essay-actions p { font-size: 13px; margin: 10px 0 0; }
+.enterprise-site[lang="ur"] .nl-prose p, .enterprise-site[lang="ur"] .nl-pull, .enterprise-site[lang="ur"] .nl-feature-dek, .enterprise-site[lang="ur"] .nl-essay-dek { font-family: "Noto Nastaliq Urdu", serif; font-size: 17px; line-height: 2.3; font-style: normal; }
+.enterprise-site[lang="ur"] .nl-prose p.nl-standfirst { font-size: 19px; }
+.enterprise-site[lang="ur"] .nl-prose h2 { line-height: 1.9; }
+.enterprise-site[lang="ur"] .nl-essay-foot p { font-family: inherit; font-size: 15px; line-height: 2.1; }
+.enterprise-site[lang="ur"] .nl-flag, .enterprise-site[lang="ur"] .nl-toc > p { letter-spacing: 0; font-size: 13px; }
 .nl-subjects { padding-bottom: 80px; }
 .nl-subjects-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; border-top: 1px solid hsl(var(--foreground)); padding-top: 16px; margin-bottom: 8px; }
 .enterprise-site .nl-subjects h2 { font-size: 30px; margin: 0; }
@@ -80,12 +147,15 @@
 .enterprise-site[lang="ur"] .nl-subjects li p, .enterprise-site[lang="ur"] .nl-register p.nl-explain { font-size: 15px; line-height: 2.1; }
 
 @media (max-width: 900px) {
-  .h-talk-grid, .talk-lead-grid, .expect-head, .nl-mast-grid, .nl-register-grid { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+  .h-talk-grid, .talk-lead-grid, .expect-head, .commission-head, .nl-mast-grid, .nl-register-grid { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+  .commission-list { grid-template-columns: 1fr; }
   .expect-steps { grid-template-columns: 1fr 1fr; }
   .expect-steps li:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; }
   .expect-steps li:nth-child(n + 3) { border-top: 1px solid hsl(var(--gold) / .25); }
   .nl-feature { grid-template-columns: 1fr; gap: 28px; }
   .nl-rail dl { display: flex; flex-wrap: wrap; gap: 0 32px; }
+  .nl-essay-body .nl-rail { position: static; }
+  .nl-essay-body { padding-block: 40px 64px; }
 }
 @media (max-width: 640px) {
   .h-talk { padding-block: 52px; }
@@ -93,11 +163,15 @@
   .direct { flex-direction: column; align-items: flex-start; gap: 12px; }
   .direct .home-btn { width: 100%; justify-content: center; }
   .expect { padding-block: 48px; }
+  .commission { padding-block: 48px 40px; }
+  .commission-list > div { grid-template-columns: 30px minmax(0, 1fr); }
   .expect-steps { grid-template-columns: 1fr; }
   .expect-steps li, [dir="rtl"] .expect-steps li { padding: 20px 0 18px; }
   .expect-steps li + li { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid hsl(var(--gold) / .25); }
   .nl-mast { padding-block: 56px 44px; }
   .nl-cols { columns: 1; }
+  .nl-essay-actions { grid-template-columns: 1fr; }
+  .nl-pull { font-size: 23px; }
   .nl-subjects li { grid-template-columns: 36px minmax(0, 1fr); gap: 4px 12px; }
   .nl-subjects li p { grid-column: 2; }
   .nl-subjects-head { flex-direction: column; gap: 4px; }

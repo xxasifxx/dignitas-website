@@ -9,6 +9,8 @@ export const PUBLIC_ROUTES = [
   "/participate",
   "/founding",
 ] as const;
+/** Unpublished editorial drafts: reachable by link for review, never listed in the sitemap, and marked noindex. */
+export const PREVIEW_ROUTES = ["/newsletter/why-build-another-school"] as const;
 export const CONTACT = {
   email: "dignitas@dignitas.pk",
   whatsapp: "https://wa.me/923091617191",
@@ -60,7 +62,7 @@ export function disposition(path: string): {
   kind: "public" | "admin" | "redirect" | "archived" | "missing";
   to?: string;
 } {
-  if (PUBLIC_ROUTES.some((p) => p === path)) return { kind: "public" };
+  if (PUBLIC_ROUTES.some((p) => p === path) || PREVIEW_ROUTES.some((p) => p === path)) return { kind: "public" };
   if (path === "/admin") return { kind: "admin" };
   if (path === "/about") return { kind: "redirect", to: "/enterprise" };
   if (path === "/inquire" || path === "/custom")

@@ -37,3 +37,5 @@ No active build task remains. External/authorisation gates above do not run auto
 - [x] Newsletter page, route, sitemap, navigation
 - [x] Canonical docs updated; verification in docs/commercial-repositioning-verification.md
 - [ ] Waits on founder: verified source for the schools feature before any article is published; native review of Urdu copy; publishing approval
+- [x] Second editorial pass: Home invitation and commissionable examples, six work types, Our Work contact links, newsletter masthead and school essay draft
+- [ ] Waits on founder: review of the school essay before it is published; a subscription mechanism for the newsletter

@@ -10,17 +10,24 @@ import { STORIES, POSSIBILITIES, type StoryKey } from "./stories";
 import "./home.css";
 
 const H = {
-  sub: { en: "Starting a business, expanding one or getting a particular job done? We help you find the right people, equipment, technology and commercial partners — and put them to work.", ur: "نیا کاروبار شروع کرنا ہے، موجودہ کو بڑھانا ہے، یا کوئی خاص کام کروانا ہے؟ ہم آپ کے لیے موزوں لوگ، مشینری، ٹیکنالوجی اور کاروباری شراکت دار تلاش کرتے ہیں، اور انہیں کام پر لگاتے ہیں۔" },
-  tell: { en: "Tell us what you need", ur: "بتائیں آپ کو کیا چاہیے" },
-  how: { en: "See how we can help", ur: "دیکھیں ہم کیسے مدد کر سکتے ہیں" },
+  subA: { en: "Start a business. Develop one you already run. Put your resources to better use.", ur: "نیا کاروبار شروع کریں۔ موجودہ کاروبار کو آگے بڑھائیں۔ اپنے وسائل سے بہتر کام لیں۔" },
+  subB: { en: "We help you determine what it takes, find the right people, equipment, suppliers and commercial partners, and coordinate the work.", ur: "ہم یہ طے کرنے میں آپ کی مدد کرتے ہیں کہ اس کے لیے کیا درکار ہے، موزوں لوگ، مشینری، سپلائر اور کاروباری شراکت دار تلاش کرتے ہیں، اور کام کو مربوط کرتے ہیں۔" },
+  tell: { en: "Tell us what you want to do", ur: "بتائیں آپ کیا کرنا چاہتے ہیں" },
+  how: { en: "See what you can commission", ur: "دیکھیں آپ کون سا کام کروا سکتے ہیں" },
   talkA: { en: "A message", ur: "ایک پیغام" },
   talkB: { en: "is enough.", ur: "کافی ہے۔" },
   talkLead: { en: "Say it in your own words, in English or Urdu. No form and no account. We reply as people, not as a process.", ur: "اپنے الفاظ میں بتائیں، اردو یا انگریزی میں۔ نہ کوئی فارم، نہ اکاؤنٹ۔ جواب آپ کو ایک انسان دیتا ہے، کوئی نظام نہیں۔" },
   optional: { en: "Optional", ur: "اختیاری" },
   story: { en: "Read the story", ur: "کہانی پڑھیں" },
   open: { en: "Open story", ur: "کہانی کھولیں" },
-  possTitle: { en: "What can we help you accomplish?", ur: "ہم کس کام میں آپ کی مدد کر سکتے ہیں؟" },
-  possDek: { en: "Four kinds of need, each with an example. One was performed; the others are possibilities. Select a photograph for the detail.", ur: "چار طرح کی ضرورتیں، ہر ایک کی مثال کے ساتھ۔ ایک کام ہو چکا ہے؛ باقی امکانات ہیں۔ تفصیل کے لیے تصویر منتخب کریں۔" },
+  possTitle: { en: "What you can commission", ur: "آپ کون سا کام کروا سکتے ہیں" },
+  possDek: { en: "Four examples. One comes from work we have done; the others are possible engagements, scoped and priced when you ask. Select a photograph for its story, or message us about yours.", ur: "چار مثالیں۔ ایک ہمارے کیے ہوئے کام سے ہے؛ باقی ممکنہ کام ہیں، جن کا دائرہ کار اور فیس آپ کے پوچھنے پر طے ہوتی ہے۔ کہانی کے لیے تصویر منتخب کریں، یا اپنے کام پر ہمیں پیغام بھیجیں۔" },
+  startLead: { en: "Start from where you are", ur: "جہاں ہیں وہیں سے شروع کریں" },
+  starts: [
+    [{ en: "You know the resource you need.", ur: "آپ جانتے ہیں کون سا وسیلہ چاہیے۔" }, { en: "We find it, check it and negotiate for it.", ur: "ہم اسے ڈھونڈتے، پرکھتے اور اس کی شرائط طے کرتے ہیں۔" }],
+    [{ en: "You know only the objective.", ur: "آپ صرف مقصد جانتے ہیں۔" }, { en: "We work out what it takes before you spend on it.", ur: "خرچ سے پہلے ہم طے کرتے ہیں کہ اس کے لیے کیا درکار ہے۔" }],
+    [{ en: "You have resources to use better.", ur: "آپ کے پاس وسائل ہیں جن سے بہتر کام لینا ہے۔" }, { en: "We examine what they could earn and what that would require.", ur: "ہم دیکھتے ہیں کہ وہ کیا کما سکتے ہیں اور اس کے لیے کیا چاہیے۔" }],
+  ],
   now: { en: "Where it stands", ur: "موجودہ صورت" },
   needs: { en: "What would have to be true", ur: "کیا درست ہونا ضروری ہے" },
   close: { en: "Close story", ur: "کہانی بند کریں" },
@@ -123,8 +130,8 @@ export function Home() {
   return (
     <>
       <Head
-        title="Get the resources you need"
-        description="Dignitas is a cross-industry commercial consultancy. Tell us what you want done; we help find and qualify the right people, equipment, technology, suppliers and commercial partners."
+        title="What would you like to accomplish?"
+        description="Dignitas is a cross-industry commercial consultancy. Start a business, develop one you run, or put your resources to better use: we help determine what it takes, find the right people, equipment, suppliers and partners, and coordinate the work."
       />
       <div className="home">
         <section className="h-open" data-photo>
@@ -134,7 +141,7 @@ export function Home() {
           <div className="h-open-text">
             <p className="home-kicker">{t(op.kicker)}</p>
             <h1>{t(op.title)}</h1>
-            <p className="h-open-sub">{t(H.sub)}</p>
+            <p className="h-open-sub"><strong>{t(H.subA)}</strong> {t(H.subB)}</p>
             <div className="h-actions">
               <a className="home-btn is-gold" href={talk("need")} target="_blank" rel="noreferrer" data-direct="whatsapp">{t(H.tell)} <ArrowRight aria-hidden="true" className="flip-rtl" /></a>
               <a className="home-btn is-line" href="#possibilities">{t(H.how)}</a>
@@ -177,10 +184,19 @@ export function Home() {
                     <span className="h-tile-title">{t(st.title)} <ArrowRight aria-hidden="true" className="flip-rtl" /></span>
                     <span className="h-tile-line">{t(st.line)}</span>
                   </button>
+                  <a className="h-tile-go" href={talk("need", st.topic)} target="_blank" rel="noreferrer" data-direct="whatsapp">
+                    {t(st.action)} <ArrowRight aria-hidden="true" className="flip-rtl" />
+                  </a>
                 </li>
               );
             })}
           </ul>
+          <div className="h-starts">
+            <p className="home-kicker">{t(H.startLead)}</p>
+            <ul>
+              {H.starts.map(([a, b]) => <li key={a.en}><em>{t(a)}</em> {t(b)}</li>)}
+            </ul>
+          </div>
         </section>
 
         <section className="h-talk" aria-labelledby="talk-title">

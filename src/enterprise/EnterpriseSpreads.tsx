@@ -34,11 +34,13 @@ export function EnterpriseSpreads() {
   const first = useRef(true);
   const [open, setOpen] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (first.current) { first.current = false; return; }
-    window.scrollTo({ top: 0 });
+    // The spreads sit below the commercial opening, so return to their own top, not the page top.
+    root.current?.scrollIntoView?.({ block: "start" });
     document.getElementById(`${active}-title`)?.focus({ preventScroll: true });
   }, [active]);
 
@@ -57,7 +59,7 @@ export function EnterpriseSpreads() {
   const d = open ? DETAILS[open] : null;
 
   return (
-    <div className="ent">
+    <div className="ent" ref={root}>
       <nav aria-label="Explore How We Work" className="ent-nav">
         {([["possibility", "01", "Possibility"], ["practice", "02", "In practice"], ["participation", "03", "How we participate"]] as const).map(([id, n, label]) => (
           <a key={id} href={`#${id}`} onClick={go(id)} aria-current={active === id ? "page" : undefined}><span>{n}</span>{label}</a>

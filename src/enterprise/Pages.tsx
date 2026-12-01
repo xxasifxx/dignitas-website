@@ -77,6 +77,82 @@ const EX = {
   talk: { en: "Talk to us", ur: "ہم سے بات کریں" },
   work: { en: "See examples of our work", ur: "ہمارے کام کی مثالیں دیکھیں" },
 };
+const CM = {
+  kicker: { en: "The work itself", ur: "اصل کام" },
+  h: { en: "What you can", ur: "آپ کون سا کام" },
+  em: { en: "commission.", ur: "کروا سکتے ہیں۔" },
+  lead: {
+    en: "Six kinds of work. An engagement may be one of them or several in sequence. Each ends in something you can hold us to.",
+    ur: "کام کی چھ قسمیں۔ کوئی معاہدہ ان میں سے ایک پر مشتمل ہو سکتا ہے یا کئی پر، ترتیب وار۔ ہر ایک کا نتیجہ ایسا ہوتا ہے جس کا آپ ہم سے حساب لے سکیں۔",
+  },
+  get: { en: "You receive", ur: "آپ کو ملتا ہے" },
+  types: [
+    { h: { en: "Resource search and qualification", ur: "وسائل کی تلاش اور جانچ" }, p: { en: "We look for the people, equipment, suppliers or premises a job needs, including ones neither of us knows yet.", ur: "کام کے لیے درکار لوگ، مشینری، سپلائر یا جگہ ہم تلاش کرتے ہیں، وہ بھی جنہیں ابھی نہ آپ جانتے ہیں نہ ہم۔" }, d: { en: "Suitable candidates, the documented evidence for each, their costs and their limitations.", ur: "موزوں امیدوار، ہر ایک کا دستاویزی ثبوت، ان کی لاگت اور ان کی حدود۔" } },
+    { h: { en: "Commercial investigation", ur: "کاروباری جانچ" }, p: { en: "Before money is committed, we examine whether the thing is worth doing and how else it could be done.", ur: "پیسہ لگانے سے پہلے ہم جانچتے ہیں کہ کام کرنے کے لائق ہے یا نہیں، اور اسے اور کس طرح کیا جا سکتا ہے۔" }, d: { en: "The alternatives, their economics, and a recommended decision, even when that decision is to stop.", ur: "متبادل راستے، ان کا حساب، اور ایک واضح مشورہ، چاہے وہ مشورہ رک جانے کا ہو۔" } },
+    { h: { en: "Procurement", ur: "خریداری" }, p: { en: "We negotiate with the chosen sources and coordinate the purchase through to delivery.", ur: "منتخب ذرائع سے ہم شرائط طے کرتے ہیں اور خریداری کو فراہمی تک مربوط کرتے ہیں۔" }, d: { en: "Negotiated arrangements and a coordinated acquisition.", ur: "طے شدہ شرائط اور مربوط خریداری۔" } },
+    { h: { en: "Market development", ur: "منڈی کی تیاری" }, p: { en: "Defined outreach and client-acquisition work for what you sell.", ur: "آپ جو بیچتے ہیں اس کے لیے متعین رابطہ کاری اور گاہکوں کے حصول کا کام۔" }, d: { en: "The agreed work, carried out and reported. No number of customers is promised.", ur: "طے شدہ کام، مکمل اور رپورٹ کے ساتھ۔ گاہکوں کی کسی تعداد کا وعدہ نہیں۔" } },
+    { h: { en: "Managed execution", ur: "کام کی ذمہ دارانہ تکمیل" }, p: { en: "We take a defined responsibility for getting the job done through the people and suppliers it requires.", ur: "کام کے لیے درکار لوگوں اور سپلائرز کے ذریعے اسے مکمل کروانے کی متعین ذمہ داری ہم لیتے ہیں۔" }, d: { en: "Milestones, and a result accepted against criteria agreed at the start.", ur: "سنگِ میل، اور ایسا نتیجہ جو شروع میں طے شدہ معیار پر قبول کیا جائے۔" } },
+    { h: { en: "Venture development", ur: "نئے کاروبار کی تیاری" }, p: { en: "For a new business or line of business: a scoped investigation, then the arrangements needed to carry it out.", ur: "نئے کاروبار یا کاروبار کی نئی شاخ کے لیے: متعین دائرے کی جانچ، پھر اسے عمل میں لانے کے لیے درکار انتظامات۔" }, d: { en: "A scoped investigation and arrangements for execution. Financing is not promised.", ur: "متعین جانچ اور عمل درآمد کے انتظامات۔ سرمائے کا وعدہ نہیں۔" } },
+  ],
+  note: {
+    en: "These are kinds of work, not departments, stock or fixed packages. Deliverables and fees are agreed for each engagement, and we publish no prices. We do not sell from a standing list of suppliers: finding and qualifying resources that are not yet known is work you can commission in its own right.",
+    ur: "یہ کام کی قسمیں ہیں؛ شعبے، تیار مال یا مقررہ پیکج نہیں۔ ہر معاہدے میں نتائج اور فیس الگ سے طے ہوتی ہے، اور ہم قیمتیں شائع نہیں کرتے۔ ہم سپلائرز کی کسی تیار فہرست سے نہیں بیچتے: جو وسائل ابھی معلوم نہیں انہیں ڈھونڈنا اور پرکھنا بذاتِ خود ایسا کام ہے جو آپ کروا سکتے ہیں۔",
+  },
+  ask: { en: "Ask about your case", ur: "اپنے معاملے پر بات کریں" },
+  topic: { en: "commissioning work", ur: "کام کروانے" },
+};
+const BG = {
+  kicker: { en: "Background reading", ur: "مزید مطالعہ" },
+  h: { en: "The thinking behind the practice", ur: "اس طریقے کے پیچھے سوچ" },
+  p: {
+    en: "Three essays on why this work is possible, how an idea becomes an undertaking, and how people could take part as Dignitas forms. You do not need them to commission work.",
+    ur: "تین مضامین: یہ کام کیوں ممکن ہے، ایک خیال منصوبہ کیسے بنتا ہے، اور Dignitas کی تشکیل میں لوگ کیسے شریک ہو سکتے ہیں۔ کام کروانے کے لیے انہیں پڑھنا ضروری نہیں۔",
+  },
+  only: { en: "This section is in English only.", ur: "یہ حصہ فی الحال صرف انگریزی میں ہے۔" },
+  plans: { en: "Founding Plans", ur: "تشکیلی منصوبے" },
+};
+function Commission() {
+  const { t } = useLocale();
+  const talk = useTalkHref();
+  return (
+    <section className="commission" id="commission" aria-labelledby="commission-title">
+      <div className="wrap">
+        <div className="commission-head">
+          <div>
+            <p className="kicker">{t(CM.kicker)}</p>
+            <h2 id="commission-title">{t(CM.h)} <em>{t(CM.em)}</em></h2>
+          </div>
+          <p>{t(CM.lead)}</p>
+        </div>
+        <dl className="commission-list">
+          {CM.types.map((w) => (
+            <div key={w.h.en}>
+              <dt>{t(w.h)}</dt>
+              <dd>{t(w.p)}</dd>
+              <dd className="commission-get"><span>{t(CM.get)}</span> {t(w.d)}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="commission-foot">
+          <p>{t(CM.note)}</p>
+          <a className="direct-alt" href={talk("need", CM.topic)} target="_blank" rel="noreferrer" data-direct="whatsapp">{t(CM.ask)}</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+function Background() {
+  const { t } = useLocale();
+  return (
+    <header className="background-head" id="background">
+      <div className="wrap">
+        <p className="kicker">{t(BG.kicker)}</p>
+        <h2>{t(BG.h)}</h2>
+        <p>{t(BG.p)} <span className="background-only">{t(BG.only)}</span> <Link className="text-link" to="/prospectus">{t(BG.plans)}</Link></p>
+      </div>
+    </header>
+  );
+}
 function Expect() {
   const { t } = useLocale();
   const talk = useTalkHref();
@@ -113,9 +189,11 @@ export function Enterprise() {
     <>
       <Head
         title="How We Work"
-        description="What to expect when you talk to Dignitas: a first conversation, an agreed scope and fee, commissioned investigation or execution, and an outcome."
+        description="What you can commission from Dignitas: resource search and qualification, commercial investigation, procurement, market development, managed execution and venture development, each with an agreed scope and fee."
       />
       <Expect />
+      <Commission />
+      <Background />
       <EnterpriseSpreads />
     </>
   );

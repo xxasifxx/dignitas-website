@@ -55,6 +55,19 @@
 .h-tile-title { display: flex; justify-content: space-between; align-items: center; font: 19px "Cormorant Garamond", Georgia, serif; }
 .h-tile-title svg { width: 15px; height: 15px; color: hsl(var(--gold)); }
 .h-tile-line { font-size: 13px; line-height: 1.5; color: hsl(var(--ivory) / .72); }
+.h-open-sub strong { display: block; font-weight: 400; font-style: italic; color: hsl(var(--ivory)); margin-bottom: 8px; }
+.h-tile { display: flex; flex-direction: column; align-items: flex-start; }
+.h-tile-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 4px 0; color: hsl(var(--gold)); font: 16px "Cormorant Garamond", Georgia, serif; text-decoration: none; border-bottom: 1px solid hsl(var(--gold) / .5); }
+.h-tile-go svg { width: 14px; height: 14px; }
+.h-tile-go:hover { color: hsl(var(--ivory)); border-color: currentColor; }
+.h-tile-go:focus-visible { outline: 2px solid hsl(var(--gold)); outline-offset: 3px; }
+.h-starts { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(200px, 1fr) 4fr; gap: 28px; align-items: baseline; margin-top: 28px; padding-top: 22px; border-top: 1px solid hsl(var(--gold) / .35); }
+.h-starts .home-kicker { margin: 0; }
+.h-starts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 36px; }
+.h-starts li { font: 17px/1.45 "Cormorant Garamond", Georgia, serif; color: hsl(var(--ivory) / .78); }
+.h-starts em { display: block; color: hsl(var(--ivory)); }
+.enterprise-site[lang="ur"] .h-starts li, .enterprise-site[lang="ur"] .h-tile-go { font-family: "Noto Nastaliq Urdu", serif; font-size: 15px; line-height: 2.1; }
+.enterprise-site[lang="ur"] .h-starts em { font-style: normal; }
 .h-desk { background: hsl(var(--background)); color: hsl(var(--foreground)); padding-block: 72px; }
 
 /* Story */
@@ -110,6 +123,8 @@
   .h-tiles { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; gap: 12px; padding-inline: 22px; scrollbar-width: none; }
   .h-tile { flex: 0 0 78%; scroll-snap-align: start; }
   .h-tile-img { aspect-ratio: 3 / 4; }
+  .h-starts { grid-template-columns: 1fr; gap: 14px; margin: 32px 22px 0; }
+  .h-starts ul { grid-template-columns: 1fr; }
 
   .story { grid-template-columns: 1fr; grid-template-rows: 44svh 1fr; }
   .story-text { padding: 30px 22px 48px; }
