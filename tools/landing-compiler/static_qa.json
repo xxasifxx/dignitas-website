@@ -1,0 +1,32 @@
+{
+  "html_files_checked": 21,
+  "image_elements_checked": 40,
+  "static_errors": [],
+  "delivery_budget_exceptions": [],
+  "pages_without_images": 7,
+  "browser_qa": "blocked: ERR_BLOCKED_BY_ADMINISTRATOR on local navigation; not visually certified",
+  "regeneration": {
+    "deterministic_html_rebuild": true,
+    "baseline_pages": 20,
+    "changed_input": "Subjects!O4 monthly receipts USD",
+    "before": 2400,
+    "after": 3000,
+    "changed_pages": [
+      "protected-growing-v2.html",
+      "protected-growing.html"
+    ],
+    "unchanged_pages": 18,
+    "new_row_test": {
+      "subject": "Greenhouse management service",
+      "new_pages": 2,
+      "total_pages": 22,
+      "new_page_visual_gaps": 2
+    },
+    "renderer_code_unchanged": true,
+    "renderer_hashes": {
+      "publish.py": "4d9163dfa8117c5d31ed6014d8e14a891a2ecb316b22714064750c81aaf3d16a",
+      "dignitas_layout_engine.py": "d6448fa8ef3c266077c82aad12a3f98529556fc37c75ba8b30975dc5defae204",
+      "style.css": "8670d737e450a0bb9b795abfdab988645922cd9e8dfa4d97129f21a90afb419d"
+    }
+  }
+}

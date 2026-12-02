@@ -1,0 +1,2264 @@
+{
+  "description": "Private layout manifests; content slots and asset briefs, not rendered or publication-ready pages",
+  "qa": {
+    "pages": 10,
+    "manifests": 20,
+    "unique_sequences": 15,
+    "distinct_openings": 7,
+    "components_used": 26,
+    "all_private": true,
+    "one_cta": true,
+    "distinct_variants": true,
+    "high_density_adjacencies": 0,
+    "opening_counts": {
+      "H_EXHIBIT": 4,
+      "H_IMM": 2,
+      "H_ARCH": 3,
+      "H_FADE": 1,
+      "H_ANALYSIS": 4,
+      "H_TYPE": 4,
+      "H_DIRECT": 2
+    },
+    "sequence_reuse_max": 2
+  },
+  "pages": [
+    {
+      "page_id": "workwear-brand",
+      "variant": 1,
+      "route": "/preview/workwear-brand",
+      "title": "Workwear brand",
+      "intent": "T10",
+      "query": "Workwear brand",
+      "recipe_id": "T10-R01",
+      "editorial_mode": "technical",
+      "record_ids": [
+        "workwear-brand"
+      ],
+      "sequence": [
+        "H_EXHIBIT",
+        "F_SEQUENCE",
+        "A_COMPARE",
+        "F_OBJECT",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_EXHIBIT",
+          "role": "opening",
+          "desktop": "One large product, part or asset with restrained annotation",
+          "mobile": "Object centered, annotation below",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Workwear brand",
+            "direction": "apparel|product|manufacturing",
+            "composition": "Clean cutout or object on neutral field",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "F_SEQUENCE",
+          "role": "explain",
+          "desktop": "Three or four purposeful images showing process, sparse captions",
+          "mobile": "Vertical process sequence",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "sequence",
+            "subject": "Workwear brand",
+            "direction": "apparel|product|manufacturing",
+            "composition": "Consistent documentary sequence, start to output",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_COMPARE",
+          "role": "decision",
+          "desktop": "Two or three options compared by responsibilities and tradeoffs",
+          "mobile": "One option at a time or stacked comparison",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "F_OBJECT",
+          "role": "feature",
+          "desktop": "Large product on quiet field, secondary details, small narrative",
+          "mobile": "Object crop then caption and text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "feature"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Workwear brand",
+            "direction": "apparel|product|manufacturing",
+            "composition": "Product detail with material qualities",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "workwear-brand",
+      "variant": 2,
+      "route": "/preview/workwear-brand?layout=2",
+      "title": "Workwear brand",
+      "intent": "T10",
+      "query": "Workwear brand",
+      "recipe_id": "T10-R02",
+      "editorial_mode": "relationship",
+      "record_ids": [
+        "workwear-brand"
+      ],
+      "sequence": [
+        "H_IMM",
+        "F_DIAGONAL",
+        "A_MATRIX",
+        "F_QUOTE",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_IMM",
+          "role": "opening",
+          "desktop": "Full-bleed photograph, typography anchored in natural negative space, 70\u201390vh",
+          "mobile": "Mobile-specific portrait crop, copy in stable dark area",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": {
+            "role": "panoramic",
+            "subject": "Workwear brand",
+            "direction": "apparel|product|manufacturing",
+            "composition": "Wide environmental image with dark left or right field",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "F_DIAGONAL",
+          "role": "narrative",
+          "desktop": "One carefully chosen diagonal or overlapping boundary; distinct complementary subjects",
+          "mobile": "Stacked with meaningful reading order",
+          "density": "medium",
+          "tone": "mixed",
+          "content_fields": [
+            "relationship"
+          ],
+          "asset_brief": {
+            "role": "multi-image",
+            "subject": "Workwear brand",
+            "direction": "apparel|product|manufacturing",
+            "composition": "Two complementary scenes with compatible edge tones",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_MATRIX",
+          "role": "decision",
+          "desktop": "Comparative allocation of ownership, capital and responsibility",
+          "mobile": "One model at a time plus comparable labels",
+          "density": "high",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "F_QUOTE",
+          "role": "rest",
+          "desktop": "One short commercial observation, ample whitespace",
+          "mobile": "Short readable text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "insight"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "preserves-enterprise",
+      "variant": 1,
+      "route": "/preview/preserves-enterprise",
+      "title": "Fruit preserves enterprise",
+      "intent": "T04",
+      "query": "Fruit preserves enterprise",
+      "recipe_id": "T04-R01",
+      "editorial_mode": "architectural",
+      "record_ids": [
+        "preserves-enterprise"
+      ],
+      "sequence": [
+        "H_ARCH",
+        "F_CUTAWAY",
+        "A_RESOURCE",
+        "F_QUOTE",
+        "A_CHECK",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_ARCH",
+          "role": "opening",
+          "desktop": "Panoramic occupied premises, restrained typography, scale visible",
+          "mobile": "Vertical environmental crop and text below",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": {
+            "role": "architectural",
+            "subject": "Fruit preserves enterprise",
+            "direction": "food|processing|product",
+            "composition": "Architecture showing productive use, not trophy building",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "F_CUTAWAY",
+          "role": "explain",
+          "desktop": "Annotated facility or process cutaway with numbered legend",
+          "mobile": "Zoomable detail or stacked accessible labels",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "technical",
+            "subject": "Fruit preserves enterprise",
+            "direction": "food|processing|product",
+            "composition": "Diagram or isometric illustration, not fake blueprint",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_RESOURCE",
+          "role": "practical",
+          "desktop": "Resource groups with purposeful equipment or component details",
+          "mobile": "Resource groups stacked, optional image",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Fruit preserves enterprise",
+            "direction": "food|processing|product",
+            "composition": "Equipment or facility details",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "F_QUOTE",
+          "role": "rest",
+          "desktop": "One short commercial observation, ample whitespace",
+          "mobile": "Short readable text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "insight"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "A_CHECK",
+          "role": "practical",
+          "desktop": "Compact practical qualification criteria in editorial columns",
+          "mobile": "Checklist in single column",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 6,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "preserves-enterprise",
+      "variant": 2,
+      "route": "/preview/preserves-enterprise?layout=2",
+      "title": "Fruit preserves enterprise",
+      "intent": "T04",
+      "query": "Fruit preserves enterprise",
+      "recipe_id": "T04-R03",
+      "editorial_mode": "editorial",
+      "record_ids": [
+        "preserves-enterprise"
+      ],
+      "sequence": [
+        "H_FADE",
+        "F_PORTRAIT",
+        "A_COMPARE",
+        "A_RESOURCE",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_FADE",
+          "role": "opening",
+          "desktop": "Large image blends into generous ivory text field; no hard split",
+          "mobile": "Photo above copy, gradient only where contrast holds",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": {
+            "role": "hero",
+            "subject": "Fruit preserves enterprise",
+            "direction": "food|processing|product",
+            "composition": "Sunlit environment with bright negative space",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "F_PORTRAIT",
+          "role": "feature",
+          "desktop": "Tall documentary crop beside narrow editorial text column",
+          "mobile": "Image then heading and prose",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "feature"
+          ],
+          "asset_brief": {
+            "role": "portrait",
+            "subject": "Fruit preserves enterprise",
+            "direction": "food|processing|product",
+            "composition": "Human or process, vertically framed",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_COMPARE",
+          "role": "decision",
+          "desktop": "Two or three options compared by responsibilities and tradeoffs",
+          "mobile": "One option at a time or stacked comparison",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "A_RESOURCE",
+          "role": "practical",
+          "desktop": "Resource groups with purposeful equipment or component details",
+          "mobile": "Resource groups stacked, optional image",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Fruit preserves enterprise",
+            "direction": "food|processing|product",
+            "composition": "Equipment or facility details",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "protected-growing",
+      "variant": 1,
+      "route": "/preview/protected-growing",
+      "title": "Protected vegetable cultivation",
+      "intent": "T05",
+      "query": "Protected vegetable cultivation",
+      "recipe_id": "T05-R01",
+      "editorial_mode": "analytical",
+      "record_ids": [
+        "protected-growing"
+      ],
+      "sequence": [
+        "H_ANALYSIS",
+        "A_CURVE",
+        "F_QUOTE",
+        "A_INPUT",
+        "A_COMPARE",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_ANALYSIS",
+          "role": "opening",
+          "desktop": "Core commercial question with one decision framework or quantitative exhibit if data exists",
+          "mobile": "Headline then single readable exhibit",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "A_CURVE",
+          "role": "decision",
+          "desktop": "One scenario curve with axes and explicit assumptions; no ornamental data",
+          "mobile": "Single responsive plot with accessible summary",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "model"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "F_QUOTE",
+          "role": "rest",
+          "desktop": "One short commercial observation, ample whitespace",
+          "mobile": "Short readable text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "insight"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "A_INPUT",
+          "role": "decision",
+          "desktop": "Small input set, resulting outputs and sensitivity",
+          "mobile": "Controls then results; no horizontal scroll",
+          "density": "high",
+          "tone": "ivory",
+          "content_fields": [
+            "model"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "A_COMPARE",
+          "role": "decision",
+          "desktop": "Two or three options compared by responsibilities and tradeoffs",
+          "mobile": "One option at a time or stacked comparison",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 6,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "protected-growing",
+      "variant": 2,
+      "route": "/preview/protected-growing?layout=2",
+      "title": "Protected vegetable cultivation",
+      "intent": "T05",
+      "query": "Protected vegetable cultivation",
+      "recipe_id": "T05-R02",
+      "editorial_mode": "editorial",
+      "record_ids": [
+        "protected-growing"
+      ],
+      "sequence": [
+        "H_TYPE",
+        "F_PORTRAIT",
+        "A_CURVE",
+        "A_RESOURCE",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_TYPE",
+          "role": "opening",
+          "desktop": "Oversized short question, generous margins, thin rule",
+          "mobile": "Text-first, compact hierarchy",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "F_PORTRAIT",
+          "role": "feature",
+          "desktop": "Tall documentary crop beside narrow editorial text column",
+          "mobile": "Image then heading and prose",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "feature"
+          ],
+          "asset_brief": {
+            "role": "portrait",
+            "subject": "Protected vegetable cultivation",
+            "direction": "agriculture|greenhouse",
+            "composition": "Human or process, vertically framed",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_CURVE",
+          "role": "decision",
+          "desktop": "One scenario curve with axes and explicit assumptions; no ornamental data",
+          "mobile": "Single responsive plot with accessible summary",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "model"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "A_RESOURCE",
+          "role": "practical",
+          "desktop": "Resource groups with purposeful equipment or component details",
+          "mobile": "Resource groups stacked, optional image",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Protected vegetable cultivation",
+            "direction": "agriculture|greenhouse",
+            "composition": "Equipment or facility details",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "equipment-fleet",
+      "variant": 1,
+      "route": "/preview/equipment-fleet",
+      "title": "Small equipment rental fleet",
+      "intent": "T12",
+      "query": "Small equipment rental fleet",
+      "recipe_id": "T12-R02",
+      "editorial_mode": "analytical",
+      "record_ids": [
+        "equipment-fleet"
+      ],
+      "sequence": [
+        "H_ANALYSIS",
+        "A_COMPARE",
+        "F_REL",
+        "D_BANDS",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_ANALYSIS",
+          "role": "opening",
+          "desktop": "Core commercial question with one decision framework or quantitative exhibit if data exists",
+          "mobile": "Headline then single readable exhibit",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "A_COMPARE",
+          "role": "decision",
+          "desktop": "Two or three options compared by responsibilities and tradeoffs",
+          "mobile": "One option at a time or stacked comparison",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "F_REL",
+          "role": "narrative",
+          "desktop": "Integrated continuous panorama of related actors, processes and outcomes",
+          "mobile": "Three ordered images with clear linking captions",
+          "density": "medium",
+          "tone": "dark",
+          "content_fields": [
+            "relationship"
+          ],
+          "asset_brief": {
+            "role": "multi-image",
+            "subject": "Small equipment rental fleet",
+            "direction": "equipment|construction",
+            "composition": "Related images illustrating a real causal relationship",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "D_BANDS",
+          "role": "discover",
+          "desktop": "Horizontal groupings of alternatives with clearly labeled bases; no unverified budget sort",
+          "mobile": "Stacked grouped lists",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "collection"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "equipment-fleet",
+      "variant": 2,
+      "route": "/preview/equipment-fleet?layout=2",
+      "title": "Small equipment rental fleet",
+      "intent": "T12",
+      "query": "Small equipment rental fleet",
+      "recipe_id": "T12-R01",
+      "editorial_mode": "architectural",
+      "record_ids": [
+        "equipment-fleet"
+      ],
+      "sequence": [
+        "H_ARCH",
+        "F_CUTAWAY",
+        "A_COMPARE",
+        "D_MOSAIC",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_ARCH",
+          "role": "opening",
+          "desktop": "Panoramic occupied premises, restrained typography, scale visible",
+          "mobile": "Vertical environmental crop and text below",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": {
+            "role": "architectural",
+            "subject": "Small equipment rental fleet",
+            "direction": "equipment|construction",
+            "composition": "Architecture showing productive use, not trophy building",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "F_CUTAWAY",
+          "role": "explain",
+          "desktop": "Annotated facility or process cutaway with numbered legend",
+          "mobile": "Zoomable detail or stacked accessible labels",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "technical",
+            "subject": "Small equipment rental fleet",
+            "direction": "equipment|construction",
+            "composition": "Diagram or isometric illustration, not fake blueprint",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_COMPARE",
+          "role": "decision",
+          "desktop": "Two or three options compared by responsibilities and tradeoffs",
+          "mobile": "One option at a time or stacked comparison",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "D_MOSAIC",
+          "role": "discover",
+          "desktop": "One dominant feature plus 2\u20134 subordinate items, staggered editorial hierarchy",
+          "mobile": "Dominant feature then compact list",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "collection"
+          ],
+          "asset_brief": {
+            "role": "collection",
+            "subject": "Small equipment rental fleet",
+            "direction": "equipment|construction",
+            "composition": "Distinct imagery for featured items",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "shared-studio",
+      "variant": 1,
+      "route": "/preview/shared-studio",
+      "title": "Shared production studios",
+      "intent": "T12",
+      "query": "Shared production studios",
+      "recipe_id": "T12-R01",
+      "editorial_mode": "architectural",
+      "record_ids": [
+        "shared-studio"
+      ],
+      "sequence": [
+        "H_ARCH",
+        "F_CUTAWAY",
+        "A_COMPARE",
+        "D_MOSAIC",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_ARCH",
+          "role": "opening",
+          "desktop": "Panoramic occupied premises, restrained typography, scale visible",
+          "mobile": "Vertical environmental crop and text below",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": {
+            "role": "architectural",
+            "subject": "Shared production studios",
+            "direction": "property|workspace|studio",
+            "composition": "Architecture showing productive use, not trophy building",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "F_CUTAWAY",
+          "role": "explain",
+          "desktop": "Annotated facility or process cutaway with numbered legend",
+          "mobile": "Zoomable detail or stacked accessible labels",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "technical",
+            "subject": "Shared production studios",
+            "direction": "property|workspace|studio",
+            "composition": "Diagram or isometric illustration, not fake blueprint",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_COMPARE",
+          "role": "decision",
+          "desktop": "Two or three options compared by responsibilities and tradeoffs",
+          "mobile": "One option at a time or stacked comparison",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "D_MOSAIC",
+          "role": "discover",
+          "desktop": "One dominant feature plus 2\u20134 subordinate items, staggered editorial hierarchy",
+          "mobile": "Dominant feature then compact list",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "collection"
+          ],
+          "asset_brief": {
+            "role": "collection",
+            "subject": "Shared production studios",
+            "direction": "property|workspace|studio",
+            "composition": "Distinct imagery for featured items",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "shared-studio",
+      "variant": 2,
+      "route": "/preview/shared-studio?layout=2",
+      "title": "Shared production studios",
+      "intent": "T12",
+      "query": "Shared production studios",
+      "recipe_id": "T12-R03",
+      "editorial_mode": "editorial",
+      "record_ids": [
+        "shared-studio"
+      ],
+      "sequence": [
+        "H_TYPE",
+        "F_PORTRAIT",
+        "A_RESOURCE",
+        "A_COMPARE",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_TYPE",
+          "role": "opening",
+          "desktop": "Oversized short question, generous margins, thin rule",
+          "mobile": "Text-first, compact hierarchy",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "F_PORTRAIT",
+          "role": "feature",
+          "desktop": "Tall documentary crop beside narrow editorial text column",
+          "mobile": "Image then heading and prose",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "feature"
+          ],
+          "asset_brief": {
+            "role": "portrait",
+            "subject": "Shared production studios",
+            "direction": "property|workspace|studio",
+            "composition": "Human or process, vertically framed",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_RESOURCE",
+          "role": "practical",
+          "desktop": "Resource groups with purposeful equipment or component details",
+          "mobile": "Resource groups stacked, optional image",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Shared production studios",
+            "direction": "property|workspace|studio",
+            "composition": "Equipment or facility details",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "A_COMPARE",
+          "role": "decision",
+          "desktop": "Two or three options compared by responsibilities and tradeoffs",
+          "mobile": "One option at a time or stacked comparison",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "machining-service",
+      "variant": 1,
+      "route": "/preview/machining-service",
+      "title": "Precision component sourcing",
+      "intent": "T11",
+      "query": "Precision component sourcing",
+      "recipe_id": "T11-R01",
+      "editorial_mode": "technical",
+      "record_ids": [
+        "machining-service"
+      ],
+      "sequence": [
+        "H_EXHIBIT",
+        "A_RESOURCE",
+        "A_CHECK",
+        "D_INDEX",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_EXHIBIT",
+          "role": "opening",
+          "desktop": "One large product, part or asset with restrained annotation",
+          "mobile": "Object centered, annotation below",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Precision component sourcing",
+            "direction": "industrial|machining|manufacturing",
+            "composition": "Clean cutout or object on neutral field",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "A_RESOURCE",
+          "role": "practical",
+          "desktop": "Resource groups with purposeful equipment or component details",
+          "mobile": "Resource groups stacked, optional image",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Precision component sourcing",
+            "direction": "industrial|machining|manufacturing",
+            "composition": "Equipment or facility details",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_CHECK",
+          "role": "practical",
+          "desktop": "Compact practical qualification criteria in editorial columns",
+          "mobile": "Checklist in single column",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "D_INDEX",
+          "role": "discover",
+          "desktop": "Compact list with optional meaningful filters, no dense grid of equal cards",
+          "mobile": "Progressive list and filter drawer",
+          "density": "high",
+          "tone": "ivory",
+          "content_fields": [
+            "collection"
+          ],
+          "asset_brief": {
+            "role": "thumbnail",
+            "subject": "Precision component sourcing",
+            "direction": "industrial|machining|manufacturing",
+            "composition": "Small crop images only where helpful",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "machining-service",
+      "variant": 2,
+      "route": "/preview/machining-service?layout=2",
+      "title": "Precision component sourcing",
+      "intent": "T11",
+      "query": "Precision component sourcing",
+      "recipe_id": "T11-R02",
+      "editorial_mode": "practical",
+      "record_ids": [
+        "machining-service"
+      ],
+      "sequence": [
+        "H_DIRECT",
+        "A_CHECK",
+        "F_OBJECT",
+        "A_RESOURCE",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_DIRECT",
+          "role": "opening",
+          "desktop": "Plain outcome-led heading and direct shared CTA; concise supporting sentence",
+          "mobile": "Same message above fold",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "A_CHECK",
+          "role": "practical",
+          "desktop": "Compact practical qualification criteria in editorial columns",
+          "mobile": "Checklist in single column",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "F_OBJECT",
+          "role": "feature",
+          "desktop": "Large product on quiet field, secondary details, small narrative",
+          "mobile": "Object crop then caption and text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "feature"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Precision component sourcing",
+            "direction": "industrial|machining|manufacturing",
+            "composition": "Product detail with material qualities",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "A_RESOURCE",
+          "role": "practical",
+          "desktop": "Resource groups with purposeful equipment or component details",
+          "mobile": "Resource groups stacked, optional image",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Precision component sourcing",
+            "direction": "industrial|machining|manufacturing",
+            "composition": "Equipment or facility details",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "software-studio",
+      "variant": 1,
+      "route": "/preview/software-studio",
+      "title": "Specialist software studio",
+      "intent": "T07",
+      "query": "Specialist software studio",
+      "recipe_id": "T07-R02",
+      "editorial_mode": "analytical",
+      "record_ids": [
+        "software-studio"
+      ],
+      "sequence": [
+        "H_ANALYSIS",
+        "A_INPUT",
+        "F_QUOTE",
+        "A_TOOL",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_ANALYSIS",
+          "role": "opening",
+          "desktop": "Core commercial question with one decision framework or quantitative exhibit if data exists",
+          "mobile": "Headline then single readable exhibit",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "A_INPUT",
+          "role": "decision",
+          "desktop": "Small input set, resulting outputs and sensitivity",
+          "mobile": "Controls then results; no horizontal scroll",
+          "density": "high",
+          "tone": "ivory",
+          "content_fields": [
+            "model"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "F_QUOTE",
+          "role": "rest",
+          "desktop": "One short commercial observation, ample whitespace",
+          "mobile": "Short readable text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "insight"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "A_TOOL",
+          "role": "practical",
+          "desktop": "Editable planning worksheet or small calculator with download option",
+          "mobile": "Stacked inputs; download optional",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "instrument"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "software-studio",
+      "variant": 2,
+      "route": "/preview/software-studio?layout=2",
+      "title": "Specialist software studio",
+      "intent": "T07",
+      "query": "Specialist software studio",
+      "recipe_id": "T07-R01",
+      "editorial_mode": "practical",
+      "record_ids": [
+        "software-studio"
+      ],
+      "sequence": [
+        "H_TYPE",
+        "A_TOOL",
+        "F_QUOTE",
+        "A_CHECK",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_TYPE",
+          "role": "opening",
+          "desktop": "Oversized short question, generous margins, thin rule",
+          "mobile": "Text-first, compact hierarchy",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "A_TOOL",
+          "role": "practical",
+          "desktop": "Editable planning worksheet or small calculator with download option",
+          "mobile": "Stacked inputs; download optional",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "instrument"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "F_QUOTE",
+          "role": "rest",
+          "desktop": "One short commercial observation, ample whitespace",
+          "mobile": "Short readable text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "insight"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "A_CHECK",
+          "role": "practical",
+          "desktop": "Compact practical qualification criteria in editorial columns",
+          "mobile": "Checklist in single column",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "science-school",
+      "variant": 1,
+      "route": "/preview/science-school",
+      "title": "Science-focused private school",
+      "intent": "T05",
+      "query": "Science-focused private school",
+      "recipe_id": "T05-R01",
+      "editorial_mode": "analytical",
+      "record_ids": [
+        "science-school"
+      ],
+      "sequence": [
+        "H_ANALYSIS",
+        "A_CURVE",
+        "F_QUOTE",
+        "A_INPUT",
+        "A_COMPARE",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_ANALYSIS",
+          "role": "opening",
+          "desktop": "Core commercial question with one decision framework or quantitative exhibit if data exists",
+          "mobile": "Headline then single readable exhibit",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "A_CURVE",
+          "role": "decision",
+          "desktop": "One scenario curve with axes and explicit assumptions; no ornamental data",
+          "mobile": "Single responsive plot with accessible summary",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "model"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "F_QUOTE",
+          "role": "rest",
+          "desktop": "One short commercial observation, ample whitespace",
+          "mobile": "Short readable text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "insight"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "A_INPUT",
+          "role": "decision",
+          "desktop": "Small input set, resulting outputs and sensitivity",
+          "mobile": "Controls then results; no horizontal scroll",
+          "density": "high",
+          "tone": "ivory",
+          "content_fields": [
+            "model"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "A_COMPARE",
+          "role": "decision",
+          "desktop": "Two or three options compared by responsibilities and tradeoffs",
+          "mobile": "One option at a time or stacked comparison",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 6,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "science-school",
+      "variant": 2,
+      "route": "/preview/science-school?layout=2",
+      "title": "Science-focused private school",
+      "intent": "T05",
+      "query": "Science-focused private school",
+      "recipe_id": "T05-R03",
+      "editorial_mode": "technical",
+      "record_ids": [
+        "science-school"
+      ],
+      "sequence": [
+        "H_EXHIBIT",
+        "A_CURVE",
+        "A_COMPARE",
+        "A_RESOURCE",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_EXHIBIT",
+          "role": "opening",
+          "desktop": "One large product, part or asset with restrained annotation",
+          "mobile": "Object centered, annotation below",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Science-focused private school",
+            "direction": "education|classroom",
+            "composition": "Clean cutout or object on neutral field",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "A_CURVE",
+          "role": "decision",
+          "desktop": "One scenario curve with axes and explicit assumptions; no ornamental data",
+          "mobile": "Single responsive plot with accessible summary",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "model"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_COMPARE",
+          "role": "decision",
+          "desktop": "Two or three options compared by responsibilities and tradeoffs",
+          "mobile": "One option at a time or stacked comparison",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "A_RESOURCE",
+          "role": "practical",
+          "desktop": "Resource groups with purposeful equipment or component details",
+          "mobile": "Resource groups stacked, optional image",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Science-focused private school",
+            "direction": "education|classroom",
+            "composition": "Equipment or facility details",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "beauty-products",
+      "variant": 1,
+      "route": "/preview/beauty-products",
+      "title": "Independent skincare brand",
+      "intent": "T10",
+      "query": "Independent skincare brand",
+      "recipe_id": "T10-R02",
+      "editorial_mode": "relationship",
+      "record_ids": [
+        "beauty-products"
+      ],
+      "sequence": [
+        "H_IMM",
+        "F_DIAGONAL",
+        "A_MATRIX",
+        "F_QUOTE",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_IMM",
+          "role": "opening",
+          "desktop": "Full-bleed photograph, typography anchored in natural negative space, 70\u201390vh",
+          "mobile": "Mobile-specific portrait crop, copy in stable dark area",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": {
+            "role": "panoramic",
+            "subject": "Independent skincare brand",
+            "direction": "beauty|product|packaging",
+            "composition": "Wide environmental image with dark left or right field",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "F_DIAGONAL",
+          "role": "narrative",
+          "desktop": "One carefully chosen diagonal or overlapping boundary; distinct complementary subjects",
+          "mobile": "Stacked with meaningful reading order",
+          "density": "medium",
+          "tone": "mixed",
+          "content_fields": [
+            "relationship"
+          ],
+          "asset_brief": {
+            "role": "multi-image",
+            "subject": "Independent skincare brand",
+            "direction": "beauty|product|packaging",
+            "composition": "Two complementary scenes with compatible edge tones",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_MATRIX",
+          "role": "decision",
+          "desktop": "Comparative allocation of ownership, capital and responsibility",
+          "mobile": "One model at a time plus comparable labels",
+          "density": "high",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "F_QUOTE",
+          "role": "rest",
+          "desktop": "One short commercial observation, ample whitespace",
+          "mobile": "Short readable text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "insight"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "beauty-products",
+      "variant": 2,
+      "route": "/preview/beauty-products?layout=2",
+      "title": "Independent skincare brand",
+      "intent": "T10",
+      "query": "Independent skincare brand",
+      "recipe_id": "T10-R01",
+      "editorial_mode": "technical",
+      "record_ids": [
+        "beauty-products"
+      ],
+      "sequence": [
+        "H_EXHIBIT",
+        "F_SEQUENCE",
+        "A_COMPARE",
+        "F_OBJECT",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_EXHIBIT",
+          "role": "opening",
+          "desktop": "One large product, part or asset with restrained annotation",
+          "mobile": "Object centered, annotation below",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Independent skincare brand",
+            "direction": "beauty|product|packaging",
+            "composition": "Clean cutout or object on neutral field",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "F_SEQUENCE",
+          "role": "explain",
+          "desktop": "Three or four purposeful images showing process, sparse captions",
+          "mobile": "Vertical process sequence",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "sequence",
+            "subject": "Independent skincare brand",
+            "direction": "beauty|product|packaging",
+            "composition": "Consistent documentary sequence, start to output",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_COMPARE",
+          "role": "decision",
+          "desktop": "Two or three options compared by responsibilities and tradeoffs",
+          "mobile": "One option at a time or stacked comparison",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "alternatives"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "F_OBJECT",
+          "role": "feature",
+          "desktop": "Large product on quiet field, secondary details, small narrative",
+          "mobile": "Object crop then caption and text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "feature"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Independent skincare brand",
+            "direction": "beauty|product|packaging",
+            "composition": "Product detail with material qualities",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "packaging-sourcing",
+      "variant": 1,
+      "route": "/preview/packaging-sourcing",
+      "title": "Custom packaging supply",
+      "intent": "T11",
+      "query": "Custom packaging supply",
+      "recipe_id": "T11-R03",
+      "editorial_mode": "supply-chain",
+      "record_ids": [
+        "packaging-sourcing"
+      ],
+      "sequence": [
+        "H_TYPE",
+        "A_MAP",
+        "A_RESOURCE",
+        "D_MOSAIC",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_TYPE",
+          "role": "opening",
+          "desktop": "Oversized short question, generous margins, thin rule",
+          "mobile": "Text-first, compact hierarchy",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "A_MAP",
+          "role": "explain",
+          "desktop": "Spatial or supply-chain relationships; map only when geography is supported",
+          "mobile": "Accessible linear flow summary",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "relationship"
+          ],
+          "asset_brief": {
+            "role": "technical",
+            "subject": "Custom packaging supply",
+            "direction": "packaging|product|manufacturing",
+            "composition": "Technical map or flow artwork, not inferred trade volumes",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "A_RESOURCE",
+          "role": "practical",
+          "desktop": "Resource groups with purposeful equipment or component details",
+          "mobile": "Resource groups stacked, optional image",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Custom packaging supply",
+            "direction": "packaging|product|manufacturing",
+            "composition": "Equipment or facility details",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "D_MOSAIC",
+          "role": "discover",
+          "desktop": "One dominant feature plus 2\u20134 subordinate items, staggered editorial hierarchy",
+          "mobile": "Dominant feature then compact list",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "collection"
+          ],
+          "asset_brief": {
+            "role": "collection",
+            "subject": "Custom packaging supply",
+            "direction": "packaging|product|manufacturing",
+            "composition": "Distinct imagery for featured items",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    },
+    {
+      "page_id": "packaging-sourcing",
+      "variant": 2,
+      "route": "/preview/packaging-sourcing?layout=2",
+      "title": "Custom packaging supply",
+      "intent": "T11",
+      "query": "Custom packaging supply",
+      "recipe_id": "T11-R02",
+      "editorial_mode": "practical",
+      "record_ids": [
+        "packaging-sourcing"
+      ],
+      "sequence": [
+        "H_DIRECT",
+        "A_CHECK",
+        "F_OBJECT",
+        "A_RESOURCE",
+        "CLOSE"
+      ],
+      "spreads": [
+        {
+          "order": 1,
+          "component_id": "H_DIRECT",
+          "role": "opening",
+          "desktop": "Plain outcome-led heading and direct shared CTA; concise supporting sentence",
+          "mobile": "Same message above fold",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 2,
+          "component_id": "A_CHECK",
+          "role": "practical",
+          "desktop": "Compact practical qualification criteria in editorial columns",
+          "mobile": "Checklist in single column",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": null,
+          "content_status": "draft_required"
+        },
+        {
+          "order": 3,
+          "component_id": "F_OBJECT",
+          "role": "feature",
+          "desktop": "Large product on quiet field, secondary details, small narrative",
+          "mobile": "Object crop then caption and text",
+          "density": "low",
+          "tone": "ivory",
+          "content_fields": [
+            "feature"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Custom packaging supply",
+            "direction": "packaging|product|manufacturing",
+            "composition": "Product detail with material qualities",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 4,
+          "component_id": "A_RESOURCE",
+          "role": "practical",
+          "desktop": "Resource groups with purposeful equipment or component details",
+          "mobile": "Resource groups stacked, optional image",
+          "density": "medium",
+          "tone": "ivory",
+          "content_fields": [
+            "operations"
+          ],
+          "asset_brief": {
+            "role": "object",
+            "subject": "Custom packaging supply",
+            "direction": "packaging|product|manufacturing",
+            "composition": "Equipment or facility details",
+            "provenance": "illustrative_pending_asset",
+            "mobile_crop_required": true
+          },
+          "content_status": "draft_required"
+        },
+        {
+          "order": 5,
+          "component_id": "CLOSE",
+          "role": "close",
+          "desktop": "Single common CTA and optional illustrative opening messages",
+          "mobile": "Single CTA, short text, accessible link",
+          "density": "low",
+          "tone": "dark",
+          "content_fields": [
+            "headline"
+          ],
+          "asset_brief": null,
+          "content_status": "shared_contact"
+        }
+      ],
+      "publication_status": "private_prototype_only",
+      "indexable": false,
+      "commercial_cta": "Start a conversation",
+      "evidence_status": "catalogue_precedent_only; commercial copy/models still to be authored"
+    }
+  ]
+}

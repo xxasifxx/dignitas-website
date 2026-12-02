@@ -1,0 +1,892 @@
+{
+  "manifest_qa": {
+    "pages": 10,
+    "manifests": 20,
+    "unique_sequences": 15,
+    "distinct_openings": 7,
+    "components_used": 26,
+    "all_private": true,
+    "one_cta": true,
+    "distinct_variants": true,
+    "high_density_adjacencies": 0,
+    "opening_counts": {
+      "H_EXHIBIT": 4,
+      "H_IMM": 2,
+      "H_ARCH": 3,
+      "H_FADE": 1,
+      "H_ANALYSIS": 4,
+      "H_TYPE": 4,
+      "H_DIRECT": 2
+    },
+    "sequence_reuse_max": 2
+  },
+  "pages": [
+    {
+      "file": "workwear-brand.html",
+      "id": "workwear-brand",
+      "variant": 1,
+      "recipe": "T10-R01",
+      "sequence": [
+        "H_EXHIBIT",
+        "F_SEQUENCE",
+        "A_COMPARE",
+        "F_OBJECT",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "H_EXHIBIT",
+          "asset_id": "pattern-cutting-3",
+          "family": "pattern-cutting",
+          "role": "object",
+          "path": "assets/pattern-cutting-3-760.webp",
+          "width": 760,
+          "bytes": 19090,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_SEQUENCE",
+          "asset_id": "garment-workshop-1",
+          "family": "garment-workshop",
+          "role": "sequence",
+          "path": "assets/garment-workshop-1-665.webp",
+          "width": 665,
+          "bytes": 12840,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_SEQUENCE",
+          "asset_id": "rw-textile-materials",
+          "family": "rw-textile-materials",
+          "role": "sequence",
+          "path": "assets/rw-textile-materials-800.webp",
+          "width": 800,
+          "bytes": 16380,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_SEQUENCE",
+          "asset_id": "utility-jacket-2",
+          "family": "utility-jacket",
+          "role": "sequence",
+          "path": "assets/utility-jacket-2-433.webp",
+          "width": 433,
+          "bytes": 8264,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_OBJECT",
+          "asset_id": "pattern-cutting-4",
+          "family": "pattern-cutting",
+          "role": "object",
+          "path": "assets/pattern-cutting-4-800.webp",
+          "width": 800,
+          "bytes": 14206,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 70780,
+      "sha256": "088738a076110048582a3ed692c87445fc4f59815929eb4f4cd2dcccb4077b97"
+    },
+    {
+      "file": "workwear-brand-v2.html",
+      "id": "workwear-brand",
+      "variant": 2,
+      "recipe": "T10-R02",
+      "sequence": [
+        "H_IMM",
+        "F_DIAGONAL",
+        "A_MATRIX",
+        "F_QUOTE",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "H_IMM",
+          "asset_id": "garment-hero",
+          "family": "garment-hero",
+          "role": "panoramic",
+          "path": "assets/garment-hero-1440.webp",
+          "width": 1440,
+          "bytes": 41110,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_DIAGONAL",
+          "asset_id": "garment-workshop-1",
+          "family": "garment-workshop",
+          "role": "multi-image",
+          "path": "assets/garment-workshop-1-665.webp",
+          "width": 665,
+          "bytes": 12840,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_DIAGONAL",
+          "asset_id": "pattern-cutting-2",
+          "family": "pattern-cutting",
+          "role": "multi-image",
+          "path": "assets/pattern-cutting-2-433.webp",
+          "width": 433,
+          "bytes": 19824,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_DIAGONAL",
+          "asset_id": "rw-textile-materials",
+          "family": "rw-textile-materials",
+          "role": "multi-image",
+          "path": "assets/rw-textile-materials-800.webp",
+          "width": 800,
+          "bytes": 16380,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 90154,
+      "sha256": "4b2e08b63f5fbca296596b5658229ec10051caf1ed7ed8c09a5422051ca8185c"
+    },
+    {
+      "file": "preserves-enterprise.html",
+      "id": "preserves-enterprise",
+      "variant": 1,
+      "recipe": "T04-R01",
+      "sequence": [
+        "H_ARCH",
+        "F_CUTAWAY",
+        "A_RESOURCE",
+        "F_QUOTE",
+        "A_CHECK",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "A_RESOURCE",
+          "asset_id": "preserves",
+          "family": "preserves",
+          "role": "object",
+          "path": "assets/preserves-800.webp",
+          "width": 800,
+          "bytes": 53062,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 53062,
+      "sha256": "da36b63ab8f8819339b6ce5e98494f5d2b775f171ccc5c64495cf9935f6d12ca"
+    },
+    {
+      "file": "preserves-enterprise-v2.html",
+      "id": "preserves-enterprise",
+      "variant": 2,
+      "recipe": "T04-R03",
+      "sequence": [
+        "H_FADE",
+        "F_PORTRAIT",
+        "A_COMPARE",
+        "A_RESOURCE",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "H_FADE",
+          "asset_id": "preserves",
+          "family": "preserves",
+          "role": "hero",
+          "path": "assets/preserves-1440.webp",
+          "width": 1440,
+          "bytes": 115978,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_PORTRAIT",
+          "asset_id": "food-processing-1",
+          "family": "food-processing",
+          "role": "portrait",
+          "path": "assets/food-processing-1-418.webp",
+          "width": 418,
+          "bytes": 19276,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "A_RESOURCE",
+          "asset_id": "rw-dairy-products",
+          "family": "rw-dairy-products",
+          "role": "object",
+          "path": "assets/rw-dairy-products-800.webp",
+          "width": 800,
+          "bytes": 8274,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 143528,
+      "sha256": "840d8b092629a7e61586226873a3b6caf909de2e08c46a2293180f7492733829"
+    },
+    {
+      "file": "protected-growing.html",
+      "id": "protected-growing",
+      "variant": 1,
+      "recipe": "T05-R01",
+      "sequence": [
+        "H_ANALYSIS",
+        "A_CURVE",
+        "F_QUOTE",
+        "A_INPUT",
+        "A_COMPARE",
+        "CLOSE"
+      ],
+      "images": [],
+      "desktop_image_bytes": 0,
+      "sha256": "7a43bffb3a41ba2e6d02eac69134973683f3837289c8b49aaada0539d1ffe558"
+    },
+    {
+      "file": "protected-growing-v2.html",
+      "id": "protected-growing",
+      "variant": 2,
+      "recipe": "T05-R02",
+      "sequence": [
+        "H_TYPE",
+        "F_PORTRAIT",
+        "A_CURVE",
+        "A_RESOURCE",
+        "CLOSE"
+      ],
+      "images": [],
+      "desktop_image_bytes": 0,
+      "sha256": "1d6e309d2ab2005487c81c1c76bd52a78a227f4350a88d548e618369cc2da0d3"
+    },
+    {
+      "file": "equipment-fleet.html",
+      "id": "equipment-fleet",
+      "variant": 1,
+      "recipe": "T12-R02",
+      "sequence": [
+        "H_ANALYSIS",
+        "A_COMPARE",
+        "F_REL",
+        "D_BANDS",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "F_REL",
+          "asset_id": "equipment",
+          "family": "equipment",
+          "role": "multi-image",
+          "path": "assets/equipment-800.webp",
+          "width": 800,
+          "bytes": 65640,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_REL",
+          "asset_id": "rw-equipment-a",
+          "family": "rw-equipment",
+          "role": "multi-image",
+          "path": "assets/rw-equipment-a-800.webp",
+          "width": 800,
+          "bytes": 51940,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_REL",
+          "asset_id": "industrial-pump-1",
+          "family": "industrial-pump",
+          "role": "multi-image",
+          "path": "assets/industrial-pump-1-396.webp",
+          "width": 396,
+          "bytes": 12310,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 129890,
+      "sha256": "0ebe3a18ab7433fbd852696e7387d1155b0a50aecce808edeaf77b6daea9a6d5"
+    },
+    {
+      "file": "equipment-fleet-v2.html",
+      "id": "equipment-fleet",
+      "variant": 2,
+      "recipe": "T12-R01",
+      "sequence": [
+        "H_ARCH",
+        "F_CUTAWAY",
+        "A_COMPARE",
+        "D_MOSAIC",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "H_ARCH",
+          "asset_id": "warehouse",
+          "family": "warehouse",
+          "role": "architectural",
+          "path": "assets/warehouse-1440.webp",
+          "width": 1440,
+          "bytes": 120834,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "D_MOSAIC",
+          "asset_id": "property-hero",
+          "family": "property-hero",
+          "role": "collection",
+          "path": "assets/property-hero-800.webp",
+          "width": 800,
+          "bytes": 81598,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 202432,
+      "sha256": "a0aa5dd3f598f5e575e1546003bd4f3d86311192170fbae696d0a9b2bc12df1f"
+    },
+    {
+      "file": "shared-studio.html",
+      "id": "shared-studio",
+      "variant": 1,
+      "recipe": "T12-R01",
+      "sequence": [
+        "H_ARCH",
+        "F_CUTAWAY",
+        "A_COMPARE",
+        "D_MOSAIC",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "H_ARCH",
+          "asset_id": "property-hero",
+          "family": "property-hero",
+          "role": "architectural",
+          "path": "assets/property-hero-1440.webp",
+          "width": 1440,
+          "bytes": 133344,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_CUTAWAY",
+          "asset_id": "workspace-cutaway-2",
+          "family": "workspace-cutaway",
+          "role": "technical",
+          "path": "assets/workspace-cutaway-2-433.webp",
+          "width": 433,
+          "bytes": 34940,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "D_MOSAIC",
+          "asset_id": "equipment",
+          "family": "equipment",
+          "role": "collection",
+          "path": "assets/equipment-800.webp",
+          "width": 800,
+          "bytes": 65640,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "D_MOSAIC",
+          "asset_id": "office",
+          "family": "office",
+          "role": "collection",
+          "path": "assets/office-800.webp",
+          "width": 800,
+          "bytes": 33372,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 267296,
+      "sha256": "b5165555c0622c3406012180d98cdf8d40d0a31ad2d6f0954a074bc19864cd72"
+    },
+    {
+      "file": "shared-studio-v2.html",
+      "id": "shared-studio",
+      "variant": 2,
+      "recipe": "T12-R03",
+      "sequence": [
+        "H_TYPE",
+        "F_PORTRAIT",
+        "A_RESOURCE",
+        "A_COMPARE",
+        "CLOSE"
+      ],
+      "images": [],
+      "desktop_image_bytes": 0,
+      "sha256": "26a0d09edb977e085d0e015fcf1f2dfc2e9bb62e2f4d547750eaad1ebb1dbc18"
+    },
+    {
+      "file": "machining-service.html",
+      "id": "machining-service",
+      "variant": 1,
+      "recipe": "T11-R01",
+      "sequence": [
+        "H_EXHIBIT",
+        "A_RESOURCE",
+        "A_CHECK",
+        "D_INDEX",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "H_EXHIBIT",
+          "asset_id": "components",
+          "family": "components",
+          "role": "object",
+          "path": "assets/components-1440.webp",
+          "width": 1440,
+          "bytes": 48642,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "A_RESOURCE",
+          "asset_id": "rw-components",
+          "family": "rw-components",
+          "role": "object",
+          "path": "assets/rw-components-800.webp",
+          "width": 800,
+          "bytes": 12188,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "D_INDEX",
+          "asset_id": "rw-beauty-a",
+          "family": "rw-beauty",
+          "role": "thumbnail",
+          "path": "assets/rw-beauty-a-800.webp",
+          "width": 800,
+          "bytes": 43378,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "D_INDEX",
+          "asset_id": "equipment",
+          "family": "equipment",
+          "role": "thumbnail",
+          "path": "assets/equipment-800.webp",
+          "width": 800,
+          "bytes": 65640,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "D_INDEX",
+          "asset_id": "rw-packaging-a",
+          "family": "rw-packaging",
+          "role": "thumbnail",
+          "path": "assets/rw-packaging-a-800.webp",
+          "width": 800,
+          "bytes": 9736,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 179584,
+      "sha256": "d7288e1c41c2937327673d9639adb941034d391c959e1723c43404d569641d14"
+    },
+    {
+      "file": "machining-service-v2.html",
+      "id": "machining-service",
+      "variant": 2,
+      "recipe": "T11-R02",
+      "sequence": [
+        "H_DIRECT",
+        "A_CHECK",
+        "F_OBJECT",
+        "A_RESOURCE",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "F_OBJECT",
+          "asset_id": "components",
+          "family": "components",
+          "role": "object",
+          "path": "assets/components-800.webp",
+          "width": 800,
+          "bytes": 21138,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "A_RESOURCE",
+          "asset_id": "rw-components",
+          "family": "rw-components",
+          "role": "object",
+          "path": "assets/rw-components-800.webp",
+          "width": 800,
+          "bytes": 12188,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 33326,
+      "sha256": "7333993779f1fb1d1ac3c998ace683731a3f181bc108d42f879120659fa08b19"
+    },
+    {
+      "file": "software-studio.html",
+      "id": "software-studio",
+      "variant": 1,
+      "recipe": "T07-R02",
+      "sequence": [
+        "H_ANALYSIS",
+        "A_INPUT",
+        "F_QUOTE",
+        "A_TOOL",
+        "CLOSE"
+      ],
+      "images": [],
+      "desktop_image_bytes": 0,
+      "sha256": "24cf755636a2d4339bc13c34c01bde66154a5eef844983d2fa53fa881097ee7a"
+    },
+    {
+      "file": "software-studio-v2.html",
+      "id": "software-studio",
+      "variant": 2,
+      "recipe": "T07-R01",
+      "sequence": [
+        "H_TYPE",
+        "A_TOOL",
+        "F_QUOTE",
+        "A_CHECK",
+        "CLOSE"
+      ],
+      "images": [],
+      "desktop_image_bytes": 0,
+      "sha256": "7de2a511f266921c5cefd3b882665a09f73916393be7eef06edb4b1e5b8dbbbe"
+    },
+    {
+      "file": "science-school.html",
+      "id": "science-school",
+      "variant": 1,
+      "recipe": "T05-R01",
+      "sequence": [
+        "H_ANALYSIS",
+        "A_CURVE",
+        "F_QUOTE",
+        "A_INPUT",
+        "A_COMPARE",
+        "CLOSE"
+      ],
+      "images": [],
+      "desktop_image_bytes": 0,
+      "sha256": "14d55a77fefc9c5d75f07a0a69796116eb0b3d3c6a16057079c3ebf5a1bdfcd4"
+    },
+    {
+      "file": "science-school-v2.html",
+      "id": "science-school",
+      "variant": 2,
+      "recipe": "T05-R03",
+      "sequence": [
+        "H_EXHIBIT",
+        "A_CURVE",
+        "A_COMPARE",
+        "A_RESOURCE",
+        "CLOSE"
+      ],
+      "images": [],
+      "desktop_image_bytes": 0,
+      "sha256": "d5a332da65ef110cdf194e646658b2f069a63b45a6b55c733a39ebb01f450ffb"
+    },
+    {
+      "file": "beauty-products.html",
+      "id": "beauty-products",
+      "variant": 1,
+      "recipe": "T10-R02",
+      "sequence": [
+        "H_IMM",
+        "F_DIAGONAL",
+        "A_MATRIX",
+        "F_QUOTE",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "F_DIAGONAL",
+          "asset_id": "rw-beauty-a",
+          "family": "rw-beauty",
+          "role": "multi-image",
+          "path": "assets/rw-beauty-a-800.webp",
+          "width": 800,
+          "bytes": 43378,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_DIAGONAL",
+          "asset_id": "skincare",
+          "family": "skincare",
+          "role": "multi-image",
+          "path": "assets/skincare-800.webp",
+          "width": 800,
+          "bytes": 62260,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_DIAGONAL",
+          "asset_id": "packaging",
+          "family": "packaging",
+          "role": "multi-image",
+          "path": "assets/packaging-800.webp",
+          "width": 800,
+          "bytes": 17930,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 123568,
+      "sha256": "b8fa31686b4d46914f3bb0bbf3956f16560412e49720e18933abbaa455d4b665"
+    },
+    {
+      "file": "beauty-products-v2.html",
+      "id": "beauty-products",
+      "variant": 2,
+      "recipe": "T10-R01",
+      "sequence": [
+        "H_EXHIBIT",
+        "F_SEQUENCE",
+        "A_COMPARE",
+        "F_OBJECT",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "H_EXHIBIT",
+          "asset_id": "rw-beauty-a",
+          "family": "rw-beauty",
+          "role": "object",
+          "path": "assets/rw-beauty-a-896.webp",
+          "width": 896,
+          "bytes": 55772,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_SEQUENCE",
+          "asset_id": "skincare",
+          "family": "skincare",
+          "role": "sequence",
+          "path": "assets/skincare-800.webp",
+          "width": 800,
+          "bytes": 62260,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_SEQUENCE",
+          "asset_id": "packaging",
+          "family": "packaging",
+          "role": "sequence",
+          "path": "assets/packaging-800.webp",
+          "width": 800,
+          "bytes": 17930,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "F_OBJECT",
+          "asset_id": "rw-beauty-b",
+          "family": "rw-beauty",
+          "role": "object",
+          "path": "assets/rw-beauty-b-800.webp",
+          "width": 800,
+          "bytes": 37714,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 173676,
+      "sha256": "c22e3267082e218d2875993601cf6738a091f8dc672665a1d8a9887a601c68f4"
+    },
+    {
+      "file": "packaging-sourcing.html",
+      "id": "packaging-sourcing",
+      "variant": 1,
+      "recipe": "T11-R03",
+      "sequence": [
+        "H_TYPE",
+        "A_MAP",
+        "A_RESOURCE",
+        "D_MOSAIC",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "A_RESOURCE",
+          "asset_id": "rw-packaging-a",
+          "family": "rw-packaging",
+          "role": "object",
+          "path": "assets/rw-packaging-a-800.webp",
+          "width": 800,
+          "bytes": 9736,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "D_MOSAIC",
+          "asset_id": "rw-beauty-a",
+          "family": "rw-beauty",
+          "role": "collection",
+          "path": "assets/rw-beauty-a-800.webp",
+          "width": 800,
+          "bytes": 43378,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "D_MOSAIC",
+          "asset_id": "preserves",
+          "family": "preserves",
+          "role": "collection",
+          "path": "assets/preserves-800.webp",
+          "width": 800,
+          "bytes": 53062,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "D_MOSAIC",
+          "asset_id": "garment-workshop-1",
+          "family": "garment-workshop",
+          "role": "collection",
+          "path": "assets/garment-workshop-1-665.webp",
+          "width": 665,
+          "bytes": 12840,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 119016,
+      "sha256": "fe724626f8e22e031a87bd8eb6e5ebcbcfd1c1756d96201e16eb0f33be5fe1a1"
+    },
+    {
+      "file": "packaging-sourcing-v2.html",
+      "id": "packaging-sourcing",
+      "variant": 2,
+      "recipe": "T11-R02",
+      "sequence": [
+        "H_DIRECT",
+        "A_CHECK",
+        "F_OBJECT",
+        "A_RESOURCE",
+        "CLOSE"
+      ],
+      "images": [
+        {
+          "component": "F_OBJECT",
+          "asset_id": "rw-packaging-a",
+          "family": "rw-packaging",
+          "role": "object",
+          "path": "assets/rw-packaging-a-800.webp",
+          "width": 800,
+          "bytes": 9736,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        },
+        {
+          "component": "A_RESOURCE",
+          "asset_id": "packaging",
+          "family": "packaging",
+          "role": "object",
+          "path": "assets/packaging-800.webp",
+          "width": 800,
+          "bytes": 17930,
+          "topic_match_rule": "subject-tag overlap; asset role match"
+        }
+      ],
+      "desktop_image_bytes": 27666,
+      "sha256": "5d20ab6b3a7b95d000f2efbfb65621622e4f6ba7d70cf42cb1fc11af1088f965"
+    }
+  ],
+  "visual_gaps": [
+    {
+      "page_id": "preserves-enterprise",
+      "variant": 1,
+      "component": "H_ARCH",
+      "role": "architectural",
+      "subject": "Fruit preserves enterprise"
+    },
+    {
+      "page_id": "preserves-enterprise",
+      "variant": 1,
+      "component": "F_CUTAWAY",
+      "role": "technical",
+      "subject": "Fruit preserves enterprise"
+    },
+    {
+      "page_id": "protected-growing",
+      "variant": 2,
+      "component": "F_PORTRAIT",
+      "role": "portrait",
+      "subject": "Protected vegetable cultivation"
+    },
+    {
+      "page_id": "protected-growing",
+      "variant": 2,
+      "component": "A_RESOURCE",
+      "role": "object",
+      "subject": "Protected vegetable cultivation"
+    },
+    {
+      "page_id": "equipment-fleet",
+      "variant": 2,
+      "component": "F_CUTAWAY",
+      "role": "technical",
+      "subject": "Small equipment rental fleet"
+    },
+    {
+      "page_id": "shared-studio",
+      "variant": 2,
+      "component": "F_PORTRAIT",
+      "role": "portrait",
+      "subject": "Shared production studios"
+    },
+    {
+      "page_id": "shared-studio",
+      "variant": 2,
+      "component": "A_RESOURCE",
+      "role": "object",
+      "subject": "Shared production studios"
+    },
+    {
+      "page_id": "science-school",
+      "variant": 2,
+      "component": "H_EXHIBIT",
+      "role": "object",
+      "subject": "Science-focused private school"
+    },
+    {
+      "page_id": "science-school",
+      "variant": 2,
+      "component": "A_RESOURCE",
+      "role": "object",
+      "subject": "Science-focused private school"
+    },
+    {
+      "page_id": "beauty-products",
+      "variant": 1,
+      "component": "H_IMM",
+      "role": "panoramic",
+      "subject": "Independent skincare brand"
+    },
+    {
+      "page_id": "beauty-products",
+      "variant": 2,
+      "component": "F_SEQUENCE",
+      "role": "sequence",
+      "subject": "Independent skincare brand"
+    }
+  ],
+  "rendered_components": {
+    "H_EXHIBIT": 4,
+    "F_SEQUENCE": 2,
+    "A_COMPARE": 10,
+    "F_OBJECT": 4,
+    "CLOSE": 20,
+    "H_IMM": 2,
+    "F_DIAGONAL": 2,
+    "A_MATRIX": 2,
+    "F_QUOTE": 7,
+    "H_ARCH": 3,
+    "F_CUTAWAY": 3,
+    "A_RESOURCE": 9,
+    "A_CHECK": 5,
+    "H_FADE": 1,
+    "F_PORTRAIT": 3,
+    "H_ANALYSIS": 4,
+    "A_CURVE": 4,
+    "A_INPUT": 3,
+    "H_TYPE": 4,
+    "F_REL": 1,
+    "D_BANDS": 1,
+    "D_MOSAIC": 3,
+    "D_INDEX": 1,
+    "H_DIRECT": 2,
+    "A_TOOL": 2,
+    "A_MAP": 1
+  },
+  "optimized_asset_count": 61,
+  "max_desktop_image_bytes": 267296,
+  "all_private": true,
+  "all_referenced_assets_exist": true
+}

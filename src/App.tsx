@@ -26,6 +26,8 @@ import { disposition, PREVIEW_ROUTES } from "./enterprise/routes";
 import "./enterprise/site.css";
 import "./enterprise/atlas.css";
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+// Draft landings exist only in the editing preview; the published build drops this import and its data.
+const LandingPreview = import.meta.env.DEV ? lazy(() => import("./landing/Preview")) : null;
 const queryClient = new QueryClient();
 function ContactEntry() {
   const { search } = useLocation();
@@ -71,6 +73,9 @@ export default function App() {
               <Route path="contact" element={<ContactEntry />} />
               <Route path="participate" element={<Participate />} />
               <Route path="founding" element={<Founding />} />
+              {LandingPreview && (
+                <Route path="preview/*" element={<Suspense fallback={null}><LandingPreview /></Suspense>} />
+              )}
               <Route path="*" element={<RetiredRoute />} />
             </Route>
           </Routes>

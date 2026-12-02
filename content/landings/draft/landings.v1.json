@@ -1,0 +1,2772 @@
+{
+ "schemaVersion": 1,
+ "assets": {
+  "components": {
+   "family": "components",
+   "alt": "Machined components",
+   "width": 1440,
+   "height": 960,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/components-400.webp"
+    },
+    {
+     "width": 480,
+     "path": "site/assets/components-480.webp"
+    },
+    {
+     "width": 768,
+     "path": "site/assets/components-768.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/components-800.webp"
+    },
+    {
+     "width": 1440,
+     "path": "site/assets/components-1440.webp"
+    }
+   ]
+  },
+  "equipment": {
+   "family": "equipment",
+   "alt": "Earthmoving equipment",
+   "width": 1440,
+   "height": 960,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/equipment-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/equipment-800.webp"
+    }
+   ]
+  },
+  "food-processing-1": {
+   "family": "food-processing",
+   "alt": "Food processing operations",
+   "width": 418,
+   "height": 467,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/food-processing-1-400.webp"
+    },
+    {
+     "width": 418,
+     "path": "site/assets/food-processing-1-418.webp"
+    }
+   ]
+  },
+  "garment-hero": {
+   "family": "garment-hero",
+   "alt": "Garment cutting studio",
+   "width": 1440,
+   "height": 810,
+   "focal": "right",
+   "tone": "dark",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 480,
+     "path": "site/assets/garment-hero-480.webp"
+    },
+    {
+     "width": 768,
+     "path": "site/assets/garment-hero-768.webp"
+    },
+    {
+     "width": 1440,
+     "path": "site/assets/garment-hero-1440.webp"
+    }
+   ]
+  },
+  "garment-workshop-1": {
+   "family": "garment-workshop",
+   "alt": "Garment production",
+   "width": 665,
+   "height": 459,
+   "focal": "right",
+   "tone": "dark",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/garment-workshop-1-400.webp"
+    },
+    {
+     "width": 665,
+     "path": "site/assets/garment-workshop-1-665.webp"
+    }
+   ]
+  },
+  "industrial-pump-1": {
+   "family": "industrial-pump",
+   "alt": "Industrial pump assembly",
+   "width": 396,
+   "height": 467,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 396,
+     "path": "site/assets/industrial-pump-1-396.webp"
+    }
+   ]
+  },
+  "office": {
+   "family": "office",
+   "alt": "Professional collaboration",
+   "width": 1440,
+   "height": 810,
+   "focal": "left",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/office-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/office-800.webp"
+    }
+   ]
+  },
+  "packaging": {
+   "family": "packaging",
+   "alt": "Packaging formats",
+   "width": 1440,
+   "height": 960,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/packaging-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/packaging-800.webp"
+    }
+   ]
+  },
+  "pattern-cutting-2": {
+   "family": "pattern-cutting",
+   "alt": "Pattern and textile materials",
+   "width": 433,
+   "height": 435,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/pattern-cutting-2-400.webp"
+    },
+    {
+     "width": 433,
+     "path": "site/assets/pattern-cutting-2-433.webp"
+    }
+   ]
+  },
+  "pattern-cutting-3": {
+   "family": "pattern-cutting",
+   "alt": "Pattern and textile materials",
+   "width": 760,
+   "height": 247,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 480,
+     "path": "site/assets/pattern-cutting-3-480.webp"
+    },
+    {
+     "width": 760,
+     "path": "site/assets/pattern-cutting-3-760.webp"
+    }
+   ]
+  },
+  "pattern-cutting-4": {
+   "family": "pattern-cutting",
+   "alt": "Pattern and textile materials",
+   "width": 800,
+   "height": 236,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/pattern-cutting-4-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/pattern-cutting-4-800.webp"
+    }
+   ]
+  },
+  "preserves": {
+   "family": "preserves",
+   "alt": "Preserves filling line",
+   "width": 1440,
+   "height": 1080,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/preserves-400.webp"
+    },
+    {
+     "width": 480,
+     "path": "site/assets/preserves-480.webp"
+    },
+    {
+     "width": 768,
+     "path": "site/assets/preserves-768.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/preserves-800.webp"
+    },
+    {
+     "width": 1440,
+     "path": "site/assets/preserves-1440.webp"
+    }
+   ]
+  },
+  "property-hero": {
+   "family": "property-hero",
+   "alt": "Adapted commercial premises",
+   "width": 1440,
+   "height": 960,
+   "focal": "right",
+   "tone": "dark",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/property-hero-400.webp"
+    },
+    {
+     "width": 480,
+     "path": "site/assets/property-hero-480.webp"
+    },
+    {
+     "width": 768,
+     "path": "site/assets/property-hero-768.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/property-hero-800.webp"
+    },
+    {
+     "width": 1440,
+     "path": "site/assets/property-hero-1440.webp"
+    }
+   ]
+  },
+  "rw-beauty-a": {
+   "family": "rw-beauty",
+   "alt": "Unbranded skincare packaging",
+   "width": 896,
+   "height": 1120,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/rw-beauty-a-400.webp"
+    },
+    {
+     "width": 480,
+     "path": "site/assets/rw-beauty-a-480.webp"
+    },
+    {
+     "width": 768,
+     "path": "site/assets/rw-beauty-a-768.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/rw-beauty-a-800.webp"
+    },
+    {
+     "width": 896,
+     "path": "site/assets/rw-beauty-a-896.webp"
+    }
+   ]
+  },
+  "rw-beauty-b": {
+   "family": "rw-beauty",
+   "alt": "Amber skincare bottle and carton",
+   "width": 896,
+   "height": 1120,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/rw-beauty-b-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/rw-beauty-b-800.webp"
+    }
+   ]
+  },
+  "rw-components": {
+   "family": "rw-components",
+   "alt": "Machined metal components",
+   "width": 1248,
+   "height": 832,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/rw-components-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/rw-components-800.webp"
+    }
+   ]
+  },
+  "rw-dairy-products": {
+   "family": "rw-dairy-products",
+   "alt": "Milk, yogurt and cheese",
+   "width": 1248,
+   "height": 832,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/rw-dairy-products-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/rw-dairy-products-800.webp"
+    }
+   ]
+  },
+  "rw-equipment-a": {
+   "family": "rw-equipment",
+   "alt": "Earthmoving equipment in a yard",
+   "width": 1248,
+   "height": 832,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/rw-equipment-a-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/rw-equipment-a-800.webp"
+    }
+   ]
+  },
+  "rw-packaging-a": {
+   "family": "rw-packaging",
+   "alt": "Unbranded cartons and bottle",
+   "width": 1248,
+   "height": 832,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/rw-packaging-a-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/rw-packaging-a-800.webp"
+    }
+   ]
+  },
+  "rw-textile-materials": {
+   "family": "rw-textile-materials",
+   "alt": "Fabric, pattern and thread",
+   "width": 1248,
+   "height": 832,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/rw-textile-materials-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/rw-textile-materials-800.webp"
+    }
+   ]
+  },
+  "skincare": {
+   "family": "skincare",
+   "alt": "Skincare product concept",
+   "width": 1122,
+   "height": 1402,
+   "focal": "center",
+   "tone": "dark",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/skincare-400.webp"
+    },
+    {
+     "width": 800,
+     "path": "site/assets/skincare-800.webp"
+    }
+   ]
+  },
+  "utility-jacket-2": {
+   "family": "utility-jacket",
+   "alt": "Finished workwear",
+   "width": 433,
+   "height": 435,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/utility-jacket-2-400.webp"
+    },
+    {
+     "width": 433,
+     "path": "site/assets/utility-jacket-2-433.webp"
+    }
+   ]
+  },
+  "warehouse": {
+   "family": "warehouse",
+   "alt": "Distribution facility",
+   "width": 1440,
+   "height": 810,
+   "focal": "right",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 480,
+     "path": "site/assets/warehouse-480.webp"
+    },
+    {
+     "width": 768,
+     "path": "site/assets/warehouse-768.webp"
+    },
+    {
+     "width": 1440,
+     "path": "site/assets/warehouse-1440.webp"
+    }
+   ]
+  },
+  "workspace-cutaway-2": {
+   "family": "workspace-cutaway",
+   "alt": "Conceptual mixed-use studio cutaway",
+   "width": 433,
+   "height": 435,
+   "focal": "center",
+   "tone": "light",
+   "provenance": "illustrative",
+   "files": [
+    {
+     "width": 400,
+     "path": "site/assets/workspace-cutaway-2-400.webp"
+    },
+    {
+     "width": 433,
+     "path": "site/assets/workspace-cutaway-2-433.webp"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "workwear-brand",
+   "subjectId": "workwear-brand",
+   "variant": 1,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T10",
+   "recipeId": "T10-R01",
+   "title": "Workwear brand",
+   "description": "Durable standardized garments. The customers are employers and workwear retailers. The commercial model depends on consistency across sizes and repeat orders.",
+   "alternates": [
+    "workwear-brand-v2"
+   ],
+   "blocks": [
+    {
+     "component": "H_EXHIBIT",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "exhibit",
+      "eyebrow": "Develop the product / Commercial study",
+      "title": "Workwear brand",
+      "intro": "Durable standardized garments. The customers are employers and workwear retailers. The commercial model depends on consistency across sizes and repeat orders.",
+      "image": {
+       "assetId": "pattern-cutting-3",
+       "role": "object",
+       "eager": true
+      },
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "F_SEQUENCE",
+     "tone": "ivory",
+     "kind": "sequence",
+     "props": {
+      "variant": "sequence",
+      "eyebrow": "How value is created",
+      "title": "From requirement to outcome",
+      "itemLabel": "Stage",
+      "items": [
+       {
+        "text": "Define garment performance",
+        "image": {
+         "assetId": "garment-workshop-1",
+         "role": "sequence",
+         "eager": false
+        }
+       },
+       {
+        "text": "Approve a production sample",
+        "image": {
+         "assetId": "rw-textile-materials",
+         "role": "sequence",
+         "eager": false
+        }
+       },
+       {
+        "text": "Order repeatable batches",
+        "image": {
+         "assetId": "utility-jacket-2",
+         "role": "sequence",
+         "eager": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "component": "A_COMPARE",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "columns",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Contract production",
+        "values": [
+         "Samples and purchase orders",
+         "Supplier management",
+         "Lead time"
+        ]
+       },
+       {
+        "name": "Own production",
+        "values": [
+         "Machines and premises",
+         "Utilization",
+         "Fixed overhead"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "F_OBJECT",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "object",
+      "eyebrow": "Operating capability",
+      "title": "The offer takes a tangible form",
+      "lead": "Durable standardized garments. Revenue comes from wholesale garment orders.",
+      "items": [
+       "Fabric specifications",
+       "Pattern development",
+       "Qualified sewing capacity"
+      ],
+      "image": {
+       "assetId": "pattern-cutting-4",
+       "role": "object",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "workwear-brand-v2",
+   "subjectId": "workwear-brand",
+   "variant": 2,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T10",
+   "recipeId": "T10-R02",
+   "title": "Workwear brand",
+   "description": "Durable standardized garments. The customers are employers and workwear retailers. The commercial model depends on consistency across sizes and repeat orders.",
+   "alternates": [
+    "workwear-brand"
+   ],
+   "blocks": [
+    {
+     "component": "H_IMM",
+     "tone": "dark",
+     "kind": "hero",
+     "props": {
+      "variant": "immersive",
+      "eyebrow": "Develop the product / Commercial study",
+      "title": "Workwear brand",
+      "intro": "Durable standardized garments. The customers are employers and workwear retailers. The commercial model depends on consistency across sizes and repeat orders.",
+      "image": {
+       "assetId": "garment-hero",
+       "role": "panoramic",
+       "eager": true
+      },
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "F_DIAGONAL",
+     "tone": "mixed",
+     "kind": "sequence",
+     "props": {
+      "variant": "diagonal",
+      "eyebrow": "How value is created",
+      "title": "From requirement to outcome",
+      "itemLabel": "Relationship",
+      "items": [
+       {
+        "text": "Define garment performance",
+        "image": {
+         "assetId": "garment-workshop-1",
+         "role": "multi-image",
+         "eager": false
+        }
+       },
+       {
+        "text": "Approve a production sample",
+        "image": {
+         "assetId": "pattern-cutting-2",
+         "role": "multi-image",
+         "eager": false
+        }
+       },
+       {
+        "text": "Order repeatable batches",
+        "image": {
+         "assetId": "rw-textile-materials",
+         "role": "multi-image",
+         "eager": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "component": "A_MATRIX",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "matrix",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Contract production",
+        "values": [
+         "Samples and purchase orders",
+         "Supplier management",
+         "Lead time"
+        ]
+       },
+       {
+        "name": "Own production",
+        "values": [
+         "Machines and premises",
+         "Utilization",
+         "Fixed overhead"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "F_QUOTE",
+     "tone": "ivory",
+     "kind": "quote",
+     "props": {
+      "text": "Consistency across sizes and repeat orders. That is the variable to resolve before committing capital."
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "preserves-enterprise",
+   "subjectId": "preserves-enterprise",
+   "variant": 1,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T04",
+   "recipeId": "T04-R01",
+   "title": "Fruit preserves enterprise",
+   "description": "Shelf-stable fruit preserves. The customers are food retailers and hospitality buyers. The commercial model depends on shelf life and batch consistency.",
+   "alternates": [
+    "preserves-enterprise-v2"
+   ],
+   "blocks": [
+    {
+     "component": "H_ARCH",
+     "tone": "dark",
+     "kind": "hero",
+     "props": {
+      "variant": "type",
+      "eyebrow": "Establish the operation / Commercial study",
+      "title": "Fruit preserves enterprise",
+      "intro": "Shelf-stable fruit preserves. The customers are food retailers and hospitality buyers. The commercial model depends on shelf life and batch consistency.",
+      "image": null,
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "F_CUTAWAY",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "cutaway",
+      "eyebrow": "Operating capability",
+      "title": "What the operation needs",
+      "lead": "Shelf-stable fruit preserves. Revenue comes from repeat wholesale orders.",
+      "items": [
+       "Fruit sourcing",
+       "Processing kitchen",
+       "Food-safe containers"
+      ],
+      "image": null,
+      "caption": null
+     }
+    },
+    {
+     "component": "A_RESOURCE",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "resource",
+      "eyebrow": "Operating capability",
+      "title": "Resources to mobilize",
+      "lead": "Shelf-stable fruit preserves. Revenue comes from repeat wholesale orders.",
+      "items": [
+       "Fruit sourcing",
+       "Processing kitchen",
+       "Food-safe containers"
+      ],
+      "image": {
+       "assetId": "preserves",
+       "role": "object",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "F_QUOTE",
+     "tone": "ivory",
+     "kind": "quote",
+     "props": {
+      "text": "Shelf life and batch consistency. That is the variable to resolve before committing capital."
+     }
+    },
+    {
+     "component": "A_CHECK",
+     "tone": "ivory",
+     "kind": "checks",
+     "props": {
+      "eyebrow": "Before committing",
+      "title": "Qualification and acceptance",
+      "items": [
+       "Food safety requirements",
+       "Batch traceability",
+       "Shelf-life validation",
+       "Labelling review"
+      ]
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "preserves-enterprise-v2",
+   "subjectId": "preserves-enterprise",
+   "variant": 2,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T04",
+   "recipeId": "T04-R03",
+   "title": "Fruit preserves enterprise",
+   "description": "Shelf-stable fruit preserves. The customers are food retailers and hospitality buyers. The commercial model depends on shelf life and batch consistency.",
+   "alternates": [
+    "preserves-enterprise"
+   ],
+   "blocks": [
+    {
+     "component": "H_FADE",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "fade",
+      "eyebrow": "Establish the operation / Commercial study",
+      "title": "Fruit preserves enterprise",
+      "intro": "Shelf-stable fruit preserves. The customers are food retailers and hospitality buyers. The commercial model depends on shelf life and batch consistency.",
+      "image": {
+       "assetId": "preserves",
+       "role": "hero",
+       "eager": true
+      },
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "F_PORTRAIT",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "portrait",
+      "eyebrow": "Operating capability",
+      "title": "The people and capability behind the enterprise",
+      "lead": "Shelf-stable fruit preserves. Revenue comes from repeat wholesale orders.",
+      "items": [
+       "Fruit sourcing",
+       "Processing kitchen",
+       "Food-safe containers"
+      ],
+      "image": {
+       "assetId": "food-processing-1",
+       "role": "portrait",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "A_COMPARE",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "columns",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Shared processing",
+        "values": [
+         "Batch fees",
+         "Recipe and sales",
+         "Capacity access"
+        ]
+       },
+       {
+        "name": "Dedicated kitchen",
+        "values": [
+         "Fit-out and equipment",
+         "Production control",
+         "Fixed costs"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "A_RESOURCE",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "resource",
+      "eyebrow": "Operating capability",
+      "title": "Resources to mobilize",
+      "lead": "Shelf-stable fruit preserves. Revenue comes from repeat wholesale orders.",
+      "items": [
+       "Fruit sourcing",
+       "Processing kitchen",
+       "Food-safe containers"
+      ],
+      "image": {
+       "assetId": "rw-dairy-products",
+       "role": "object",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "protected-growing",
+   "subjectId": "protected-growing",
+   "variant": 1,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T05",
+   "recipeId": "T05-R01",
+   "title": "Protected vegetable cultivation",
+   "description": "Consistent seasonal vegetable supply. The customers are produce wholesalers and local retailers. The commercial model depends on yield, crop loss and selling price.",
+   "alternates": [
+    "protected-growing-v2"
+   ],
+   "blocks": [
+    {
+     "component": "H_ANALYSIS",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "analytic",
+      "eyebrow": "Understand the economics / Commercial study",
+      "title": "Protected vegetable cultivation",
+      "intro": "Consistent seasonal vegetable supply. The customers are produce wholesalers and local retailers. The commercial model depends on yield, crop loss and selling price.",
+      "image": null,
+      "figure": {
+       "value": "$18,000",
+       "label": "Illustrative initial capital"
+      },
+      "related": []
+     }
+    },
+    {
+     "component": "A_CURVE",
+     "tone": "ivory",
+     "kind": "scenario",
+     "props": {
+      "variant": "curve",
+      "eyebrow": "Illustrative scenario",
+      "title": "Cumulative net cash position",
+      "inputs": {
+       "capex": 18000,
+       "receipts": 2400,
+       "cost": 1650
+      },
+      "basis": "illustrative",
+      "note": "Illustrative steady monthly cash receipts less operating cash costs; excludes tax, financing, residual value and working-capital changes. Not an observed return."
+     }
+    },
+    {
+     "component": "F_QUOTE",
+     "tone": "ivory",
+     "kind": "quote",
+     "props": {
+      "text": "Yield, crop loss and selling price. That is the variable to resolve before committing capital."
+     }
+    },
+    {
+     "component": "A_INPUT",
+     "tone": "ivory",
+     "kind": "scenario",
+     "props": {
+      "variant": "ledger",
+      "eyebrow": "Illustrative scenario",
+      "title": "The assumptions and what they produce",
+      "inputs": {
+       "capex": 18000,
+       "receipts": 2400,
+       "cost": 1650
+      },
+      "basis": "illustrative",
+      "note": "Illustrative steady monthly cash receipts less operating cash costs; excludes tax, financing, residual value and working-capital changes. Not an observed return."
+     }
+    },
+    {
+     "component": "A_COMPARE",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "columns",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Lease growing area",
+        "values": [
+         "Seasonal rent",
+         "Crop management",
+         "Land access"
+        ]
+       },
+       {
+        "name": "Own growing structure",
+        "values": [
+         "Upfront construction",
+         "Utilization",
+         "Weather exposure"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "protected-growing-v2",
+   "subjectId": "protected-growing",
+   "variant": 2,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T05",
+   "recipeId": "T05-R02",
+   "title": "Protected vegetable cultivation",
+   "description": "Consistent seasonal vegetable supply. The customers are produce wholesalers and local retailers. The commercial model depends on yield, crop loss and selling price.",
+   "alternates": [
+    "protected-growing"
+   ],
+   "blocks": [
+    {
+     "component": "H_TYPE",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "type",
+      "eyebrow": "Understand the economics / Commercial study",
+      "title": "Protected vegetable cultivation",
+      "intro": "Consistent seasonal vegetable supply. The customers are produce wholesalers and local retailers. The commercial model depends on yield, crop loss and selling price.",
+      "image": null,
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "F_PORTRAIT",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "portrait",
+      "eyebrow": "Operating capability",
+      "title": "The people and capability behind the enterprise",
+      "lead": "Consistent seasonal vegetable supply. Revenue comes from sale of harvested produce.",
+      "items": [
+       "Protected growing space",
+       "Irrigation",
+       "Seed and agronomy"
+      ],
+      "image": null,
+      "caption": null
+     }
+    },
+    {
+     "component": "A_CURVE",
+     "tone": "ivory",
+     "kind": "scenario",
+     "props": {
+      "variant": "curve",
+      "eyebrow": "Illustrative scenario",
+      "title": "Cumulative net cash position",
+      "inputs": {
+       "capex": 18000,
+       "receipts": 2400,
+       "cost": 1650
+      },
+      "basis": "illustrative",
+      "note": "Illustrative steady monthly cash receipts less operating cash costs; excludes tax, financing, residual value and working-capital changes. Not an observed return."
+     }
+    },
+    {
+     "component": "A_RESOURCE",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "resource",
+      "eyebrow": "Operating capability",
+      "title": "Resources to mobilize",
+      "lead": "Consistent seasonal vegetable supply. Revenue comes from sale of harvested produce.",
+      "items": [
+       "Protected growing space",
+       "Irrigation",
+       "Seed and agronomy"
+      ],
+      "image": null,
+      "caption": null
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "equipment-fleet",
+   "subjectId": "equipment-fleet",
+   "variant": 1,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T12",
+   "recipeId": "T12-R02",
+   "title": "Small equipment rental fleet",
+   "description": "Temporary access to productive equipment. The customers are contractors and facility operators. The commercial model depends on billable utilization and idle maintenance.",
+   "alternates": [
+    "equipment-fleet-v2"
+   ],
+   "blocks": [
+    {
+     "component": "H_ANALYSIS",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "analytic",
+      "eyebrow": "Put capital to work / Commercial study",
+      "title": "Small equipment rental fleet",
+      "intro": "Temporary access to productive equipment. The customers are contractors and facility operators. The commercial model depends on billable utilization and idle maintenance.",
+      "image": null,
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "A_COMPARE",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "columns",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Owned fleet",
+        "values": [
+         "Asset acquisition",
+         "Utilization and upkeep",
+         "Idle time"
+        ]
+       },
+       {
+        "name": "Managed third-party fleet",
+        "values": [
+         "Working capital",
+         "Scheduling and contracts",
+         "Owner reliability"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "F_REL",
+     "tone": "dark",
+     "kind": "sequence",
+     "props": {
+      "variant": "relationship",
+      "eyebrow": "How value is created",
+      "title": "From requirement to outcome",
+      "itemLabel": "Relationship",
+      "items": [
+       {
+        "text": "Demand: Contractors and facility operators",
+        "image": {
+         "assetId": "equipment",
+         "role": "multi-image",
+         "eager": false
+        }
+       },
+       {
+        "text": "Capability: Temporary access to productive equipment",
+        "image": {
+         "assetId": "rw-equipment-a",
+         "role": "multi-image",
+         "eager": false
+        }
+       },
+       {
+        "text": "Commercial exchange: Time-based rental and delivery fees",
+        "image": {
+         "assetId": "industrial-pump-1",
+         "role": "multi-image",
+         "eager": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "component": "D_BANDS",
+     "tone": "ivory",
+     "kind": "collection",
+     "props": {
+      "variant": "bands",
+      "eyebrow": "Related directions",
+      "title": "Other ways to create value",
+      "items": [
+       {
+        "slug": "shared-studio",
+        "title": "Shared production studios",
+        "text": "Bookable equipped working space",
+        "image": null
+       }
+      ]
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "equipment-fleet-v2",
+   "subjectId": "equipment-fleet",
+   "variant": 2,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T12",
+   "recipeId": "T12-R01",
+   "title": "Small equipment rental fleet",
+   "description": "Temporary access to productive equipment. The customers are contractors and facility operators. The commercial model depends on billable utilization and idle maintenance.",
+   "alternates": [
+    "equipment-fleet"
+   ],
+   "blocks": [
+    {
+     "component": "H_ARCH",
+     "tone": "dark",
+     "kind": "hero",
+     "props": {
+      "variant": "architectural",
+      "eyebrow": "Put capital to work / Commercial study",
+      "title": "Small equipment rental fleet",
+      "intro": "Temporary access to productive equipment. The customers are contractors and facility operators. The commercial model depends on billable utilization and idle maintenance.",
+      "image": {
+       "assetId": "warehouse",
+       "role": "architectural",
+       "eager": true
+      },
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "F_CUTAWAY",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "cutaway",
+      "eyebrow": "Operating capability",
+      "title": "What the operation needs",
+      "lead": "Temporary access to productive equipment. Revenue comes from time-based rental and delivery fees.",
+      "items": [
+       "Serviceable fleet",
+       "Maintenance capacity",
+       "Dispatch and storage"
+      ],
+      "image": null,
+      "caption": null
+     }
+    },
+    {
+     "component": "A_COMPARE",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "columns",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Owned fleet",
+        "values": [
+         "Asset acquisition",
+         "Utilization and upkeep",
+         "Idle time"
+        ]
+       },
+       {
+        "name": "Managed third-party fleet",
+        "values": [
+         "Working capital",
+         "Scheduling and contracts",
+         "Owner reliability"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "D_MOSAIC",
+     "tone": "ivory",
+     "kind": "collection",
+     "props": {
+      "variant": "mosaic",
+      "eyebrow": "Related directions",
+      "title": "Other ways to create value",
+      "items": [
+       {
+        "slug": "shared-studio",
+        "title": "Shared production studios",
+        "text": "Bookable equipped working space",
+        "image": {
+         "assetId": "property-hero",
+         "role": "collection",
+         "eager": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "shared-studio",
+   "subjectId": "shared-studio",
+   "variant": 1,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T12",
+   "recipeId": "T12-R01",
+   "title": "Shared production studios",
+   "description": "Bookable equipped working space. The customers are independent specialists and small teams. The commercial model depends on occupancy and fit-out recovery.",
+   "alternates": [
+    "shared-studio-v2"
+   ],
+   "blocks": [
+    {
+     "component": "H_ARCH",
+     "tone": "dark",
+     "kind": "hero",
+     "props": {
+      "variant": "architectural",
+      "eyebrow": "Put capital to work / Commercial study",
+      "title": "Shared production studios",
+      "intro": "Bookable equipped working space. The customers are independent specialists and small teams. The commercial model depends on occupancy and fit-out recovery.",
+      "image": {
+       "assetId": "property-hero",
+       "role": "architectural",
+       "eager": true
+      },
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "F_CUTAWAY",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "cutaway",
+      "eyebrow": "Operating capability",
+      "title": "What the operation needs",
+      "lead": "Bookable equipped working space. Revenue comes from membership and usage fees.",
+      "items": [
+       "Adaptable premises",
+       "Shared equipment",
+       "Booking and supervision"
+      ],
+      "image": {
+       "assetId": "workspace-cutaway-2",
+       "role": "technical",
+       "eager": false
+      },
+      "caption": "Conceptual illustration; not an existing facility or engineering plan."
+     }
+    },
+    {
+     "component": "A_COMPARE",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "columns",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Basic leased space",
+        "values": [
+         "Limited fit-out",
+         "Occupancy",
+         "Tenant churn"
+        ]
+       },
+       {
+        "name": "Managed studio",
+        "values": [
+         "Equipment and staff",
+         "Service delivery",
+         "Operating overhead"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "D_MOSAIC",
+     "tone": "ivory",
+     "kind": "collection",
+     "props": {
+      "variant": "mosaic",
+      "eyebrow": "Related directions",
+      "title": "Other ways to create value",
+      "items": [
+       {
+        "slug": "equipment-fleet",
+        "title": "Small equipment rental fleet",
+        "text": "Temporary access to productive equipment",
+        "image": {
+         "assetId": "equipment",
+         "role": "collection",
+         "eager": false
+        }
+       },
+       {
+        "slug": "software-studio",
+        "title": "Specialist software studio",
+        "text": "Defined software implementation and support",
+        "image": {
+         "assetId": "office",
+         "role": "collection",
+         "eager": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "shared-studio-v2",
+   "subjectId": "shared-studio",
+   "variant": 2,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T12",
+   "recipeId": "T12-R03",
+   "title": "Shared production studios",
+   "description": "Bookable equipped working space. The customers are independent specialists and small teams. The commercial model depends on occupancy and fit-out recovery.",
+   "alternates": [
+    "shared-studio"
+   ],
+   "blocks": [
+    {
+     "component": "H_TYPE",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "type",
+      "eyebrow": "Put capital to work / Commercial study",
+      "title": "Shared production studios",
+      "intro": "Bookable equipped working space. The customers are independent specialists and small teams. The commercial model depends on occupancy and fit-out recovery.",
+      "image": null,
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "F_PORTRAIT",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "portrait",
+      "eyebrow": "Operating capability",
+      "title": "The people and capability behind the enterprise",
+      "lead": "Bookable equipped working space. Revenue comes from membership and usage fees.",
+      "items": [
+       "Adaptable premises",
+       "Shared equipment",
+       "Booking and supervision"
+      ],
+      "image": null,
+      "caption": null
+     }
+    },
+    {
+     "component": "A_RESOURCE",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "resource",
+      "eyebrow": "Operating capability",
+      "title": "Resources to mobilize",
+      "lead": "Bookable equipped working space. Revenue comes from membership and usage fees.",
+      "items": [
+       "Adaptable premises",
+       "Shared equipment",
+       "Booking and supervision"
+      ],
+      "image": null,
+      "caption": null
+     }
+    },
+    {
+     "component": "A_COMPARE",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "columns",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Basic leased space",
+        "values": [
+         "Limited fit-out",
+         "Occupancy",
+         "Tenant churn"
+        ]
+       },
+       {
+        "name": "Managed studio",
+        "values": [
+         "Equipment and staff",
+         "Service delivery",
+         "Operating overhead"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "machining-service",
+   "subjectId": "machining-service",
+   "variant": 1,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T11",
+   "recipeId": "T11-R01",
+   "title": "Precision component sourcing",
+   "description": "Components manufactured to buyer specification. The customers are equipment makers and maintenance teams. The commercial model depends on tolerance compliance and repeatability.",
+   "alternates": [
+    "machining-service-v2"
+   ],
+   "blocks": [
+    {
+     "component": "H_EXHIBIT",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "exhibit",
+      "eyebrow": "Specify the purchase / Commercial study",
+      "title": "Precision component sourcing",
+      "intro": "Components manufactured to buyer specification. The customers are equipment makers and maintenance teams. The commercial model depends on tolerance compliance and repeatability.",
+      "image": {
+       "assetId": "components",
+       "role": "object",
+       "eager": true
+      },
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "A_RESOURCE",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "resource",
+      "eyebrow": "Operating capability",
+      "title": "Resources to mobilize",
+      "lead": "Components manufactured to buyer specification. Revenue comes from managed supply contracts.",
+      "items": [
+       "Technical drawings",
+       "Qualified machining partners",
+       "Inspection equipment"
+      ],
+      "image": {
+       "assetId": "rw-components",
+       "role": "object",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "A_CHECK",
+     "tone": "ivory",
+     "kind": "checks",
+     "props": {
+      "eyebrow": "Before committing",
+      "title": "Qualification and acceptance",
+      "items": [
+       "Material specification",
+       "Dimensional tolerance",
+       "Inspection method",
+       "Lot traceability"
+      ]
+     }
+    },
+    {
+     "component": "D_INDEX",
+     "tone": "ivory",
+     "kind": "collection",
+     "props": {
+      "variant": "index",
+      "eyebrow": "Related directions",
+      "title": "Other ways to create value",
+      "items": [
+       {
+        "slug": "beauty-products",
+        "title": "Independent skincare brand",
+        "text": "A focused line of skincare products",
+        "image": {
+         "assetId": "rw-beauty-a",
+         "role": "thumbnail",
+         "eager": false
+        }
+       },
+       {
+        "slug": "equipment-fleet",
+        "title": "Small equipment rental fleet",
+        "text": "Temporary access to productive equipment",
+        "image": {
+         "assetId": "equipment",
+         "role": "thumbnail",
+         "eager": false
+        }
+       },
+       {
+        "slug": "packaging-sourcing",
+        "title": "Custom packaging supply",
+        "text": "Packaging specified for product and distribution",
+        "image": {
+         "assetId": "rw-packaging-a",
+         "role": "thumbnail",
+         "eager": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "machining-service-v2",
+   "subjectId": "machining-service",
+   "variant": 2,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T11",
+   "recipeId": "T11-R02",
+   "title": "Precision component sourcing",
+   "description": "Components manufactured to buyer specification. The customers are equipment makers and maintenance teams. The commercial model depends on tolerance compliance and repeatability.",
+   "alternates": [
+    "machining-service"
+   ],
+   "blocks": [
+    {
+     "component": "H_DIRECT",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "direct",
+      "eyebrow": "Specify the purchase / Commercial study",
+      "title": "Precision component sourcing",
+      "intro": "Components manufactured to buyer specification. The customers are equipment makers and maintenance teams. The commercial model depends on tolerance compliance and repeatability.",
+      "image": null,
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "A_CHECK",
+     "tone": "ivory",
+     "kind": "checks",
+     "props": {
+      "eyebrow": "Before committing",
+      "title": "Qualification and acceptance",
+      "items": [
+       "Material specification",
+       "Dimensional tolerance",
+       "Inspection method",
+       "Lot traceability"
+      ]
+     }
+    },
+    {
+     "component": "F_OBJECT",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "object",
+      "eyebrow": "Operating capability",
+      "title": "The offer takes a tangible form",
+      "lead": "Components manufactured to buyer specification. Revenue comes from managed supply contracts.",
+      "items": [
+       "Technical drawings",
+       "Qualified machining partners",
+       "Inspection equipment"
+      ],
+      "image": {
+       "assetId": "components",
+       "role": "object",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "A_RESOURCE",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "resource",
+      "eyebrow": "Operating capability",
+      "title": "Resources to mobilize",
+      "lead": "Components manufactured to buyer specification. Revenue comes from managed supply contracts.",
+      "items": [
+       "Technical drawings",
+       "Qualified machining partners",
+       "Inspection equipment"
+      ],
+      "image": {
+       "assetId": "rw-components",
+       "role": "object",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "software-studio",
+   "subjectId": "software-studio",
+   "variant": 1,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T07",
+   "recipeId": "T07-R02",
+   "title": "Specialist software studio",
+   "description": "Defined software implementation and support. The customers are businesses needing specialist software. The commercial model depends on billable capacity and scope control.",
+   "alternates": [
+    "software-studio-v2"
+   ],
+   "blocks": [
+    {
+     "component": "H_ANALYSIS",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "analytic",
+      "eyebrow": "Plan the enterprise / Commercial study",
+      "title": "Specialist software studio",
+      "intro": "Defined software implementation and support. The customers are businesses needing specialist software. The commercial model depends on billable capacity and scope control.",
+      "image": null,
+      "figure": {
+       "value": "$12,000",
+       "label": "Illustrative initial capital"
+      },
+      "related": []
+     }
+    },
+    {
+     "component": "A_INPUT",
+     "tone": "ivory",
+     "kind": "scenario",
+     "props": {
+      "variant": "ledger",
+      "eyebrow": "Illustrative scenario",
+      "title": "The assumptions and what they produce",
+      "inputs": {
+       "capex": 12000,
+       "receipts": 5000,
+       "cost": 3800
+      },
+      "basis": "illustrative",
+      "note": "Illustrative steady monthly cash receipts less operating cash costs; excludes tax, financing, residual value and working-capital changes. Not an observed return."
+     }
+    },
+    {
+     "component": "F_QUOTE",
+     "tone": "ivory",
+     "kind": "quote",
+     "props": {
+      "text": "Billable capacity and scope control. That is the variable to resolve before committing capital."
+     }
+    },
+    {
+     "component": "A_TOOL",
+     "tone": "ivory",
+     "kind": "scenario",
+     "props": {
+      "variant": "tool",
+      "eyebrow": "Illustrative scenario",
+      "title": "Change the assumptions",
+      "inputs": {
+       "capex": 12000,
+       "receipts": 5000,
+       "cost": 3800
+      },
+      "basis": "illustrative",
+      "note": "Illustrative steady monthly cash receipts less operating cash costs; excludes tax, financing, residual value and working-capital changes. Not an observed return."
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "software-studio-v2",
+   "subjectId": "software-studio",
+   "variant": 2,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T07",
+   "recipeId": "T07-R01",
+   "title": "Specialist software studio",
+   "description": "Defined software implementation and support. The customers are businesses needing specialist software. The commercial model depends on billable capacity and scope control.",
+   "alternates": [
+    "software-studio"
+   ],
+   "blocks": [
+    {
+     "component": "H_TYPE",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "type",
+      "eyebrow": "Plan the enterprise / Commercial study",
+      "title": "Specialist software studio",
+      "intro": "Defined software implementation and support. The customers are businesses needing specialist software. The commercial model depends on billable capacity and scope control.",
+      "image": null,
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "A_TOOL",
+     "tone": "ivory",
+     "kind": "scenario",
+     "props": {
+      "variant": "tool",
+      "eyebrow": "Illustrative scenario",
+      "title": "Change the assumptions",
+      "inputs": {
+       "capex": 12000,
+       "receipts": 5000,
+       "cost": 3800
+      },
+      "basis": "illustrative",
+      "note": "Illustrative steady monthly cash receipts less operating cash costs; excludes tax, financing, residual value and working-capital changes. Not an observed return."
+     }
+    },
+    {
+     "component": "F_QUOTE",
+     "tone": "ivory",
+     "kind": "quote",
+     "props": {
+      "text": "Billable capacity and scope control. That is the variable to resolve before committing capital."
+     }
+    },
+    {
+     "component": "A_CHECK",
+     "tone": "ivory",
+     "kind": "checks",
+     "props": {
+      "eyebrow": "Before committing",
+      "title": "Qualification and acceptance",
+      "items": [
+       "Acceptance criteria",
+       "Data security",
+       "Delivery capacity",
+       "Support responsibility"
+      ]
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "science-school",
+   "subjectId": "science-school",
+   "variant": 1,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T05",
+   "recipeId": "T05-R01",
+   "title": "Science-focused private school",
+   "description": "Classroom instruction and practical learning. The customers are families seeking structured science education. The commercial model depends on enrollment, retention and staffing costs.",
+   "alternates": [
+    "science-school-v2"
+   ],
+   "blocks": [
+    {
+     "component": "H_ANALYSIS",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "analytic",
+      "eyebrow": "Understand the economics / Commercial study",
+      "title": "Science-focused private school",
+      "intro": "Classroom instruction and practical learning. The customers are families seeking structured science education. The commercial model depends on enrollment, retention and staffing costs.",
+      "image": null,
+      "figure": {
+       "value": "$150,000",
+       "label": "Illustrative initial capital"
+      },
+      "related": []
+     }
+    },
+    {
+     "component": "A_CURVE",
+     "tone": "ivory",
+     "kind": "scenario",
+     "props": {
+      "variant": "curve",
+      "eyebrow": "Illustrative scenario",
+      "title": "Cumulative net cash position",
+      "inputs": {
+       "capex": 150000,
+       "receipts": 12000,
+       "cost": 8500
+      },
+      "basis": "illustrative",
+      "note": "Illustrative steady monthly cash receipts less operating cash costs; excludes tax, financing, residual value and working-capital changes. Not an observed return."
+     }
+    },
+    {
+     "component": "F_QUOTE",
+     "tone": "ivory",
+     "kind": "quote",
+     "props": {
+      "text": "Enrollment, retention and staffing costs. That is the variable to resolve before committing capital."
+     }
+    },
+    {
+     "component": "A_INPUT",
+     "tone": "ivory",
+     "kind": "scenario",
+     "props": {
+      "variant": "ledger",
+      "eyebrow": "Illustrative scenario",
+      "title": "The assumptions and what they produce",
+      "inputs": {
+       "capex": 150000,
+       "receipts": 12000,
+       "cost": 8500
+      },
+      "basis": "illustrative",
+      "note": "Illustrative steady monthly cash receipts less operating cash costs; excludes tax, financing, residual value and working-capital changes. Not an observed return."
+     }
+    },
+    {
+     "component": "A_COMPARE",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "columns",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Adapt existing premises",
+        "values": [
+         "Fit-out and equipment",
+         "Teaching quality",
+         "Occupancy"
+        ]
+       },
+       {
+        "name": "New campus",
+        "values": [
+         "Construction and land",
+         "Enrollment growth",
+         "Capital intensity"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "science-school-v2",
+   "subjectId": "science-school",
+   "variant": 2,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T05",
+   "recipeId": "T05-R03",
+   "title": "Science-focused private school",
+   "description": "Classroom instruction and practical learning. The customers are families seeking structured science education. The commercial model depends on enrollment, retention and staffing costs.",
+   "alternates": [
+    "science-school"
+   ],
+   "blocks": [
+    {
+     "component": "H_EXHIBIT",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "type",
+      "eyebrow": "Understand the economics / Commercial study",
+      "title": "Science-focused private school",
+      "intro": "Classroom instruction and practical learning. The customers are families seeking structured science education. The commercial model depends on enrollment, retention and staffing costs.",
+      "image": null,
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "A_CURVE",
+     "tone": "ivory",
+     "kind": "scenario",
+     "props": {
+      "variant": "curve",
+      "eyebrow": "Illustrative scenario",
+      "title": "Cumulative net cash position",
+      "inputs": {
+       "capex": 150000,
+       "receipts": 12000,
+       "cost": 8500
+      },
+      "basis": "illustrative",
+      "note": "Illustrative steady monthly cash receipts less operating cash costs; excludes tax, financing, residual value and working-capital changes. Not an observed return."
+     }
+    },
+    {
+     "component": "A_COMPARE",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "columns",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Adapt existing premises",
+        "values": [
+         "Fit-out and equipment",
+         "Teaching quality",
+         "Occupancy"
+        ]
+       },
+       {
+        "name": "New campus",
+        "values": [
+         "Construction and land",
+         "Enrollment growth",
+         "Capital intensity"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "A_RESOURCE",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "resource",
+      "eyebrow": "Operating capability",
+      "title": "Resources to mobilize",
+      "lead": "Classroom instruction and practical learning. Revenue comes from tuition and agreed additional programs.",
+      "items": [
+       "Suitable premises",
+       "Qualified teachers",
+       "Classroom and laboratory resources"
+      ],
+      "image": null,
+      "caption": null
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "beauty-products",
+   "subjectId": "beauty-products",
+   "variant": 1,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T10",
+   "recipeId": "T10-R02",
+   "title": "Independent skincare brand",
+   "description": "A focused line of skincare products. The customers are beauty retailers and direct consumers. The commercial model depends on repeat purchases and safe compliant formulation.",
+   "alternates": [
+    "beauty-products-v2"
+   ],
+   "blocks": [
+    {
+     "component": "H_IMM",
+     "tone": "dark",
+     "kind": "hero",
+     "props": {
+      "variant": "type",
+      "eyebrow": "Develop the product / Commercial study",
+      "title": "Independent skincare brand",
+      "intro": "A focused line of skincare products. The customers are beauty retailers and direct consumers. The commercial model depends on repeat purchases and safe compliant formulation.",
+      "image": null,
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "F_DIAGONAL",
+     "tone": "mixed",
+     "kind": "sequence",
+     "props": {
+      "variant": "diagonal",
+      "eyebrow": "How value is created",
+      "title": "From requirement to outcome",
+      "itemLabel": "Relationship",
+      "items": [
+       {
+        "text": "Define product and buyer",
+        "image": {
+         "assetId": "rw-beauty-a",
+         "role": "multi-image",
+         "eager": false
+        }
+       },
+       {
+        "text": "Approve formula and packaging",
+        "image": {
+         "assetId": "skincare",
+         "role": "multi-image",
+         "eager": false
+        }
+       },
+       {
+        "text": "Commission and release batches",
+        "image": {
+         "assetId": "packaging",
+         "role": "multi-image",
+         "eager": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "component": "A_MATRIX",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "matrix",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Private label",
+        "values": [
+         "Samples and inventory",
+         "Brand and customer acquisition",
+         "Differentiation"
+        ]
+       },
+       {
+        "name": "Custom formulation",
+        "values": [
+         "Development and testing",
+         "Product performance",
+         "Launch cost"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "F_QUOTE",
+     "tone": "ivory",
+     "kind": "quote",
+     "props": {
+      "text": "Repeat purchases and safe compliant formulation. That is the variable to resolve before committing capital."
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "beauty-products-v2",
+   "subjectId": "beauty-products",
+   "variant": 2,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T10",
+   "recipeId": "T10-R01",
+   "title": "Independent skincare brand",
+   "description": "A focused line of skincare products. The customers are beauty retailers and direct consumers. The commercial model depends on repeat purchases and safe compliant formulation.",
+   "alternates": [
+    "beauty-products"
+   ],
+   "blocks": [
+    {
+     "component": "H_EXHIBIT",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "exhibit",
+      "eyebrow": "Develop the product / Commercial study",
+      "title": "Independent skincare brand",
+      "intro": "A focused line of skincare products. The customers are beauty retailers and direct consumers. The commercial model depends on repeat purchases and safe compliant formulation.",
+      "image": {
+       "assetId": "rw-beauty-a",
+       "role": "object",
+       "eager": true
+      },
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "F_SEQUENCE",
+     "tone": "ivory",
+     "kind": "sequence",
+     "props": {
+      "variant": "sequence",
+      "eyebrow": "How value is created",
+      "title": "From requirement to outcome",
+      "itemLabel": "Stage",
+      "items": [
+       {
+        "text": "Define product and buyer",
+        "image": {
+         "assetId": "skincare",
+         "role": "sequence",
+         "eager": false
+        }
+       },
+       {
+        "text": "Approve formula and packaging",
+        "image": {
+         "assetId": "packaging",
+         "role": "sequence",
+         "eager": false
+        }
+       },
+       {
+        "text": "Commission and release batches",
+        "image": null
+       }
+      ]
+     }
+    },
+    {
+     "component": "A_COMPARE",
+     "tone": "ivory",
+     "kind": "compare",
+     "props": {
+      "variant": "columns",
+      "eyebrow": "Commercial arrangements",
+      "title": "Compare the operating alternatives",
+      "criteria": [
+       "Capital focus",
+       "Operating focus",
+       "Main tradeoff"
+      ],
+      "options": [
+       {
+        "name": "Private label",
+        "values": [
+         "Samples and inventory",
+         "Brand and customer acquisition",
+         "Differentiation"
+        ]
+       },
+       {
+        "name": "Custom formulation",
+        "values": [
+         "Development and testing",
+         "Product performance",
+         "Launch cost"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "component": "F_OBJECT",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "object",
+      "eyebrow": "Operating capability",
+      "title": "The offer takes a tangible form",
+      "lead": "A focused line of skincare products. Revenue comes from product sales and replenishment.",
+      "items": [
+       "Qualified formulator",
+       "Product testing",
+       "Packaging and distribution"
+      ],
+      "image": {
+       "assetId": "rw-beauty-b",
+       "role": "object",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "packaging-sourcing",
+   "subjectId": "packaging-sourcing",
+   "variant": 1,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T11",
+   "recipeId": "T11-R03",
+   "title": "Custom packaging supply",
+   "description": "Packaging specified for product and distribution. The customers are small consumer-goods manufacturers. The commercial model depends on minimum orders and material compatibility.",
+   "alternates": [
+    "packaging-sourcing-v2"
+   ],
+   "blocks": [
+    {
+     "component": "H_TYPE",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "type",
+      "eyebrow": "Specify the purchase / Commercial study",
+      "title": "Custom packaging supply",
+      "intro": "Packaging specified for product and distribution. The customers are small consumer-goods manufacturers. The commercial model depends on minimum orders and material compatibility.",
+      "image": null,
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "A_MAP",
+     "tone": "ivory",
+     "kind": "sequence",
+     "props": {
+      "variant": "map",
+      "eyebrow": "How value is created",
+      "title": "From requirement to outcome",
+      "itemLabel": "Relationship",
+      "items": [
+       {
+        "text": "Demand: Small consumer-goods manufacturers",
+        "image": null
+       },
+       {
+        "text": "Capability: Packaging specified for product and distribution",
+        "image": null
+       },
+       {
+        "text": "Commercial exchange: Repeat packaging supply orders",
+        "image": null
+       }
+      ]
+     }
+    },
+    {
+     "component": "A_RESOURCE",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "resource",
+      "eyebrow": "Operating capability",
+      "title": "Resources to mobilize",
+      "lead": "Packaging specified for product and distribution. Revenue comes from repeat packaging supply orders.",
+      "items": [
+       "Material samples",
+       "Qualified converters",
+       "Dimensional and performance tests"
+      ],
+      "image": {
+       "assetId": "rw-packaging-a",
+       "role": "object",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "D_MOSAIC",
+     "tone": "ivory",
+     "kind": "collection",
+     "props": {
+      "variant": "mosaic",
+      "eyebrow": "Related directions",
+      "title": "Other ways to create value",
+      "items": [
+       {
+        "slug": "beauty-products",
+        "title": "Independent skincare brand",
+        "text": "A focused line of skincare products",
+        "image": {
+         "assetId": "rw-beauty-a",
+         "role": "collection",
+         "eager": false
+        }
+       },
+       {
+        "slug": "preserves-enterprise",
+        "title": "Fruit preserves enterprise",
+        "text": "Shelf-stable fruit preserves",
+        "image": {
+         "assetId": "preserves",
+         "role": "collection",
+         "eager": false
+        }
+       },
+       {
+        "slug": "workwear-brand",
+        "title": "Workwear brand",
+        "text": "Durable standardized garments",
+        "image": {
+         "assetId": "garment-workshop-1",
+         "role": "collection",
+         "eager": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  },
+  {
+   "slug": "packaging-sourcing-v2",
+   "subjectId": "packaging-sourcing",
+   "variant": 2,
+   "status": "draft",
+   "visibility": "internal",
+   "archetype": "T11",
+   "recipeId": "T11-R02",
+   "title": "Custom packaging supply",
+   "description": "Packaging specified for product and distribution. The customers are small consumer-goods manufacturers. The commercial model depends on minimum orders and material compatibility.",
+   "alternates": [
+    "packaging-sourcing"
+   ],
+   "blocks": [
+    {
+     "component": "H_DIRECT",
+     "tone": "ivory",
+     "kind": "hero",
+     "props": {
+      "variant": "direct",
+      "eyebrow": "Specify the purchase / Commercial study",
+      "title": "Custom packaging supply",
+      "intro": "Packaging specified for product and distribution. The customers are small consumer-goods manufacturers. The commercial model depends on minimum orders and material compatibility.",
+      "image": null,
+      "figure": null,
+      "related": []
+     }
+    },
+    {
+     "component": "A_CHECK",
+     "tone": "ivory",
+     "kind": "checks",
+     "props": {
+      "eyebrow": "Before committing",
+      "title": "Qualification and acceptance",
+      "items": [
+       "Material suitability",
+       "Dimensions and closure",
+       "Handling tests",
+       "Artwork approval"
+      ]
+     }
+    },
+    {
+     "component": "F_OBJECT",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "object",
+      "eyebrow": "Operating capability",
+      "title": "The offer takes a tangible form",
+      "lead": "Packaging specified for product and distribution. Revenue comes from repeat packaging supply orders.",
+      "items": [
+       "Material samples",
+       "Qualified converters",
+       "Dimensional and performance tests"
+      ],
+      "image": {
+       "assetId": "rw-packaging-a",
+       "role": "object",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "A_RESOURCE",
+     "tone": "ivory",
+     "kind": "capability",
+     "props": {
+      "variant": "resource",
+      "eyebrow": "Operating capability",
+      "title": "Resources to mobilize",
+      "lead": "Packaging specified for product and distribution. Revenue comes from repeat packaging supply orders.",
+      "items": [
+       "Material samples",
+       "Qualified converters",
+       "Dimensional and performance tests"
+      ],
+      "image": {
+       "assetId": "packaging",
+       "role": "object",
+       "eager": false
+      },
+      "caption": null
+     }
+    },
+    {
+     "component": "CLOSE",
+     "tone": "dark",
+     "kind": "close",
+     "props": {}
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "preserves-enterprise",
+   "component": "H_ARCH",
+   "role": "architectural",
+   "subject": "Fruit preserves enterprise"
+  },
+  {
+   "slug": "preserves-enterprise",
+   "component": "F_CUTAWAY",
+   "role": "technical",
+   "subject": "Fruit preserves enterprise"
+  },
+  {
+   "slug": "protected-growing-v2",
+   "component": "F_PORTRAIT",
+   "role": "portrait",
+   "subject": "Protected vegetable cultivation"
+  },
+  {
+   "slug": "protected-growing-v2",
+   "component": "A_RESOURCE",
+   "role": "object",
+   "subject": "Protected vegetable cultivation"
+  },
+  {
+   "slug": "equipment-fleet-v2",
+   "component": "F_CUTAWAY",
+   "role": "technical",
+   "subject": "Small equipment rental fleet"
+  },
+  {
+   "slug": "shared-studio-v2",
+   "component": "F_PORTRAIT",
+   "role": "portrait",
+   "subject": "Shared production studios"
+  },
+  {
+   "slug": "shared-studio-v2",
+   "component": "A_RESOURCE",
+   "role": "object",
+   "subject": "Shared production studios"
+  },
+  {
+   "slug": "science-school-v2",
+   "component": "H_EXHIBIT",
+   "role": "object",
+   "subject": "Science-focused private school"
+  },
+  {
+   "slug": "science-school-v2",
+   "component": "A_RESOURCE",
+   "role": "object",
+   "subject": "Science-focused private school"
+  },
+  {
+   "slug": "beauty-products",
+   "component": "H_IMM",
+   "role": "panoramic",
+   "subject": "Independent skincare brand"
+  },
+  {
+   "slug": "beauty-products-v2",
+   "component": "F_SEQUENCE",
+   "role": "sequence",
+   "subject": "Independent skincare brand"
+  }
+ ]
+}
