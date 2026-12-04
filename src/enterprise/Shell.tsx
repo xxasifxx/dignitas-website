@@ -119,7 +119,7 @@ function ShellFrame() {
       <a className="skip-link" href="#main">
         {t(N.skip)}
       </a>
-      <header className="site-header">
+      <header className={open ? "site-header is-menu-open" : "site-header"}>
         <div className="wrap header-inner">
           <Link to="/" className="brand" aria-label="Dignitas home">
             <img src={logo.url} alt="" />

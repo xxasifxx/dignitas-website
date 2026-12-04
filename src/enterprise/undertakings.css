@@ -17,7 +17,6 @@
 .u-cta:focus-visible, .u-photo-btn:focus-visible { outline: 2px solid hsl(var(--gold)); outline-offset: -4px; }
 
 /* Header sits over the masthead on this page */
-body:has(.und) .site-header { position: absolute; inset-inline: 0; top: 0; z-index: 30; background: linear-gradient(hsl(var(--u-night) / .85), hsl(var(--u-night) / 0)); border-bottom: 0; }
 
 /* Bands */
 .u-band { position: relative; overflow: hidden; background: hsl(var(--u-ivory)); }
@@ -68,7 +67,6 @@ body:has(.und) .site-header { position: absolute; inset-inline: 0; top: 0; z-ind
 
 /* Phones: a separate composition. Lead photo, then copy, then the rest in rows sized to each photo. */
 @media (max-width: 760px) {
-  body:has(.und) .site-header { position: relative; background: hsl(var(--feature)) !important; }
   .u-mast { height: auto; flex-direction: column; align-items: stretch; }
   .u-mast-img { position: relative; width: 100%; height: auto; aspect-ratio: 1.9; clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
   .u-mast::before { display: none; }

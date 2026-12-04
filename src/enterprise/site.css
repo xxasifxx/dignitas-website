@@ -82,7 +82,30 @@
 .site-header {
   background: hsl(var(--feature));
   color: hsl(var(--feature-foreground));
-  border-bottom: 1px solid hsl(var(--gold-rule) / 0.45);
+  border-bottom: 0;
+  position: relative;
+  z-index: 30;
+}
+body:has(.home) .site-header,
+body:has(.und) .site-header {
+  background: hsl(var(--feature) / 0.08);
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+}
+.site-header a,
+.site-header button {
+  text-shadow: 0 1px 4px hsl(var(--feature) / 0.8);
+}
+.site-header .menu-toggle,
+.site-header .menu-toggle:hover {
+  background: transparent;
+  color: hsl(var(--feature-foreground));
+}
+@media (max-width: 760px) {
+  .site-header.is-menu-open {
+    background: hsl(var(--feature) / 0.96);
+  }
 }
 .header-inner {
   display: flex;

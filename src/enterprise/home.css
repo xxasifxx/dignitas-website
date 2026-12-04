@@ -133,5 +133,5 @@
 @media (prefers-reduced-motion: reduce) {
   .story, .story.is-closing, .story-text { animation: none; }
 }
-.site-header .header-enquiry { background: hsl(var(--gold)); color: hsl(var(--feature)); padding: 9px 16px; border: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 15px; }
-.site-header .header-enquiry:hover { background: hsl(var(--feature-foreground)); }
+.site-header .header-enquiry { background: transparent; color: hsl(var(--gold)); padding: 9px 16px; border: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 15px; }
+.site-header .header-enquiry:hover { background: transparent; color: hsl(var(--feature-foreground)); }
