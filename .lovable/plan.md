@@ -1,47 +1,35 @@
-# Editorial manuscript — discussion only
+# Research publishing: hosting and branch review
 
-This is a copy proposal, not an implementation plan. It authorises no website or project-knowledge changes.
+Review only. No implementation or publishing is authorized. Commit `3ac34ae3344fb4db8de4964c16092708431a501e` is not present in this checkout, so its code and test results have not been inspected.
 
-## First screen
+## 1. Directory indexes and HTTP 404
 
-**Dignitas · Commercial consultancy**
+**Directory-index precedence: unknown.** Lovable’s documentation says real static files are served and browser navigations otherwise receive SPA fallback. It does not specify whether `/research/<slug>/` resolves `dist/research/<slug>/index.html` before that fallback. A successful local `vite preview` does not prove Lovable’s edge behavior.
 
-# There is more within reach.
+**True 404: not supported by the currently observed fallback.** On 6 December 2026, `GET https://dignitas.pk/research/__hosting_acceptance_missing__/` returned `200 text/html`, with the same 3,111-byte response size as `/`. The documentation describes no custom `404.html` or per-route HTTP-status mechanism. `_redirects`, `_headers`, `netlify.toml`, `vercel.json` and similar rewrite files are explicitly unsupported.
 
-What one business does well can make something new possible for another. We help you find what you need and bring it together, for a single purchase or a new enterprise.
+Evidence: [Hosting](https://docs.lovable.dev/features/hosting), [deployment and hosting compatibility](https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership#lovable-platform-compatibility).
 
-**Start a conversation**
+## 2. Safe non-main branch review
 
-## Connective passage
+**GitHub code review:** push `research-publishing-integration`, open a pull request into `main`, and review without merging. This does not change Lovable or the published site.
 
-We’re interested in what you have in mind—and in what you already do well. Either can be the beginning of something worthwhile.
+**Rendered Lovable review:** after the push, select `research-publishing-integration` in **Project Settings → Git → branch picker**. Git sync has one active branch. Switching it updates the project preview; it does not merge into `main` or publish the live site. Any subsequent Lovable edits would commit to that selected branch, so keep the session read-only and switch back afterward. Do not use draft acceptance as a branch-review substitute: accepting a draft changes the main project version.
 
-## Typographic close
+Local evidence: this checkout is clean at base `58b63727fe3b926545aec78131f013742b1efb5c` on `edit/ast-NEIB7SEL`; the requested commit object is absent. No fetch or branch operation was performed.
 
-*Examples of a first message*
+Evidence: [Git sync overview](https://docs.lovable.dev/integrations/git-sync-overview), [GitHub sync](https://docs.lovable.dev/integrations/github), [drafts](https://docs.lovable.dev/features/drafts).
 
-“I need packaging for our next order.”
+## 3. Minimal hosting acceptance after the branch is pushed
 
-“Could we develop a new business around what our workshop already does well?”
+Test the actual `dist` artifact on an isolated Lovable-hosted preview built with `VITE_DIGNITAS_RESEARCH_PREVIEW=1`; a dev-server preview is not sufficient.
 
-“I have an idea I’d like to talk through.”
+1. **All 14 known URLs:** `/research/` and every `/research/<slug>/` return 200. The first-response HTML contains that page’s article title and body, not the root SPA shell; every candidate page contains `noindex`.
+2. **Slash behavior:** each no-slash URL either redirects to the trailing-slash URL with 301/308 or serves the same article directly. It must not return the root SPA shell.
+3. **Unknown URL:** a fresh `/research/__missing__/` URL returns an actual HTTP 404, not the root app with 200.
+4. **Links and assets:** article assets, related links, existing contact links and representative existing commercial URLs return their expected results.
+5. **Publication gates:** preview output adds no sitemap entries; the default build emits no research pages; release output requires both approved manifest status and `VITE_DIGNITAS_RESEARCH_RELEASE=1`, then adds canonical/indexable pages and sitemap entries.
 
-Yours can be one line.
+**Adapter changes:** make none before this probe. If known trailing-slash URLs return the SPA shell, Lovable did not resolve the directory indexes; the pretty-URL static strategy then needs a different output/URL strategy or hosting support—unsupported rewrite files will not fix it. If known articles serve correctly but unknown URLs still return 200, the article deployment passes but true-404 acceptance fails; no documented static-adapter change can override that fallback. If only no-slash URLs fail, standardize internal, canonical and sitemap links on trailing slashes; a host redirect remains unguaranteed.
 
-Talking costs nothing. Work is paid, with scope and fee agreed first.
-
-**Start a conversation**
-
-These are illustrative opening lines, not customer quotations. The ordinary order comes first and receives the greatest typographic emphasis; ambition does not outrank straightforward buying.
-
-## Editorial judgment
-
-**Your candidate:** “There is more within reach” is worth keeping. It expresses possibility without telling the visitor what to do. “The achievements of others” puts that possibility at a distance: it sounds like admiration of exceptional people rather than useful exchange between ordinary businesses. “Far beyond the resources of any one business” adds grandeur and makes the reader’s limits the premise. Neither is needed.
-
-**This revision:** “What one business does well” recognises expertise without praising it ceremonially. “Can” leaves the outcome open. The next sentence says what we do in the first person and puts a purchase beside an enterprise without making either a category the visitor must select.
-
-**Its weakness:** the opening sentence is still a general observation. It needs a composition showing accomplished work becoming useful in another setting; otherwise it could belong to a business association. “Within reach” also carries an implication of access, even without a guarantee. The supporting copy describes our work rather than claiming that every resource is available. No added disclaimer would improve that balance.
-
-**For different readers:** a buyer sees “find what you need” and “single purchase” immediately. Someone with an emerging ambition sees room for a new enterprise without needing a settled brief. Someone with valuable existing resources is recognised in the connective passage and workshop example, without being invited to register as a supplier or join a network.
-
-The close makes starting feel ordinary. Its risk is that “talk through” can suggest free advice; the single terms line distinguishes conversation from commissioned work. No forms, alternative action labels or service taxonomy are proposed.
+A true 404 as a hard requirement therefore remains a hosting capability question, not something to claim from the current adapter or local preview tests.
