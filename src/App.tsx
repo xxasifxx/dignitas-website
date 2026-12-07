@@ -1,3 +1,4 @@
+import PublicationPage from "./PublicationPage";
 import Undertakings from "./enterprise/Undertakings";
 import { lazy, Suspense } from "react";
 import {
@@ -63,6 +64,7 @@ export default function App() {
           <Routes>
             <Route path="/admin" element={<Admin />} />
             <Route element={<Shell />}>
+              {import.meta.env.VITE_PUBLICATION === "1" && <Route path="/generated/*" element={<PublicationPage />} />}
               <Route index element={<Home />} />
               <Route path="enterprise" element={<Enterprise />} />
               <Route path="undertakings" element={<Undertakings />} />
